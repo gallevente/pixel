@@ -1,0 +1,880 @@
+extends Node
+## Everything that happens outside a race: money, clock, skills, jobs, wear and saving.
+## Loaded once as the global "Game". No graphics here, so it can be tested on its own.
+
+const SAVE := "user://save.json"
+const VERSION := 1
+const SETTINGS := "user://settings.cfg"
+const DAY_START := 8.0
+const DAY_END := 20.0
+const FERDI_RATE := 20 ## euro per hour
+## The car you are working on lives directly in `data`, the others wait in data.garage with the same keys
+const CAR_KEYS := ["model", "color", "parts", "paint", "removed", "tune", "working", "best", "best_quarter"]
+const EIGHTH := 201.168
+const QUARTER := 402.336
+const PLACES := {
+	"driveway": {"name": "Driveway", "cars": 2, "price": 0},
+	"warehouse": {"name": "Warehouse", "cars": 4, "price": 2000},
+}
+const VIDEO_REACH := {"none": 0, "partly": 1, "yes": 2} ## levels you can be short after watching
+## Wear per race in percent, from GDD section 8
+const WEAR := {"tires": 2.0, "oil": 3.0, "clutch": 1.0, "belt": 0.5, "shafts": 0.5, "gearbox": 0.4, "engine": 0.4}
+
+var info: Dictionary ## data/garage.json
+var data: Dictionary ## the save game
+var rival := 0 ## chosen opponent for tonight
+var rng := RandomNumberGenerator.new()
+var cars: Dictionary ## data/cars.json
+var tires: Dictionary ## data/tires.json
+var district: Dictionary ## data/blocks.json: racers, boss, people, story and weather
+var crowd := 0 ## what the crowd added to the last prize
+var climbed := false ## the last race took somebody's place on the Board
+var specs := {} ## model -> CarSpec
+var base: CarSpec: ## the current car as it left the factory
+	get: return specs[data.model]
+var can_save := true ## tests switch this off
+var at_title := true ## the title screen shows once per start
+var settings := {volume = 80.0, full_screen = false}
+var hint_to := "" ## where tapping the hint goes: race, tune, car, makobook, ad or the id of a job
+var hint_ad := {} ## the ad it talks about
+var market: Market
+
+func _init() -> void:
+	rng.randomize()
+	info = JSON.parse_string(FileAccess.get_file_as_string("res://data/garage.json"))
+	cars = JSON.parse_string(FileAccess.get_file_as_string("res://data/cars.json"))
+	tires = JSON.parse_string(FileAccess.get_file_as_string("res://data/tires.json"))
+	district = JSON.parse_string(FileAccess.get_file_as_string("res://data/blocks.json"))
+	info.rivals = district.racers + [district.boss]
+	for id in cars:
+		specs[id] = load("res://data/%s.tres" % id)
+	market = Market.new(self)
+	new_game()
+
+func _ready() -> void:
+	load_game()
+	var file := ConfigFile.new()
+	if file.load(SETTINGS) == OK:
+		for key in settings:
+			settings[key] = file.get_value("settings", key, settings[key])
+	_apply_settings()
+	get_tree().node_added.connect(func(n: Node) -> void:
+		if n is BaseButton:
+			n.pressed.connect(play.bind("click")))
+
+# --- Sound and settings -----------------------------------------------------
+
+## Plays one of the sounds in game/sounds.
+func play(sound: String, volume := 1.0) -> AudioStreamPlayer:
+	var p := AudioStreamPlayer.new()
+	p.stream = load("res://sounds/%s.wav" % sound)
+	p.volume_linear = volume
+	p.process_mode = PROCESS_MODE_ALWAYS # buttons click while the game is paused too
+	p.finished.connect(p.queue_free)
+	add_child(p)
+	p.play()
+	return p
+
+func set_setting(key: String, value: Variant) -> void:
+	settings[key] = value
+	_apply_settings()
+	if can_save:
+		var file := ConfigFile.new()
+		for k in settings:
+			file.set_value("settings", k, settings[k])
+		file.save(SETTINGS)
+
+func _apply_settings() -> void:
+	AudioServer.set_bus_volume_linear(0, settings.volume / 100.0)
+	var full := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+	if not OS.has_feature("mobile") and full != settings.full_screen:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if settings.full_screen else DisplayServer.WINDOW_MODE_WINDOWED)
+
+func new_game() -> void:
+	data = {
+		version = VERSION, day = 1, hour = DAY_START, cash = 300, races = 0, wins = 0,
+		skills = {}, tools = [], studied = [], learned_today = [],
+		garage = [], place = "driveway",
+		ads_day = 0, # last day you looked at makobook
+		progress = 0, heard = [], weather = ["dry", "dry"], # beaten so far, scenes seen, today and tomorrow
+		stash = [], ads = [], orders = [], selling = [], threads = [], news = [], next_uid = 0,
+	}
+	var car := make_car("corsetta", "")
+	car.parts = {
+		tires = {name = "Tired Dunloop Allround", size = cars.corsetta.tire, condition = 45.0, fit = 100.0, effects = {grip = 0.758}},
+		engine = {name = "1.2 with 214,000 km", condition = 62.0, fit = 100.0},
+		oil = {name = "Something black", condition = 35.0, fit = 100.0},
+		belt = {name = "Original belt, probably", condition = 42.0, fit = 100.0},
+		clutch = {name = "Stock clutch", condition = 55.0, fit = 100.0},
+		gearbox = {name = "Stock gearbox", condition = 66.0, fit = 100.0},
+		shafts = {name = "Stock driveshafts", condition = 68.0, fit = 100.0},
+	}
+	data.merge(car)
+	for s in info.skills:
+		data.skills[s] = {level = 0, xp = 0.0}
+	market.fill()
+
+## Nothing has happened in this game yet.
+func is_fresh() -> bool:
+	return data.heard.is_empty() and data.day == 1 and data.races == 0
+
+## A new game. The old one is kept as a copy, under a name that is never used twice.
+func start_over() -> void:
+	if can_save and FileAccess.file_exists(SAVE):
+		save_game()
+		DirAccess.copy_absolute(SAVE, "user://save_day%d_%d.json" % [data.day, Time.get_unix_time_from_system()])
+	new_game()
+	rival = 0
+	climbed = false
+	save_game()
+
+# --- Saving -----------------------------------------------------------------
+
+func save_game() -> void:
+	if not can_save:
+		return
+	var file := FileAccess.open(SAVE + ".new", FileAccess.WRITE)
+	if not file:
+		push_warning("Could not save: %s" % error_string(FileAccess.get_open_error()))
+		return
+	file.store_string(JSON.stringify(data, "\t"))
+	file.close()
+	# Keep the previous save, and only swap in a file that was written completely
+	var dir := DirAccess.open("user://")
+	if dir.file_exists("save.json"):
+		dir.rename("save.json", "save.bak")
+	dir.rename("save.json.new", "save.json")
+
+func load_game() -> void:
+	for path in [SAVE, "user://save.bak"]:
+		if not FileAccess.file_exists(path):
+			continue
+		var loaded = JSON.parse_string(FileAccess.get_file_as_string(path))
+		if loaded is Dictionary and loaded.get("version") == VERSION:
+			data.merge(loaded, true) # anything missing keeps its new-game value
+			if data.place == "garage": # what the warehouse used to be
+				data.place = "warehouse"
+			for car in [data] + data.garage:
+				car.merge({best_quarter = 0.0})
+			_for_each_car(_modernize)
+			rival = next_rival()
+			market.modernize()
+			return
+		push_warning("%s could not be read, trying the backup" % path)
+	var old := ConfigFile.new() # record from before there was a save file
+	if old.load("user://best.cfg") == OK:
+		data.best = old.get_value("best", base.name, 0.0)
+
+# --- Cars -------------------------------------------------------------------
+
+## A used car in about this condition. An empty color means as modelled.
+func make_car(id: String, color: String, condition := 50.0) -> Dictionary:
+	var parts := {}
+	for slot in info.slots:
+		parts[slot] = {name = "Stock " + info.slots[slot].to_lower(), condition = clampf(snappedf(condition + rng.randf_range(-14.0, 14.0), 1.0), 8.0, 95.0), fit = 100.0}
+	parts.tires.merge({name = "Worn %s" % market._pick(["Dunloop Allround", "Lang Lang Green Hope", "Contigental EcoKontakt"]), size = cars[id].tire, effects = {grip = 0.758}}, true)
+	var tune := {}
+	for s in info.sliders:
+		tune[s.id] = s.stock
+	tune.final = specs[id].final_drive
+	return {model = id, color = color, parts = parts, paint = {}, removed = [], tune = tune, working = {}, best = 0.0, best_quarter = 0.0}
+
+## Saves from before tire sizes and fitted body kits.
+func _modernize() -> void:
+	var p: Dictionary = data.parts
+	if not p.tires.has("size"):
+		p.tires.size = cars[data.model].tire
+	if p.has("wheels") and not p.wheels.has("style"):
+		p.wheels.merge({style = "original" if p.wheels.get("look", "") == "wheel_original" else "replica", inch = size_of(cars[data.model].tire).inch})
+
+func model(id: String) -> PackedScene:
+	return load("res://models/%s.glb" % id)
+
+## Material colors for CarView. The dark lines round doors follow the paint.
+func colors(hex: String) -> Dictionary:
+	if not hex:
+		return {}
+	var c := Color(hex)
+	return {paint = c, door_paint = c, gap = c.darkened(0.65)}
+
+func car_limit() -> int:
+	return PLACES[data.place].cars
+
+func move_to(place: String) -> bool:
+	if data.place == place or data.cash < PLACES[place].price:
+		return false
+	data.cash -= PLACES[place].price
+	data.place = place
+	save_game()
+	return true
+
+func cars_owned() -> int:
+	return 1 + data.garage.size()
+
+## Makes data.garage[i] the current car and parks this one in its place.
+func switch_car(i: int) -> void:
+	var out := {}
+	for k in CAR_KEYS:
+		out[k] = data[k]
+		data[k] = data.garage[i][k]
+	data.garage[i] = out
+
+## Runs something for every car you own, whichever one is current.
+func _for_each_car(what: Callable) -> void:
+	what.call()
+	for i in data.garage.size():
+		switch_car(i)
+		what.call()
+		switch_car(i)
+
+# --- Clock ------------------------------------------------------------------
+
+func clock_text() -> String:
+	return "%02d:%02d" % [int(data.hour), int(round(fmod(data.hour, 1.0) * 60.0))]
+
+func hours_left() -> float:
+	return maxf(DAY_END - data.hour, 0.0)
+
+func sleep() -> void:
+	data.day += 1
+	data.hour = DAY_START
+	data.learned_today = []
+	data.weather = [data.weather[1], _tomorrow()]
+	_for_each_car(func() -> void:
+		if data.working.get("ferdi", false) and data.day >= data.working.ready_day:
+			_complete()
+			data.news.append("Ferdi is done. The %s is back home." % base.name))
+	data.news.append_array(market.new_day())
+	save_game()
+
+# --- Weather ----------------------------------------------------------------
+
+func _tomorrow() -> String:
+	var all := {}
+	for k in district.weather:
+		all[k] = district.weather[k].chance
+	return market._weighted(all)
+
+## Grip of tonight's road.
+func surface() -> float:
+	return district.weather[data.weather[0]].grip
+
+## Rain only bothers you when you work outside.
+func wet_work() -> bool:
+	return data.place == "driveway" and data.weather[0] == "damp"
+
+# --- The Board --------------------------------------------------------------
+
+## The one to beat now. Once everybody is beaten it stays on the boss.
+func next_rival() -> int:
+	return mini(int(data.progress), info.rivals.size() - 1)
+
+func rank_of(i: int) -> int:
+	return int(district.first_rank) - i
+
+## Your own place, or 0 while you are not on the Board yet.
+func my_rank() -> int:
+	return rank_of(int(data.progress) - 1) if data.progress > 0 else 0
+
+func can_challenge(i: int) -> bool:
+	return i <= int(data.progress)
+
+func distance(i := rival) -> float:
+	return QUARTER if info.rivals[i].get("quarter", false) else EIGHTH
+
+## Full prize for taking somebody's place, half for beating them again.
+func prize(i := rival) -> int:
+	return int(info.rivals[i].prize * (1.0 if i >= int(data.progress) else 0.5))
+
+## Lines that were not heard yet. They count as heard from now on.
+func tell(key: String, lines: Array) -> Array:
+	if key in data.heard or lines.is_empty():
+		return []
+	data.heard.append(key)
+	save_game()
+	return lines
+
+func story() -> Array:
+	return tell("story %d" % data.progress, district.story.get(str(int(data.progress)), []))
+
+## One sentence on what to do next, so nobody has to guess. Also sets hint_to, the place to do it.
+func hint() -> String:
+	hint_to = "race"
+	if data.progress >= info.rivals.size():
+		return "The Blocks is yours. Race anyone you like."
+	var i := next_rival()
+	var foe: Dictionary = info.rivals[i]
+	var target := "Next: %s, number %d." % [foe.name, rank_of(i)]
+	if can_race():
+		hint_to = "car" if data.working.is_empty() else "jobs"
+		return "%s %s." % [target, can_race()]
+	var old := rival
+	rival = i
+	var gap: float = flawless(spec(), distance(i)).finish - flawless(rival_spec(), distance(i)).finish
+	var tonight := gap
+	if surface() < 1.0:
+		tonight = flawless(spec(), distance(i), surface()).finish - flawless(rival_spec(), distance(i), surface()).finish
+	rival = old
+	if gap < 0.12 and tonight > 0.2:
+		return target + " Your car can do it, but not on a road like tonight's. Wait for a better one."
+	if gap < 0.12:
+		return target + " Your car can do it."
+	return "%s You are about %.1f s too slow. %s" % [target, gap, _idea()]
+
+## The cheapest thing that still helps. Looks at today's ads first, because used is cheaper.
+func _idea() -> String:
+	for id in ["seats", "spare", "carpet"]:
+		if not is_done(job(id)):
+			hint_to = id
+			return "Take out weight, it's free."
+	var grip: float = data.parts.tires.get("effects", {}).get("grip", 0.8)
+	if grip < 0.85 or data.parts.tires.condition < 35.0:
+		return _find("tires", "Better tires would help a lot.", grip + 0.03)
+	if data.tune.pressure > 1.9:
+		hint_to = "tune"
+		return "Try softer tires on the TUNE page."
+	for slot in ["intake", "exhaust"]:
+		if not has(slot):
+			return _find(slot, "Get a sport %s." % slot)
+	if data.garage.is_empty():
+		hint_to = "makobook"
+		return "This car is nearly at its limit. Look for a faster one on makobook."
+	for slot in ["ecu", "coilovers", "final"]:
+		if not has(slot):
+			return _find(slot, "Next step: %s." % job(slot).name.to_lower())
+	hint_to = "tires"
+	return "Semi-slicks, or a faster car."
+
+## Points at the best affordable ad for this job, or at the job itself when there is none.
+func _find(id: String, advice: String, min_grip := 0.0) -> String:
+	hint_to = id
+	if data.stash.any(func(i: Dictionary) -> bool: return i.get("job", "") == id and misfit(i) == "" and i.get("effects", {}).get("grip", 1.0) >= min_grip):
+		return advice + " You have one lying around."
+	var fits: Array = data.ads.filter(func(a: Dictionary) -> bool:
+		return a.item.get("job", "") == id and market.can_message(a) and a.price <= data.cash and misfit(a.item) == "" \
+			and not (a.found and a.item.fault) and a.claim >= 40.0 and a.item.get("effects", {}).get("grip", 1.0) >= min_grip)
+	if fits.is_empty():
+		return advice
+	fits.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.price < b.price)
+	hint_to = "ad"
+	hint_ad = fits[0]
+	return "%s %s has one on makobook for €%d." % [advice, hint_ad.who, hint_ad.price]
+# --- Skills -----------------------------------------------------------------
+
+func level(skill: String) -> int:
+	return int(data.skills[skill].level)
+
+func xp_needed(skill: String) -> float:
+	return 50.0 * (level(skill) + 1)
+
+## Returns how many levels were gained.
+func learn(skill: String, xp: float) -> int:
+	var s: Dictionary = data.skills[skill]
+	var gained := 0
+	s.xp += xp
+	while s.level < 10 and s.xp >= xp_needed(skill):
+		s.xp -= xp_needed(skill)
+		s.level += 1
+		gained += 1
+	return gained
+
+func shift_at_ferdis(skill: String) -> int:
+	data.hour += 6.0
+	data.cash += 40
+	var gained := learn(skill, 60.0)
+	save_game()
+	return gained
+
+# --- Jobs -------------------------------------------------------------------
+
+func job(id: String) -> Dictionary:
+	for j in info.jobs:
+		if j.id == id:
+			return j
+	return {}
+
+func options(j: Dictionary) -> Array:
+	if j.kind == "paint":
+		return info.paints.keys().map(func(c: String) -> Dictionary: return {name = c, price = j.get("price", 12), color = info.paints[c]})
+	if j.kind == "part": # what you own first, then new ones that Ferdi can order
+		var mine: Array = data.stash.filter(func(i: Dictionary) -> bool: return i.get("job", "") == j.id)
+		# what fits this car comes first
+		var out: Array = mine.filter(func(i: Dictionary) -> bool: return misfit(i) == "") + mine.filter(func(i: Dictionary) -> bool: return misfit(i) != "")
+		if j.get("kit", false):
+			out.append(_new({job = j.id, model = data.model}))
+		for i in j.get("products", []).size():
+			out.append(_new({job = j.id, product = i}))
+		return out # tires and wheels have their own shop pages
+	return [{name = j.name, price = j.get("price", 0)}]
+
+## Something from the shop, described by what market.build() needs to make it.
+func _new(make: Dictionary) -> Dictionary:
+	var item := market.build(make)
+	return {name = item.name, price = item.new_price, make = make, order = true}
+
+# --- What fits what ---------------------------------------------------------
+
+## "195/55 R16" -> width in mm, side height in percent, rim in inches and the real outer radius in metres.
+static func size_of(size: String) -> Dictionary:
+	var w := size.get_slice("/", 0).to_int()
+	var a := size.get_slice("/", 1).get_slice(" ", 0).to_int()
+	var r := size.get_slice("R", 1).to_int()
+	return {w = w, a = a, inch = r, radius = r * 0.0127 + w * a / 100000.0}
+
+func tire_size(car: Dictionary = data) -> String:
+	return car.parts.tires.get("size", cars[car.model].tire) if car.get("parts", {}).has("tires") else cars[car.model].tire
+
+func rim_inch(car: Dictionary = data) -> int:
+	return int(car.parts.wheels.inch) if car.get("parts", {}).has("wheels") else size_of(tire_size(car)).inch
+
+func inches(id: String) -> Array:
+	var out := []
+	for s in cars[id].sizes:
+		var i: int = size_of(s).inch
+		if i not in out:
+			out.append(i)
+	return out
+
+## Tires lying around that go on rims of this size, best first.
+func spare_tires(inch: int) -> Array:
+	var out: Array = data.stash.filter(func(i: Dictionary) -> bool:
+		return i.get("job", "") == "tires" and i.get("size", "") in cars[data.model].sizes and size_of(i.size).inch == inch)
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.condition > b.condition)
+	return out
+
+## Empty when this part goes on the current car, otherwise why it doesn't.
+func misfit(item: Dictionary) -> String:
+	match item.get("job", ""):
+		"tires":
+			if item.size not in cars[data.model].sizes:
+				return "%s doesn't fit this car" % item.size
+			if size_of(item.size).inch != rim_inch():
+				return "Needs %d inch wheels, you have %d" % [size_of(item.size).inch, rim_inch()]
+		"wheels":
+			if int(item.inch) not in inches(data.model):
+				return "%d inch wheels don't fit this car" % item.inch
+			if int(item.inch) != rim_inch() and spare_tires(int(item.inch)).is_empty():
+				return "Get a set of %d inch tires first" % item.inch
+		_:
+			if item.has("model") and item.model != data.model:
+				return "Made for the %s" % specs[item.model].name
+	return ""
+
+## How much people turn their heads, from 0 to about 100. The crowd tips for it.
+func style(car: Dictionary = data) -> int:
+	var p: Dictionary = car.parts
+	var points := maxf(rim_inch(car) - size_of(cars[car.model].tire).inch, 0.0) * 6.0
+	if p.has("wheels"):
+		points += tires.rims[p.wheels.style].style
+	for slot in ["lip", "skirts", "diffuser", "wing"]:
+		if p.has(slot):
+			points += 9.0 * p[slot].fit / 100.0
+	if p.has("exhaust"):
+		points += 3.0
+	if p.has("coilovers"):
+		points += clampf(-car.tune.height / 8.0, 0.0, 8.0)
+	for panel in car.paint:
+		points += (car.paint[panel].quality - 40.0) / 20.0
+	return maxi(roundi(points), 0)
+
+func rival_state(foe: Dictionary) -> Dictionary:
+	var parts := {}
+	for look in foe.get("looks", []) + foe.get("kit", []):
+		parts[look] = {look = look, fit = 100.0}
+	if foe.has("rims"):
+		parts.wheels = foe.rims
+		for s in cars[foe.model].sizes:
+			if size_of(s).inch == int(foe.rims.inch):
+				parts.tires = {size = s}
+	return {model = foe.model, parts = parts, show = foe.get("show", {})}
+
+## How long it takes you today. Rain on the driveway adds half, a lift takes a third off.
+func my_hours(j: Dictionary) -> float:
+	var hours := hours_at(j, level(j.skill)) * (1.5 if wet_work() else 1.0)
+	return maxf(snappedf(hours * 2.0 / 3.0, 0.5), 0.5) if j.get("lift", false) and has_lift() else hours
+
+func has_lift() -> bool:
+	return "lift" in data.tools and data.place == "warehouse"
+
+## The tool you still have to buy for this job, or "". A lift does what jack stands do.
+func missing_tool(j: Dictionary) -> String:
+	var id: String = j.get("tool", "")
+	return "" if id == "" or id in data.tools or (id == "stands" and has_lift()) else id
+
+func hours_at(j: Dictionary, skill_level: int) -> float:
+	return maxf(snappedf(j.hours * (1.0 - 0.06 * skill_level), 0.5), 0.5)
+
+func missing_levels(j: Dictionary) -> int:
+	return maxi(int(j.level) - level(j.skill), 0)
+
+func damage_chance(j: Dictionary) -> float:
+	return 0.2 * missing_levels(j)
+
+## Expected fit quality without the luck.
+func expected_fit(j: Dictionary) -> float:
+	var place := 10.0 if data.place == "warehouse" else -10.0 if wet_work() else 0.0
+	return clampf(10.0 * level(j.skill) + (10.0 if j.id in data.studied else 0.0) + place - 15.0 * missing_levels(j), 0.0, 100.0)
+
+static func fit_word(fit: float) -> String:
+	return "Horrible" if fit < 35.0 else "Decent" if fit < 65.0 else "Clean" if fit < 90.0 else "Perfect"
+
+func is_done(j: Dictionary) -> bool:
+	return j.kind == "remove" and j.id in data.removed
+
+## Empty when you can do it yourself, otherwise the reason why not.
+func blocked(j: Dictionary) -> String:
+	if is_done(j):
+		return "Already done"
+	if not data.working.is_empty():
+		return "Finish the current job first"
+	var short := missing_levels(j)
+	if short > VIDEO_REACH[j.get("video", "none")]:
+		return "Needs %s %d" % [info.skills[j.skill], j.level]
+	if short > 0 and j.id not in data.studied:
+		return "Watch a video first"
+	if missing_tool(j):
+		return "Needs: " + info.tools[j.tool].name
+	if hours_left() <= 0.0:
+		return "Too late today"
+	return ""
+
+func study(j: Dictionary) -> void:
+	data.hour += 1.0
+	data.studied.append(j.id)
+	save_game()
+
+func buy_tool(id: String) -> bool:
+	if data.cash < info.tools[id].price:
+		return false
+	data.cash -= info.tools[id].price
+	data.tools.append(id)
+	save_game()
+	return true
+
+func labour(j: Dictionary) -> int:
+	return int(hours_at(j, 10) * FERDI_RATE)
+
+func start(j: Dictionary, option: Dictionary, ferdi := false) -> bool:
+	var price: int = int(option.get("price", 0)) + (labour(j) if ferdi else 0)
+	if data.cash < price or is_done(j) or not data.working.is_empty() or (not ferdi and blocked(j)):
+		return false
+	var with_tires := {}
+	if option.get("order", false):
+		if not ferdi: # you can only fit what you have
+			return false
+		option = market.build(option.make)
+	elif option.has("uid"):
+		if misfit(option):
+			return false
+		data.stash.erase(option)
+		if j.id == "wheels" and int(option.inch) != rim_inch(): # new rims come with the tires that fit them
+			with_tires = spare_tires(int(option.inch))[0]
+			data.stash.erase(with_tires)
+	data.cash -= price
+	var hours := hours_at(j, 10) if ferdi else my_hours(j)
+	data.working = {id = j.id, option = option, hours = hours, left = hours, ferdi = ferdi, tires = with_tires}
+	if ferdi:
+		data.working.ready_day = data.day + (1 if hours <= 12.0 else 2)
+	save_game()
+	return true
+
+func car_away() -> bool:
+	return data.working.get("ferdi", false)
+
+## Works until the job is done or the day is over. Returns the result when finished.
+func work() -> Dictionary:
+	var w: Dictionary = data.working
+	var now := minf(w.left, hours_left())
+	w.left -= now
+	data.hour += now
+	var result := {} if w.left > 0.0 else _complete()
+	save_game()
+	return result
+
+func _complete() -> Dictionary:
+	var w: Dictionary = data.working
+	var j := job(w.id)
+	data.working = {}
+	var fit := 75.0
+	var failed := false
+	var gained := 0
+	var xp := 0.0
+	if not w.ferdi:
+		failed = rng.randf() < damage_chance(j)
+		fit = clampf(expected_fit(j) + rng.randf_range(-10.0, 10.0), 0.0, 100.0)
+		if j.get("simple", false) or j.kind == "remove":
+			fit = 100.0
+		if j.id not in data.learned_today: # the same job teaches you once a day
+			xp = 10.0 * j.hours * (0.25 if failed else 1.0) * (2.0 if j.id in data.studied else 1.0)
+			gained = learn(j.skill, xp)
+			data.learned_today.append(j.id)
+		data.studied.erase(j.id)
+	var option: Dictionary = w.option
+	match j.kind:
+		"remove":
+			data.removed.append(j.id)
+			data.next_uid += 1
+			data.stash.append(j.yields.merged({uid = data.next_uid, condition = 100.0}))
+		"part":
+			var part: Dictionary = option.duplicate(true)
+			part.condition = float(option.get("condition", 50.0)) # jobs from older saves have no condition yet
+			if failed:
+				part.condition = maxf(part.condition - rng.randf_range(10.0, 30.0), 5.0)
+			part.fit = fit
+			if not j.get("fresh", false): # the old one is yours to sell or keep
+				_take_off(j)
+			data.parts[j.slot] = part
+			if w.get("tires", {}):
+				_take_off(job("tires"))
+				data.parts.tires = w.tires
+		"repair": # every repair restores a little less than the one before
+			var part: Dictionary = data.parts[j.slot]
+			part.repairs = part.get("repairs", 0) + 1
+			part.condition = maxf(104.0 - 8.0 * part.repairs - (rng.randf_range(10.0, 30.0) if failed else 0.0), 40.0)
+			part.fit = fit
+			part.fault = ""
+			part.unknown = false
+		"paint":
+			for panel in j.panels:
+				data.paint[panel] = {color = option.color, quality = fit, seed = rng.randi() % 1000}
+	return {job = j, fit = fit, failed = failed, xp = xp, gained = gained, ferdi = w.ferdi}
+
+## Puts what is fitted now with your other parts.
+func _take_off(j: Dictionary) -> void:
+	var old: Dictionary = data.parts.get(j.slot, {})
+	if j.id == "wheels" and not old: # the wheels it came with
+		var stock: int = size_of(cars[data.model].tire).inch
+		old = {name = "Stock wheels, %d inch" % stock, style = cars[data.model].rim, inch = stock, condition = 60.0, fit = 100.0, new_price = 60, photo = "rim:%s:%d" % [cars[data.model].rim, stock]}
+	if not old:
+		return
+	data.next_uid += 1
+	old.merge({uid = data.next_uid, job = j.id, product = -1, fault = "", unknown = false})
+	if j.id == "tires":
+		old.merge({new_price = 60, photo = "tire:" + old.size})
+	elif j.has("products"):
+		old.merge({photo = j.products[0].photo})
+	data.stash.append(old)
+
+# --- The car ----------------------------------------------------------------
+
+## Share of performance lost to wear.
+static func worn(condition: float) -> float:
+	if condition >= 60.0:
+		return 0.0
+	return remap(condition, 60.0, 30.0, 0.0, 0.10) if condition >= 30.0 else remap(condition, 30.0, 0.0, 0.10, 0.25)
+
+## duplicate() alone would share the torque curve with the original, so copy it too.
+func _stock(from: CarSpec = base) -> CarSpec:
+	var s: CarSpec = from.duplicate()
+	s.torque = from.torque.duplicate()
+	return s
+
+func _apply(spec: CarSpec, effects: Dictionary, share := 1.0) -> void:
+	spec.mass += effects.get("mass", 0.0)
+	spec.drag_area += effects.get("drag", 0.0)
+	spec.clutch_torque += effects.get("clutch", 0.0)
+	spec.cg_ratio *= 1.0 + effects.get("transfer", 0.0) * share
+	if effects.has("grip"):
+		spec.tire_grip = effects.grip
+	for i in spec.torque.size():
+		var p := spec.torque[i]
+		p.y *= 1.0 + effects.get("torque", 0.0) * share + effects.get("top", 0.0) * share * clampf((p.x - 3000.0) / 2500.0, 0.0, 1.0)
+		spec.torque[i] = p
+
+## Your car as it is now, ready for the physics. Pass a tune to try one out.
+func spec(tune: Dictionary = data.tune) -> CarSpec:
+	var s := _stock()
+	for id in data.removed:
+		_apply(s, job(id).effects)
+	for slot in data.parts:
+		var part: Dictionary = data.parts[slot]
+		# A bad fit costs up to 10% of what the part brings, wear up to 25%
+		var share: float = (0.9 + 0.1 * minf(part.fit / 90.0, 1.0)) * (1.0 - worn(part.condition)) * (0.5 if part.get("fault", "") else 1.0)
+		_apply(s, part.get("effects", {}), share)
+	s.tire_grip *= (1.0 - worn(data.parts.tires.condition)) * (0.9 if data.parts.tires.get("fault", "") else 1.0)
+	s.clutch_torque *= (1.0 - worn(data.parts.clutch.condition)) * (0.8 if data.parts.clutch.get("fault", "") else 1.0)
+	var engine := (1.0 - worn(data.parts.engine.condition)) * (0.88 if data.parts.engine.get("fault", "") else 1.0)
+	if has("ecu"):
+		engine *= 1.0 + 0.006 * minf(tune.ignition, 6.0) - 0.012 * maxf(tune.ignition - 6.0, 0.0)
+		s.launch_control = tune.launch
+	for i in s.torque.size():
+		s.torque[i] *= Vector2(1.0, engine)
+
+	var p: float = tune.pressure
+	s.tire_grip *= 1.0 + 0.14 * (1.0 - pow(p - 1.2, 2.0))
+	s.rolling = base.rolling * (1.0 + 0.6 * (2.2 - p))
+	_on_the_road(s)
+	if has("coilovers"):
+		s.cg_ratio *= 1.0 + tune.height * 0.004
+		s.tire_grip *= 1.0 + minf(tune.height + 50.0, 0.0) * 0.003 # slammed cars hit the bump stops
+		s.drag_area *= 1.0 + tune.height * 0.0005
+	if has("final"):
+		s.final_drive = tune.final
+	return s
+
+## Tire and rim size. Wide grips, narrow rolls. A tall side forgives, a low one snaps loose.
+## Big rims look great and are heavy to spin up.
+func _on_the_road(s: CarSpec) -> void:
+	var stock := size_of(cars[data.model].tire)
+	var now := size_of(tire_size())
+	var wider: float = now.w - stock.w
+	var bigger: int = rim_inch() - stock.inch
+	var tire: Dictionary = data.parts.tires.get("effects", {})
+	var rim: Dictionary = data.parts.wheels.get("effects", {}) if has("wheels") else {}
+	s.tire_grip *= 1.0 + wider * 0.0034
+	s.rolling *= tire.get("rolling", 1.0) * (1.0 + wider * 0.003)
+	s.drag_area += wider * 0.0003
+	s.slide_grip = clampf(0.5 + tire.get("slide", 0.0) + (now.a - stock.a) * 0.0035, 0.3, 0.7)
+	s.wheel_radius *= now.radius / stock.radius
+	s.mass += bigger * 2.5
+	s.wheel_inertia *= maxf(1.0 + bigger * 0.07 + rim.get("inertia", 0.0), 0.7)
+
+func rival_spec() -> CarSpec:
+	var s := _stock(specs[info.rivals[rival].model])
+	_apply(s, info.rivals[rival].get("effects", {}))
+	return s
+
+func has(slot: String) -> bool:
+	return data.parts.has(slot)
+
+func power(s: CarSpec) -> int:
+	var best := 0.0
+	for p in s.torque:
+		best = maxf(best, p.x * p.y / 7023.0)
+	return roundi(best)
+
+# --- Wear and risk ----------------------------------------------------------
+
+## Chance that each part lets go in the next race. as_player leaves out faults you haven't found yet.
+func risks(as_player := false) -> Dictionary:
+	var out := {}
+	for slot in info.slots:
+		if slot == "oil": # old oil hurts the engine instead of failing itself
+			continue
+		var part: Dictionary = data.parts[slot]
+		var p := 0.0
+		if part.condition <= 0.0:
+			p = 1.0
+		elif part.condition < 30.0:
+			p = 0.4 * (30.0 - part.condition) / 30.0
+		if slot == "engine" and has("ecu"):
+			p += maxf(data.tune.ignition - 6.0, 0.0) * 0.04
+		if part.get("fault", "") and not (as_player and part.get("unknown", false)):
+			p += 0.04
+		out[slot] = minf(p, 1.0)
+	return out
+
+func risk() -> Dictionary:
+	var all := risks(true)
+	var fine := 1.0
+	var weakest := "tires"
+	for slot in all:
+		fine *= 1.0 - all[slot]
+		if all[slot] > all[weakest]:
+			weakest = slot
+	var chance := 1.0 - fine
+	if chance == 0.0: # nothing is close to failing, so name the most worn part
+		for slot in all:
+			if data.parts[slot].condition < data.parts[weakest].condition:
+				weakest = slot
+	# Parts you bought without knowing what to look for. The meter admits it has no idea.
+	var mystery := []
+	for slot in data.parts:
+		if data.parts[slot].get("unknown", false):
+			mystery.append(data.parts[slot].name)
+	return {chance = chance, weakest = weakest, mystery = mystery, word = "Safe" if chance < 0.02 else "Spicy" if chance < 0.15 else "Stupid"}
+
+func can_race() -> String:
+	if car_away():
+		return "The car is at Ferdi's"
+	if not data.working.is_empty():
+		return "The car is in pieces"
+	for slot in info.slots:
+		if slot != "oil" and data.parts[slot].condition <= 0.0:
+			return "%s: broken" % info.slots[slot]
+	return ""
+
+## Free, so you can never get stuck.
+func ferdi_patch() -> void:
+	for slot in info.slots:
+		if data.parts[slot].condition <= 0.0:
+			data.parts[slot].condition = 22.0
+	save_game()
+
+## Picks what fails tonight, if anything: {slot, at} with at as a share of the distance.
+func roll_failure() -> Dictionary:
+	var all := risks()
+	for slot in all:
+		if rng.randf() < all[slot]:
+			return {slot = slot, at = rng.randf_range(0.1, 0.9)}
+	return {}
+
+## Pays out and wears the car. Returns the prize.
+func after_race(sim: CarSim, won: bool, run_time: float, failure := {}) -> int:
+	var paid := prize() if won else int(10 + prize() * 0.08)
+	crowd = int(paid * mini(style(), 60) / 200.0) # up to 30% extra for a good looking car
+	paid += crowd
+	data.cash += paid
+	climbed = won and rival == int(data.progress)
+	if climbed:
+		data.progress += 1
+		if rival == info.rivals.size() - 1: # the boss pays in bass
+			data.next_uid += 1
+			data.stash.append({uid = data.next_uid, name = "Kevin's subwoofer", value = 300, photo = "subwoofer", condition = 100.0})
+	data.races += 1
+	data.wins += int(won)
+	var record := "best" if distance() == EIGHTH else "best_quarter"
+	if run_time > 0.0 and (data[record] == 0.0 or run_time < data[record]):
+		data[record] = run_time
+	var harsh := {
+		tires = 1.0 + minf(sim.spin_time, 2.0),
+		clutch = 1.0 + clampf((sim.launched_at - 4000.0) / 1000.0, 0.0, 2.0),
+		engine = (1.0 + minf(sim.limiter_time, 2.0)) * (2.0 if data.parts.oil.condition < 30.0 else 1.0) * (1.0 + maxf(data.tune.ignition - 4.0, 0.0) * 0.3 if has("ecu") else 1.0),
+		gearbox = 1.0 + sim.shift_loss * 4.0,
+		shafts = 1.0 + maxf(sim.spec.tire_grip - 0.9, 0.0) * 5.0,
+	}
+	for slot in WEAR:
+		var part: Dictionary = data.parts[slot]
+		var fit := lerpf(2.0, 1.0, minf(part.fit / 90.0, 1.0))
+		var own: float = part.get("effects", {}).get("wear", 1.0) * (2.0 if part.get("fault", "") else 1.0)
+		part.condition = maxf(part.condition - WEAR[slot] * harsh.get(slot, 1.0) * fit * own, 1.0)
+	for slot in data.parts: # driving it tells you more than any ad
+		var part: Dictionary = data.parts[slot]
+		if part.get("unknown", false) and rng.randf() < 0.5:
+			part.unknown = false
+			if part.fault:
+				data.news.append("Something is wrong with the %s: %s. The seller knew." % [part.name.to_lower(), market.fault_text(part.fault)])
+				if part.fault == "fake":
+					part.merge({name = market.rim_name("replica", int(part.inch)), fault = ""}, true)
+	if failure:
+		data.parts[failure.slot].condition = 0.0
+		if failure.slot == "belt": # the valves meet the pistons
+			data.parts.engine.condition = 0.0
+	save_game()
+	return paid
+
+# --- Predictions ------------------------------------------------------------
+
+## A flawless run with this car: {launch, finish, spin, limiter}. Times are without reaction.
+func flawless(s: CarSpec, length := EIGHTH, grip := 1.0) -> Dictionary:
+	var sim := CarSim.new(s, grip)
+	var ai := AiDriver.new(sim, 1.0, RandomNumberGenerator.new())
+	var out := {}
+	var dt := 1.0 / 120.0
+	var t := -2.0
+	while not out.has("finish") and t < 60.0:
+		t += dt
+		ai.update(dt, t)
+		sim.step(dt)
+		if not out.has("launch") and sim.x >= 20.0:
+			out.launch = t
+		if sim.x >= length:
+			out.finish = t
+	out.spin = sim.spin_time
+	out.limiter = sim.limiter_time
+	return out
+
+## A safe, good tune. Not the best one: that is left for the player to find.
+func auto_tune() -> void:
+	data.tune.merge({pressure = 1.5, launch = int(base.launch_rpm), ignition = 3, height = -35, final = snappedf(base.final_drive * 1.1, 0.1)}, true)
+	save_game()

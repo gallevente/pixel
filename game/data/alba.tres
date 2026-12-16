@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Alba Romera 174"
+drive = 0
+mass = 1285.0
+driven_load = 0.63
+cg_ratio = 0.21
+drag_area = 0.69
+torque = PackedVector2Array(800, 72, 1500, 105, 2500, 124, 3500, 136, 4200, 140, 5000, 138, 5600, 132, 6300, 112, 6800, 75)
+idle = 900.0
+limiter = 6800.0
+launch_rpm = 3200.0
+gears = PackedFloat32Array(3.91, 2.24, 1.52, 1.16, 0.95)
+final_drive = 3.73
+efficiency = 0.9
+clutch_torque = 280.0
+engine_inertia = 0.13
+wheel_inertia = 2.3
+wheel_radius = 0.31
+tire_grip = 0.72
+cylinders = 4
+diesel = false

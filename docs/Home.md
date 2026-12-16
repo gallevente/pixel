@@ -1,0 +1,41 @@
+---
+tags: [home]
+aliases: [Start here, Project Pixel]
+---
+# Project Pixel
+
+A 2.5D drag racing and car building game with a pixel look. You start with a tired Corsetta on your parents' driveway and climb the [[The Board|Board]] until you are the fastest name in town.
+
+![[street-start.png]]
+
+## Maps
+
+| Map | What it shows |
+|---|---|
+| [[Game map.canvas\|Game map]] | Every system and how they feed each other |
+| [[Player loop.canvas\|Player loop]] | One day in the game, from morning news to race night |
+| [[The Blocks.canvas\|The Blocks]] | The climb from number 50 to the boss, with the story |
+| [[Car line-up.canvas\|Car line-up]] | All seven cars next to each other |
+| [[Code map.canvas\|Code map]] | Which script uses which |
+| [[Build pipeline.canvas\|Build pipeline]] | From Blender script to game |
+
+## The game
+
+- **Racing:** [[Drag race]] · [[Controls]] · [[Driving physics]] · [[Weather]] · [[Time slip]] · [[Pause menu]]
+- **Building:** [[Jobs]] · [[Skills]] · [[Tools]] · [[Tuning]] · [[Wear and risk]] · [[Places]] · [[Warehouse]] · [[Two-post lift]]
+- **Trading:** [[Makobook]] · [[Sellers]] · [[Hidden faults]] · [[Tunershop]] · [[ShitboxForum]]
+- **Looks:** [[Paint jobs]] · [[Body kits]] · [[Wheels]] · [[Tires]] · [[Style and crowd]]
+- **Getting ahead:** [[Core loop]] · [[Economy]] · [[The Board]] · [[Story]] · [[First five minutes]] · [[Hints]]
+
+## Who and what
+
+- **Cars:** [[Cars]]
+- **People:** [[Uncle Ferdi]] · [[Mia]] · [[The Board|the racers]]
+
+## Making it
+
+- **Code:** [[Architecture]] · [[Code files]] · [[Data files]] · [[Save game]] · [[Tests]]
+- **Look and sound:** [[Art style]] · [[Car shapes]] · [[Textures and light]] · [[Pixel font]] · [[Sounds and music]] · [[Build scripts]]
+- **Project:** [[Status]] · [[What is missing]] · [[Decisions]] · [[Open questions and risks]] · [[Changelog]] · [[How to run it]] · [[Backups]]
+
+New here? Read [[How to use this vault]]. The plan for the whole game, including what isn't built yet, is in [[GDD]].

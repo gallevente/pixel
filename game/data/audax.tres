@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Audax 4A 1.9 TD quattra"
+drive = 2
+mass = 1565.0
+driven_load = 1
+cg_ratio = 0.2
+drag_area = 0.68
+torque = PackedVector2Array(700, 80, 1200, 160, 1600, 240, 1900, 285, 2500, 275, 3000, 262, 4000, 228, 4400, 190, 4800, 110)
+idle = 850.0
+limiter = 4800.0
+launch_rpm = 3200.0
+gears = PackedFloat32Array(3.50, 1.94, 1.30, 0.94, 0.73)
+final_drive = 3.89
+efficiency = 0.82
+clutch_torque = 580.0
+engine_inertia = 0.22
+wheel_inertia = 4.6
+wheel_radius = 0.315
+tire_grip = 0.72
+cylinders = 4
+diesel = true

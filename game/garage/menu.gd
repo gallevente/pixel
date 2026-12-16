@@ -1,0 +1,159 @@
+class_name Menu extends Control
+## Title screen, settings and the pause menu during a race. Keeps working while the game is paused.
+
+signal closed
+
+const WIDTH := 590.0
+const GREY := Color("9a98a0")
+
+var heading := str(ProjectSettings.get_setting("application/config/name")).to_upper()
+var choices := [] ## [[text, what it does], ...]. With these it is a pause menu, without them the title screen.
+var _list := VBoxContainer.new()
+var _shade := ColorRect.new()
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	process_mode = PROCESS_MODE_ALWAYS
+	hide()
+	_shade.color = Color(0.03, 0.03, 0.06, 0.55)
+	_shade.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	_shade.mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(_shade)
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", box(Color(0.08, 0.08, 0.12)))
+	panel.set_anchors_and_offsets_preset(PRESET_RIGHT_WIDE)
+	panel.offset_left = -WIDTH
+	add_child(panel)
+	panel.add_child(_list)
+	_list.add_theme_constant_override("separation", 12)
+	_list.alignment = BoxContainer.ALIGNMENT_CENTER
+	var title := Label.new()
+	title.text = heading
+	title.position = Vector2(30, 30)
+	title.add_theme_font_size_override("font_size", 60)
+	title.add_theme_color_override("font_color", Hud.ORANGE)
+	title.add_theme_constant_override("outline_size", 16)
+	title.add_theme_color_override("font_outline_color", Hud.INK)
+	add_child(title)
+
+func open() -> void:
+	show()
+	move_to_front()
+	_shade.visible = not choices.is_empty()
+	_main()
+
+func close() -> void:
+	hide()
+	closed.emit()
+
+func _input(event: InputEvent) -> void:
+	if visible and event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_ESCAPE:
+		get_viewport().set_input_as_handled() # or the screen behind would open it again
+		close()
+
+func _clear() -> void:
+	for c in _list.get_children():
+		_list.remove_child(c)
+		c.queue_free()
+
+func _button(text: String, action: Callable) -> void:
+	var b := Button.new()
+	b.text = text
+	b.pressed.connect(action)
+	b.custom_minimum_size.y = 64
+	_list.add_child(b)
+
+func _text(text: String, size: int, color: Color) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", color)
+	_list.add_child(l)
+	return l
+
+func _main() -> void:
+	_clear()
+	if choices:
+		_button("RESUME", close)
+		for c in choices:
+			_button(c[0], func() -> void:
+				close()
+				c[1].call())
+		_button("SETTINGS", _settings)
+		return
+	var d: Dictionary = Game.data
+	if Game.is_fresh():
+		_button("START", close)
+	else:
+		_button("CONTINUE   day %d%s" % [d.day, ", number %d" % Game.my_rank() if Game.my_rank() else ""], close)
+		_button("START OVER", _ask)
+	_sound_and_screen(_main)
+	if not OS.has_feature("mobile"):
+		_button("QUIT", func() -> void:
+			Game.save_game()
+			get_tree().quit())
+
+func _settings() -> void:
+	_clear()
+	_text("Settings", 30, Hud.ORANGE)
+	_sound_and_screen(_settings)
+	_button("BACK", _main)
+
+## redraw: the page to build again after a change.
+func _sound_and_screen(redraw: Callable) -> void:
+	var label := _text("Sound: %d%%" % Game.settings.volume, 20, Hud.PAPER)
+	var slider := HSlider.new()
+	slider.step = 5
+	slider.value = Game.settings.volume
+	slider.custom_minimum_size.y = 44
+	slider.value_changed.connect(func(v: float) -> void:
+		label.text = "Sound: %d%%" % v
+		Game.set_setting("volume", v))
+	slider.drag_ended.connect(func(_changed: bool) -> void: Game.play("ping"))
+	_list.add_child(slider)
+	if not OS.has_feature("mobile"):
+		_button("FULL SCREEN: %s" % ("ON" if Game.settings.full_screen else "OFF"), func() -> void:
+			Game.set_setting("full_screen", not Game.settings.full_screen)
+			redraw.call())
+
+func _ask() -> void:
+	_clear()
+	_text("Start over?", 30, Hud.ORANGE)
+	_text("Back to day 1, with €300 and a tired Corsetta. A copy of your game from day %d stays on this device." % Game.data.day, 20, Hud.PAPER)
+	_button("NO, KEEP MY GAME", _main)
+	_button("YES, START OVER", func() -> void:
+		Game.start_over()
+		get_tree().reload_current_scene())
+
+# --- Look, shared by every screen with buttons -------------------------------
+
+static func box(color: Color, border := 0, border_color := Hud.INK) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = color
+	s.set_border_width_all(border)
+	s.border_color = border_color
+	s.set_content_margin_all(10)
+	return s
+
+static func look() -> Theme:
+	var theme := Theme.new()
+	theme.default_font_size = 20
+	for state in [["normal", Color("33343f")], ["hover", Color("41424f")], ["pressed", Hud.ORANGE], ["disabled", Color("23242c")]]:
+		theme.set_stylebox(state[0], "Button", box(state[1], 3))
+	theme.set_stylebox("focus", "Button", StyleBoxEmpty.new())
+	theme.set_color("font_color", "Button", Hud.PAPER)
+	theme.set_color("font_pressed_color", "Button", Hud.INK)
+	theme.set_color("font_disabled_color", "Button", GREY)
+	theme.set_color("font_color", "Label", Hud.PAPER)
+	var knob := Image.create(26, 40, false, Image.FORMAT_RGBA8) # big enough for a thumb
+	knob.fill(Hud.INK)
+	knob.fill_rect(Rect2i(3, 3, 20, 34), Hud.ORANGE)
+	for state in ["grabber", "grabber_highlight"]:
+		theme.set_icon(state, "HSlider", ImageTexture.create_from_image(knob))
+	var rail := box(Color("33343f"), 3)
+	rail.set_content_margin_all(6)
+	theme.set_stylebox("slider", "HSlider", rail)
+	for state in ["grabber_area", "grabber_area_highlight"]:
+		theme.set_stylebox(state, "HSlider", StyleBoxEmpty.new())
+	return theme

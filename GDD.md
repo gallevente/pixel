@@ -1,0 +1,809 @@
+# Game Design Document
+
+Working title: **Project Pixel** (placeholder)
+Version 2, 15 December 2026. New in this version: part wear, skills, job time and learning (sections 3, 7, 8 and 17)
+
+**How to read this:** section 2 holds the decisions you made. Everything else is a proposal built on them, so change anything you don't like. All numbers are starting values to be tuned by playing. Open questions are in section 16.
+
+---
+
+## 1. The game in short
+
+You live in a grey European city with no money, no garage and the worst hatchback in the neighbourhood. You buy dodgy parts from strangers on Makobook, bolt them on in the driveway and race whoever shows up at night. Race by race you get better cars, a real garage and a name, until you are the GOAT of street racing.
+
+**What makes it different**
+
+1. **The hunt.** Finding a bargain is as fun as winning a race. Ads lie, sellers ignore you, and one listing in fifty is gold.
+2. **Your car is really yours.** Every part is visible, has a weight and a history, and changes how the car drives.
+3. **European shitbox culture.** Tired diesels, rusty hatchbacks and apartment block parking lots, instead of supercars and palm trees.
+4. **You learn the trade.** Your first wrap looks horrible. Your twentieth looks perfect, and you can see the difference on the car.
+
+**Design rules.** When two ideas compete, the one that fits these rules wins.
+
+- The player always knows *why* they won, lost or broke something.
+- Cheap and clever can beat expensive and careless.
+- The player can never get permanently stuck.
+- No real-time waiting. No energy, no timers, no "come back in 4 hours". Jobs cost in-game hours only.
+
+---
+
+## 2. Decisions made
+
+| Topic | Decision |
+|---|---|
+| Genre | Drag racing, car building and story. Same genre as Pixel Car Racer, but its own game |
+| Camera | 2.5D: side view, tilted down, so you see side, roof and hood |
+| Look | Live 3D low-poly models shown with a pixel effect |
+| Models | Every 3D model is made in Blender |
+| Engine | Godot 4 |
+| Platforms | Android and iOS. The game is finished on the PC first and then ported. Android first, since there is no Mac; a rented cloud Mac handles iOS later |
+| Cars | Styled closely after real cars, with no badges or logos and changed names |
+| Controls | Throttle and shift. Optional expert mode with clutch and gear lever |
+| Race types | Classic drag, roll racing, surface and weather, pink slips |
+| Setting | European city |
+| Story | Climb the rankings CSR-style. Funny with heart, plus some serious events |
+| Progression | Start with a shitbox, earn money, move up to better cars |
+| Tuning | Forza-style sliders: tire pressure, engine, gearbox |
+| Upgrades | Engine swaps, aero, and weight saving both the cheap way (remove the back seats) and the expensive way (carbon fibre) |
+| Where parts come from | Used from Makobook, new from Tunershop, plus junkyards and barn finds |
+| Used parts | Usually well worn already, with hidden faults and haggling. The only "scam chaos" element: sellers who leave you on seen |
+| Garage work | Choose in a menu, then watch an animation. Every job takes in-game time |
+| Restarting a race | Free, as often as you like. Only a part that just broke can't be undone |
+| Your place | Start in the driveway, then a closed warehouse with a two-post lift as an upgrade, later your own shop |
+| What limits a job | Tools and skill. No engine swap without an engine hoist |
+| Skills | Learn by doing, like Project Zomboid. Levels unlock jobs and make you faster and better. Early work looks horrible, later work looks perfect |
+| Learning | Some jobs can be done early by watching a video or reading forum threads |
+| Mechanic shop | Uncle Ferdi can do any job for money, like a real shop |
+| Wear | All parts wear out with use |
+| Customization | Livery, wraps, interior, wheels (original or Chinese replica) |
+| Money | Free to download, optional reward ads, one remove-ads purchase, cosmetic packs. No pay-to-win |
+| Online | Offline first. Leaderboards and ghost races in a later update |
+| First version | Small complete slice (section 14) |
+
+**Assumed, please confirm:**
+
+- **The clock:** job time is in-game time. An 18-hour job takes two in-game days, never two real ones (section 3).
+
+---
+
+## 3. Core loop
+
+```
+   find a part or car  -->  haggle and buy  -->  learn how, then fit it
+          ^                                              |
+          |                                              v
+   earn money and rank  <--  race a rival  <--  tune it for the race
+```
+
+- **One minute:** one race. Launch, shifts, finish, payout.
+- **One session, 5 to 10 minutes:** a few races, check Makobook, fit something, feel the car get faster.
+- **One week:** beat a district boss, move to a better garage, start the next build.
+
+**In-game days.** Each day has 12 working hours, 08:00 to 20:00, for jobs, Makobook visits and watching videos. After 20:00 it is race night, and races cost no hours. *Go to sleep* starts the next day with new ads, replies from sellers and new weather.
+
+Long jobs carry over to the next day, but a car in pieces can't race that night. That is the real price of a big job. The clock only moves when the player does something, never in real time.
+
+---
+
+## 4. Racing
+
+### Controls
+
+| | Standard | Expert (optional) |
+|---|---|---|
+| Right thumb | Hold throttle | Hold throttle |
+| Left thumb | Tap to shift up | Hold clutch and move the gear lever |
+| Extra | Nitro button, if fitted | Nitro button, if fitted |
+| Reward | Normal payout | Faster possible shifts, plus a 15% cash bonus |
+
+Throttle is analog: sliding the thumb up gives more gas. This is how the player controls wheelspin.
+
+### Anatomy of a drag race
+
+1. **Burnout (optional).** Warms the tires for more grip. Too long overheats them.
+2. **Staging.** Hold the revs where you want them while the lights count down.
+3. **Launch.** Leaving early is a red light and a loss. Too many revs spin the tires, too few bog the engine down.
+4. **Shifts.** Power fades near the redline. Shifting late hits the limiter and shifting early drops out of the power.
+5. **Finish.** Time slip with reaction time, 100 m time, finish time, speed, and *where you lost time*.
+
+The time slip is the main teaching tool. It turns "I lost" into "I lost 0.4 s to wheelspin, so lower the tire pressure".
+
+### Race types
+
+| Type | How it works | What it rewards |
+|---|---|---|
+| 1/8 mile | Standing start, 201 m | Grip and launch |
+| 1/4 mile | Standing start, 402 m | Balanced build. The standard race |
+| 1/2 mile | Standing start, 805 m | Power and gearing |
+| Roll race | Both cars start at 60 or 100 km/h, go on the third horn | Power, aero, right starting gear |
+| Pink slips | Any of the above, for the cars | Nerves. Story events and rare offers only |
+
+**Pink slip safety:** you can never bet your only car. The game shows both cars' estimated strength first and asks twice.
+
+### Surface and weather
+
+| Surface | Grip | Where |
+|---|---|---|
+| Prepped strip | 1.30 | Finals, airfield |
+| Dry asphalt | 1.00 | Most races |
+| Cold asphalt | 0.85 | Night and winter |
+| Damp | 0.75 | After rain |
+| Wet | 0.60 | Rain |
+| Dirt or gravel | 0.50 | Village and barn events |
+
+The forecast is shown before the player commits, so a tire or pressure change is a real choice.
+
+### Driving model
+
+A simple real simulation along one axis. It is the same for player and AI, so the AI never cheats.
+
+- Engine torque curve × throttle × boost, through gearbox and final drive, to the wheels.
+- Grip limit = tire × pressure × temperature × surface × weight on the driven wheels. Go past it and the tires spin, losing grip.
+- Weight moves to the rear under acceleration. Rear-wheel drive gains grip and front-wheel drive loses it, so the first shitbox is honestly terrible at launching.
+- Air drag and downforce grow with the square of speed.
+- Weight is the sum of the shell and every fitted part.
+
+**AI rivals** use the same car physics with human errors: reaction time, launch quality and shift timing. Each has a style, such as great launcher but sloppy shifter. There is no rubber-banding.
+
+### Performance targets
+
+Estimates for a clean quarter-mile with enough grip, from the common rule of thumb `ET = 5.825 × ∛(lb ÷ hp)` with a 75 kg driver included. They also serve as an automatic check that the physics is sane.
+
+| Class | Example build | 1/4 mile | Finish speed |
+|---|---|---|---|
+| E | 55 hp, 900 kg | 19.8 s | 111 km/h |
+| D | 150 hp, 1100 kg | 15.1 s | 146 km/h |
+| C | 300 hp, 1150 kg | 12.1 s | 181 km/h |
+| B | 600 hp, 1200 kg | 9.7 s | 225 km/h |
+| A | 1000 hp, 1050 kg | 7.9 s | 278 km/h |
+
+Almost 20 seconds is too long for a first race, so class E starts on the 1/8 mile and moves to the 1/4 mile once the car gets quicker.
+
+---
+
+## 5. Cars
+
+Style rule: keep the overall look of the real car, leave off every badge and logo, and change the name.
+
+**The seven starter cars.** You begin with the Corsetta. The others turn up on Makobook. All times are a flawless 1/8 mile on worn tires.
+
+| Working name | Looks like | Drive | Power and weight | 1/8 mile | Character |
+|---|---|---|---|---|---|
+| **Opal Corsetta 1.2** | Round small hatch, early 2000s | Front | 59 hp, 900 kg | 13.96 s | Slow, loyal, rusty. One blue door, one lost hubcap |
+| **Suzumi Swallow 1.3** | Small 90s hatch | Front | 69 hp, 800 kg | 12.81 s | Weighs nothing |
+| **Alba Romera 174** | Italian hatch with a shield grille | Front | 105 hp, 1210 kg | 12.89 s | Beautiful and cheap for what it is |
+| **Volkswerk Gulf 1.9 TD** | Upright late 90s hatch | Front | 90 hp diesel, 1250 kg | 13.15 s | Huge torque, black smoke, short revs |
+| **Hondo Civet 1.6** | Low 90s sedan | Front | 115 hp, 1080 kg | 12.39 s | Wakes up at 5000 rpm |
+| **Audax 4A 1.9 TD quattra** | Early 2000s sedan | All | 130 hp diesel, 1490 kg | 11.97 s | Best launch, heavy |
+| **Bayern 320 Coupe** | 90s coupe with two nostrils | Rear | 150 hp, 1340 kg | 12.31 s | Six cylinders. Punishes too much gas the hardest |
+
+**Later cars (ideas):** Dacha Loganov, Volta 940 Kombi, Pujo 205 Rallye, Audax Quattra coupe, Merkedis 190 Evo, Porsha 964 and the final boss car.
+
+**Legal note:** names and shapes this close to real cars need a professional check before release, because car makers can protect designs as well as names. The same goes for the tire, rim and kit names. Lang Lang is also the name of a famous pianist. Changing a grille or headlight in `art/build_cars.py` is quick if that turns out to be necessary.
+
+**Owning cars:** the driveway holds two. You can race one while the other is at Ferdi's. Cars are sold on Makobook, and you always keep at least one. Tires, wheels and body kits only go where they fit. Engine, clutch and other mechanical parts fit every car for now.
+---
+
+## 6. Getting parts and cars
+
+Each source has its own app on the in-game phone or a place on the map.
+
+| Source | Price vs. new | Condition | Choice | Catch |
+|---|---|---|---|---|
+| **Makobook** (used, private sellers) | 20 to 70% | 10 to 75%, may be lied about | Random, changes daily | Hidden faults, left on seen |
+| **Tunershop** (new, online) | 100% | 100%, warranty | Everything for your class | Expensive |
+| **Junkyard** | 5 to 25% | 5 to 50% | Whatever cars are there | You remove it yourself, no returns |
+| **Barn find** | Very low for what it is | Incomplete and rusty | One rare car at a time | Needs a tip and a full restoration |
+| **AliBargain** (Chinese replicas, new) | 25 to 40% | 100%, lower quality | Wheels, aero, some turbos | Heavier and weaker when pushed |
+
+Most used parts sit between 30 and 60% condition, so they are cheap now and need replacing sooner. Anything above 75% on Makobook is a lucky find.
+
+### How Makobook works
+
+1. **Browse** ads with a photo, a price and a badly written description.
+2. **Message** the seller: ask about the condition, or make an offer.
+3. **The seller answers** according to personality, or leaves you on seen.
+4. **Meet and inspect.** A visit takes 1 hour. Your tools decide what you can discover.
+5. **Buy, haggle again or walk away.**
+
+**Left on seen.** Some sellers read your message and never reply. The chat shows *Seen ✓✓* and nothing more. You never lose money by it. Next day the ad may be gone, the seller may answer as if nothing happened, or the price may have dropped because nobody else wanted it. Very low offers make it much more likely.
+
+**Seller types**
+
+| Type | Honest? | Haggling | Typical line |
+|---|---|---|---|
+| Grandpa | Very | Offended by low offers | "Only driven to church." |
+| Flipper | Rarely | Expects it | "I know what I have." |
+| Desperate student | Mostly | Accepts almost anything | "Need gone today pls" |
+| Car guy | Yes, at length | Fair price for respect | "Full history, 40 photos in album." |
+| Mystery man | No | Suspiciously flexible | "Runs good. No test drive." |
+
+**Reading the photos.** Honest people photograph the real, worn part. Flippers use a shiny catalogue picture, and the shady ones take it in the dark.
+
+**Haggling:** up to three offers. Each seller has a hidden lowest price and a patience level. Pointing out a fault you found lowers the price.
+
+**Hidden faults and how to find them**
+
+| Fault | Effect | Found with |
+|---|---|---|
+| Surface rust, missing bolts | Cosmetic, small repair cost | Eyes (free) |
+| Worn clutch, tired tires | Slower shifts, less grip | Test drive |
+| Low compression | 10 to 25% less power | Compression tester |
+| Sensor or wiring fault | Random power cuts | OBD scanner |
+| Blown head gasket | Engine breaks quickly under load | Compression tester |
+| Twisted frame | Car pulls, less launch grip | Lift |
+
+Every ad with a hidden fault contains at least one honest clue, such as a photo of blue smoke or the phrase "small leak, easy fix". Careful players can spot trouble without any tool.
+
+**Selling.** The player can list their own parts and cars, and gets "Is this still available?" messages from people who then leave *them* on seen.
+
+---
+
+## 7. Garage, skills and jobs
+
+Three things decide whether you can do a job: the right **tools**, enough **skill**, and for the biggest jobs the right **place**. How good the result is depends on you.
+
+### Places
+
+| Tier | Place | Cars | What it means for your work |
+|---|---|---|---|
+| 1 | **Driveway** at home | 2 | Enough for most jobs, even an engine swap if you have a hoist. In the rain, jobs take half as long again and look worse. Later: a car in pieces for more than 3 days brings angry letters, then a small fine |
+| 2 | **Old warehouse**, €2,000 | 4 | Dry, so everything turns out better. Closed on all sides with the camera inside. Upgrade: the **Butterfly two-post lift**, €900, takes a third off jobs under the car and replaces jack stands |
+| 3 | **Equipped workshop** | 6 | Welding, roll cages and cutting |
+| 4 | **Industrial unit** | 8 | Room for a paint booth and dyno |
+| 5 | **Your own tuning shop** | 15 | Everything, at the best quality. The story's end goal |
+
+### Tools
+
+Small tools are bought once. Big ones can be bought or **rented by the day**. An engine hoist is €25 a day or €200 to keep. Renting is cheap if you work fast, and a beginner doesn't.
+
+### Skills
+
+Five skills, each from level 0 to 10. You gain experience by doing the work.
+
+| Skill | Covers |
+|---|---|
+| **Mechanics** | Wheels, exhaust, suspension, clutch, gearbox, differential |
+| **Engines** | Service, intake, belts, gaskets, turbo, swaps, rebuilds |
+| **Fabrication** | Rust repair, welding, custom mounts, roll cages |
+| **Body and paint** | Stickers, wraps, paint, panels, aero |
+| **Electronics and tuning** | Wiring, gauges, fault finding, ECU tuning |
+
+Every level makes you **faster** (6% less time per level, so level 10 needs 40% of a beginner's time) and **better**:
+
+| Skill level | Typical result | What it looks like |
+|---|---|---|
+| 0 to 2 | **Horrible** | Bubbles in the wrap, crooked bumper, orange peel and runs in the paint, welds like chewing gum, hanging wires |
+| 3 to 5 | **Decent** | Small gaps and a few bubbles. Fine from three metres away |
+| 6 to 8 | **Clean** | Straight lines, tidy engine bay. Rivals start to compliment it |
+| 9 to 10 | **Perfect** | Looks factory or better. Other people ask who did it |
+
+The result is stored on the part as **fit quality**. It is visible on the car and it matters: the worst fit costs 10% of the part's benefit and makes it wear twice as fast. Simple jobs, such as removing seats or changing oil, always turn out fine.
+
+Any job can be **redone** later at a higher level, so the same car gets better as you do.
+
+### Can you do it by watching a video?
+
+Every job has a required level. Being short of it doesn't always stop you:
+
+- **Yes:** study it first and you can try up to 2 levels early.
+- **Partly:** study it first and you can try 1 level early.
+- **No:** you need the full level. No video replaces the practice.
+
+Each missing level adds a 20% chance of damaging the part, and makes the result uglier.
+
+| Job | Skill needed | Main tools | Smallest place | Video enough? | Hours at that level | Hours at level 10 |
+|---|---|---|---|---|---|---|
+| Remove seats, carpet, spare wheel | Mechanics 0 | Basic set | Driveway | Not needed | 1 | 0.5 |
+| Swap wheels | Mechanics 0 | Jack | Driveway | Not needed | 1 | 0.5 |
+| Oil and spark plugs | Engines 0 | Basic set | Driveway | Not needed | 1 | 0.5 |
+| Intake | Engines 1 | Basic set | Driveway | Yes | 2 | 1 |
+| Bolt-on exhaust | Mechanics 1 | Jack stands | Driveway | Yes | 3 | 1 |
+| Bolt-on bumper, splitter, wing | Body 1 | Basic set | Driveway | Yes | 2 | 1 |
+| Gauges and wiring | Electronics 1 | Crimper, multimeter | Driveway | Yes | 3 | 1 |
+| Small rust patch | Fabrication 1 | Welder, grinder | Driveway | Yes, but ugly | 5.5 | 2.5 |
+| Spray can paint job | Body 2 | Cans, sandpaper | Driveway | Yes, but ugly | 12 | 5.5 |
+| Full wrap | Body 3 | Heat gun, squeegee | Driveway | Yes, but ugly | 24.5 | 12 |
+| Coilovers | Mechanics 3 | Jack stands, spring compressor | Driveway | Partly | 8 | 4 |
+| Timing belt | Engines 3 | Torque wrench, locking tool | Driveway | Partly | 6.5 | 3 |
+| ECU tune | Electronics 3 | Laptop, cable, wideband sensor | Driveway | Partly | 4 | 2 |
+| Clutch | Mechanics 4 | Jack stands, gearbox jack | Driveway | Partly | 12 | 6.5 |
+| Head gasket | Engines 4 | Torque wrench, shop to skim the head | Driveway | Partly | 15 | 8 |
+| **Engine swap, direct fit** | Engines 4 | **Engine hoist** | Driveway | Partly | 18 | 9.5 |
+| Turbo kit | Engines 5 | Jack stands, then an ECU tune | Driveway | Partly | 11 | 6.5 |
+| Gearbox or differential rebuild | Mechanics 6 | Press, bearing puller | Warehouse | No | 13 | 8 |
+| Professional paint | Body 6 | Paint booth, spray gun | Industrial unit | No | 19 | 12 |
+| Engine swap with cutting | Fabrication 6, Engines 5 | Hoist, welder, grinder | Workshop | No | 38.5 | 24 |
+| Roll cage | Fabrication 7 | Tube bender, welder | Workshop | No | 23 | 16 |
+| Engine rebuild | Engines 8 | Engine stand, measuring tools | Workshop | No | 26 | 20 |
+
+The order and hours lean on what real people report (section 17).
+
+### Ways to learn
+
+| Source | Cost | What you get |
+|---|---|---|
+| **WrenchTube** videos | 1 hour | Lets you try a job early, and double experience on your next attempt. Some start with "first, put the car on your lift" |
+| **ShitboxForum** threads | 1 hour | Teaches you to spot one kind of fault on every visit from then on. Later also half the chance of nasty surprises. Some threads are dead: the photos are gone and the last post says "fixed it, thanks" |
+| **Workshop manual** | €30 per car model | Better results on that car forever |
+| **A shift at Ferdi's** | 6 hours | €40 and experience in a skill you choose |
+| **Practice parts** | Cheap scrap | Wrap a junk door or weld old sheet metal before touching your own car |
+| **Failing** | Your pride | A quarter of the normal experience |
+
+Doing the same job on the same car earns experience only once per day, so removing one seat forty times doesn't make you a mechanic.
+
+### Nasty surprises
+
+Long jobs can throw up a problem. The player picks an answer, so it is a decision and not just bad luck.
+
+| Problem | Choices |
+|---|---|
+| Seized bolt | Heat and patience (+2 hours), or brute force (might snap) |
+| Wrong part in the box | Wait until tomorrow, or make it fit (worse quality) |
+| The 10 mm socket is gone | Search (+1 hour), or buy another one (€3) |
+| Hoist wheel cracks the driveway | Put plywood down next time, and explain it to the landlord |
+
+### Or pay a mechanic
+
+**Uncle Ferdi's Workshop** does any job in the table, whatever your skill, tools or place. He works like a real shop:
+
+- **Price:** parts plus labour, at €20 per hour using the level 10 hours. An intake is €20 of labour, a direct-fit engine swap €190, an engine rebuild €400.
+- **Parts:** bring your own or let him order new ones from Tunershop. He fits your Makobook junk too, but makes no promises about it.
+- **Time:** jobs up to 12 hours are ready the next morning, longer ones a day later. The car can't race while it is there.
+- **Result:** always clean, never perfect. Only you can build a perfect car.
+- **Experience:** none. Paying is quick and safe, doing it yourself is cheap and teaches you.
+
+Wheel alignment always needs his shop until you own a lift.
+
+### How work looks
+
+Choose the job in a menu, then a 2 to 4 second animation plays and the clock jumps forward. A tap skips it. Engine swaps get a longer one, because they should feel special.
+
+### Starting formulas
+
+- **Time** = beginner hours × (1 − 0.06 × level)
+- **Fit quality** = 10 × level, +10 if studied, +10 in a dry garage, −15 per missing level, ±10 luck. Below 35 is horrible, below 65 decent, below 90 clean, the rest perfect
+- **Experience** = 10 per beginner hour of the job. Reaching level *n* costs 50 × *n*, so level 4 takes about 50 beginner hours, or half that with videos
+
+---
+
+## 8. Upgrades
+
+### Part categories
+
+| Group | Parts |
+|---|---|
+| Engine | Intake, exhaust, camshaft, pistons and rods, head gasket, injectors, ECU |
+| Boost | Turbo, supercharger, intercooler, wastegate, nitrous |
+| Drivetrain | Clutch, gearbox, differential, driveshafts |
+| Chassis | Tires, wheels, springs, dampers, brakes |
+| Body and aero | Bumpers, splitter, skirts, hood, wing, wide arches |
+| Interior | Seats, steering wheel, gauges, roll cage, trim |
+
+Each part has **performance effect, weight, strength (power it can take), condition, fit quality and price**.
+
+### Engine swaps
+
+- Every engine has a size: **S, M, L or XL**. Every car has an engine bay size.
+- **Same size:** direct fit, with mounts and wiring.
+- **One size bigger:** needs a welder and custom mounts.
+- **Two sizes bigger:** needs cutting, gives up parts of the interior, and looks ridiculous on purpose.
+- The gearbox and driveshafts have to handle the new torque, or they become the weakest link.
+
+### Weight saving
+
+| Method | Saves | Cost | Downside |
+|---|---|---|---|
+| Remove back seats | 15 to 25 kg | Free | None. The classic first mod |
+| Remove spare wheel and jack | 15 to 20 kg | Free | None |
+| Remove carpet and sound deadening | 15 to 30 kg | Free | Louder car |
+| Remove air conditioning | 10 to 15 kg | Free | Story characters complain |
+| Race seat | 10 to 15 kg | Low | Comfort jokes |
+| Plastic windows | 10 to 20 kg | Medium | Scratched look |
+| Fibreglass panels | 5 to 15 kg each | Medium | Fitment gaps |
+| Carbon panels | 8 to 20 kg each | High | Price |
+
+Free weight saving is limited, so it is a strong start and money takes over later.
+
+### Wear
+
+Every part has a **condition** from 100% to 0%, and every race uses some of it. New parts start at 100%. Used ones usually start at 30 to 60%.
+
+| Condition | What happens |
+|---|---|
+| 100 to 60% | Works like new |
+| 60 to 30% | Slowly loses up to 10% of its performance |
+| 30 to 1% | Loses up to 25%, and may fail during a race |
+| 0% | Broken |
+
+| Part | Normal wear per race | What makes it worse |
+|---|---|---|
+| Tires | 2% | Burnouts and wheelspin, up to 3× |
+| Oil | 3% | Old oil doubles engine wear |
+| Clutch | 1% | Launching at high revs, up to 3× |
+| Timing belt | 0.5% | Age and high revs. **If it snaps, it usually takes the engine with it** |
+| Turbo | 0.5% | High boost |
+| Driveshafts | 0.5% | Hard launches on sticky tires |
+| Gearbox | 0.4% | Missed shifts |
+| Engine internals | 0.4% | Rev limiter, lean mixture, too much boost, old oil |
+| Paint and body | Very slow | Rain, winter and sleeping outdoors |
+
+- **Pushing too hard** still does the real damage. More power than a part can take, an aggressive tune or an over-rev multiplies wear and can break it on the spot.
+- **Risk meter** (safe, spicy, stupid): names the weakest part *before* every race. A fault that hasn't been found yet shows as "unknown history", so the player still knows it is a gamble.
+- **Repairing** restores condition, but each repair lowers the highest condition the part can reach. A better mechanic loses less. Sooner or later it needs replacing.
+- **Not a chore:** one *Service* button handles oil and routine swaps. Upkeep should cost 10 to 20% of race income and never more.
+
+---
+
+## 9. Tuning
+
+Sliders like Forza, each with a one-line explanation and a live preview of the effect. A slider unlocks when the part that makes it adjustable is fitted.
+
+| Slider | Range | More does this | Needs |
+|---|---|---|---|
+| Tire pressure, front and rear | 0.8 to 3.0 bar | Less launch grip, less rolling drag | Nothing |
+| Boost | 0 to 2.5 bar | More power, more heat and risk | Turbo and boost controller |
+| Ignition timing | −10 to +10° | More power until it knocks | ECU |
+| Fuel mixture | Rich to lean | Leaner gives more power and more risk | ECU and injectors |
+| Rev limiter | Stock to +1500 rpm | Longer gears, more engine stress | ECU and camshafts. Useless on the stock engine, so it arrives with camshafts |
+| Launch revs | 1500 to 7000 rpm | Harder launch, more wheelspin | Launch control |
+| Final drive | 3.0 to 6.5 | Faster acceleration, lower top speed | Adjustable gearbox |
+| Single gear ratios | Per gear | Same as above, one gear at a time | Race gearbox |
+| Differential lock | 0 to 100% | More even grip off the line | Limited slip differential |
+| Ride height, front and rear | −80 to +20 mm | Higher gives more weight transfer and more drag | Coilovers |
+| Damper stiffness | Soft to stiff | Stiffer gives less weight transfer | Coilovers |
+| Wing angle | 0 to 15° | More high-speed grip, more drag | Adjustable wing |
+| Nitrous shot | 25 to 200 hp | More power, more risk | Nitrous kit |
+
+- **Presets:** save several tunes per car, such as *Dry 1/4* or *Wet roll*.
+- **Auto-tune:** one button gives a safe tune at about 90% of the car's potential. Nobody is forced to tune, but tuning is rewarded.
+- **Test run:** solo runs to compare changes. They cost a quarter of a race's wear.
+- **Skill matters:** the Electronics and tuning level decides how exact the risk preview is. A beginner only sees "probably fine".
+
+---
+
+## 10. Customization
+
+| Area | Options |
+|---|---|
+| **Paint** | Solid, metallic, matte, pearl, primer, rust |
+| **Wraps** | Full patterns. Bubbles and creases depend on your skill |
+| **Livery** | Layer editor: shapes, text, numbers and stickers that can be moved, scaled, rotated and coloured. Up to 50 layers per car, mirrored sides |
+| **Wheels** | Style, size, width, colour |
+| **Body** | Bumpers, skirts, hoods, wings, wide arches, lights, window tint |
+| **Interior** | Seats, steering wheel, shift knob, gauges, roll cage, dashboard junk such as air fresheners and a bobblehead dog |
+| **Extras** | Number plate text, exhaust tips, underglow, exhaust flame colour |
+
+**Body kits.** Every car has its own kit with a front lip, side skirts, diffuser and wing, built from that car's bodywork. Pieces fit only their own car, and share its paint.
+
+| Car | Kit | Character |
+|---|---|---|
+| Corsetta | GSY Dream | Flared corners and a wing from a much faster car |
+| Swallow | GTy | Slim, with a split roof spoiler |
+| Gulf | Votek R | Straight and serious, with a splitter |
+| Civet | Mugel | Pointed chin and a tall wing |
+| Alba | Autodelirio | Opens round the shield grille |
+| Bayern | B-Paket | Splitter, canards, deep skirts, double wing |
+| Audax | S-Lime | Understated, with a ducktail |
+
+**Nothing may clip.** `art/build_kits.py` checks every piece against every wheel that fits, from slammed to raised, and against the ground and the exhaust. Wider tires grow inwards, so they never poke out of the arches.
+
+**Tire sizes.** Sizes are real: 195/55 R16 is 195 mm wide, its side is 55% of that, on a 16 inch rim. A size fits a car when its outer radius is close to the factory one.
+
+| More of this | Good | Bad |
+|---|---|---|
+| Width (205 instead of 195) | Grip | Rolls heavier, costs more |
+| Side height (55 instead of 45) | Forgives wheelspin | Looks plain |
+| Rim size (17 instead of 16) | Looks, more style | Heavier to spin up, costs more |
+
+Rims and tires must match. New rims in another size need a set of tires in that size, and the two are swapped together.
+
+**Tire brands**
+
+| Brand | Known for |
+|---|---|
+| Lang Lang | Cheapest. Little grip, lets go without warning |
+| Dunloop | Average at everything |
+| Contigental | Rolls easily |
+| Mochalen | Lasts longest, expensive |
+| Hankoff | Best value |
+| Vkedesteion | Most forgiving |
+| Badyear | Grip for less than Mochalen, wears faster |
+| Toya | Semi-slicks for the street |
+| Pirello | Most grip, gone in no time |
+
+**Style and the crowd.** Rims, kit pieces, a good paint job and a low car give style. The crowd tips up to 30% on top of the prize, so looks pay without making the car faster.
+
+**Original or Chinese wheels**
+
+| | Original | Chinese replica |
+|---|---|---|
+| Price | 100% | 25 to 35% |
+| Weight | Light | 2 to 3 kg heavier each |
+| Strength | Takes hard launches | Can crack under hard launches on prepped strips |
+| Resale | Holds its value | Nearly nothing |
+| Looks | Same | Same. Only car guys notice, and they will say so |
+
+**Later:** style could also earn **respect**, which opens better Makobook contacts and barn find tips.
+
+---
+
+## 11. Story and progression
+
+**City:** Graustadt, a fictional European city (working name).
+
+You climb **the Board**, a ranking of 50 street racers sprayed on a wall under the ring road bridge. Each district has ordinary racers, a few named rivals and a boss.
+
+| # | District | Class | New here | Boss (proposal) |
+|---|---|---|---|---|
+| 1 | **The Blocks**, apartment parking lots (playable) | E | 1/8 and 1/4 mile, cold and damp roads | **Kevin**, 19, whose car is mostly subwoofer |
+| 2 | **Industrial zone** | D | Wet races, bigger engine swaps | **Frau Diesel**, a trucker who rolls coal |
+| 3 | **The Harbour** | C | Pink slips, 1/2 mile | **The Importer**, whose parts arrive "without paperwork" |
+| 4 | **The Ring Road** | B | Roll racing | **Dr. Novak**, a surgeon with too much money |
+| 5 | **The Old Airfield** | A | Prepped strip, all race types | **The GOAT**, number 1 for eleven years |
+
+### The Blocks, racer by racer
+
+| Number | Racer | Car | Race | First win |
+|---|---|---|---|---|
+| 50 | Dominik | Corsetta, stock | 1/8 | €90 |
+| 49 | Rudi | Gulf with 380,000 km | 1/8 | €130 |
+| 48 | Petra | Swallow | 1/8 | €170 |
+| 47 | Big Steve | Corsetta, fully built | 1/8 | €230 |
+| 46 | Giulia | Alba on good tires | 1/8 | €290 |
+| 45 | Ondra | His sister's Civet | 1/4 | €350 |
+| 44 | Uwe | Audax | 1/8 | €420 |
+| 43 | Nadia | Tuned Civet | 1/8 | €500 |
+| 42 | Lars | Swallow with nothing left inside | 1/4 | €600 |
+| 41 | Toni | Bayern | 1/8 | €700 |
+| **40** | **Kevin** | Gulf "Bassline", all turbo and subwoofer | 1/4 | €1,500 and his subwoofer |
+
+- Racers fall in order. A rematch pays half and costs nobody their place, and losing never costs you yours.
+- **Pace:** a simulated decent player finishes in about 50 to 65 races and 14 to 17 in-game days, buying a first faster car around day 4.
+- **Hints:** one line under the clock always says who is next, how much time you are missing and the cheapest thing that helps.
+- **Weather:** tonight's and tomorrow's road are on the Board. Dry 60%, cold 20% (12% less grip), rain 20% (23% less grip). Waiting for a better night is a valid tactic.
+- Scenes play once and can be skipped.
+
+**Main characters**
+
+- **You:** silent, named by the player.
+- **Uncle Ferdi:** mechanic and mentor, with a past on the Board.
+- **Mia:** runs the races, knows everyone and hands out the events.
+- **Dominik:** your rival from the first race. Starts out insufferable, slowly becomes a friend.
+
+**Serious moments** (proposal, one in each of the last three districts so they carry weight)
+
+1. **Harbour:** Dominik loses his father's car in a pink slip race. You can win it back for him or keep it.
+2. **Ring Road:** a friend crashes badly in the rain. Racing stops for a while, and the city blames the scene.
+3. **Airfield:** you learn that Ferdi was number 2, and why he stopped the night the GOAT took first place.
+
+Dialogue is short: a few chat bubbles before and after a race, always skippable.
+
+---
+
+## 12. Economy
+
+**Currencies:** cash (€) and respect. No premium currency.
+
+| Item | Starting value |
+|---|---|
+| Starting cash | €300 |
+| Class E win / rematch / loss | €90 to €700 / half / about a tenth |
+| Class E boss | €1,500 |
+| Used bolt-on part | €20 to €80 |
+| Second car on Makobook | €900 to €1,500 |
+| Warehouse / two-post lift | €2,000 / €900 |
+| Engine hoist, rent / buy | €25 a day / €200 |
+| Ferdi's labour | €20 per hour, plus parts |
+| Shift at Ferdi's, 6 hours | €40 and experience |
+| Upkeep | 10 to 20% of race income |
+| Payout growth per class | About ×3 |
+
+**Goals:** something affordable every 2 to 3 races, and a big purchase (car, garage or engine) every 15 to 35 races.
+
+**Never stuck, guaranteed:**
+
+- there is always a race without an entry fee
+- the last car can't be sold, lost or bet
+- Ferdi always has a paid shift for you
+- Ferdi will always get a broken car running again, badly, for free
+
+**What you can pay for with real money**
+
+| Item | What it does |
+|---|---|
+| Reward ad, player's choice (free) | Doubles one race payout, up to 5 times a day |
+| Remove ads, one-time purchase | Gives that same daily bonus without watching anything |
+| Cosmetic packs | Stickers, wheel styles, dashboard junk |
+
+There are no forced ads. The economy is balanced as if nobody watches any, and no purchase makes a car faster, shortens a job or sells skill levels.
+
+---
+
+## 13. Look, sound and technology
+
+### Pixel look
+
+- The 3D world renders at **about 360 lines** and is enlarged by a whole number, so every pixel is exactly 2 by 2, 3 by 3 or more. Uneven pixels shimmer.
+- Edges are smoothed before the enlargement, so thin lines fade instead of flickering. A screen effect then reduces the colours a little, with light dithering. Cars have dark outlines.
+- **Nothing may move by less than a pixel.** No idle shake, no slowly drifting cameras. When nothing happens, zero pixels change.
+- Surfaces get grey textures from `art/build_textures.py`, multiplied by the colour of their material. Which material gets which texture is listed at the top of `game/pixel_view.gd`.
+- Car paint is one shader with reflections of the sky, road dirt and the quality of the paint job. Wet ground mirrors what is on the screen.
+- Menus, chats and numbers render at full resolution in our own pixel font, so Makobook stays readable. It is drawn letter by letter in `art/build_font.py`. Use sizes 20, 30, 40 and 60 only, because those keep the dots sharp.
+- Our own identity: overcast European light, sodium street lamps, wet asphalt reflections and concrete. Not neon.
+
+### Screen and camera
+
+Landscape only. The race camera follows the player, tilted down about 16°, with slight zoom-out at speed. (25° was tried first, but it hid the buildings.) The garage camera orbits freely, with separate close-ups for engine bay and interior.
+
+### The first five minutes
+
+The goal is that a stranger understands the game without help.
+
+- **Title screen:** start or continue, sound, full screen. It is also the menu during the game. Starting over keeps a copy of the old save.
+- **First two races are coached.** The start lights wait until the revs are in the green. After that the screen says what to do at each moment, with a ring around the control to press. Somebody who does only what it says beats Dominik.
+- **The hint line is a button.** It says who is next, how much time is missing and what helps, and a tap goes there: the Board, a job, or a fitting ad on Makobook that you can afford.
+- **The phone lights up** while there are ads you have not seen today.
+
+### Pausing a race
+
+The button at the top left, or Escape, freezes the race: resume, restart, back to garage, settings. Restarting and leaving cost nothing, wear nothing and don't count as a race. The exception is when a part has just broken: then the only way out is giving up, which counts as a loss, so a restart can't undo the damage.
+
+### Car shapes
+
+Cars are measured, not guessed. Length, width, height and wheelbase are those of the real car, and the side view decides the rest:
+
+- **Hatchbacks:** the roof runs flat until just above the rear axle, then drops steeply. The tailgate below the glass is almost upright.
+- **Sedans and coupes:** three boxes, with a boot lid of 45 to 75 cm.
+- **Every car:** tail almost full width, rounded bumper corners, a bumper that sticks out and runs to the wheel arch, and a window line about 5 cm below the line from hood to boot.
+- Compare every new car with photos from the side **and from behind** before it goes into the game. For reference photos, use the user's own or free ones such as Wikimedia Commons.
+
+### Blender rules
+
+Every model follows these, so any part fits any car that supports it.
+
+| Rule | Value |
+|---|---|
+| Scale | 1 unit = 1 metre, car faces −Y in Blender |
+| Whole car | Up to 12,000 triangles, body panels as separate objects |
+| Wheel / engine / small part | Up to 500 / 1,500 / 300 triangles |
+| Attachment points | Empties named `mount_wheel_fl`, `mount_engine`, `mount_wing` and so on |
+| Texture | One 512 px texture per car, with a second UV map for livery |
+| Export | `.glb` into the Godot project, `.blend` source kept in `art/` |
+
+**Good and bad work use the same models.** Fit quality is shown with small offsets and overlays: a panel sits crooked or leaves a gap, and bubbles, orange peel, weld seams or loose wires are added on top. This way each part is modelled once, not four times.
+
+At this resolution the silhouette is everything. Check each model at 360 lines before adding detail.
+
+### Sound
+
+- Engine: short loops at several rev points, blended by revs and load, one set per engine type.
+- Turbo flutter, gear whine, tire squeal, limiter, shift clunk.
+- Phone sounds for Makobook, including a special one for being left on seen.
+- Places have their own background: birds by day, crickets and the ring road at night, rain, humming lamps in the warehouse.
+- **For now everything is made by scripts.** Short sounds are WAV files in `game/sounds`, so a recording with the same name replaces one. Engines, squeal and Kevin's bass come from `game/race/sounds.gd`.
+- Music: original or licensed tracks only.
+
+### Technical base
+
+- **Godot 4**, latest stable version, GDScript, Mobile renderer.
+- **Target:** 60 frames per second on a mid-range Android phone.
+- **Physics:** fixed time step, separate from graphics, so frame rate never changes a result. Ghosts store a recorded run rather than re-simulating it, so they look the same on every phone.
+- **Content as data:** each car, part, seller type and rival is its own data file. New content needs no new code.
+- **Saves:** on the device, with a version number and a backup copy so an update or crash can't destroy progress.
+- **Touch:** minimum button size 48 dp, respects notches and rounded corners.
+
+```
+pixel/
+  GDD.md
+  art/        Blender source files
+  game/       Godot project
+    data/     cars, parts, engines, rivals, sellers
+    models/   exported .glb files
+    race/     driving physics, AI, race screen
+    garage/   garage, jobs, tuning, customization
+    phone/    Makobook, Tunershop, messages
+  docs/       Obsidian notes and maps, start at Home.md
+```
+
+### What this PC still needs
+
+Checked on 15 December 2026. **Installed:** Blender 5.3, Node, Godot 4.8 (in `tools/godot`). **Not found:** Android SDK, a current JDK (only Java 8 is present) and Git.
+
+### Working on it
+
+| To do this | Run this in `D:\pixel` |
+|---|---|
+| Play | `tools\godot\Godot_v4.8-stable_win64.exe --path game` |
+| Check the physics | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://race/test_physics.gd` |
+| Check jobs, wear and tuning | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --quit-after 3 --script res://test_garage.gd` |
+| Refresh the Obsidian notes in `docs` | `D:\5.3\python\bin\python.exe tools\build_vault.py`, with `--facts` for new times and pictures |
+| Check the pause menu | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_pause.gd` |
+| Rebuild a model | `D:\blender.exe --background --factory-startup --python art\build_cars.py -- gulf` (or `build_kits.py`, `build_wheels.py`, `build_blocks.py`, `build_home.py`, `build_warehouse.py`, `build_parts.py`). Trees, people, windows and signs are shared in `scenery.py` |
+| Change tire sizes, brands or rims | Edit `game\data\tires.json`. New sizes also need `build_wheels.py` |
+| Change car prices, colors or how often they are for sale | Edit `game\data\cars.json` |
+| Change how a car drives | Edit its file in `game\data`, such as `bayern.tres`, then run the physics check |
+| Change jobs, parts, prices, rivals or sliders | Edit `game\data\garage.json`, then run the check above |
+| Change racers, the boss, dialogue, story or weather | Edit `game\data\blocks.json`. New faces also need `build_people.py` |
+| Change how a surface looks | Edit `art\build_textures.py` and run it like a model script |
+| Redraw a letter of the font, or add one | Edit `art\build_font.py`, then run it like a model script |
+| Change a short sound | Edit `art\build_sounds.py` and run it the same way, or replace the WAV in `game\sounds` |
+| Change sellers, ad texts, faults or forum threads | Edit `game\data\makobook.json`, then run the check above |
+
+Models are built by scripts in `art/`. Rebuilding overwrites the `.blend` file, so save hand edits under another name.
+
+---
+
+## 14. Roadmap
+
+Each step ends in something playable. Don't start the next one until its test is passed.
+
+**Status, 16 December 2026:** step 1 is approved. Steps 2 and 3 are playable: driveway, jobs, skills, wear, tuning, Makobook, Tunershop, ShitboxForum, seven cars with their own body kits, tires in real sizes from nine brands. Step 4 is playable and polished once: the Board with ten racers and Kevin, story scenes, weather, the warehouse with its lift, a title screen with settings, coached first races, hints that lead somewhere, our own pixel font, sky, rain and sounds, a pause menu, and a detailed street, driveway and warehouse. **Still open in step 4:** wraps, real sound recordings, and the real test, strangers finishing the district without help. Not in yet: nasty surprises during jobs, saved tune presets, burnout, nitro and expert mode. The phone port waits for step 6.
+
+| Step | Build | Done when |
+|---|---|---|
+| **0. Setup** | Install Godot, empty project running on the PC | A Blender model shows up with the pixel look |
+| **1. Race feel** | Car 1, one road, one AI rival, standard controls, time slip | You want "one more run" with no money or story involved |
+| **2. Garage** | Driveway, jobs that take hours, skills, wear, weight saving, tuning sliders, risk meter | A tuned car clearly beats the same car untuned, and your fifth job visibly looks better than your first |
+| **3. Parts hunt** | Makobook, Tunershop, haggling, faults, left on seen, WrenchTube and ShitboxForum, the seven starter cars | Finding a bargain feels as good as winning |
+| **4. First version** | The Blocks district with 10 racers and the boss, warehouse, spray can paint and simple wraps, wheels, sound, saving | Strangers finish the district without help |
+| **5. Full game** | Other districts, expert mode, junkyard, barn finds, pink slips, roll racing, livery editor, more cars | Story playable from start to finish |
+| **6. Port and release** | Phone builds, checks of thumb controls, text size and speed, then ads and purchases, store pages, Android launch, and iOS through a cloud Mac | Live in both stores |
+| **7. Online** | Leaderboards and ghost races | Added as an update |
+
+**First version contains:** 7 cars, 2 places (driveway and warehouse), about 40 parts, the Mechanics, Engines and Body skills up to level 5 (Ferdi does the rest), 1 direct-fit engine swap, 10 racers, 1 boss, and dry, cold and damp roads.
+
+**Not in the first version:** everything listed in steps 5 to 7.
+
+---
+
+## 15. Biggest risks
+
+| Risk | Plan |
+|---|---|
+| **Too much content.** Cars × parts × liveries grows quickly | Shared wheels and engines, strict Blender rules, no more cars than the first seven until the game is proven fun |
+| **Racing gets boring.** Driving in a straight line has limited variety | Step 1 is only about feel. Weather, race types and rival styles add variety |
+| **Tuning scares people off** | Auto-tune, plain explanations, and a time slip that suggests what to change |
+| **Wear and job time feel like chores** | Upkeep is capped, service is one button, animations can be skipped, and nothing ever waits in real time |
+| **Cars too close to real ones.** They copy the overall styling on purpose | No badges, changed names, and a legal check before release. Shapes can still be changed quickly |
+| **Phone surprises late,** because the game is finished on the PC first | Touch controls, big buttons and few triangles from day one. Step 6 starts with a phone test, before any store work |
+| **Store rules** for ads, consent, testing and age ratings change | Check the current Google and Apple rules at the start of step 6 |
+
+---
+
+## 16. Open questions
+
+1. **Name** of the game.
+2. **The clock:** is 12 working hours a day plus race night right?
+3. **Language:** English only at first, or more languages?
+4. **Swearing:** does the game literally say "shitbox"? It can raise the age rating.
+5. **City, characters and bosses:** keep the proposals in section 11, or do you have your own?
+6. **Music style:** for example Eurodance, techno, phonk or hip-hop.
+7. **Test phone:** which Android phone will you use? It sets the performance target.
+
+---
+
+## 17. Real-life examples behind the jobs
+
+Looked up on 15 December 2026. **Read** means the page itself was opened. **Summary** means only a search engine's summary was seen, often because the site blocks automated reading, so treat those as rough. Jobs not listed here are estimates without a source.
+
+| Job | What people report | How it is used | Source |
+|---|---|---|---|
+| Intake | 1 to 2 hours with sockets and screwdrivers | A good first job, video is enough | Read: [Pedal Commander](https://pedalcommander.com/blogs/garage/diy-performance-parts-installation-difficulty) (a shop) |
+| Bolt-on exhaust | 1.5 to 3 hours on stands. Rusty bolts and rubber hangers are the hard part | Seized bolt surprise | Read: same page |
+| Coilovers | 4 to 6 hours, a full day the first time. Needs a professional alignment afterwards | Partly learnable, alignment at a shop | Read: [SpringRates](https://www.springrates.com/blogs/blog/how-to-install-coilovers-the-complete-diy-guide) (a shop) |
+| Full wrap | 2 to 3 days or more for a beginner. Dirt, bubbles, overstretching and misalignment | Two days of work, ugly first results | Read: [YesWrap](https://yeswrap.com/blogs/news/how-hard-is-it-to-vinyl-wrap-a-car-yourself) (a shop) |
+| Timing belt | 2 to 5 hours, rated advanced. A broken belt typically destroys the engine | Belt wear is the scariest item in the game | Read: [eBay Motors](https://www.ebay.com/motors/diy/change-timing-belt) |
+| Clutch on jack stands | 4 to 6 hours to get the gearbox out the first time, about the same to refit | 12 hours at the required level | Summary: [StangNet](https://stangnet.com/mustang-forums/threads/can-one-guy-and-4-jackstands-replace-a-transmission-and-clutch.726338/page-2?amp=1) |
+| Engine swap in a driveway | About 8 hours out and 6 back in for one owner. Others say one to three days | Possible at home with a hoist, 18 hours at the required level | Summary: [Audizine](https://www.audizine.com/threads/engine-replacement-tips.911575/post-14341450) |
+| Engine swap without a hoist | Some lower the car over an engine lying on plywood | Not in the game, following the "no hoist, no swap" rule | Summary: [Honda-Tech](https://honda-tech.com/forums/hybrid-engine-swaps-18/hoistless-engine-swap-1074474) |
+| Hoist in the driveway | Renting is a common tip, plywood protects the paving, and one person was reported to the authorities | Hoist rental, cracked driveway, angry letters | Summary: several forum posts |
+| Welding car panels | Thin sheet is easy to burn through. Beginners should start on thicker scrap | Practice parts, chewing gum welds | Summary: [MIG Welding Forum](https://www.mig-welding.co.uk/learning-mig.htm) |
+| Spray can paint | Possible at home, but not show quality. Orange peel and runs are typical | Ugly at first, limited without a booth | Summary: [Hagerty](https://www.hagerty.com/media/?p=5088) |
+
+**Borrowed from Project Zomboid** (all from summaries of player guides, since its wiki blocks automated reading):
+
+- Wooden walls look better and get stronger at set carpentry levels, 2, 4 and 6 according to [one guide](https://pzfans.com/how-to-build-a-wooden-wall-in-project-zomboid/). Here: four visible quality stages.
+- You can try car parts above your level. It may fail and damage the part, and failing [still teaches you something](https://gamerempire.net/project-zomboid-how-to-level-up-mechanics/). Here: the same.
+- The same part on the same car gives experience once every 24 hours. Here: once per in-game day.
+- [Books multiply experience](https://www.bisecthosting.com/blog/project-zomboid-carpentry-guide-level-xp-skill-books-life-living-tv), and TV shows and tapes teach too. Here: videos, forum threads and manuals.

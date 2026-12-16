@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Bayern 320 Coupe"
+drive = 1
+mass = 1415.0
+driven_load = 0.5
+cg_ratio = 0.2
+drag_area = 0.65
+torque = PackedVector2Array(700, 95, 1500, 145, 2500, 170, 3500, 185, 4200, 190, 5000, 186, 5900, 178, 6400, 158, 6700, 110)
+idle = 800.0
+limiter = 6600.0
+launch_rpm = 2800.0
+gears = PackedFloat32Array(4.23, 2.52, 1.66, 1.22, 1.0)
+final_drive = 3.45
+efficiency = 0.88
+clutch_torque = 380.0
+engine_inertia = 0.18
+wheel_inertia = 2.6
+wheel_radius = 0.31
+tire_grip = 0.72
+cylinders = 6
+diesel = false

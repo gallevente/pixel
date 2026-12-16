@@ -1,0 +1,793 @@
+extends Node
+## The driveway: your car on the left, what you can do with it on the right.
+## Drag on the car to look around. All rules live in game.gd; this only shows them.
+
+const HOMES := {"driveway": preload("res://models/driveway.glb"), "warehouse": preload("res://models/warehouse.glb")}
+const LIFT_HEIGHT := 1.5 ## high enough to stand under
+const PARTS := preload("res://models/parts.glb")
+const PANEL_WIDTH := Menu.WIDTH
+const TABS := ["JOBS", "TUNE", "CAR", "SKILLS", "RACE"]
+const PHONE_TAB := 5
+const INK := Color("14141c")
+const PAPER := Color("e8e2d0")
+const ORANGE := Color("f0a03c")
+const RED := Color("e0403a")
+const GREEN := Color("58c060")
+const GREY := Color("9a98a0")
+
+var _view := PixelView.new()
+var _car: CarView
+var _others: Array[CarView] = [] ## the rest of your cars, parked behind
+var _bulbs: Array[OmniLight3D] = [] ## warehouse lamps
+var _piles := {} ## removed part -> what lies on the lawn
+var _stands: Array[Node3D] = []
+var _lift: Array[Node3D] = [] ## the two-post lift: [posts, arms]. Empty on the driveway.
+var _raised := 0.0 ## how high the car is now
+var _goal := 0.0
+var _rise: Tween
+var _look_under := false ## you put the car up yourself, to look at it
+var _yaw := 38.0
+var _height := 17.0
+var _tab := 0
+var _job := {} ## job opened in the list
+var _option := 0
+var _busy := false
+var _height_shown := 0.0 ## ride height the car on screen has now
+var _phone := Phone.new()
+var _talk := Talk.new()
+var _menu := Menu.new()
+var _hint: Button ## tells you what to do next, and takes you there
+var _buttons := HBoxContainer.new()
+var _phone_button: Button
+var _tween: Tween ## the job scene that is playing
+var _cash_shown := -1.0
+
+var _ui := Control.new()
+var _status := Label.new()
+var _tab_row := HBoxContainer.new()
+var _scroll := ScrollContainer.new()
+var list := VBoxContainer.new()
+var _sleep_button: Button
+var _popup := PanelContainer.new()
+var _popup_text := VBoxContainer.new()
+var _clock := Label.new() ## big clock while working
+
+func _ready() -> void:
+	add_child(_view)
+	_build_world()
+	_build_ui()
+	_phone.g = self
+	add_child(_phone)
+	_ui.add_child(_talk)
+	_ui.add_child(_menu)
+	if Game.climbed: # on to the next name
+		Game.climbed = false
+		Game.rival = Game.next_rival()
+	refresh(true)
+	if Game.at_title:
+		_open_menu()
+		await _menu.closed
+		Game.at_title = false
+	await _talk.play(Game.story())
+	_show_news()
+
+# --- World ------------------------------------------------------------------
+
+func _build_world() -> void:
+	var inside: bool = Game.data.place == "warehouse"
+	if inside:
+		_height = 8.0 # from lower down you see the windows and the lamps
+		_yaw = 24.0
+	var kits: Array = [HOMES[Game.data.place].instantiate()]
+	if inside: # the gnome and the tools move with you
+		kits.append(HOMES.driveway.instantiate())
+	for k in kits:
+		PixelView.dress(k)
+	var put := func(part: String, pos := Vector3.ZERO, turn := 0.0) -> Node3D:
+		var found: Node3D
+		for k in kits:
+			if not found:
+				found = k.find_child(part, true, false)
+		var n: Node3D = found.duplicate()
+		n.position = pos
+		n.rotation.y = turn
+		_view.world.add_child(n)
+		return n
+	for part in ["ground_floor", "room", "furniture", "lamps", "shafts", "outside"] if inside else ["ground", "house", "fence"]:
+		put.call(part)
+	put.call("gnome", Vector3(1.35, 2.09, -8.55) if inside else Vector3(2.6, 0, -4.6), 0.3)
+	put.call("toolbox", Vector3(3.4, 0.0, -2.5) if inside else Vector3(2.9, 0.06, -1.6), -0.4)
+	if inside:
+		for part in ["lift_base", "lift_arms"]:
+			_lift.append(put.call(part))
+		for spot in [Vector3(-7.0, 3.6, -3.2), Vector3(0.0, 3.6, -1.4), Vector3(7.0, 3.6, -3.2), Vector3(3.5, 3.6, 6.5)]: # under the lamps
+			var bulb := OmniLight3D.new()
+			bulb.position = spot
+			bulb.light_color = Color(1.0, 0.86, 0.62)
+			bulb.omni_range = 9.0
+			_view.world.add_child(bulb)
+			_bulbs.append(bulb)
+	if not inside:
+		put.call("bins", Vector3(-5.6, 0.06, -4.4))
+	for x in [-1.05, 1.05]:
+		for z in [-0.62, 0.62]:
+			_stands.append(put.call("stand", Vector3(x, 0.06, z)))
+	for k in kits:
+		k.free()
+	var parts := PARTS.instantiate()
+	for pile in [["seats", Vector3(-3.4, 0, -3.6), 0.4], ["spare", Vector3(-1.9, 0, -3.8), 0.0], ["carpet", Vector3(4.2, 0, -3.2), 0.9]]:
+		var n: Node3D = parts.find_child("pile_" + pile[0], true, false).duplicate()
+		n.position = pile[1] if not inside else {"seats": Vector3(-5.0, 0.0, -7.4), "spare": Vector3(0.55, 0.0, -6.9), "carpet": Vector3(6.2, 0.0, -5.6)}[pile[0]]
+		n.rotation.y = pile[2]
+		_view.world.add_child(n)
+		_piles[pile[0]] = n
+	parts.free()
+	var porch := OmniLight3D.new()
+	porch.position = Vector3(-2.4, 3.0, -7.6) if inside else Vector3(0.5, 2.6, -4.4)
+	porch.light_color = Color(1.0, 0.36, 0.42) if inside else Color(1.0, 0.72, 0.4) # neon, or the lamp at the door
+	porch.omni_range = 9.0
+	porch.name = "porch"
+	_view.world.add_child(porch)
+	_view.sun.rotation_degrees = Vector3(-52, 25, 0) if inside else Vector3(-48, 32, 0) # through the skylights, onto the car
+
+func _light() -> void:
+	var h: float = Game.data.hour
+	var dusk := smoothstep(17.0, 20.0, h)
+	var early := 1.0 - smoothstep(8.0, 11.0, h)
+	var inside: bool = Game.data.place == "warehouse"
+	var wet := Game.wet_work()
+	var raining: bool = Game.data.weather[0] == "damp"
+	for part: MeshInstance3D in _view.world.find_children("ground*", "MeshInstance3D", true, false): # dry again tomorrow
+		for i in part.get_surface_override_material_count():
+			part.set_surface_override_material(i, null)
+	_view.mood(
+		Color("b4cbdc").lerp(Color("f0cfa4"), early * 0.7).lerp(Color("4a4a72"), dusk).lerp(Color("6c7684"), 0.75 if raining else 0.0),
+		Color("b8c6dc").lerp(Color("7c86b4"), dusk), lerpf(0.62, 0.7, dusk),
+		Color("fff0d4").lerp(Color("ffc484"), early).lerp(Color("8fa0d8"), dusk), lerpf(1.25, 0.4, dusk) * (0.45 if raining else 1.0),
+		0.018 if wet else 0.002, 0.35 if raining else lerpf(0.5, 0.06, dusk))
+	var porch: OmniLight3D = _view.world.get_node("porch")
+	porch.light_energy = 7.0 * dusk
+	if inside: # skylights by day, lamps in the evening
+		_view.env.ambient_light_energy = lerpf(0.50, 0.42, dusk)
+		_view.sun.light_energy *= lerpf(2.0, 0.6, dusk)
+		porch.light_energy = 2.0
+		_view.world.get_node("shafts").visible = dusk < 0.6 and not raining
+		for bulb in _bulbs:
+			bulb.light_energy = lerpf(2.2 if raining else 1.2, 5.0, dusk)
+	_view.rain(wet)
+	if wet:
+		_view.wet(_view.world)
+	_view.hum("rain" if raining else "tubes" if inside else "night" if dusk > 0.5 else "birds")
+
+func _process(_dt: float) -> void:
+	var yaw := deg_to_rad(_yaw)
+	var pitch := deg_to_rad(_height)
+	var far := 10.4 if Game.data.place == "warehouse" else 9.6
+	if _car:
+		_car.lift = _raised
+		if _lift: # the pads touch the sills, whatever tires are on it
+			_lift[1].position.y = _raised + 0.17 + _car._ride
+	var target := Vector3(0, 0.75 + _raised * 0.45, 0)
+	_view.camera.position = target + Vector3(sin(yaw) * cos(pitch), sin(pitch), cos(yaw) * cos(pitch)) * far
+	_view.camera.look_at(target)
+	_view.camera.h_offset = far * tan(deg_to_rad(16.0)) * PANEL_WIDTH / 576.0 # keep the car left of the panel
+
+## A tap skips the job scene, Escape opens the menu.
+func _input(event: InputEvent) -> void:
+	if _busy and event is InputEventScreenTouch and event.pressed and _tween and _tween.is_valid():
+		_tween.custom_step(10.0)
+	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_ESCAPE and not _busy and not _talk.visible:
+		_open_menu()
+
+func _open_menu() -> void:
+	_show_left(false)
+	_menu.open()
+
+func _show_left(on: bool) -> void:
+	for c: Control in [_status, _hint, _buttons]:
+		c.visible = on
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventScreenDrag and event.position.x < _ui.size.x - PANEL_WIDTH:
+		var inside: bool = Game.data.place == "warehouse" # stay below the beams
+		_yaw = clampf(_yaw - event.relative.x * 0.35, -78.0, 78.0)
+		_height = clampf(_height + event.relative.y * 0.2, 2.0 if inside else 6.0, 24.0 if inside else 48.0)
+
+func _rebuild_car() -> void:
+	if _car:
+		_car.free()
+	_car = CarView.new(Game.data.model, Game.colors(Game.data.color), 0.0, Game.data)
+	_view.world.add_child(_car)
+	_height_shown = Game.data.tune.height / 1000.0
+	var inside: bool = Game.data.place == "warehouse"
+	_car.position.y = 0.0 if inside else 0.06
+	_car.visible = not Game.car_away()
+	for c in _others:
+		c.free()
+	_others = []
+	var waiting: Array = Game.data.garage.duplicate()
+	for s in Game.data.selling:
+		if s.item.has("car"):
+			waiting.append(s.item.car)
+	for w in waiting:
+		if w.working.get("ferdi", false):
+			continue
+		var other := CarView.new(w.model, Game.colors(w.color), 0.0, w)
+		_view.world.add_child(other)
+		other.position = Vector3(-5.6 - 3.0 * _others.size(), 0, -3.4) if inside else Vector3(-5.6 - 4.8 * _others.size(), 0.06, -0.5)
+		other.rotation_degrees.y = 8.0 if inside else 84.0
+		_others.append(other)
+	for id in _piles:
+		var pile: String = Game.job(id).yields.name # on the lawn until you sell it
+		_piles[id].visible = Game.data.stash.any(func(i: Dictionary) -> bool: return i.name == pile)
+	_set_lift(Game.job(Game.data.working.id).get("lift", false) if not Game.data.working.is_empty() else false)
+
+## Puts the car up: on the lift if you have one, otherwise on four stands.
+func _set_lift(up: bool) -> void:
+	var lift := Game.has_lift()
+	var goal := 0.0
+	if not Game.car_away() and (up or (_look_under and lift)):
+		goal = LIFT_HEIGHT if lift else 0.34
+	for s in _stands:
+		s.visible = goal > 0.0 and not lift
+	for part in _lift:
+		part.visible = lift
+	if goal == _goal:
+		return
+	_goal = goal
+	if _rise:
+		_rise.kill()
+	if not lift or not is_node_ready():
+		_raised = goal
+		return
+	Game.play("lift")
+	_rise = create_tween()
+	_rise.tween_property(self, "_raised", goal, 1.2).set_trans(Tween.TRANS_SINE)
+# --- Interface --------------------------------------------------------------
+
+func box(color: Color, border := 0, border_color := INK) -> StyleBoxFlat:
+	return Menu.box(color, border, border_color)
+
+func _build_ui() -> void:
+	_ui.theme = Menu.look()
+	_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_ui)
+	_ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", box(Color(0.08, 0.08, 0.12, 0.94), 0))
+	panel.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
+	panel.offset_left = -PANEL_WIDTH
+	_ui.add_child(panel)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 10)
+	panel.add_child(column)
+	_tab_row.add_theme_constant_override("separation", 6)
+	column.add_child(_tab_row)
+	for i in TABS.size():
+		var b := make_button(TABS[i], open_tab.bind(i))
+		b.toggle_mode = true
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_tab_row.add_child(b)
+	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	column.add_child(_scroll)
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 8)
+	_scroll.add_child(list)
+
+	_status.position = Vector2(22, 10)
+	_status.add_theme_stylebox_override("normal", box(Color(0.08, 0.08, 0.12, 0.85), 3))
+	_status.add_theme_font_size_override("font_size", 30)
+	_ui.add_child(_status)
+	_hint = make_button("", _follow_hint)
+	_hint.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_hint.custom_minimum_size.x = 640
+	_hint.position = Vector2(22, 62)
+	for state in ["font_color", "font_hover_color"]:
+		_hint.add_theme_color_override(state, ORANGE)
+	_hint.add_theme_stylebox_override("normal", box(Color(0.08, 0.08, 0.12, 0.85), 3))
+	_ui.add_child(_hint)
+	_buttons.add_theme_constant_override("separation", 12)
+	_buttons.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	_buttons.position += Vector2(22, -22)
+	_buttons.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_ui.add_child(_buttons)
+	_sleep_button = make_button("GO TO SLEEP", _sleep)
+	_phone_button = make_button("PHONE", func() -> void:
+		_phone.page = "home"
+		open_tab(PHONE_TAB))
+	for b: Button in [_sleep_button, _phone_button, make_button("MENU", _open_menu)]:
+		_buttons.add_child(b)
+	_menu.closed.connect(_show_left.bind(true))
+	_clock.add_theme_font_size_override("font_size", 60)
+	_clock.add_theme_constant_override("outline_size", 14)
+	_clock.add_theme_color_override("font_outline_color", INK)
+	_clock.position = Vector2(230, 90)
+	_clock.hide()
+	_ui.add_child(_clock)
+
+	_popup.add_theme_stylebox_override("panel", box(PAPER, 6))
+	_popup.hide()
+	_popup_text.add_theme_constant_override("separation", 10)
+	_popup_text.custom_minimum_size.x = 520
+	_popup.add_child(_popup_text)
+	_ui.add_child(_popup)
+
+func make_button(text: String, action: Callable, enabled := true) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.custom_minimum_size.y = 52
+	b.disabled = not enabled
+	b.autowrap_mode = TextServer.AUTOWRAP_OFF
+	b.pressed.connect(action)
+	return b
+
+func add_text(text: String, size := 20, color := PAPER) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", color)
+	list.add_child(l)
+	return l
+
+func add_button(text: String, action: Callable, enabled := true) -> Button:
+	var b := make_button(text, action, enabled)
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	list.add_child(b)
+	return b
+
+func add_bar(text: String, share: float, color: Color, right := "") -> void:
+	var row := HBoxContainer.new()
+	var name_label := Label.new()
+	name_label.text = text
+	name_label.custom_minimum_size.x = 170
+	row.add_child(name_label)
+	var bar := ProgressBar.new()
+	bar.value = share * 100.0
+	bar.show_percentage = false
+	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	bar.custom_minimum_size.y = 18
+	bar.add_theme_stylebox_override("background", box(Color("2a2b35")))
+	bar.add_theme_stylebox_override("fill", box(color))
+	row.add_child(bar)
+	var value := Label.new()
+	value.text = right
+	value.custom_minimum_size.x = 120
+	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	row.add_child(value)
+	list.add_child(row)
+
+func say(title: String, lines: Array, color := INK) -> void:
+	for c in _popup_text.get_children():
+		c.free()
+	for i in lines.size() + 1:
+		var l := Label.new()
+		l.text = title if i == 0 else lines[i - 1]
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size.x = 520 # wrapped text needs a width to know its height
+		l.add_theme_font_size_override("font_size", 30 if i == 0 else 20)
+		l.add_theme_color_override("font_color", color if i == 0 else INK)
+		_popup_text.add_child(l)
+	_popup_text.add_child(make_button("OK", _popup.hide))
+	_popup.show()
+	_popup.reset_size()
+	_popup.position = (_ui.size - _popup.size) / 2.0
+
+# --- Pages ------------------------------------------------------------------
+
+func refresh(car := false) -> void:
+	if car:
+		_rebuild_car()
+		_hint.text = Game.hint() + "  ▶"
+		_hint.reset_size()
+	_light()
+	var d: Dictionary = Game.data
+	_status.text = "Day %d   %s   €%d%s" % [d.day, Game.clock_text(), d.cash, "" if d.weather[0] == "dry" else "   " + Game.district.weather[d.weather[0]].name]
+	for b: Button in _buttons.get_children() + [_hint]:
+		b.disabled = _busy
+	if _cash_shown >= 0.0 and _cash_shown != d.cash:
+		Game.play("cash")
+	_cash_shown = d.cash
+	for i in TABS.size():
+		(_tab_row.get_child(i) as Button).set_pressed_no_signal(i == _tab)
+		(_tab_row.get_child(i) as Button).disabled = _busy
+	for c in list.get_children():
+		list.remove_child(c)
+		c.queue_free()
+	[_page_jobs, _page_tune, _page_car, _page_skills, _page_race, _phone.build][_tab].call()
+	var fresh: bool = d.ads_day < d.day
+	_phone_button.text = "PHONE: NEW ADS" if fresh else "PHONE"
+	_phone_button.add_theme_color_override("font_color", ORANGE if fresh else PAPER)
+
+## Goes to the place the hint talks about.
+func _follow_hint() -> void:
+	match Game.hint_to:
+		"jobs": open_tab(0)
+		"tune": open_tab(1)
+		"car": open_tab(2)
+		"race": open_tab(4)
+		"makobook": _phone.go("makobook")
+		"ad":
+			_phone.ad = Game.hint_ad
+			_phone.go("ad")
+		_:
+			_tab = 0
+			_open_job(Game.job(Game.hint_to))
+
+func open_tab(i: int) -> void:
+	_tab = i
+	_job = {}
+	_scroll.scroll_vertical = 0
+	refresh()
+
+func to_top() -> void:
+	_scroll.scroll_vertical = 0
+
+func to_bottom() -> void:
+	await get_tree().process_frame # the new messages need a size first
+	await get_tree().process_frame
+	_scroll.scroll_vertical = int(_scroll.get_v_scroll_bar().max_value)
+
+## Opens the job that fits this part, with the part already picked. Works for parts you own and new ones.
+func open_job_for(item: Dictionary) -> void:
+	_tab = 0
+	_open_job(Game.job(item.job))
+	var all := Game.options(_job)
+	for i in all.size():
+		if all[i].get("uid", -1) == item.get("uid", -2) or (item.has("make") and all[i].get("make", {}) == item.make):
+			_option = i
+	refresh()
+
+func _show_news() -> void:
+	if Game.data.news:
+		say("Day %d" % Game.data.day, Game.data.news.slice(0, 6))
+		Game.data.news = []
+
+func _open_job(j: Dictionary) -> void:
+	_job = j
+	_option = 0
+	_scroll.scroll_vertical = 0
+	refresh()
+
+func _hours(h: float) -> String:
+	return ("%d h" if h == floorf(h) else "%.1f h") % h
+
+func _page_jobs() -> void:
+	var w: Dictionary = Game.data.working
+	if not w.is_empty():
+		var current: Dictionary = Game.job(w.id)
+		add_text(current.name, 30, ORANGE)
+		if w.ferdi:
+			add_text("Ferdi has the car. Ready on day %d at 08:00." % w.ready_day)
+			add_text("You can still take a shift at his place, or go to sleep.", 20, GREY)
+		else:
+			add_text("%s to go. The car is in pieces until it's done." % _hours(w.left))
+			add_button("KEEP WORKING", _work, not _busy and Game.hours_left() > 0.0)
+			if Game.hours_left() <= 0.0:
+				add_text("It's dark. Go on tomorrow.", 20, GREY)
+		return
+	if not _job.is_empty():
+		return _page_job()
+	var group := ""
+	for j in Game.info.jobs:
+		if j.group != group:
+			group = j.group
+			add_text(group.to_upper(), 20, ORANGE)
+		var short := Game.missing_levels(j)
+		var mark := "✓  " if Game.is_done(j) else ""
+		var need := "%s %d" % [Game.info.skills[j.skill], j.level]
+		var b := add_button("%s%s" % [mark, j.name], _open_job.bind(j), not Game.is_done(j))
+		var side := Label.new()
+		side.text = need if short else _hours(Game.hours_at(j, Game.level(j.skill)))
+		side.add_theme_color_override("font_color", RED.lightened(0.25) if short > Game.VIDEO_REACH[j.get("video", "none")] else ORANGE if short else GREY)
+		side.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		side.offset_right = -14
+		side.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		side.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		b.add_child(side)
+
+func _page_job() -> void:
+	var j := _job
+	add_button("◀  ALL JOBS", _open_job.bind({}))
+	add_text(j.name, 30, ORANGE)
+	add_text(j.text, 20, GREY)
+	var have := Game.level(j.skill)
+	var hours := Game.my_hours(j)
+	add_text("%s %d (you are %d)   •   %s of work" % [Game.info.skills[j.skill], j.level, have, _hours(hours)])
+	if Game.wet_work():
+		add_text("It's raining: takes half as long again, and looks worse.", 20, RED.lightened(0.25))
+	if j.has("slot") and Game.has(j.slot) and Game.info.slots.has(j.slot):
+		add_text("Now: %s, %d%%" % [Game.data.parts[j.slot].name, Game.data.parts[j.slot].condition], 20, GREY)
+
+	var options := Game.options(j)
+	if options.is_empty(): # tires and wheels come from their own shop page
+		add_text("You have none lying around.", 20)
+		add_button("NEW AT TUNERSHOP", _phone.go.bind(j.shop))
+		add_button("LOOK FOR A USED SET", _phone.go.bind("makobook"))
+		return
+	_option = mini(_option, options.size() - 1)
+	if options.size() > 1:
+		for i in options.size():
+			var o: Dictionary = options[i]
+			var text: String = "€%d   %s" % [o.get("price", 0), o.name]
+			if o.has("uid"):
+				text = "Yours:  %s, %s" % [o.name, _phone._state_of(o)]
+			elif o.get("order", false):
+				text = "New:  %s, €%d" % [o.name, o.price]
+			var b := add_button(text, func() -> void:
+				_option = i
+				refresh())
+			b.toggle_mode = true
+			b.set_pressed_no_signal(i == _option)
+	var option: Dictionary = options[_option]
+	var price := int(option.get("price", 0))
+	var to_order: bool = option.get("order", false)
+	if j.kind == "part" and options.size() == 1:
+		add_text(("New: %s, €%d" % [option.name, price]) if to_order else "Yours: %s" % option.name)
+
+	var why := Game.misfit(option) if option.has("uid") else ""
+	if j.has("shop"):
+		add_button("NEW AT TUNERSHOP", _phone.go.bind(j.shop))
+	if not why:
+		why = Game.blocked(j)
+	if not (j.get("simple", false) or j.kind in ["remove", "practice"]):
+		var fit := Game.expected_fit(j)
+		add_text("Your work would look: %s%s" % [Game.fit_word(fit), ", %d%% chance to damage it" % (Game.damage_chance(j) * 100.0) if Game.damage_chance(j) > 0.0 else ""], 20, RED.lightened(0.2) if fit < 35.0 else GREEN)
+	if j.get("lift", false) and Game.has_lift():
+		add_text("On the lift: a third faster.", 20, GREEN)
+	if Game.missing_tool(j):
+		var tool: Dictionary = Game.info.tools[j.tool]
+		add_button("BUY %s   €%d" % [tool.name.to_upper(), tool.price], func() -> void:
+			Game.buy_tool(j.tool)
+			refresh(), Game.data.cash >= tool.price)
+	if j.kind != "remove" and not j.id in Game.data.studied and j.get("video", "yes") != "none":
+		add_button("WATCH A VIDEO   1 h", func() -> void:
+			Game.study(j)
+			refresh(), Game.hours_left() >= 1.0)
+	var mine := "DO IT YOURSELF   %s" % _hours(hours)
+	if price:
+		mine += "   €%d" % price
+	if to_order:
+		var coming: bool = Game.data.orders.any(func(o: Dictionary) -> bool: return o.item.name == option.name)
+		add_button("ON ITS WAY, HERE TOMORROW" if coming else "ORDER AT TUNERSHOP   €%d" % price, func() -> void:
+			Game.market.order(option.make)
+			refresh(), not coming and Game.data.cash >= price)
+		if not j.get("fresh", false):
+			add_button("LOOK FOR A USED ONE", _phone.go.bind("makobook"))
+	else:
+		add_button(mine, _start.bind(j, option, false), why == "" and Game.data.cash >= price and not _busy)
+	if why:
+		add_text(why, 20, RED.lightened(0.25))
+	elif Game.data.cash < price:
+		add_text("Not enough money", 20, RED.lightened(0.25))
+	if j.kind != "practice":
+		var total := price + Game.labour(j)
+		add_button("%s   €%d" % ["FERDI ORDERS AND FITS IT" if to_order else "LET FERDI DO IT", total], _start.bind(j, option, true), Game.data.cash >= total and not _busy and not Game.is_done(j) and not (option.has("uid") and Game.misfit(option)))
+
+func _page_tune() -> void:
+	if Game.car_away():
+		add_text("The car is at Ferdi's.", 20, GREY)
+		return
+	var result := add_text("", 20, GREEN)
+	var show_time := func() -> void:
+		result.text = "A flawless 1/8 mile: %.2f s" % Game.flawless(Game.spec()).finish
+	show_time.call()
+	if Game.surface() < 1.0:
+		add_text("Tonight: %s. Softer tires help." % Game.district.weather[Game.data.weather[0]].text.to_lower(), 20, ORANGE)
+	var risk := add_text("", 20)
+	var show_risk := func() -> void:
+		var r := Game.risk()
+		risk.text = "Risk: %s, weakest: %s" % [r.word.to_lower(), Game.info.slots[r.weakest].to_lower()]
+		risk.add_theme_color_override("font_color", {Safe = GREEN, Spicy = ORANGE, Stupid = RED.lightened(0.2)}[r.word])
+	show_risk.call()
+	for s in Game.info.sliders:
+		var open: bool = not s.has("needs") or Game.has(s.needs)
+		var digits := 0 if s.step >= 1.0 else 1
+		var title := add_text("", 20, PAPER if open else GREY)
+		if not open:
+			var need: Dictionary = {}
+			for j in Game.info.jobs:
+				if j.get("slot", "") == s.needs:
+					need = j
+			title.text = "%s: needs %s" % [s.name, need.name]
+			continue
+		var label := func(v: float) -> void:
+			title.text = "%s: %s %s" % [s.name, String.num(v, digits).pad_decimals(digits), s.unit]
+		label.call(Game.data.tune[s.id])
+		var slider := HSlider.new()
+		slider.min_value = s.min
+		slider.max_value = s.max
+		slider.step = s.step
+		slider.value = Game.data.tune[s.id]
+		slider.custom_minimum_size.y = 44
+		slider.value_changed.connect(func(v: float) -> void:
+			Game.data.tune[s.id] = v
+			label.call(v)
+			show_risk.call()
+			if s.id == "height":
+				_car._ride += v / 1000.0 - _height_shown
+				_height_shown = v / 1000.0)
+		slider.drag_ended.connect(func(_changed: bool) -> void:
+			show_time.call()
+			Game.save_game())
+		list.add_child(slider)
+		add_text(s.text, 20, GREY)
+	add_button("AUTO-TUNE", func() -> void:
+		Game.auto_tune()
+		refresh(true))
+
+func _page_car() -> void:
+	var s := Game.spec()
+	add_text(Game.base.name, 30, ORANGE)
+	add_text(Game.cars[Game.data.model].line, 20, GREY)
+	add_text("%d hp   •   %d kg with you in it%s" % [Game.power(s), s.mass, "   •   best %.2f s" % Game.data.best if Game.data.best else ""])
+	add_text("%s on %d inch %s" % [Game.data.parts.tires.name, Game.rim_inch(), "wheels" if not Game.has("wheels") else Game.tires.rims[Game.data.parts.wheels.style].name.to_lower()], 20, GREY)
+	var looks := Game.style()
+	add_text("Style %d: %s" % [looks, "nobody looks up" if looks < 10 else "a few heads turn" if looks < 30 else "people take pictures" if looks < 60 else "the whole block comes out"], 20, ORANGE if looks >= 30 else PAPER)
+	var r := Game.risk()
+	add_text("Risk tonight: %s" % r.word.to_lower(), 20, {Safe = GREEN, Spicy = ORANGE, Stupid = RED.lightened(0.2)}[r.word])
+	if r.mystery:
+		add_text("Unknown history: %s" % ", ".join(r.mystery).to_lower(), 20, ORANGE)
+	if Game.has_lift() and Game.data.working.is_empty():
+		add_button("LOWER THE CAR" if _look_under else "RAISE THE CAR", func() -> void:
+			_look_under = not _look_under
+			_set_lift(false)
+			refresh(), not _busy)
+	for slot in Game.info.slots:
+		var c: float = Game.data.parts[slot].condition
+		add_bar(Game.info.slots[slot], c / 100.0, GREEN if c >= 60.0 else ORANGE if c >= 30.0 else RED, ("about %d%%" % snappedi(int(c), 10)) if Game.data.parts[slot].get("unknown", false) else "%d%%" % roundi(c))
+	var broken := false
+	for slot in Game.info.slots:
+		broken = broken or (slot != "oil" and Game.data.parts[slot].condition <= 0.0)
+	if broken:
+		add_button("FERDI PATCHES IT UP FOR FREE", func() -> void:
+			Game.ferdi_patch()
+			refresh(true)
+			say("It runs. Sort of.", ["Ferdi used wire, tape and a word I can't repeat.", "It will hold for a race or two."]))
+	var extras := []
+	for slot in Game.data.parts:
+		if not Game.info.slots.has(slot):
+			extras.append("%s (%s fit)" % [Game.data.parts[slot].name, Game.fit_word(Game.data.parts[slot].fit).to_lower()])
+	add_text("Fitted: " + (", ".join(extras) if extras else "nothing yet"), 20, GREY)
+	for i in Game.data.garage.size():
+		var other: Dictionary = Game.data.garage[i]
+		var its_name: String = Game.specs[other.model].name
+		add_text(its_name, 20, ORANGE)
+		if not other.working.is_empty():
+			add_text("At Ferdi's until day %d" % other.working.ready_day if other.working.ferdi else "In pieces: %s" % Game.job(other.working.id).name.to_lower(), 20, GREY)
+		add_button("SWITCH TO THIS CAR", func() -> void:
+			Game.switch_car(i)
+			Game.save_game()
+			_job = {}
+			refresh(true), not _busy)
+		if other.working.is_empty():
+			var item := Game.market.car_item(other)
+			_phone._button_row(Market.ASKS.keys().map(func(how: String) -> Button:
+				return make_button("%s €%d" % [how.to_upper(), Market.round_price(Game.market.value(item) * Market.ASKS[how])], func() -> void:
+					Game.market.sell_car(i, how)
+					refresh(true)
+					say("On makobook", ["The %s is for sale. Now we wait for \"Is this still available?\"" % its_name]))))
+	if Game.data.garage.is_empty():
+		add_text("One car. There is room for %d." % Game.car_limit(), 20, GREY)
+
+func _page_skills() -> void:
+	for skill in Game.info.trainable:
+		var lvl := Game.level(skill)
+		add_text("%s   level %d" % [Game.info.skills[skill], lvl], 20, ORANGE)
+		add_bar("To next level", Game.data.skills[skill].xp / Game.xp_needed(skill), GREEN, "%d / %d" % [Game.data.skills[skill].xp, Game.xp_needed(skill)])
+		add_button("WORK A SHIFT AT FERDI'S   6 h   +€40", func() -> void:
+			var gained := Game.shift_at_ferdis(skill)
+			refresh()
+			if gained:
+				Game.play("level")
+				say("Level up!", ["%s is now level %d." % [Game.info.skills[skill], Game.level(skill)]], Color("2f7a3a")),
+			Game.hours_left() >= 6.0 and not _busy)
+	add_text("Every level makes you faster and tidier. Jobs on your own car count too, once a day each. Videos double what you learn.", 20, GREY)
+
+func _page_race() -> void:
+	var d: Dictionary = Game.data
+	var names: Dictionary = Game.district.weather
+	var foe: Dictionary = Game.info.rivals[Game.rival]
+	var climbing: bool = Game.rival == int(d.progress)
+	add_text("THE BOARD   %s" % Game.district.name, 30, ORANGE)
+	add_text("%s   •   Tonight: %s   •   Tomorrow: %s" % ["You are number %d" % Game.my_rank() if Game.my_rank() else "You are not on it yet", names[d.weather[0]].name.to_lower(), names[d.weather[1]].name.to_lower()], 20, GREY)
+	var why := Game.can_race()
+	var r := Game.risk()
+	if why:
+		add_text(why + ".", 20, RED.lightened(0.2))
+	else:
+		add_text("You drive the %s. Risk: %s, weakest: %s" % [Game.base.name, r.word.to_lower(), Game.info.slots[r.weakest].to_lower()], 20, {Safe = GREEN, Spicy = ORANGE, Stupid = RED.lightened(0.2)}[r.word])
+	add_button("RACE %s   %s mile   €%d%s" % [foe.name.to_upper(), "1/4" if foe.get("quarter", false) else "1/8", Game.prize(), "   (skips to 20:00)" if Game.hours_left() > 0.0 else ""], _go_racing, not why and not _busy)
+	if climbing:
+		_board_row(Game.rival, "YOUR NEXT RIVAL")
+	var above := range(int(d.progress) + (1 if climbing else 0), Game.info.rivals.size())
+	for i in above:
+		_board_row(i, "STILL TO COME" if i == above[0] else "")
+	for i in range(int(d.progress) - 1, -1, -1):
+		_board_row(i, "BEATEN, HALF PRIZE FOR A REMATCH" if i == int(d.progress) - 1 else "")
+
+func _board_row(i: int, heading: String) -> void:
+	var foe: Dictionary = Game.info.rivals[i]
+	var open := Game.can_challenge(i)
+	if heading:
+		add_text(heading, 20, ORANGE)
+	var mark := "✓ " if i < int(Game.data.progress) else ""
+	_phone._row(_phone.booth.photo({photo = "face:" + foe.id, condition = 100.0}, "stock", Vector2(96, 72)), "%s#%d  %s%s" % [mark, Game.rank_of(i), foe.name, "  BOSS" if i == Game.info.rivals.size() - 1 else ""], foe.car, "€%d" % Game.prize(i), func() -> void:
+		if open:
+			Game.rival = i
+			to_top()
+			refresh()
+		else:
+			say(foe.name, ["Beat %s first." % Game.info.rivals[Game.next_rival()].name]), ORANGE if open else GREY)
+
+func _go_racing() -> void:
+	var foe: Dictionary = Game.info.rivals[Game.rival]
+	await _talk.play(Game.tell("before " + foe.id, foe.before))
+	Game.data.hour = maxf(Game.data.hour, Game.DAY_END)
+	Game.save_game()
+	get_tree().change_scene_to_file("res://race/race.tscn")
+# --- Doing things -----------------------------------------------------------
+
+func _sleep() -> void:
+	Game.sleep()
+	refresh(true)
+	_show_news()
+
+func _start(j: Dictionary, option: Dictionary, ferdi: bool) -> void:
+	if not Game.start(j, option, ferdi):
+		return
+	_job = {}
+	if ferdi:
+		refresh(true)
+		say("Ferdi takes the car", ["Ready on day %d at 08:00." % Game.data.working.ready_day])
+	else:
+		_work()
+
+## Plays a short scene while the clock runs, then shows how it went.
+func _work() -> void:
+	var w: Dictionary = Game.data.working
+	var j := Game.job(w.id)
+	var from: float = Game.data.hour
+	_busy = true
+	refresh()
+	_set_lift(j.get("lift", false))
+	var result := Game.work()
+	var to: float = Game.data.hour
+	_clock.show()
+	var noise := Game.play("ratchet")
+	_tween = create_tween()
+	_tween.tween_method(func(h: float) -> void:
+		_clock.text = "%02d:%02d" % [int(h), int(fmod(h, 1.0) * 60.0)]
+		# The car rocks while you wrestle with it
+		_car.rotation.z = roundf(sin(Time.get_ticks_msec() / 110.0)) * (0.014 if _raised < 1.0 else 0.0), from, to, 2.4)
+	await _tween.finished
+	if is_instance_valid(noise):
+		noise.stop()
+	_clock.hide()
+	_busy = false
+	refresh(true)
+	if result.is_empty():
+		say("It's getting dark", ["%s to go. The car stays in pieces tonight." % _hours(Game.data.working.left)])
+		return
+	var lines := []
+	var title: String = "Done"
+	var color := INK
+	if j.kind != "remove" and not j.get("simple", false) and j.kind != "practice":
+		title = Game.fit_word(result.fit)
+		color = Color("b03028") if result.fit < 35.0 else Color("a8761c") if result.fit < 65.0 else Color("2f7a3a")
+		lines.append({Horrible = "It's on. Best seen from far away, at night.", Decent = "Not bad. Nobody will notice from three metres.", Clean = "That looks properly tidy.", Perfect = "Better than the factory did it."}[title])
+	if result.failed:
+		lines.append("Something slipped and the part took damage.")
+	if result.xp:
+		lines.append("+%d experience in %s" % [result.xp, Game.info.skills[j.skill]])
+	else:
+		lines.append("You already did this today, so you learned nothing new.")
+	if result.gained:
+		lines.append("LEVEL UP! %s is now level %d." % [Game.info.skills[j.skill], Game.level(j.skill)])
+	if result.gained or result.failed:
+		Game.play("level" if result.gained else "bad")
+	say(title, lines, color)

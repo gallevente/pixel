@@ -1,0 +1,445 @@
+class_name Market extends RefCounted
+## Buying and selling: Makobook ads, haggling, visits, Tunershop orders and the forum.
+## Works on the save game in Game.data. No graphics here.
+##
+## An item (part you own):   {uid, job, product, name, condition, fault, unknown, fit, effects, look, photo}
+##                           tires add {line, size}, wheels {style, inch}, body kit pieces {model}
+##                           or {uid, car, name, condition, fault, unknown} for a whole car
+## An ad (part of a seller): {id, seller, who, item, claim, text, price, floor, patience, days, chat,
+##                            seen, asked, visited, found, guess, blocked}
+
+const AD_COUNT := 9
+const NEW_PER_DAY := 4
+const CAR_SHARE := 0.22 ## how many ads are whole cars
+const CAR_FAULTS := ["engine", "belt", "clutch", "gearbox", "shafts"]
+const USED_WEIGHT := {"tires": 5, "wheels": 4, "clutch": 2, "shafts": 1, "gearbox": 1, "intake": 2, "exhaust": 2, "coilovers": 2, "wing": 1, "lip": 1, "skirts": 1, "diffuser": 1}
+const KIT_NAMES := {"lip": "front lip", "skirts": "side skirts", "diffuser": "diffuser", "wing": "wing"}
+
+var info: Dictionary
+var game
+
+func _init(owner) -> void:
+	game = owner
+	info = JSON.parse_string(FileAccess.get_file_as_string("res://data/makobook.json"))
+
+# --- Items ------------------------------------------------------------------
+
+func make_item(job_id: String, product := 0, condition := 100.0, fault := "") -> Dictionary:
+	var products: Array = game.job(job_id).products
+	var real: Dictionary = products[0] if fault == "fake" else products[product]
+	game.data.next_uid += 1
+	return {
+		uid = game.data.next_uid, job = job_id, product = product, name = products[product].name,
+		condition = condition, fault = fault, unknown = false, fit = 100.0,
+		effects = real.get("effects", {}), look = real.get("look", ""), photo = real.photo, new_price = products[product].price,
+	}
+
+## Makes a part from a short description: {job, line, size}, {job, style, inch}, {job, model} or {job, product}.
+func build(make: Dictionary, condition := 100.0, fault := "") -> Dictionary:
+	if make.has("product"):
+		return make_item(make.job, int(make.product), condition, fault)
+	var item := {}
+	match make.job:
+		"tires":
+			var l := line(make.line)
+			item = {name = "%s %s %s" % [l.brand, l.name, make.size], line = make.line, size = make.size, photo = "tire:" + make.size, new_price = tire_price(l, make.size),
+				effects = {grip = l.grip, wear = l.wear, slide = l.slide, rolling = l.rolling}}
+		"wheels": # fakes are sold under the real name
+			var real: String = "replica" if fault == "fake" else make.style
+			var rim: Dictionary = game.tires.rims[real]
+			item = {name = rim_name(make.style, int(make.inch)), style = real, inch = int(make.inch), photo = "rim:%s:%d" % [real, make.inch], new_price = rim_price(make.style, int(make.inch)),
+				effects = {mass = rim.mass, inertia = rim.inertia}}
+		_: # body kit
+			item = {name = "%s %s (%s)" % [game.cars[make.model].kit.name, KIT_NAMES[make.job], game.specs[make.model].name.get_slice(" ", 1)], model = make.model, look = make.job,
+				photo = "kit:%s:%s" % [make.model, make.job], new_price = int(game.cars[make.model].kit[make.job]), effects = game.job(make.job).effects}
+	game.data.next_uid += 1
+	item.merge({uid = game.data.next_uid, job = make.job, condition = condition, fault = fault, unknown = false, fit = 100.0, look = ""})
+	return item
+
+func line(id: String) -> Dictionary:
+	for l in game.tires.lines:
+		if l.id == id:
+			return l
+	return {}
+
+func rim_name(style: String, inch: int) -> String:
+	return "%s, %d inch" % [game.tires.rims[style].name, inch]
+
+## Bigger and wider costs more, as everywhere.
+func tire_price(l: Dictionary, size: String) -> int:
+	var s: Dictionary = game.size_of(size)
+	return round_price(l.price * (1.0 + (s.inch - 14) * 0.16 + (s.w - 175) * 0.004))
+
+func rim_price(style: String, inch: int) -> int:
+	return round_price(game.tires.rims[style].price * (1.0 + (inch - 14) * 0.18))
+
+## Saves from before tire sizes and fitted body kits: old style parts are swapped for what they would be now.
+func modernize() -> void:
+	var d: Dictionary = game.data
+	var stock: String = game.cars[d.model].tire
+	var renew := func(item: Dictionary) -> Dictionary:
+		var new := {}
+		match item.get("job", ""):
+			"tires":
+				if not item.has("size"):
+					new = {job = "tires", line = ["dun_season", "han_sport", "toy_semi"][clampi(int(item.get("product", 0)), 0, 2)], size = stock}
+			"wheels":
+				if not item.has("style"):
+					new = {job = "wheels", style = "original" if item.get("look", "") == "wheel_original" or int(item.get("product", 0)) == 1 else "replica", inch = game.size_of(stock).inch}
+			"lip", "wing":
+				if not item.has("model"):
+					new = {job = item.job, model = d.model}
+		if not new:
+			return item
+		var made := build(new, item.get("condition", 100.0))
+		made.unknown = item.get("unknown", false)
+		return made
+	d.stash = d.stash.map(renew)
+	for o in d.orders:
+		if not o.has("item"):
+			o.item = renew.call(make_item(o.job, int(o.product)) if game.job(o.job).has("products") else {job = o.job, product = o.product})
+	for s in d.selling:
+		if not s.item.has("car"):
+			s.item = renew.call(s.item)
+	d.ads = d.ads.filter(func(a: Dictionary) -> bool: return a.item.has("car") or a.item.has("new_price"))
+	fill(AD_COUNT - d.ads.size())
+
+## What an honest person would pay for it used.
+func value(item: Dictionary, condition := -1.0) -> float:
+	var new_price := 0.0
+	if item.has("value"): # leftovers such as the back seats
+		return item.value
+	if item.has("car"):
+		var state: float = item.condition if condition < 0.0 else condition
+		return game.cars[item.car.model].price * (0.22 + 0.78 * state / 100.0) * (0.65 if item.fault and state == item.condition else 1.0)
+	var products: Array = game.job(item.job).get("products", [])
+	if item.has("new_price"):
+		new_price = item.new_price
+	elif products:
+		new_price = products[clampi(int(item.product), 0, products.size() - 1)].price * (0.5 if int(item.product) < 0 else 1.0)
+	if condition < 0.0:
+		condition = item.condition
+	return new_price * (0.10 + 0.60 * condition / 100.0) * (0.4 if item.get("fault", "") and condition == item.condition else 1.0)
+
+static func round_price(p: float) -> int:
+	return maxi(int(snappedf(p, 5.0 if p >= 40.0 else 1.0)), 1)
+
+static func condition_word(c: float) -> String:
+	return "like new" if c >= 80.0 else "in good shape" if c >= 60.0 else "used but fine" if c >= 40.0 else "well used" if c >= 22.0 else "for the brave"
+
+## Parts read better in lower case, cars keep their name.
+static func _plain(item: Dictionary) -> String:
+	return item.name if item.has("car") else item.name.to_lower()
+
+func fault_text(fault: String) -> String:
+	return info.faults[fault].name
+
+# --- Ads --------------------------------------------------------------------
+
+func _pick(list: Array) -> Variant:
+	return list[game.rng.randi() % list.size()]
+
+func _weighted(weights: Dictionary) -> String:
+	var total := 0.0
+	for k in weights:
+		total += weights[k]
+	var roll: float = game.rng.randf() * total
+	for k in weights:
+		roll -= weights[k]
+		if roll < 0.0:
+			return k
+	return weights.keys()[0]
+
+## Wraps a car you own, or one that is for sale, as an item.
+func car_item(car: Dictionary) -> Dictionary:
+	var sum := 0.0
+	for slot in car.parts:
+		if game.info.slots.has(slot):
+			sum += car.parts[slot].condition
+	game.data.next_uid += 1
+	return {uid = game.data.next_uid, car = car, name = game.specs[car.model].name, condition = snappedf(sum / game.info.slots.size(), 1.0), fault = "", unknown = false, photo = "car"}
+
+func _make_car_item(condition: float, faulty: bool) -> Dictionary:
+	var weights := {}
+	for id in game.cars:
+		weights[id] = game.cars[id].weight
+	var id := _weighted(weights)
+	var car: Dictionary = game.make_car(id, _pick(game.cars[id].colors), condition)
+	if game.rng.randf() < 0.3: # one panel came from somewhere else
+		car.paint[_pick(["door_r", "hood", "bumper_f"])] = {color = _pick(game.cars[id].colors), quality = 70.0, seed = game.rng.randi() % 1000}
+	var fault := ""
+	if faulty:
+		fault = _pick(CAR_FAULTS)
+		var part: Dictionary = car.parts[fault]
+		part.merge({fault = fault, unknown = true}, true)
+		part.condition = 12.0 if fault == "belt" else maxf(part.condition - 15.0, 8.0)
+	var item := car_item(car)
+	item.fault = fault
+	return item
+
+## A used part somebody might sell. Two out of three are for a car you own.
+func _random_part(job_id: String, condition: float, faulty: bool, gold: bool) -> Dictionary:
+	var mine: Array = [game.data.model] + game.data.garage.map(func(c: Dictionary) -> String: return c.model)
+	var id: String = _pick(mine) if game.rng.randf() < 0.67 else _pick(game.cars.keys())
+	match job_id:
+		"tires":
+			var lines: Array = game.tires.lines.map(func(l: Dictionary) -> String: return l.id)
+			return build({job = "tires", line = _pick(["pir_semi", "toy_semi", "moc_sport"]) if gold else _pick(lines), size = _pick(game.cars[id].sizes)}, condition, job_id if faulty else "")
+		"wheels":
+			var kind: String = "mesh" if gold else _weighted({"steel": 2, "replica": 4, "original": 4, "mesh": 1})
+			var all: Array = game.inches(id).filter(func(i: int) -> bool: return i <= game.tires.rims[kind].max)
+			return build({job = "wheels", style = kind, inch = _pick(all)}, condition, "" if not faulty else "fake" if kind == "original" else job_id)
+	if game.job(job_id).get("kit", false):
+		return build({job = job_id, model = id}, condition, job_id if faulty else "")
+	var products: Array = game.job(job_id).products
+	return make_item(job_id, products.size() - 1 if gold else game.rng.randi() % products.size(), condition, job_id if faulty else "")
+
+func make_ad() -> Dictionary:
+	var whole_car: bool = game.rng.randf() < CAR_SHARE
+	var kinds := {}
+	for k in info.sellers:
+		kinds[k] = info.sellers[k].weight
+	var kind := _weighted(kinds)
+	var s: Dictionary = info.sellers[kind]
+	var job_id := _weighted(USED_WEIGHT)
+	var gold: bool = game.rng.randf() < 0.03 # one ad in thirty: the seller has no idea
+	var condition: float = clampf(game.rng.randfn(45.0, 17.0), 8.0, 88.0)
+	var faulty := false
+	if gold:
+		kind = "grandpa"
+		s = info.sellers[kind]
+		condition = game.rng.randf_range(80.0, 96.0)
+	elif game.rng.randf() < s.fault:
+		faulty = true
+		condition = maxf(condition - 10.0, 6.0)
+	var item := _make_car_item(condition, faulty) if whole_car else _random_part(job_id, snappedf(condition, 1.0), faulty, gold)
+	var fault: String = item.fault
+	condition = item.condition
+	var claim := clampf(condition + (s.boast * game.rng.randf_range(0.5, 1.0)), 0.0, 97.0)
+	var price: float = value(item, claim) * game.rng.randf_range(s.ask[0], s.ask[1]) * (0.35 if gold else 1.0)
+	if fault and s.tells: # honest people price the fault in
+		price *= 0.65
+	var text: String = _pick(s.car_ads if whole_car else s.ads).format({part = item.name if whole_car else item.name.to_lower(), PART = item.name.to_upper(), km = "%d.000" % game.rng.randi_range(128, 290)})
+	if fault: # every bad ad has an honest clue in it
+		text += ("" if text.right(1) in [".", "!", "?", ")"] else ".") + " " + info.faults[fault].clue
+	game.data.next_uid += 1
+	return {
+		id = game.data.next_uid, seller = kind, who = _pick(s.names), item = item, claim = claim, text = text,
+		price = round_price(price), floor = round_price(price * s.floor), patience = 3, days = game.rng.randi_range(2, 5),
+		chat = [], seen = false, asked = false, visited = false, found = false, guess = [], blocked = false,
+	}
+
+func fill(count := AD_COUNT) -> void:
+	for i in count:
+		game.data.ads.append(make_ad())
+
+func _say(ad: Dictionary, me: bool, text: String) -> void:
+	ad.chat.append({me = me, text = text})
+
+func _line(ad: Dictionary, line: Variant) -> String:
+	var text: String = _pick(line) if line is Array else line
+	text = text.format({price = "€%d" % ad.price, condition = condition_word(ad.claim), fault = fault_text(ad.item.fault) if ad.item.fault else ""})
+	return text if ad.seller in ["student", "mystery"] else text.left(1).to_upper() + text.substr(1) # some people type properly
+
+## True when the seller reads the message and simply never answers.
+func _left_on_seen(ad: Dictionary, extra := 0.0) -> bool:
+	if ad.visited or game.rng.randf() >= info.sellers[ad.seller].seen + extra:
+		return false
+	ad.seen = true
+	return true
+
+func can_message(ad: Dictionary) -> bool:
+	return not ad.seen and not ad.blocked
+
+func ask(ad: Dictionary) -> void:
+	var s: Dictionary = info.sellers[ad.seller]
+	ad.asked = true
+	_say(ad, true, "Hi! Is it still available? What shape is it in?")
+	if _left_on_seen(ad):
+		return
+	if ad.item.fault and s.tells:
+		ad.found = true
+		_say(ad, false, _line(ad, s.bad))
+	else:
+		_say(ad, false, _line(ad, s.bad if ad.item.fault else s.good))
+
+func offer(ad: Dictionary, amount: int) -> void:
+	var s: Dictionary = info.sellers[ad.seller]
+	var low: bool = amount < ad.price * 0.65
+	_say(ad, true, "Would you take €%d?" % amount)
+	if _left_on_seen(ad, 0.35 if low else 0.0):
+		return
+	if amount >= ad.floor:
+		ad.price = amount
+		ad.patience = 0
+		_say(ad, false, _line(ad, s.accept))
+		return
+	ad.patience -= 1
+	if low and (s.touchy or game.rng.randf() < 0.15):
+		ad.blocked = true
+		_say(ad, false, s.insult)
+		return
+	ad.price = maxi(round_price(ad.price - (ad.price - ad.floor) * 0.45), int(ad.floor))
+	_say(ad, false, _line(ad, s.counter if ad.patience > 0 else s.refuse))
+
+## Three sensible offers below the current price.
+func offers(ad: Dictionary) -> Array:
+	var out := []
+	for cut in [0.9, 0.75, 0.55]:
+		var o := round_price(ad.price * cut)
+		if o < ad.price and o not in out:
+			out.append(o)
+	return out
+
+## Knowing the subject: a forum thread or some experience.
+func expert(job_id: String) -> bool:
+	if job_id == "car":
+		return "car" in game.data.threads or (game.level("mechanics") >= 4 and game.level("engines") >= 4)
+	job_id = {"skirts": "lip", "diffuser": "lip"}.get(job_id, job_id) # one thread covers all the plastic
+	return job_id in game.data.threads or game.level(game.job(job_id).skill) >= 3
+
+## What you need to know about to judge this ad.
+func subject(ad: Dictionary) -> String:
+	return "car" if ad.item.has("car") else ad.item.job
+
+func visit(ad: Dictionary) -> void:
+	game.data.hour += 1.0
+	ad.visited = true
+	var c: float = ad.item.condition
+	if expert(subject(ad)):
+		ad.guess = [c, c]
+		ad.found = ad.item.fault != ""
+	else:
+		var off: float = game.rng.randf_range(-8.0, 8.0)
+		ad.guess = [clampf(snappedf(c + off - 12.0, 5.0), 0.0, 100.0), clampf(snappedf(c + off + 12.0, 5.0), 0.0, 100.0)]
+		ad.found = ad.found or (ad.item.fault != "" and game.rng.randf() < 0.35)
+	game.save_game()
+
+## Show the seller what is wrong with it.
+func point_out(ad: Dictionary) -> void:
+	_say(ad, true, "I had a look, and %s." % fault_text(ad.item.fault))
+	ad.floor = round_price(ad.floor * 0.55)
+	ad.price = maxi(round_price(ad.price * 0.7), int(ad.floor))
+	ad.pointed = true
+	ad.patience = maxi(int(ad.patience), 1)
+	_say(ad, false, "%s" % _line(ad, info.sellers[ad.seller].counter))
+
+## Cars you put up for sale stay on the driveway until somebody collects them.
+func room_for_car() -> bool:
+	var for_sale: int = game.data.selling.filter(func(s: Dictionary) -> bool: return s.item.has("car")).size()
+	return game.cars_owned() + for_sale < game.car_limit()
+
+func buy(ad: Dictionary) -> bool:
+	if not ad.visited or game.data.cash < ad.price or (ad.item.has("car") and not room_for_car()):
+		return false
+	game.data.cash -= int(ad.price)
+	var item: Dictionary = ad.item
+	if item.has("car"):
+		for slot in item.car.parts: # an untrained eye learns the truth on the road
+			var part: Dictionary = item.car.parts[slot]
+			part.unknown = part.get("fault", "") != "" and not ad.found
+		game.data.garage.append(item.car)
+		game.data.ads.erase(ad)
+		game.save_game()
+		return true
+	if ad.found and item.fault == "fake": # you know what you bought
+		item = build({job = "wheels", style = "replica", inch = item.inch}, item.condition)
+	else:
+		item.unknown = not (ad.found or expert(item.job))
+	game.data.stash.append(item)
+	game.data.ads.erase(ad)
+	game.save_game()
+	return true
+
+# --- Tunershop --------------------------------------------------------------
+
+## make: see build().
+func order(make: Dictionary) -> bool:
+	var item := build(make)
+	if game.data.cash < item.new_price:
+		return false
+	game.data.cash -= item.new_price
+	game.data.orders.append({item = item})
+	game.save_game()
+	return true
+
+# --- Forum ------------------------------------------------------------------
+
+func read_thread(job_id: String) -> void:
+	game.data.hour += 1.0
+	game.data.threads.append(job_id)
+	game.save_game()
+
+# --- Selling ----------------------------------------------------------------
+
+const ASKS := {"Cheap": 0.75, "Fair": 1.0, "Greedy": 1.4}
+const SALE_CHANCE := {"Cheap": 0.75, "Fair": 0.45, "Greedy": 0.15}
+
+func sell(item: Dictionary, how: String) -> void:
+	game.data.stash.erase(item)
+	game.data.selling.append({item = item, how = how, price = round_price(value(item) * ASKS[how])})
+	game.save_game()
+
+## Puts data.garage[i] up for sale. The car you are using can't be sold, so you always keep one.
+func sell_car(i: int, how: String) -> void:
+	var item := car_item(game.data.garage.pop_at(i))
+	game.data.selling.append({item = item, how = how, price = round_price(value(item) * ASKS[how])})
+	game.save_game()
+
+func take_back(sale: Dictionary) -> void:
+	game.data.selling.erase(sale)
+	if sale.item.has("car"):
+		game.data.garage.append(sale.item.car)
+	else:
+		game.data.stash.append(sale.item)
+	game.save_game()
+
+# --- Overnight --------------------------------------------------------------
+
+## Moves everything on by a day. Returns the news for the morning.
+func new_day() -> Array:
+	var news := []
+	var d: Dictionary = game.data
+	for o in d.orders:
+		d.stash.append(o.item)
+		news.append("Tunershop delivered: %s." % o.item.name)
+	d.orders = []
+
+	for ad in d.ads.duplicate():
+		var name := _plain(ad.item)
+		ad.days -= 1
+		if ad.blocked:
+			d.ads.erase(ad)
+		elif ad.seen: # they read it. Now what?
+			var roll: float = game.rng.randf()
+			if roll < 0.4:
+				d.ads.erase(ad)
+				news.append("%s never answered. The %s: sold." % [ad.who, name])
+			elif roll < 0.7:
+				ad.seen = false
+				ad.days = maxi(int(ad.days), 1)
+				_say(ad, false, "hi sorry only saw this now. yes still available")
+				news.append("%s answered as if nothing happened." % ad.who)
+			else:
+				ad.seen = false
+				ad.days = maxi(int(ad.days), 1)
+				ad.price = round_price(ad.price * game.rng.randf_range(0.7, 0.85))
+				ad.floor = mini(int(ad.floor), int(ad.price))
+				_say(ad, false, "Still there? €%d if you come today." % ad.price)
+				news.append("%s dropped the price of the %s to €%d." % [ad.who, name, ad.price])
+		elif ad.days <= 0:
+			d.ads.erase(ad)
+			if ad.chat or ad.visited:
+				news.append("The %s from %s: sold to someone faster." % [name, ad.who])
+	fill(mini(NEW_PER_DAY, AD_COUNT - d.ads.size()))
+
+	for sale in d.selling.duplicate():
+		var buyer: String = _pick(info.buyers)
+		var what := _plain(sale.item)
+		if game.rng.randf() < SALE_CHANCE[sale.how]:
+			d.cash += int(sale.price)
+			d.selling.erase(sale)
+			news.append("Sold: %s to %s for €%d." % [what, buyer, sale.price])
+		elif game.rng.randf() < 0.6:
+			news.append("%s: \"Is this still available?\" You said yes. Seen ✓✓" % buyer)
+	return news

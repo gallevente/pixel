@@ -1,0 +1,38 @@
+---
+tags: [look, code]
+---
+# Build scripts
+
+Every model, texture, sound and letter is made by a script in `art`. Run it, and the game has the new version. Drawn in [[Build pipeline.canvas|Build pipeline]].
+
+| Script | Makes | About |
+|---|---|---|
+| `build_blocks.py` | The street of The Blocks | The Blocks: street, apartment buildings and props for district 1. |
+| `build_cars.py` | The seven cars | The seven starter cars. |
+| `build_font.py` | The pixel font | Draws the game's own pixel font and writes game/font/pixel.ttf. |
+| `build_home.py` | The driveway | Where you start: your parents' driveway. |
+| `build_kits.py` | A body kit per car | A fitted body kit for each car: lip, side skirts, diffuser and spoiler. |
+| `build_parts.py` | Loose parts for shops and ads | The loose parts you can fit, pull out or see in shops and ads. |
+| `build_people.py` | Portraits | Portraits of everyone in the story, built from the descriptions in game/data/blocks.json. |
+| `build_sounds.py` | Short sounds and background noise | Makes every short sound and background noise, and writes them to game/sounds. |
+| `build_textures.py` | Surface textures | Surface textures for walls, roads, grass and so on, written to game/textures. |
+| `build_warehouse.py` | The warehouse and the lift | The rented warehouse, closed on all sides, and the two-post lift you can buy for it. |
+| `build_wheels.py` | Tires and rims | Every tire size in game/data/tires.json at its true size, and every rim design. |
+
+Shared toolboxes: `carkit.py`, `kit.py`, `scenery.py`.
+
+```powershell
+& D:\blender.exe --background --factory-startup --python D:\pixel\art\build_cars.py
+```
+
+For one car only, add its name: `-- gulf`. Changed a car? Run `build_kits.py` as well, so its kit fits again.
+
+> [!warning] Hand edits
+> Running a script overwrites the `.blend` file of the same name. Save your own version under another name.
+
+Related: [[Car shapes]], [[Textures and light]], [[Pixel font]], [[Sounds and music]].
+
+> [!info]- Made from the scripts in `art`
+> Refreshed by `tools/build_vault.py`. Write below **My notes**, that part is kept.
+
+## My notes

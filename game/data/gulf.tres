@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Volkswerk Gulf 1.9 TD"
+drive = 0
+mass = 1325.0
+driven_load = 0.62
+cg_ratio = 0.22
+drag_area = 0.7
+torque = PackedVector2Array(700, 60, 1200, 130, 1600, 185, 1900, 210, 2500, 203, 3000, 190, 3750, 168, 4200, 140, 4600, 95, 5000, 40)
+idle = 850.0
+limiter = 4700.0
+launch_rpm = 2000.0
+gears = PackedFloat32Array(3.78, 2.06, 1.35, 0.97, 0.74)
+final_drive = 3.4
+efficiency = 0.9
+clutch_torque = 400.0
+engine_inertia = 0.2
+wheel_inertia = 2.3
+wheel_radius = 0.305
+tire_grip = 0.72
+cylinders = 4
+diesel = true

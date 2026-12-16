@@ -1,0 +1,265 @@
+class_name CarView extends Node3D
+## Shows a CarSim: model, wheels, body movement, smoke and sound.
+
+var sim: CarSim
+var _chassis := Node3D.new()
+var _wheels: Array[Node3D] = []
+var _smoke: Array[CPUParticles3D] = []
+var _engine := AudioStreamPlayer.new()
+var _squeal := AudioStreamPlayer.new()
+var _time := 0.0
+var _ride := 0.0 ## ride height change in metres
+var lift := 0.0 ## on jack stands, for the garage
+
+const PARTS := preload("res://models/parts.glb")
+const WHEELS := preload("res://models/wheels.glb")
+const KIT := ["lip", "skirts", "diffuser", "wing"]
+const KIT_PANEL := {"lip": "bumper_f", "skirts": "body", "diffuser": "bumper_r", "wing": "cabin"} ## whose paint a piece shares
+static var _voices := {} ## finished sounds, one per engine type
+var _nose := 2.0 ## model centre to front bumper, so sim.x is the nose
+var _radius := 0.3 ## of the tires that are on it
+var _soot: CPUParticles3D
+var _bass := false ## the whole car jumps to the beat
+
+## id: the car model. colors: material name -> Color, to repaint it.
+## state: the car from the save game: {parts, paint, tune}. Volume 0 = parked, no sound or lights.
+func _init(id: String, colors := {}, volume := 1.0, state := {}) -> void:
+	var spec: CarSpec = Game.specs[id]
+	rotation.y = PI / 2.0 # the model faces +Z, the road runs along +X
+	var scene := Game.model(id).instantiate()
+	var root := scene.find_child("body").get_parent()
+	add_child(_chassis)
+	for part in root.get_children():
+		root.remove_child(part)
+		part.owner = null
+		(self if part.name.begins_with("mount_wheel") else _chassis).add_child(part)
+	scene.free()
+	for n in ["fl", "fr", "rl", "rr"]:
+		_wheels.append(find_child("mount_wheel_" + n, true, false))
+	_nose = _chassis.find_child("mount_nose", true, false).position.z
+	_fit_wheels(id, state)
+	_fit_parts(id, state)
+	_paint(colors, state.get("paint", {}), volume <= 0.0)
+	_show_off(state.get("show", {}), volume)
+	if volume <= 0.0:
+		return
+
+	var lights := SpotLight3D.new()
+	lights.position = Vector3(0, 0.7, _nose)
+	lights.rotation = Vector3(-0.12, PI, 0)
+	lights.light_color = Color(1.0, 0.92, 0.7)
+	lights.light_energy = 6.0
+	lights.spot_range = 16.0
+	lights.spot_angle = 32.0
+	_chassis.add_child(lights)
+
+	for side in 2:
+		_smoke.append(_make_smoke())
+	var voice := "%d %s" % [spec.cylinders, spec.diesel]
+	if not _voices.has(voice):
+		_voices[voice] = Sounds.engine(spec.cylinders, spec.diesel)
+	if not _voices.has("squeal"):
+		_voices.squeal = Sounds.squeal()
+	if spec.diesel:
+		_soot = _make_smoke()
+		_soot.color = Color(0.02, 0.02, 0.03, 0.95)
+		_soot.amount = 45
+		_soot.lifetime = 1.3
+		_soot.gravity.y = 1.6
+		_soot.scale_amount_max = 2.2
+	for p in [_engine, _squeal]:
+		p.volume_db = -80.0
+		add_child(p)
+	_engine.stream = _voices[voice]
+	_squeal.stream = _voices.squeal
+	_engine.set_meta("gain", volume)
+
+## Puts the right tires on the right rims at their real size. The outside stays flush with the bodywork,
+## so wider tires grow inwards and never stick out of the arches.
+func _fit_wheels(id: String, state: Dictionary) -> void:
+	var info: Dictionary = Game.cars[id]
+	var car := {model = id, parts = state.get("parts", {})}
+	var size: String = Game.tire_size(car)
+	var d: Dictionary = Game.size_of(size)
+	var own: bool = not car.parts.has("wheels") # still on the wheels it came with
+	var kit := WHEELS.instantiate()
+	for i in 4:
+		var mount := _wheels[i]
+		var side := signf(mount.position.x)
+		var style: String = info.rim if own else car.parts.wheels.style
+		if own:
+			style = info.get("odd", {}).get(["fl", "fr", "rl", "rr"][i], style)
+		var tire: Node3D = kit.find_child("tire_%d_%d_%d" % [d.w, d.a, d.inch], true, false).duplicate()
+		var rim: Node3D = kit.find_child("rim_" + {"steel": "steel_black"}.get(style, style) if not own else "rim_" + style, true, false).duplicate()
+		rim.scale = Vector3(d.w * 0.00096, d.inch * 0.0127, d.inch * 0.0127)
+		for part in [tire, rim]:
+			part.position = Vector3(side * (0.085 - d.w / 2000.0), 0, 0)
+			part.rotation.y = 0.0 if side > 0.0 else PI
+			mount.add_child(part)
+	kit.free()
+	_radius = d.radius
+	_ride = _radius - _wheels[0].position.y # taller tires lift the car
+	if car.parts.has("coilovers"):
+		_ride += state.tune.height / 1000.0
+
+## Underglow and a sound system: {glow: color, bass: true}.
+func _show_off(show: Dictionary, volume: float) -> void:
+	if show.has("glow"):
+		for z in [-1.3, 0.0, 1.3]:
+			var light := OmniLight3D.new()
+			light.position = Vector3(0, 0.12, z)
+			light.light_color = Color(show.glow)
+			light.light_energy = 7.0
+			light.omni_range = 2.4
+			add_child(light)
+	_bass = show.get("bass", false)
+	if _bass and volume > 0.0:
+		var music := AudioStreamPlayer.new()
+		music.stream = Sounds.bass()
+		music.volume_db = linear_to_db(volume)
+		music.autoplay = true
+		add_child(music)
+
+## Body kit and exhaust. Every kit is made for its car and shares the car's origin.
+func _fit_parts(id: String, state: Dictionary) -> void:
+	var fitted: Dictionary = state.get("parts", {})
+	if KIT.any(func(p: String) -> bool: return fitted.has(p)):
+		var kit: Node = load("res://models/%s_kit.glb" % id).instantiate()
+		for slot in KIT:
+			if fitted.has(slot):
+				var piece: Node3D = kit.find_child(slot, true, false).duplicate()
+				var off: float = 1.0 - fitted[slot].fit / 100.0 # a bad fit sits a little crooked
+				piece.rotation.z = off * 0.045
+				piece.position.y = off * -0.012
+				_chassis.add_child(piece)
+		kit.free()
+	if fitted.has("exhaust"):
+		var parts := PARTS.instantiate()
+		var pipe: Node3D = parts.find_child("exhaust", true, false).duplicate()
+		pipe.rotation.y = (1.0 - fitted.exhaust.fit / 100.0) * 0.18
+		_chassis.find_child("mount_exhaust", true, false).add_child(pipe)
+		_chassis.find_child("pipes", true, false).hide()
+		parts.free()
+
+func _paint(colors: Dictionary, jobs: Dictionary, parked: bool) -> void:
+	var outline := StandardMaterial3D.new()
+	outline.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	outline.albedo_color = Color(0.05, 0.05, 0.09)
+	outline.cull_mode = BaseMaterial3D.CULL_FRONT
+	outline.grow = true
+	outline.grow_amount = 0.022
+	for part: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
+		var part_name := String(part.name)
+		var panel := part_name
+		var above := part.get_parent()
+		if String(above.name) in KIT: # kit pieces are small groups of meshes
+			panel = KIT_PANEL[String(above.name)]
+		var outlined := part_name in ["body", "cabin", "bumper_f", "bumper_r"] or part_name.begins_with("tire") or String(above.name) in KIT
+		for i in part.mesh.get_surface_count():
+			var source: StandardMaterial3D = part.mesh.surface_get_material(i)
+			var m: Material
+			if source.resource_name in ["paint", "door_paint"]:
+				# what the factory or the last owner left, until you paint it yourself
+				var old: Color = colors.get(source.resource_name, source.albedo_color)
+				var job: Dictionary = jobs.get(panel, {color = old, quality = 95.0, seed = 3.0})
+				m = ShaderMaterial.new()
+				m.shader = preload("res://race/paint.gdshader")
+				m.set_shader_parameter("color", Color(job.color))
+				m.set_shader_parameter("quality", clampf(job.quality / 95.0, 0.0, 1.0))
+				m.set_shader_parameter("seed", fmod(job.seed, 50.0))
+				m.set_shader_parameter("dirt", 0.25 if jobs.has(panel) else 0.6)
+			else:
+				m = source.duplicate()
+				if m.resource_name == "glass":
+					m.roughness = 0.05
+					m.metallic_specular = 0.9
+				if colors.has(m.resource_name):
+					m.albedo_color = colors[m.resource_name]
+				if parked: # the lights are off
+					m.emission_enabled = false
+			if outlined:
+				m.next_pass = outline
+			part.set_surface_override_material(i, m)
+func _ready() -> void:
+	if _engine.stream:
+		_engine.play()
+		_squeal.play()
+
+func _make_smoke() -> CPUParticles3D:
+	var p := CPUParticles3D.new()
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.7, 0.7)
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.vertex_color_use_as_albedo = true
+	var puff := GradientTexture2D.new()
+	puff.fill = GradientTexture2D.FILL_RADIAL
+	puff.fill_from = Vector2(0.5, 0.5)
+	puff.fill_to = Vector2(1.0, 0.5)
+	puff.gradient = Gradient.new()
+	puff.gradient.set_color(0, Color.WHITE)
+	puff.gradient.set_color(1, Color(1, 1, 1, 0))
+	m.albedo_texture = puff
+	quad.material = m
+	p.mesh = quad
+	p.amount = 24
+	p.lifetime = 0.9
+	p.emitting = false
+	p.local_coords = false
+	p.direction = Vector3(-1, 0.5, 0)
+	p.spread = 25.0
+	p.gravity = Vector3(0, 0.8, 0)
+	p.initial_velocity_min = 0.8
+	p.initial_velocity_max = 2.2
+	p.scale_amount_min = 0.7
+	p.scale_amount_max = 1.5
+	p.color = Color(0.8, 0.8, 0.84, 0.5)
+	var fade := Gradient.new()
+	fade.set_color(0, Color.WHITE)
+	fade.set_color(1, Color(1, 1, 1, 0))
+	p.color_ramp = fade
+	return p
+
+func _process(dt: float) -> void:
+	_chassis.position.y = _ride + lift
+	for w in _wheels:
+		w.position.y = _radius + lift
+	if not sim:
+		return
+	_time += dt
+	if _bass:
+		_chassis.position.y += pow(absf(cos(_time * PI * 126.0 / 60.0)), 10.0) * 0.035
+	# Physics runs at 120 Hz; fill in the last bit of movement for smooth scrolling
+	var ahead := Engine.get_physics_interpolation_fraction() / Engine.physics_ticks_per_second
+	position.x = sim.x + sim.v * ahead - _nose
+
+	# No idle shake: anything smaller than a pixel only makes the edges flicker
+	_chassis.rotation.x = lerpf(_chassis.rotation.x, -sim.accel * 0.008, minf(dt * 9.0, 1.0))
+	var driven := sim.wheel_speed() * dt
+	var rolling := sim.v / sim.spec.wheel_radius * dt
+	var drive := sim.spec.drive
+	for i in 4:
+		var powered := drive == CarSpec.Drive.ALL or (i < 2) == (drive == CarSpec.Drive.FRONT)
+		_wheels[i].rotate_x(driven if powered else rolling)
+
+	var spinning := sim.gear > 0 and sim.slip > 0.25
+	for i in 2:
+		if not _smoke[i].is_inside_tree():
+			get_parent().add_child(_smoke[i])
+		var wheel := _wheels[i if drive != CarSpec.Drive.REAR else i + 2]
+		_smoke[i].global_position = Vector3(wheel.global_position.x, 0.12, wheel.global_position.z)
+		_smoke[i].emitting = spinning
+
+	if _soot:
+		if not _soot.is_inside_tree():
+			get_parent().add_child(_soot)
+		_soot.global_position = _chassis.find_child("mount_exhaust", true, false).global_position
+		_soot.emitting = sim.throttle > 0.55 and not sim.shifting()
+
+	var gain: float = _engine.get_meta("gain")
+	_engine.pitch_scale = maxf(sim.rpm() / Sounds.ENGINE_RPM, 0.3)
+	_engine.volume_db = linear_to_db(maxf((0.25 + 0.5 * sim.throttle) * (0.3 if sim.shifting() or sim.on_limiter() else 1.0) * gain, 0.0001))
+	var target := clampf(sim.slip * 0.5, 0.0, 0.35) * gain if spinning else 0.0
+	_squeal.volume_db = linear_to_db(maxf(lerpf(db_to_linear(_squeal.volume_db), target, minf(dt * 14.0, 1.0)), 0.0001))

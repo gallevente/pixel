@@ -1,0 +1,24 @@
+---
+tags: [system]
+gdd: "4"
+---
+# Drag race
+
+![[race.png]]
+
+| Phase | What you do | What goes wrong |
+|---|---|---|
+| **Staging** | Hold the revs in the green zone | Too low bogs down, too high spins the tires |
+| **Lights** | Three ambers, half a second apart, then green | Leaving early is a **red light**: you lose, however fast you were |
+| **Launch** | Tap GO, then feed in the gas | Wheelspin. Ease off when GAS turns red |
+| **Gears** | Shift when the needle is in the green | Early loses power, late sits on the limiter |
+| **Finish** | 1/8 or 1/4 mile | A worn part can let go on the way. See [[Wear and risk]] |
+
+The 1/8 mile is 201 m, the 1/4 mile 402 m. [[Ondra]], [[Lars]] and [[Kevin]] race the quarter.
+
+Afterwards the [[Time slip]] shows where you lost time, and the winner takes the place on [[The Board]].
+
+- You and the rival drive with the same [[Driving physics]]. Rivals only differ in how many mistakes they make: their **skill**, from 0.45 for [[Dominik]] to 0.85 for [[Kevin]].
+- Restarting is free, as decided in [[Decisions]]. See [[Pause menu]].
+
+Code: [[Code - race.gd]], [[Code - ai_driver.gd]]. Design: [[GDD#4. Racing]]

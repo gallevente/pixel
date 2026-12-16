@@ -1,0 +1,34 @@
+---
+tags: [project]
+---
+# How to run it
+
+In PowerShell.
+
+**Play**
+
+```powershell
+& D:\pixel\tools\godot\Godot_v4.8-stable_win64.exe --path D:\pixel\game
+```
+
+**Check physics, garage and pause menu**
+
+```powershell
+& D:\pixel\tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path D:\pixel\game --script res://race/test_physics.gd
+```
+
+```powershell
+& D:\pixel\tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path D:\pixel\game --quit-after 3 --script res://test_garage.gd
+```
+
+```powershell
+& D:\pixel\tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path D:\pixel\game --script res://test_pause.gd
+```
+
+**Rebuild a model**, for example the cars. See [[Build scripts]].
+
+```powershell
+& D:\blender.exe --background --factory-startup --python D:\pixel\art\build_cars.py
+```
+
+More commands: [[GDD#Working on it]]

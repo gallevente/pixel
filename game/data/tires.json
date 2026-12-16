@@ -1,0 +1,41 @@
+{
+	"sizes": [
+		"145/70 R13", "155/70 R13", "165/65 R13", "175/60 R13",
+		"155/65 R14", "165/65 R14", "175/60 R14", "185/55 R14", "185/60 R14",
+		"165/55 R15", "175/55 R15", "185/55 R15", "195/50 R15", "195/60 R15", "205/55 R15", "205/60 R15",
+		"185/45 R16", "195/45 R16", "195/55 R16", "205/50 R16", "205/55 R16", "225/50 R16",
+		"195/40 R17", "205/40 R17", "205/45 R17", "215/45 R17", "225/45 R17",
+		"215/35 R18", "225/35 R18", "225/40 R18"
+	],
+	"types": {"season": "ALL-SEASON", "sport": "SPORT", "semi": "SEMI-SLICK"},
+	"brands": {
+		"Lang Lang": "Very cheap, very loud, very far away when you need grip.",
+		"Dunloop": "Your dad's tires. Nothing special, nothing wrong.",
+		"Contigental": "German, sensible, rolls forever on one tank.",
+		"Mochalen": "Expensive. Lasts until the car doesn't.",
+		"Hankoff": "The smart money. Nobody brags about them, everybody buys them.",
+		"Vkedesteion": "Dutch and beautiful. Lets go slowly and tells you first.",
+		"Badyear": "Great grip while it lasts.",
+		"Toya": "A race tire with a number plate.",
+		"Pirello": "Grips like glue, wears like chewing gum, costs like jewellery."
+	},
+	"lines": [
+		{"id": "lang_season", "brand": "Lang Lang", "name": "Green Hope", "type": "season", "price": 48, "grip": 0.75, "wear": 1.15, "slide": -0.04, "rolling": 1.05},
+		{"id": "dun_season", "brand": "Dunloop", "name": "Allround", "type": "season", "price": 80, "grip": 0.80, "wear": 1.0, "slide": 0.0, "rolling": 1.0},
+		{"id": "con_season", "brand": "Contigental", "name": "EcoKontakt", "type": "season", "price": 105, "grip": 0.81, "wear": 0.85, "slide": 0.01, "rolling": 0.80},
+		{"id": "moc_season", "brand": "Mochalen", "name": "Eternity", "type": "season", "price": 130, "grip": 0.84, "wear": 0.55, "slide": 0.02, "rolling": 0.92},
+		{"id": "lang_sport", "brand": "Lang Lang", "name": "Racing Dragon", "type": "sport", "price": 82, "grip": 0.86, "wear": 1.6, "slide": -0.08, "rolling": 1.10},
+		{"id": "han_sport", "brand": "Hankoff", "name": "Ventoux", "type": "sport", "price": 125, "grip": 0.90, "wear": 1.1, "slide": 0.0, "rolling": 1.0},
+		{"id": "vke_sport", "brand": "Vkedesteion", "name": "Ultraks", "type": "sport", "price": 152, "grip": 0.90, "wear": 1.1, "slide": 0.07, "rolling": 0.97},
+		{"id": "bad_sport", "brand": "Badyear", "name": "Beagle F1", "type": "sport", "price": 165, "grip": 0.99, "wear": 1.35, "slide": -0.01, "rolling": 1.0},
+		{"id": "moc_sport", "brand": "Mochalen", "name": "Pilote", "type": "sport", "price": 205, "grip": 0.98, "wear": 0.85, "slide": 0.03, "rolling": 0.98},
+		{"id": "toy_semi", "brand": "Toya", "name": "Proxy R777", "type": "semi", "price": 245, "grip": 1.03, "wear": 1.8, "slide": 0.03, "rolling": 1.08},
+		{"id": "pir_semi", "brand": "Pirello", "name": "P Nero Trackday", "type": "semi", "price": 310, "grip": 1.09, "wear": 2.5, "slide": -0.02, "rolling": 1.12}
+	],
+	"rims": {
+		"steel": {"name": "Steel wheels", "price": 55, "mass": 4, "inertia": 0.04, "style": 0, "max": 16, "text": "Black, heavy, honest."},
+		"replica": {"name": "Chinese replicas", "price": 90, "mass": 9, "inertia": 0.08, "style": 7, "max": 18, "text": "From ten metres nobody knows."},
+		"original": {"name": "Original alloys", "price": 240, "mass": -8, "inertia": -0.05, "style": 10, "max": 18, "text": "The real thing, with papers."},
+		"mesh": {"name": "BBQ mesh wheels", "price": 420, "mass": -14, "inertia": -0.10, "style": 15, "max": 18, "text": "Forged, light, and cleaned with a toothbrush every Sunday."}
+	}
+}

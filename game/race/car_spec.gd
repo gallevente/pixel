@@ -1,0 +1,48 @@
+class_name CarSpec extends Resource
+## Everything the physics needs to know about one car. SI units unless noted.
+
+enum Drive { FRONT, REAR, ALL }
+
+@export var name := ""
+@export var drive := Drive.FRONT
+@export var mass := 975.0 ## kg, driver included
+@export var driven_load := 0.62 ## share of the weight on the driven wheels at rest
+@export var cg_ratio := 0.22 ## centre of gravity height / wheelbase, sets weight transfer
+@export var drag_area := 0.65 ## Cd x A
+@export var torque: PackedVector2Array ## (rpm, Nm) points, rising rpm
+@export var idle := 850.0
+@export var limiter := 6400.0
+@export var launch_rpm := 3500.0 ## what a good driver launches at
+@export var gears: PackedFloat32Array
+@export var final_drive := 4.2
+@export var efficiency := 0.9
+@export var clutch_torque := 180.0
+@export var engine_inertia := 0.12
+@export var wheel_inertia := 2.0 ## all driven wheels together
+@export var wheel_radius := 0.28
+@export var tire_grip := 0.8
+@export var slide_grip := 0.5 ## share of grip left when the tires spin: high = forgiving, low = snaps loose
+@export var rolling := 0.013 ## rolling resistance, goes up with soft tires
+@export var cylinders := 4
+@export var diesel := false
+@export var launch_control := 0.0 ## rpm held at the lights on full gas, 0 = off
+
+func torque_at(rpm: float) -> float:
+	for i in range(1, torque.size()):
+		if rpm <= torque[i].x:
+			var a := torque[i - 1]
+			var b := torque[i]
+			return lerpf(a.y, b.y, clampf((rpm - a.x) / (b.x - a.x), 0.0, 1.0))
+	return torque[-1].y
+
+## Best rpm to leave gear g (1-based): where the next gear starts pulling harder.
+func shift_rpm(g: int) -> float:
+	if g >= gears.size():
+		return limiter
+	var rpm := limiter * 0.6
+	while rpm < limiter - 100.0:
+		var drop := gears[g] / gears[g - 1]
+		if torque_at(rpm) <= torque_at(rpm * drop) * drop:
+			break
+		rpm += 25.0
+	return rpm

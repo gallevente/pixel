@@ -1,0 +1,269 @@
+{
+	"nodes": [
+		{
+			"id": "4db9d8eb29b8a423",
+			"type": "text",
+			"text": "# Car line-up\nCheapest first. Side, front and back. More: [[Cars]] and [[Car shapes]]",
+			"x": 0,
+			"y": -220,
+			"width": 780,
+			"height": 120,
+			"color": "6"
+		},
+		{
+			"id": "a6cd988d06ef556c",
+			"type": "file",
+			"file": "docs/images/car-corsetta.png",
+			"x": 0,
+			"y": 0,
+			"width": 780,
+			"height": 150
+		},
+		{
+			"id": "a2f361d723e31759",
+			"type": "text",
+			"text": "## [[Corsetta]]\n**€700**, front-wheel drive, 59 hp, 900 kg\n1/8 mile 13.96 s, 1/4 mile 21.03 s\n*Front-wheel drive. Slow, loyal, rusty.*",
+			"x": 820,
+			"y": 0,
+			"width": 460,
+			"height": 160,
+			"color": "5"
+		},
+		{
+			"id": "9a8ea0a6ed0be6c3",
+			"type": "text",
+			"text": "Driven by [[Dominik]], [[Big Steve]]",
+			"x": 1320,
+			"y": 0,
+			"width": 300,
+			"height": 110
+		},
+		{
+			"id": "e62a8dee01bb2e6f",
+			"type": "file",
+			"file": "docs/images/car-swallow.png",
+			"x": 0,
+			"y": 220,
+			"width": 780,
+			"height": 150
+		},
+		{
+			"id": "03f5c268622bbbdd",
+			"type": "text",
+			"text": "## [[Swallow]]\n**€900**, front-wheel drive, 69 hp, 800 kg\n1/8 mile 12.81 s, 1/4 mile 19.33 s\n*Front-wheel drive. Weighs nothing, fears nothing.*",
+			"x": 820,
+			"y": 220,
+			"width": 460,
+			"height": 160,
+			"color": "5"
+		},
+		{
+			"id": "a6f677caeb3ebeaa",
+			"type": "text",
+			"text": "Driven by [[Petra]], [[Lars]]",
+			"x": 1320,
+			"y": 220,
+			"width": 300,
+			"height": 110
+		},
+		{
+			"id": "f6fea3deb605c48d",
+			"type": "file",
+			"file": "docs/images/car-alba.png",
+			"x": 0,
+			"y": 440,
+			"width": 780,
+			"height": 150
+		},
+		{
+			"id": "07f66f0f7a05ca1d",
+			"type": "text",
+			"text": "## [[Alba]]\n**€1500**, front-wheel drive, 105 hp, 1210 kg\n1/8 mile 12.89 s, 1/4 mile 19.27 s\n*Front-wheel drive. Beautiful. Bring tools.*",
+			"x": 820,
+			"y": 440,
+			"width": 460,
+			"height": 160,
+			"color": "5"
+		},
+		{
+			"id": "e4d75e30363849ab",
+			"type": "text",
+			"text": "Driven by [[Giulia]]",
+			"x": 1320,
+			"y": 440,
+			"width": 300,
+			"height": 110
+		},
+		{
+			"id": "c085dcd0d265366c",
+			"type": "file",
+			"file": "docs/images/car-gulf.png",
+			"x": 0,
+			"y": 660,
+			"width": 780,
+			"height": 150
+		},
+		{
+			"id": "318d10011e6538fc",
+			"type": "text",
+			"text": "## [[Gulf]]\n**€1900**, front-wheel drive, 90 hp, 1250 kg\n1/8 mile 13.15 s, 1/4 mile 19.89 s\n*Front-wheel drive diesel. Big torque, bigger smoke.*",
+			"x": 820,
+			"y": 660,
+			"width": 460,
+			"height": 160,
+			"color": "5"
+		},
+		{
+			"id": "d2ac213e5258bb4a",
+			"type": "text",
+			"text": "Driven by [[Rudi]], [[Kevin]]",
+			"x": 1320,
+			"y": 660,
+			"width": 300,
+			"height": 110
+		},
+		{
+			"id": "d6aa362233e39e54",
+			"type": "file",
+			"file": "docs/images/car-civet.png",
+			"x": 0,
+			"y": 880,
+			"width": 780,
+			"height": 150
+		},
+		{
+			"id": "278fdcacc3200d1e",
+			"type": "text",
+			"text": "## [[Civet]]\n**€2200**, front-wheel drive, 115 hp, 1080 kg\n1/8 mile 12.39 s, 1/4 mile 18.42 s\n*Front-wheel drive. Nothing happens until 5000, then everything does.*",
+			"x": 820,
+			"y": 880,
+			"width": 460,
+			"height": 160,
+			"color": "5"
+		},
+		{
+			"id": "910ad0a0e16e2624",
+			"type": "text",
+			"text": "Driven by [[Ondra]], [[Nadia]]",
+			"x": 1320,
+			"y": 880,
+			"width": 300,
+			"height": 110
+		},
+		{
+			"id": "c4dd7354f7bb524a",
+			"type": "file",
+			"file": "docs/images/car-audax.png",
+			"x": 0,
+			"y": 1100,
+			"width": 780,
+			"height": 150
+		},
+		{
+			"id": "35f899da0778c100",
+			"type": "text",
+			"text": "## [[Audax]]\n**€3000**, all-wheel drive, 130 hp, 1490 kg\n1/8 mile 11.97 s, 1/4 mile 18.42 s\n*All-wheel drive diesel. Heavy, but it simply leaves.*",
+			"x": 820,
+			"y": 1100,
+			"width": 460,
+			"height": 160,
+			"color": "4"
+		},
+		{
+			"id": "837d95d62536ea3a",
+			"type": "text",
+			"text": "Driven by [[Uwe]]",
+			"x": 1320,
+			"y": 1100,
+			"width": 300,
+			"height": 110
+		},
+		{
+			"id": "58ab67b4211e1da6",
+			"type": "file",
+			"file": "docs/images/car-bayern.png",
+			"x": 0,
+			"y": 1320,
+			"width": 780,
+			"height": 150
+		},
+		{
+			"id": "525aec79b7e776bb",
+			"type": "text",
+			"text": "## [[Bayern]]\n**€3400**, rear-wheel drive, 150 hp, 1340 kg\n1/8 mile 12.31 s, 1/4 mile 18.25 s\n*Rear-wheel drive six. Squats, grips and then tries to kill you.*",
+			"x": 820,
+			"y": 1320,
+			"width": 460,
+			"height": 160,
+			"color": "1"
+		},
+		{
+			"id": "5b5a255e71c9e122",
+			"type": "text",
+			"text": "Driven by [[Toni]]",
+			"x": 1320,
+			"y": 1320,
+			"width": 300,
+			"height": 110
+		},
+		{
+			"id": "8a7d85f59d3727f1",
+			"type": "text",
+			"text": "Blue: front-wheel drive\nRed: rear-wheel drive\nGreen: all-wheel drive",
+			"x": 820,
+			"y": -200,
+			"width": 300,
+			"height": 110
+		}
+	],
+	"edges": [
+		{
+			"id": "250c60294435520a",
+			"fromNode": "a2f361d723e31759",
+			"fromSide": "bottom",
+			"toNode": "03f5c268622bbbdd",
+			"toSide": "top",
+			"label": "+€200"
+		},
+		{
+			"id": "f1e5b1230084d6fe",
+			"fromNode": "03f5c268622bbbdd",
+			"fromSide": "bottom",
+			"toNode": "07f66f0f7a05ca1d",
+			"toSide": "top",
+			"label": "+€600"
+		},
+		{
+			"id": "b5a954b382034541",
+			"fromNode": "07f66f0f7a05ca1d",
+			"fromSide": "bottom",
+			"toNode": "318d10011e6538fc",
+			"toSide": "top",
+			"label": "+€400"
+		},
+		{
+			"id": "c50f3336afd626d2",
+			"fromNode": "318d10011e6538fc",
+			"fromSide": "bottom",
+			"toNode": "278fdcacc3200d1e",
+			"toSide": "top",
+			"label": "+€300"
+		},
+		{
+			"id": "e5e69bf835200bf2",
+			"fromNode": "278fdcacc3200d1e",
+			"fromSide": "bottom",
+			"toNode": "35f899da0778c100",
+			"toSide": "top",
+			"label": "+€800"
+		},
+		{
+			"id": "63bac30acfa70f22",
+			"fromNode": "35f899da0778c100",
+			"fromSide": "bottom",
+			"toNode": "525aec79b7e776bb",
+			"toSide": "top",
+			"label": "+€400"
+		}
+	]
+}

@@ -1,0 +1,150 @@
+"""Makes every short sound and background noise, and writes them to game/sounds.
+
+    D:\\blender.exe --background --factory-startup --python D:\\pixel\\art\\build_sounds.py
+
+These are stand-ins. A real recording can replace any of them: save it as a WAV under the same name and
+take its line out of SHORT or LOOPS below. Engines, tire squeal and Kevin's bass are made in race/sounds.gd.
+"""
+import os
+import wave
+
+import numpy as np
+
+RATE = 22050
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "game", "sounds")
+rng = np.random.default_rng(7)
+
+
+def time(seconds):
+    return np.arange(int(RATE * seconds)) / RATE
+
+
+def tones(*notes):
+    """Little chip-like notes: (frequency, start, length, loudness)."""
+    out = np.zeros(int(RATE * (max(n[1] + n[2] for n in notes) + 0.02)))
+    for freq, start, length, loud in notes:
+        t = time(length)
+        note = np.sin(2 * np.pi * freq * t) + 0.35 * np.sin(6 * np.pi * freq * t) + 0.12 * np.sin(10 * np.pi * freq * t)
+        note *= np.minimum(t / 0.003, 1.0) * np.exp(-t * 4.0 / length) * loud
+        at = int(start * RATE)
+        out[at:at + len(note)] += note
+    return out
+
+
+def noise(seconds, low, high):
+    """Noise between two frequencies. Made from whole waves, so the end runs into the beginning."""
+    n = int(RATE * seconds)
+    freq = np.fft.rfftfreq(n, 1 / RATE)
+    shape = 1.0 / (1.0 + (low / np.maximum(freq, 1.0)) ** 4) / (1.0 + (freq / high) ** 4)
+    out = np.fft.irfft(shape * np.exp(2j * np.pi * rng.random(len(freq))), n)
+    return out / np.abs(out).max()
+
+
+def hit(seconds, low, high, fade):
+    return noise(seconds, low, high) * np.exp(-time(seconds) * fade)
+
+
+def put(out, at, sound):
+    """Adds a sound somewhere in a loop, and lets it run on into the beginning."""
+    np.add.at(out, (int(at * RATE) + np.arange(len(sound))) % len(out), sound)
+
+
+def ratchet():
+    out = np.zeros(int(RATE * 2.4))
+    for start, clicks, speed in ((0.05, 7, 0.055), (0.65, 8, 0.05), (1.3, 6, 0.06), (1.85, 7, 0.05)):
+        for i in range(clicks):
+            put(out, start + i * speed, hit(0.03, 1800, 6000, 160) * 0.5 + tones((2900, 0, 0.02, 0.12))[:int(RATE * 0.03)])
+    return out
+
+
+def cheer():
+    """Some two dozen voices that start a little apart, over the rustle of a small crowd."""
+    t = time(2.4)
+    out = noise(2.4, 500, 2600) * 0.35
+    for _ in range(24):
+        pitch = rng.uniform(190, 520)
+        bend = pitch * (1 + 0.18 * np.sin(np.pi * np.clip(t / rng.uniform(0.8, 1.8), 0, 1)) + 0.012 * np.sin(2 * np.pi * rng.uniform(5, 7) * t))
+        phase = 2 * np.pi * np.cumsum(bend) / RATE
+        voice = sum(np.sin(phase * k) * (1.0 if k in (2, 3) else 0.4) / k for k in range(1, 6))
+        begin = rng.uniform(0, 0.35)
+        out += voice * np.clip((t - begin) / 0.12, 0, 1) * rng.uniform(0.03, 0.07)
+    return out * np.minimum(t / 0.15, 1.0) * np.clip((2.4 - t) / 1.5, 0, 1)
+
+
+def lift():
+    """Hydraulic pump: a motor that has to work, and a clunk when it stops."""
+    t = time(1.5)
+    motor = np.sign(np.sin(2 * np.pi * (96 * t + 6 * t * t))) * 0.10 + np.sin(2 * np.pi * (192 * t + 12 * t * t)) * 0.12
+    out = (motor + noise(1.5, 400, 2200) * 0.12) * np.clip(t / 0.08, 0, 1) * np.clip((1.2 - t) / 0.06, 0, 1)
+    put(out, 1.2, hit(0.28, 80, 900, 22) * 0.7)
+    return out
+
+
+def birds():
+    out = noise(9, 90, 420) * 0.10
+    for at in (0.8, 1.15, 3.6, 5.2, 5.5, 5.8, 7.9):
+        t = time(0.16)
+        sweep = rng.uniform(2600, 3600) * (1 + 0.16 * np.sin(2 * np.pi * rng.uniform(5, 9) * t))
+        put(out, at, np.sin(2 * np.pi * np.cumsum(sweep) / RATE) * np.sin(np.pi * t / 0.16) ** 2 * 0.11)
+    return out
+
+
+def night():
+    t = time(8)
+    out = noise(8, 45, 260) * 0.16  # the ring road, far away
+    crickets = np.sin(2 * np.pi * 4100 * t) * np.clip(np.sin(2 * np.pi * 14 * t), 0, 1) * (np.sin(2 * np.pi * 0.75 * t) > 0.2)
+    return out + crickets * 0.018
+
+
+def rain():
+    out = noise(5, 700, 5200) * 0.20 + noise(5, 120, 500) * 0.06
+    for _ in range(90):
+        put(out, rng.uniform(0, 5), hit(0.05, 900, 4000, 90) * rng.uniform(0.05, 0.2))
+    return out
+
+
+def tubes():
+    """Fluorescent tubes in the rented garage: mains hum and a fridge."""
+    t = time(4)
+    return 0.05 * np.sin(2 * np.pi * 100 * t) + 0.025 * np.sin(2 * np.pi * 200 * t) + 0.012 * np.sin(2 * np.pi * 300 * t) + noise(4, 60, 200) * 0.05
+
+
+SHORT = {
+    "click": lambda: hit(0.03, 1200, 3800, 190) * 0.35,
+    "beep": lambda: tones((660, 0, 0.16, 0.45)),
+    "go": lambda: tones((1320, 0, 0.45, 0.5)),
+    "foul": lambda: tones((196, 0, 0.6, 0.5), (185, 0, 0.6, 0.5)),
+    "shift": lambda: hit(0.09, 90, 700, 45) * 0.8,
+    "perfect": lambda: tones((1568, 0, 0.1, 0.22), (2093, 0.05, 0.2, 0.2)),
+    "cash": lambda: tones((1976, 0, 0.09, 0.28), (2637, 0.08, 0.45, 0.30), (3951, 0.08, 0.35, 0.12)),
+    "ping": lambda: tones((988, 0, 0.14, 0.3), (1319, 0.11, 0.35, 0.3)),
+    "seen": lambda: tones((523, 0, 0.22, 0.3), (392, 0.2, 0.25, 0.3), (311, 0.42, 0.6, 0.3)),
+    "level": lambda: tones((523, 0, 0.14, 0.3), (659, 0.1, 0.14, 0.3), (784, 0.2, 0.14, 0.3), (1047, 0.3, 0.6, 0.34)),
+    "bad": lambda: tones((233, 0, 0.2, 0.4), (165, 0.16, 0.45, 0.4)),
+    "bang": lambda: hit(0.7, 50, 1500, 7) * 0.9,
+    "ratchet": ratchet,
+    "cheer": cheer,
+    "lift": lift,
+}
+LOOPS = {"birds": birds, "night": night, "rain": rain, "tubes": tubes}
+
+os.makedirs(OUT, exist_ok=True)
+for name, make in {**SHORT, **LOOPS}.items():
+    sound = make()
+    peak = np.abs(sound).max()
+    if name in ("cheer", "bang"):
+        sound *= 0.85 / peak
+    elif peak > 0.95:
+        sound *= 0.95 / peak
+    if name in SHORT:  # no click at the end
+        tail = min(200, len(sound))
+        sound[-tail:] *= np.linspace(1, 0, tail)
+    else:
+        step = abs(sound[0] - sound[-1])
+        assert step <= np.abs(np.diff(sound)).max() * 1.05, "%s clicks where it loops" % name
+    with wave.open(os.path.join(OUT, name + ".wav"), "wb") as f:
+        f.setnchannels(1)
+        f.setsampwidth(2)
+        f.setframerate(RATE)
+        f.writeframes((sound * 32000).astype("<i2").tobytes())
+    print("sound %-8s %.2f s  peak %.2f  average %.3f" % (name, len(sound) / RATE, np.abs(sound).max(), np.sqrt((sound ** 2).mean())))

@@ -1,0 +1,145 @@
+extends SceneTree
+## Run: godot --headless --path game --script res://test_pause.gd
+## Checks the pause menu in a race with real keys, touches and clicks. Never touches the real save.
+
+var failed := 0
+var game
+var race
+var pictures := "" ## give a folder after -- to get screenshots (not headless)
+
+func _initialize() -> void:
+	game = root.get_node("Game")
+	game.can_save = false
+	game.at_title = false
+	if OS.get_cmdline_user_args():
+		pictures = OS.get_cmdline_user_args()[0].replace("\\", "/")
+	_run()
+
+func check(ok: bool, what: String) -> void:
+	print("  ok   " if ok else "  FAIL ", what)
+	if not ok:
+		failed += 1
+
+func frames(n: int) -> void:
+	for i in n:
+		await physics_frame
+	await process_frame
+
+func send(event: InputEvent) -> void:
+	Input.parse_input_event(event)
+	await frames(3)
+
+func key(code: Key, down := true) -> void:
+	var e := InputEventKey.new()
+	e.physical_keycode = code
+	e.pressed = down
+	await send(e)
+
+func touch(at: Vector2, down := true) -> void:
+	var e := InputEventScreenTouch.new()
+	e.position = root.get_final_transform() * at
+	e.pressed = down
+	await send(e)
+
+func button(text: String) -> Button:
+	for b: Button in race._menu.find_children("*", "Button", true, false):
+		if b.is_visible_in_tree() and b.text == text:
+			return b
+	return null
+
+func click(text: String) -> void:
+	var b := button(text)
+	if not b:
+		return check(false, "there is a button %s" % text)
+	for down in [true, false]:
+		var e := InputEventMouseButton.new()
+		e.button_index = MOUSE_BUTTON_LEFT
+		e.position = root.get_final_transform() * b.get_global_rect().get_center()
+		e.pressed = down
+		await send(e)
+
+func picture(name: String) -> void:
+	if pictures:
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("%s/%s.png" % [pictures, name])
+
+func start_race() -> void:
+	change_scene_to_file("res://race/race.tscn")
+	await frames(30)
+	race = current_scene
+
+func _run() -> void:
+	await process_frame
+	game.new_game()
+	game.data.heard = ["story 0"]
+	game.data.races = 5 # no coaching
+	game.data.weather = ["dry", "dry"]
+	var before := JSON.stringify(game.data)
+	await start_race()
+
+	print("Pausing:")
+	await key(KEY_ESCAPE)
+	await key(KEY_ESCAPE, false)
+	check(paused and race._menu.visible, "Escape opens the menu")
+	var clock: float = race.clock
+	await frames(60)
+	check(race.clock == clock, "the race stands still")
+	await picture("z_pause")
+	await click("SETTINGS")
+	check(race._menu.find_children("*", "HSlider", true, false).size() == 1 and button("BACK") != null, "settings open inside the menu")
+	await picture("z_settings")
+	await click("BACK")
+	await click("RESUME")
+	check(not paused and not race._menu.visible and race._hud.visible and race.clock > clock, "resume lets it run again")
+	await key(KEY_ESCAPE)
+	await key(KEY_ESCAPE, false)
+	await key(KEY_ESCAPE)
+	await key(KEY_ESCAPE, false)
+	check(not paused and not race._menu.visible, "a second Escape closes it, and it stays closed")
+
+	print("Touch:")
+	var pad: Vector2 = race._hud._pad().get_center()
+	await touch(pad)
+	check(race._hud.thumb > 0.0, "a thumb on the gas")
+	await touch(race._hud._pause_button().get_center())
+	check(paused and race.player.gear == 0 and not race.foul, "the pause button pauses, and does not launch the car")
+	check(race._hud.thumb == 0.0, "the gas is let go")
+	await touch(pad, false)
+
+	print("Restarting:")
+	await click("RESUME")
+	race._shift()
+	race._hud.thumb = 1.0
+	await frames(240)
+	check(race.player.x > 2.0, "the car is on its way")
+	await picture("z_driving")
+	race._pause()
+	await frames(2)
+	await click("RESTART RACE")
+	check(not paused and race.player.x == 0.0 and race.player.gear == 0 and race.state == race.State.STAGING and not race.foul, "back on the start line")
+	check(JSON.stringify(game.data) == before, "a restart costs nothing and wears nothing")
+
+	print("Going home:")
+	race._pause()
+	await frames(2)
+	await click("BACK TO GARAGE")
+	await frames(20)
+	check(not paused and current_scene.name.to_lower().begins_with("garage"), "you are in the garage, and it runs")
+	check(game.data.races == 5 and game.data.cash == 300, "the race does not count")
+
+	print("With a broken part:")
+	await start_race()
+	race._failure = {slot = "clutch", at = 0.0}
+	race._shift()
+	race._hud.thumb = 1.0
+	await frames(120)
+	check(race._broken, "the clutch gives up")
+	race._pause()
+	await frames(2)
+	check(button("RESTART RACE") == null, "no restart to dodge the damage")
+	await click("GIVE UP AND GO HOME")
+	await frames(20)
+	check(game.data.races == 6 and game.data.parts.clutch.condition == 0.0, "it counts as lost, and the clutch is broken")
+
+	print("FAILED: %d" % failed if failed else "ALL OK")
+	quit(1 if failed else 0)

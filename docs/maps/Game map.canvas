@@ -1,0 +1,435 @@
+{
+	"nodes": [
+		{
+			"id": "359976322bfad4d2",
+			"type": "group",
+			"label": "GETTING AHEAD",
+			"x": -380,
+			"y": 60,
+			"width": 760,
+			"height": 560,
+			"color": "2"
+		},
+		{
+			"id": "7089442fc66c57e4",
+			"type": "group",
+			"label": "LOOKS",
+			"x": 1960,
+			"y": -780,
+			"width": 760,
+			"height": 400,
+			"color": "3"
+		},
+		{
+			"id": "762bba1694b54426",
+			"type": "group",
+			"label": "YOUR PHONE",
+			"x": 620,
+			"y": 60,
+			"width": 1100,
+			"height": 400,
+			"color": "4"
+		},
+		{
+			"id": "a8cc3ed6487cdc46",
+			"type": "group",
+			"label": "YOUR GARAGE",
+			"x": 620,
+			"y": -940,
+			"width": 1100,
+			"height": 720,
+			"color": "5"
+		},
+		{
+			"id": "0b3198d59bb129c4",
+			"type": "group",
+			"label": "RACE NIGHT",
+			"x": -380,
+			"y": -940,
+			"width": 760,
+			"height": 720,
+			"color": "1"
+		},
+		{
+			"id": "d21b173274e9b3e6",
+			"type": "text",
+			"text": "# Project Pixel\nRace, earn, buy, build, and race again. Click a name to open its note. Start: [[Home]]",
+			"x": -380,
+			"y": -1140,
+			"width": 760,
+			"height": 120,
+			"color": "6"
+		},
+		{
+			"id": "5aebf692c4fe1464",
+			"type": "text",
+			"text": "### [[The Board]]\nWho is next, and what it pays",
+			"x": -340,
+			"y": -880,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "3519890b1a6f574a",
+			"type": "text",
+			"text": "### [[Weather]]\nDry, cold or rain. Tonight and tomorrow",
+			"x": 0,
+			"y": -880,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "981d3f2e4c3c4c6b",
+			"type": "text",
+			"text": "### [[Drag race]]\nLaunch, shift, 1/8 or 1/4 mile",
+			"x": -340,
+			"y": -720,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "c74cd0b2eee79168",
+			"type": "text",
+			"text": "### [[Controls]]\nTwo thumbs, or W, S and Space",
+			"x": 0,
+			"y": -720,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "eb945f1107343580",
+			"type": "text",
+			"text": "### [[Driving physics]]\nThe same for you and your rival",
+			"x": -340,
+			"y": -560,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "b832630ae24e3be3",
+			"type": "text",
+			"text": "### [[Time slip]]\nWhere you lost time, and how to fix it",
+			"x": 0,
+			"y": -560,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "4ea2bf51cbf35a5d",
+			"type": "text",
+			"text": "### [[Pause menu]]\nRestart for free",
+			"x": -340,
+			"y": -400,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "d3ba4465d61751e8",
+			"type": "text",
+			"text": "### [[Story]]\nShort scenes between the wins",
+			"x": 0,
+			"y": -400,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "9c11f467596e64d6",
+			"type": "text",
+			"text": "### [[Jobs]]\n26 things to do to a car",
+			"x": 660,
+			"y": -880,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "c0d3d779a9d40f7f",
+			"type": "text",
+			"text": "### [[Skills]]\nLearn by doing, from horrible to perfect",
+			"x": 1000,
+			"y": -880,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "d2169e2a7aa72587",
+			"type": "text",
+			"text": "### [[Tools]]\nSome jobs need one",
+			"x": 1340,
+			"y": -880,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "b1f6828f72ee8958",
+			"type": "text",
+			"text": "### [[Tuning]]\nSliders, or AUTO-TUNE",
+			"x": 660,
+			"y": -720,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "2ec4fde0d42dc361",
+			"type": "text",
+			"text": "### [[Wear and risk]]\nEverything you race with wears out",
+			"x": 1000,
+			"y": -720,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "eb4dad5cc127850e",
+			"type": "text",
+			"text": "### [[Places]]\nDriveway first",
+			"x": 1340,
+			"y": -720,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "7f87d53d3fd1ad10",
+			"type": "text",
+			"text": "### [[Warehouse]]\nDry, four cars, skylights",
+			"x": 660,
+			"y": -560,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "01387312908b204e",
+			"type": "text",
+			"text": "### [[Two-post lift]]\nA third off jobs under the car",
+			"x": 1000,
+			"y": -560,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "f0a77d0e420b0179",
+			"type": "text",
+			"text": "### [[Uncle Ferdi]]\nDoes any job, for money",
+			"x": 1340,
+			"y": -560,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "a14584b6b11ff4a9",
+			"type": "text",
+			"text": "### [[Cars]]\nSeven, from 59 to 150 hp",
+			"x": 660,
+			"y": -400,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "32414a9c0ced2261",
+			"type": "text",
+			"text": "### [[Tires]]\nThe cheapest way to get faster",
+			"x": 1000,
+			"y": -400,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "59e56b8873f59fae",
+			"type": "text",
+			"text": "### [[Wheels]]\nOriginal or Chinese?",
+			"x": 1340,
+			"y": -400,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "ad5c12f7044cbe34",
+			"type": "text",
+			"text": "### [[Makobook]]\nUsed parts and cars. Haggle",
+			"x": 660,
+			"y": 120,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "d637318ac4b60a80",
+			"type": "text",
+			"text": "### [[Sellers]]\nFive kinds of people",
+			"x": 1000,
+			"y": 120,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "5525e0926f4bb17b",
+			"type": "text",
+			"text": "### [[Hidden faults]]\nEvery bad ad has a clue",
+			"x": 1340,
+			"y": 120,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "b14ece0266273d33",
+			"type": "text",
+			"text": "### [[Tunershop]]\nNew, here tomorrow",
+			"x": 660,
+			"y": 280,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "5dc3554c15292abc",
+			"type": "text",
+			"text": "### [[ShitboxForum]]\nLearn what to look for",
+			"x": 1000,
+			"y": 280,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "7ea3e0533636af5d",
+			"type": "text",
+			"text": "### [[Paint jobs]]\nSpray cans and confidence",
+			"x": 2000,
+			"y": -720,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "b5085678ab11c781",
+			"type": "text",
+			"text": "### [[Body kits]]\nOne per car, always fits",
+			"x": 2340,
+			"y": -720,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "10ffdd8eb3caf6d3",
+			"type": "text",
+			"text": "### [[Style and crowd]]\nThe crowd tips up to 30% extra",
+			"x": 2000,
+			"y": -560,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "7d632f5a45643f70",
+			"type": "text",
+			"text": "### [[Car shapes]]\nMeasured, not guessed",
+			"x": 2340,
+			"y": -560,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "7b0cf7047c868f28",
+			"type": "text",
+			"text": "### [[Core loop]]\nEarn, find, fit, tune, race",
+			"x": -340,
+			"y": 120,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "c9d1ab6eaa39f0a5",
+			"type": "text",
+			"text": "### [[Economy]]\nWhere money comes from and goes",
+			"x": 0,
+			"y": 120,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "d1b4491b4ed0819a",
+			"type": "text",
+			"text": "### [[Hints]]\nOne line that takes you there",
+			"x": -340,
+			"y": 280,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "7e4f8df6f2edc2cc",
+			"type": "text",
+			"text": "### [[First five minutes]]\nCoached until it clicks",
+			"x": 0,
+			"y": 280,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "dd845e28374eebd2",
+			"type": "text",
+			"text": "### [[Mia]]\nKeeps the Board",
+			"x": -340,
+			"y": 440,
+			"width": 300,
+			"height": 120
+		},
+		{
+			"id": "529d7e7e6dfa2a25",
+			"type": "text",
+			"text": "### [[Kevin]]\nBoss of The Blocks",
+			"x": 0,
+			"y": 440,
+			"width": 300,
+			"height": 120
+		}
+	],
+	"edges": [
+		{
+			"id": "e45922f760cf8cfb",
+			"fromNode": "a8cc3ed6487cdc46",
+			"fromSide": "left",
+			"toNode": "0b3198d59bb129c4",
+			"toSide": "right",
+			"label": "a faster car",
+			"color": "5"
+		},
+		{
+			"id": "659207ee8ae78bc5",
+			"fromNode": "0b3198d59bb129c4",
+			"fromSide": "bottom",
+			"toNode": "359976322bfad4d2",
+			"toSide": "top",
+			"label": "a place on the Board and prize money",
+			"color": "1"
+		},
+		{
+			"id": "4b48b82bd9655693",
+			"fromNode": "359976322bfad4d2",
+			"fromSide": "right",
+			"toNode": "762bba1694b54426",
+			"toSide": "left",
+			"label": "money to spend",
+			"color": "2"
+		},
+		{
+			"id": "091cbbc56d923287",
+			"fromNode": "762bba1694b54426",
+			"fromSide": "top",
+			"toNode": "a8cc3ed6487cdc46",
+			"toSide": "bottom",
+			"label": "parts and cars",
+			"color": "4"
+		},
+		{
+			"id": "5e207db2ea565e34",
+			"fromNode": "a8cc3ed6487cdc46",
+			"fromSide": "right",
+			"toNode": "7089442fc66c57e4",
+			"toSide": "left",
+			"label": "your own work",
+			"color": "5"
+		},
+		{
+			"id": "2a2f69d8f22f1b95",
+			"fromNode": "762bba1694b54426",
+			"fromSide": "right",
+			"toNode": "7089442fc66c57e4",
+			"toSide": "bottom",
+			"label": "rims and kits",
+			"color": "4"
+		}
+	]
+}

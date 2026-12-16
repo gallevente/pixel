@@ -1,0 +1,100 @@
+{
+	"sellers": {
+		"grandpa": {
+			"weight": 3, "names": ["Heinrich W.", "Old Marek", "Grandma Ilse", "Josef, 81", "Aunt Vera"],
+			"boast": 0, "fault": 0.12, "tells": true, "ask": [0.6, 0.9], "floor": 0.85, "seen": 0.08, "touchy": true, "photo": "lawn",
+			"ads": ["Selling my late husband's {part}. He looked after everything.", "{part}. From my car, which was only driven to church.", "My grandson says this is worth something. {part}, collected from the cellar.", "{part} for sale. Please ring, I do not look at this computer often."],
+			"car_ads": ["My {part}, {km} km. Always garaged, always waxed. My eyes are too bad to drive now.", "{part}, {km} km, first owner. I kept every receipt since the first day."],
+			"good": ["Yes young man, it is {condition}. I wrote it all down.", "It is {condition}, dear. Would you like coffee when you come?"],
+			"bad": ["I must be honest with you. {fault}.", "My neighbour looked at it and he says: {fault}."],
+			"accept": ["All right. But you drive carefully with it.", "Agreed. I will put it by the door for you."],
+			"counter": ["That is a little low. {price} would be fair.", "Oh no. But {price}, I could do that."],
+			"refuse": "My last word is {price}. I am too old for this.",
+			"insult": "I find that offer very rude. Goodbye."
+		},
+		"flipper": {
+			"weight": 4, "names": ["DealKing_Kev", "Tuner Toni", "Marco Motors", "PartsBoss99", "Besnik Cars"],
+			"boast": 30, "fault": 0.3, "tells": false, "ask": [1.15, 1.6], "floor": 0.62, "seen": 0.22, "touchy": false, "photo": "stock",
+			"ads": ["{PART}!! RARE!! First come first serve. I know what I have.", "{part}, TOP condition, no lowballers. Price is NOT negotiable (make offer).", "Racing {part} from a track car. Worth double. Serious people only.", "{part}. 3 people already coming today so be quick!!"],
+			"car_ads": ["{part} {km} km!! Scheckheftgepflegt!! Future classic, price will only go UP.", "{part}, {km} km, drives like new, small things only. Swap possible for bigger {part}."],
+			"good": ["Bro it's {condition}. You won't find better.", "{condition}, top quality, trust me."],
+			"bad": ["{condition}, no problems at all. Why do you ask?", "Perfect. {condition}. Stop asking and come get it."],
+			"accept": ["Fine, you are robbing me.", "OK but only because I need space."],
+			"counter": ["lol no. {price} and it's yours.", "My cousin offers more. {price}."],
+			"refuse": "{price} final. Next message I block you.",
+			"insult": "Blocked."
+		},
+		"student": {
+			"weight": 4, "names": ["Lena", "Broke Ben", "Nico", "Sofia R.", "Tim (moving out)"],
+			"boast": 8, "fault": 0.25, "tells": true, "ask": [0.55, 0.95], "floor": 0.5, "seen": 0.28, "touchy": false, "photo": "carpet",
+			"ads": ["{part}, need gone today pls", "moving on friday, {part} has to go. pick up only, 4th floor no elevator", "{part}. was a project. project is over.", "selling {part} bc rent"],
+			"car_ads": ["{part}, {km} km. runs, has brakes, radio is ok. exams are over and so is my money", "my {part}, {km} km. smells like pizza. need gone this week"],
+			"good": ["hi yes its {condition} i think", "{condition}. can you come today?? pls"],
+			"bad": ["ok so i should say: {fault}. still works tho", "my ex said {fault}. idk what that means"],
+			"accept": ["yes!! when can you come", "ok deal thank u"],
+			"counter": ["hmm can you do {price}", "{price} and you carry it yourself?"],
+			"refuse": "{price} is really the lowest, i need to eat",
+			"insult": "wow ok"
+		},
+		"carguy": {
+			"weight": 3, "names": ["Corsetta Club Timo", "Anders", "Ines", "Matteo GTD", "Rusty Rob"],
+			"boast": 0, "fault": 0.15, "tells": true, "ask": [0.95, 1.2], "floor": 0.82, "seen": 0.1, "touchy": false, "photo": "bench",
+			"ads": ["{part}, full history, 40 photos in the album. Ask me anything.", "{part}. Replaced at 148,212 km, torque specs included.", "Selling {part}, only to someone who will fit it properly.", "{part}. No time wasters, but happy to talk for two hours."],
+			"car_ads": ["{part}, {km} km, documented. Underbody photos on request, I have ninety.", "Selling my {part} after eight good years, {km} km. Viewing only with a torch, please."],
+			"good": ["Measured it yesterday: {condition}. I can send the spreadsheet.", "{condition}. I'd run it on my own car."],
+			"bad": ["Full disclosure: {fault}. It's in the price.", "Important, read this first: {fault}."],
+			"accept": ["Deal. You sound like you'll treat it well.", "Deal. Use new bolts, please."],
+			"counter": ["Fair try. {price}, and I'll throw in the bolts.", "I can meet you at {price}."],
+			"refuse": "{price}. That is what it's worth and you know it.",
+			"insult": "Come back when you've looked up what these cost."
+		},
+		"mystery": {
+			"weight": 2, "names": ["User 48213", "Mister X", "no name", "Import Export", "Delivery Van Guy"],
+			"boast": 40, "fault": 0.6, "tells": false, "ask": [0.4, 0.75], "floor": 0.4, "seen": 0.3, "touchy": false, "photo": "dark",
+			"ads": ["{part}. Runs good. No questions.", "{part} no papers cash only behind supermarket", "{part}. fell from truck. price ok", "good {part} cheap cheap today only"],
+			"car_ads": ["{part} {km} km. papers come later", "{part}. {km} km maybe. key works"],
+			"good": ["is good", "{condition}. you come or no"],
+			"bad": ["is good", "no problem. you come now"],
+			"accept": ["ok. bring cash", "ok ok"],
+			"counter": ["{price}", "{price} and you never saw me"],
+			"refuse": "{price}. last",
+			"insult": "..."
+		}
+	},
+	"faults": {
+		"tires": {"name": "the rubber is nine years old and cracked", "clue": "Stored carefully since 2017."},
+		"wheels": {"name": "one wheel is bent", "clue": "Slight vibration, probably just balancing."},
+		"fake": {"name": "these are Chinese replicas", "clue": "Original stickers included, you can put them on yourself."},
+		"clutch": {"name": "the clutch slips when it's hot", "clue": "Smells a little when you drive it hard."},
+		"shafts": {"name": "the joints are worn out and click", "clue": "Makes a sporty sound in corners."},
+		"gearbox": {"name": "second gear crunches", "clue": "Second gear likes a firm hand."},
+		"intake": {"name": "the pipe is cracked and taped up", "clue": "Includes some high quality tape."},
+		"exhaust": {"name": "it's rusted through at the weld", "clue": "Even louder than when it was new."},
+		"coilovers": {"name": "two of the dampers leak oil", "clue": "Very well lubricated."},
+		"wing": {"name": "it's cracked and glued together", "clue": "Extra strong, it has been reinforced."},
+		"lip": {"name": "it's cracked and glued together", "clue": "Has seen one parking curb, maybe two."},
+		"skirts": {"name": "one side is cracked and glued together", "clue": "One side is a bit more special than the other."},
+		"diffuser": {"name": "half the fins are glued back on", "clue": "All fins present, most of them original."},
+		"engine": {"name": "the head gasket is on its way out", "clue": "Only drinks a little water."},
+		"belt": {"name": "the timing belt has never been changed", "clue": "Everything on it is still original!"}
+	},
+	"threads": {
+		"car": "Buying a used car: the checklist",
+		"tires": "How to read the date code on tires",
+		"wheels": "Spotting fake and bent wheels",
+		"clutch": "Will it slip? Clutch check in five minutes",
+		"shafts": "Click click click: the driveshaft thread",
+		"gearbox": "Crunchy second gear, 47 pages",
+		"intake": "Intakes: tape is not a repair",
+		"exhaust": "Rusty exhausts, where to poke them",
+		"coilovers": "Leaking coilovers, photo guide",
+		"wing": "Post your worst glued wings here",
+		"lip": "Curb victims support group"
+	},
+	"dead_threads": [
+		["SOLVED: strange noise at 60 km/h", "Photos no longer available. Last post: \"fixed it, thanks\""],
+		["Best mod under 50 euro??", "Locked after 212 replies. Nobody agreed. Two people were banned."],
+		["Is my Corsetta rare?", "One reply: \"no\""]
+	],
+	"buyers": ["Kevin S.", "Patrik", "GTD_Girl", "Uwe", "Mr. Lowball", "Zoltan", "Nadia", "Fast Eddie"]
+}

@@ -1,0 +1,14 @@
+# Godot rebuilds this by itself
+.godot/
+
+# Made by Python and Blender while working
+__pycache__/
+*.blend1
+
+# Big, and not ours to version
+tools/godot/
+tools/_empty/
+backups/
+
+# Which Obsidian panes are open
+.obsidian/workspace*.json

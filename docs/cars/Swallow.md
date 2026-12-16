@@ -1,0 +1,57 @@
+---
+tags: [car]
+price: 900
+power_hp: 69
+weight_kg: 800
+drive: Front
+eighth_s: 12.81
+quarter_s: 19.33
+---
+# Suzumi Swallow 1.3
+
+*Front-wheel drive. Weighs nothing, fears nothing.*
+
+![[car-swallow.png]]
+
+|  |  |
+|---|---|
+| Price in good condition | €900 |
+| Drive | Front |
+| Engine | 4 cylinders, petrol |
+| Power | 69 hp |
+| Torque | 103 Nm at 3500 rpm |
+| Rev limit | 6500 rpm |
+| Weight, empty | 800 kg |
+| Flawless 1/8 mile, stock | 12.81 s |
+| Flawless 1/4 mile, stock | 19.33 s |
+
+## Wheels and tires
+
+Comes on **155/70 R13**. These sizes fit: 145/70 R13, 155/70 R13, 165/65 R13, 175/60 R13, 155/65 R14, 165/65 R14, 175/60 R14, 185/55 R14, 165/55 R15, 185/45 R16. See [[Tires]] and [[Wheels]].
+
+## Body kit: GTy
+
+| Piece | Price |
+|---|---|
+| Front lip | €50 |
+| Side skirts | €60 |
+| Diffuser | €50 |
+| Wing | €65 |
+
+More in [[Body kits]].
+
+## Who drives one
+
+- [[Petra]], number 48: Suzumi Swallow 1.3, stock and screaming
+- [[Lars]], number 42: Suzumi Swallow with no interior, no heating and no mercy
+
+## Behind the scenes
+
+- Shape measured from: Suzuki Swift, 3 doors, 3.75 m. See [[Car shapes]].
+- Numbers: `game/data/swallow.tres`, prices and colours in `game/data/cars.json`.
+- Model: `swallow()` in `art/build_cars.py`, kit in `art/build_kits.py`. See [[Build scripts]].
+
+> [!info]- Made from `cars.json` and `swallow.tres`
+> Refreshed by `tools/build_vault.py`. Write below **My notes**, that part is kept.
+
+## My notes

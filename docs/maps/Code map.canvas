@@ -1,0 +1,447 @@
+{
+	"nodes": [
+		{
+			"id": "5bf9deace2ef888f",
+			"type": "group",
+			"label": "DATA: all content, see Data files",
+			"x": -40,
+			"y": 900,
+			"width": 2200,
+			"height": 190,
+			"color": "2"
+		},
+		{
+			"id": "85388746da1b31c7",
+			"type": "group",
+			"label": "DRAWING: the pixel world",
+			"x": 1840,
+			"y": 420,
+			"width": 1480,
+			"height": 260,
+			"color": "3"
+		},
+		{
+			"id": "8d1f6647d7900e6d",
+			"type": "group",
+			"label": "RULES AND PHYSICS: work without a window",
+			"x": -40,
+			"y": 420,
+			"width": 1840,
+			"height": 260,
+			"color": "4"
+		},
+		{
+			"id": "9c25f6915556b51b",
+			"type": "group",
+			"label": "SCREENS: what you see and press",
+			"x": 500,
+			"y": -60,
+			"width": 2200,
+			"height": 260,
+			"color": "5"
+		},
+		{
+			"id": "80de903f87939789",
+			"type": "text",
+			"text": "# Code map\nArrows mean *uses*. Drawn from the code itself. Explained in [[Architecture]]",
+			"x": 0,
+			"y": -320,
+			"width": 760,
+			"height": 110,
+			"color": "6"
+		},
+		{
+			"id": "a300994b121c7c95",
+			"type": "text",
+			"text": "### [[Code - phone.gd]]\nYour phone: Makobook, Tunershop, ShitboxForum and your own parts.",
+			"x": 540,
+			"y": 0,
+			"width": 320,
+			"height": 160,
+			"color": "5"
+		},
+		{
+			"id": "3b72c0d54313ff06",
+			"type": "text",
+			"text": "### [[Code - garage.gd]]\nThe driveway: your car on the left, what you can do with it on the right.",
+			"x": 900,
+			"y": 0,
+			"width": 320,
+			"height": 160,
+			"color": "5"
+		},
+		{
+			"id": "77619f091bba0ed2",
+			"type": "text",
+			"text": "### [[Code - menu.gd]]\nTitle screen, settings and the pause menu during a race.",
+			"x": 1260,
+			"y": 0,
+			"width": 320,
+			"height": 160,
+			"color": "5"
+		},
+		{
+			"id": "d4b077ceb5738240",
+			"type": "text",
+			"text": "### [[Code - talk.gd]]\nA short scene: one face and one line at a time.",
+			"x": 1620,
+			"y": 0,
+			"width": 320,
+			"height": 160,
+			"color": "5"
+		},
+		{
+			"id": "d5efa21659c85099",
+			"type": "text",
+			"text": "### [[Code - race.gd]]\nOne drag race: builds the street, runs the lights, the two cars and the time slip.",
+			"x": 1980,
+			"y": 0,
+			"width": 320,
+			"height": 160,
+			"color": "5"
+		},
+		{
+			"id": "ee0e6db1d06b8bac",
+			"type": "text",
+			"text": "### [[Code - hud.gd]]\nDials, lights, touch controls and the time slip.",
+			"x": 2340,
+			"y": 0,
+			"width": 320,
+			"height": 160,
+			"color": "5"
+		},
+		{
+			"id": "9da20ab754e9ee1c",
+			"type": "text",
+			"text": "### [[Code - market.gd]]\nBuying and selling: Makobook ads, haggling, visits, Tunershop orders and the forum.",
+			"x": 0,
+			"y": 480,
+			"width": 320,
+			"height": 160,
+			"color": "4"
+		},
+		{
+			"id": "5f39af1ed4cb7ded",
+			"type": "text",
+			"text": "### [[Code - game.gd]]\nEverything that happens outside a race: money, clock, skills, jobs, wear and saving.",
+			"x": 360,
+			"y": 480,
+			"width": 320,
+			"height": 160,
+			"color": "4"
+		},
+		{
+			"id": "7bc96d676ff57510",
+			"type": "text",
+			"text": "### [[Code - car_spec.gd]]\nEverything the physics needs to know about one car.",
+			"x": 720,
+			"y": 480,
+			"width": 320,
+			"height": 160,
+			"color": "4"
+		},
+		{
+			"id": "1f98dff1878c27bd",
+			"type": "text",
+			"text": "### [[Code - car_sim.gd]]\nStraight-line car physics.",
+			"x": 1080,
+			"y": 480,
+			"width": 320,
+			"height": 160,
+			"color": "4"
+		},
+		{
+			"id": "ea1cd76f05941e51",
+			"type": "text",
+			"text": "### [[Code - ai_driver.gd]]\nDrives a CarSim with human mistakes.",
+			"x": 1440,
+			"y": 480,
+			"width": 320,
+			"height": 160,
+			"color": "4"
+		},
+		{
+			"id": "d253d15b9b88de34",
+			"type": "text",
+			"text": "### [[Code - car_view.gd]]\nShows a CarSim: model, wheels, body movement, smoke and sound.",
+			"x": 1880,
+			"y": 480,
+			"width": 320,
+			"height": 160,
+			"color": "3"
+		},
+		{
+			"id": "0c0f49b31b99a337",
+			"type": "text",
+			"text": "### [[Code - pixel_view.gd]]\nA 3D world drawn at about 360 lines and scaled up with hard pixels.",
+			"x": 2240,
+			"y": 480,
+			"width": 320,
+			"height": 160,
+			"color": "3"
+		},
+		{
+			"id": "7ce36b7d4e1e4643",
+			"type": "text",
+			"text": "### [[Code - photo_booth.gd]]\nTakes pixel photos of parts, cars and people with a tiny camera of its own.",
+			"x": 2600,
+			"y": 480,
+			"width": 320,
+			"height": 160,
+			"color": "3"
+		},
+		{
+			"id": "d9f73f5294b22821",
+			"type": "text",
+			"text": "### [[Code - sounds.gd]]\nPlaceholder sounds made in code.",
+			"x": 2960,
+			"y": 480,
+			"width": 320,
+			"height": 160,
+			"color": "3"
+		},
+		{
+			"id": "eaa703fc5984f8bd",
+			"type": "text",
+			"text": "**makobook.json**\nSellers and faults",
+			"x": 0,
+			"y": 950,
+			"width": 320,
+			"height": 90,
+			"color": "2"
+		},
+		{
+			"id": "0cb282231dddae24",
+			"type": "text",
+			"text": "**blocks.json**\nRacers, story, weather",
+			"x": 360,
+			"y": 950,
+			"width": 320,
+			"height": 90,
+			"color": "2"
+		},
+		{
+			"id": "6968c6d2ca987e73",
+			"type": "text",
+			"text": "**cars.json**\nPrices, colours, kits",
+			"x": 720,
+			"y": 950,
+			"width": 320,
+			"height": 90,
+			"color": "2"
+		},
+		{
+			"id": "17d760f3764105e1",
+			"type": "text",
+			"text": "**car files**\nEngine, gears, weight",
+			"x": 1080,
+			"y": 950,
+			"width": 320,
+			"height": 90,
+			"color": "2"
+		},
+		{
+			"id": "564d7f71840cc6ad",
+			"type": "text",
+			"text": "**tires.json**\nTires and rims",
+			"x": 1440,
+			"y": 950,
+			"width": 320,
+			"height": 90,
+			"color": "2"
+		},
+		{
+			"id": "859e8c7889362d47",
+			"type": "text",
+			"text": "**garage.json**\nJobs, tools, sliders",
+			"x": 1800,
+			"y": 950,
+			"width": 320,
+			"height": 90,
+			"color": "2"
+		}
+	],
+	"edges": [
+		{
+			"id": "d52e7fc11b304d91",
+			"fromNode": "a300994b121c7c95",
+			"fromSide": "bottom",
+			"toNode": "7bc96d676ff57510",
+			"toSide": "top"
+		},
+		{
+			"id": "e604141d0f20f79f",
+			"fromNode": "a300994b121c7c95",
+			"fromSide": "bottom",
+			"toNode": "9da20ab754e9ee1c",
+			"toSide": "top"
+		},
+		{
+			"id": "e78c4d095278bd44",
+			"fromNode": "a300994b121c7c95",
+			"fromSide": "bottom",
+			"toNode": "7ce36b7d4e1e4643",
+			"toSide": "top"
+		},
+		{
+			"id": "bd11daf6b4db83f7",
+			"fromNode": "3b72c0d54313ff06",
+			"fromSide": "bottom",
+			"toNode": "d253d15b9b88de34",
+			"toSide": "top"
+		},
+		{
+			"id": "8763657e4827b9ce",
+			"fromNode": "3b72c0d54313ff06",
+			"fromSide": "bottom",
+			"toNode": "5f39af1ed4cb7ded",
+			"toSide": "top"
+		},
+		{
+			"id": "83ee92e476490338",
+			"fromNode": "3b72c0d54313ff06",
+			"fromSide": "bottom",
+			"toNode": "9da20ab754e9ee1c",
+			"toSide": "top"
+		},
+		{
+			"id": "80743dddee9425a0",
+			"fromNode": "3b72c0d54313ff06",
+			"fromSide": "bottom",
+			"toNode": "0c0f49b31b99a337",
+			"toSide": "top"
+		},
+		{
+			"id": "2507927296b88d42",
+			"fromNode": "d4b077ceb5738240",
+			"fromSide": "bottom",
+			"toNode": "7ce36b7d4e1e4643",
+			"toSide": "top"
+		},
+		{
+			"id": "75c94f30fbf448bb",
+			"fromNode": "d5efa21659c85099",
+			"fromSide": "bottom",
+			"toNode": "ea1cd76f05941e51",
+			"toSide": "top"
+		},
+		{
+			"id": "d3426be0c1ae8841",
+			"fromNode": "d5efa21659c85099",
+			"fromSide": "bottom",
+			"toNode": "1f98dff1878c27bd",
+			"toSide": "top"
+		},
+		{
+			"id": "b82f2b1d2fc542ac",
+			"fromNode": "d5efa21659c85099",
+			"fromSide": "bottom",
+			"toNode": "d253d15b9b88de34",
+			"toSide": "top"
+		},
+		{
+			"id": "a24846435f0e11b0",
+			"fromNode": "d5efa21659c85099",
+			"fromSide": "bottom",
+			"toNode": "5f39af1ed4cb7ded",
+			"toSide": "top"
+		},
+		{
+			"id": "f744d04e5bb8c807",
+			"fromNode": "d5efa21659c85099",
+			"fromSide": "bottom",
+			"toNode": "0c0f49b31b99a337",
+			"toSide": "top"
+		},
+		{
+			"id": "eff950b104456f09",
+			"fromNode": "ee0e6db1d06b8bac",
+			"fromSide": "bottom",
+			"toNode": "1f98dff1878c27bd",
+			"toSide": "top"
+		},
+		{
+			"id": "90997464023c72ba",
+			"fromNode": "9da20ab754e9ee1c",
+			"fromSide": "right",
+			"toNode": "5f39af1ed4cb7ded",
+			"toSide": "left"
+		},
+		{
+			"id": "61174809c694a09d",
+			"fromNode": "1f98dff1878c27bd",
+			"fromSide": "left",
+			"toNode": "7bc96d676ff57510",
+			"toSide": "right"
+		},
+		{
+			"id": "2feaa933b6523fa8",
+			"fromNode": "ea1cd76f05941e51",
+			"fromSide": "left",
+			"toNode": "1f98dff1878c27bd",
+			"toSide": "right"
+		},
+		{
+			"id": "613b61b72fa3dd0a",
+			"fromNode": "d253d15b9b88de34",
+			"fromSide": "bottom",
+			"toNode": "1f98dff1878c27bd",
+			"toSide": "bottom"
+		},
+		{
+			"id": "cb35c45fdc97ca8c",
+			"fromNode": "d253d15b9b88de34",
+			"fromSide": "bottom",
+			"toNode": "d9f73f5294b22821",
+			"toSide": "bottom"
+		},
+		{
+			"id": "a1921acc20c26f90",
+			"fromNode": "0cb282231dddae24",
+			"fromSide": "top",
+			"toNode": "5f39af1ed4cb7ded",
+			"toSide": "bottom",
+			"color": "2"
+		},
+		{
+			"id": "0ee8e40b4a77f184",
+			"fromNode": "6968c6d2ca987e73",
+			"fromSide": "top",
+			"toNode": "5f39af1ed4cb7ded",
+			"toSide": "bottom",
+			"color": "2"
+		},
+		{
+			"id": "b2319f9929bb6e2b",
+			"fromNode": "17d760f3764105e1",
+			"fromSide": "top",
+			"toNode": "5f39af1ed4cb7ded",
+			"toSide": "bottom",
+			"color": "2"
+		},
+		{
+			"id": "7374aef081347260",
+			"fromNode": "564d7f71840cc6ad",
+			"fromSide": "top",
+			"toNode": "5f39af1ed4cb7ded",
+			"toSide": "bottom",
+			"color": "2"
+		},
+		{
+			"id": "357999af9f5d5236",
+			"fromNode": "859e8c7889362d47",
+			"fromSide": "top",
+			"toNode": "5f39af1ed4cb7ded",
+			"toSide": "bottom",
+			"color": "2"
+		},
+		{
+			"id": "3ebfcc35a870721b",
+			"fromNode": "eaa703fc5984f8bd",
+			"fromSide": "top",
+			"toNode": "9da20ab754e9ee1c",
+			"toSide": "bottom",
+			"color": "2"
+		}
+	]
+}

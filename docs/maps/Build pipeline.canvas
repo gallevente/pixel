@@ -1,0 +1,593 @@
+{
+	"nodes": [
+		{
+			"id": "827493b50182cf51",
+			"type": "group",
+			"label": "WHERE THEY END UP",
+			"x": 1520,
+			"y": -60,
+			"width": 400,
+			"height": 1520,
+			"color": "5"
+		},
+		{
+			"id": "a800c2abc84521d8",
+			"type": "group",
+			"label": "FILES THE GAME LOADS",
+			"x": 1000,
+			"y": -60,
+			"width": 400,
+			"height": 1520,
+			"color": "2"
+		},
+		{
+			"id": "d564bded0c093c2a",
+			"type": "group",
+			"label": "SCRIPTS IN art, RUN BY BLENDER",
+			"x": 480,
+			"y": -60,
+			"width": 400,
+			"height": 1520,
+			"color": "3"
+		},
+		{
+			"id": "f1985e5896146414",
+			"type": "group",
+			"label": "YOUR INPUT",
+			"x": -40,
+			"y": -60,
+			"width": 400,
+			"height": 900,
+			"color": "4"
+		},
+		{
+			"id": "9a845b00061a7729",
+			"type": "text",
+			"text": "# Build pipeline\nScript in, game out. How to run one: [[Build scripts]]",
+			"x": 0,
+			"y": -260,
+			"width": 620,
+			"height": 110,
+			"color": "6"
+		},
+		{
+			"id": "6d95a172c16a6ba3",
+			"type": "text",
+			"text": "### Photos and dimensions\nWhat a car really looks like. See [[Car shapes]]",
+			"x": 0,
+			"y": 0,
+			"width": 320,
+			"height": 125,
+			"color": "4"
+		},
+		{
+			"id": "d2e3039691242e8b",
+			"type": "text",
+			"text": "### cars.json \nWhich sizes fit which car",
+			"x": 0,
+			"y": 165,
+			"width": 320,
+			"height": 125,
+			"color": "4"
+		},
+		{
+			"id": "10d06642c30c6955",
+			"type": "text",
+			"text": "### tires.json \nEvery size and rim",
+			"x": 0,
+			"y": 330,
+			"width": 320,
+			"height": 125,
+			"color": "4"
+		},
+		{
+			"id": "08b7892422570c0d",
+			"type": "text",
+			"text": "### people in blocks.json\nSkin, hair, clothes",
+			"x": 0,
+			"y": 495,
+			"width": 320,
+			"height": 125,
+			"color": "4"
+		},
+		{
+			"id": "0cf80c7a81ac5f17",
+			"type": "text",
+			"text": "### Letters drawn as text\nSee [[Pixel font]]",
+			"x": 0,
+			"y": 660,
+			"width": 320,
+			"height": 125,
+			"color": "4"
+		},
+		{
+			"id": "0ed3431abb3b651c",
+			"type": "text",
+			"text": "**build_cars.py**\n7 cars and their undersides",
+			"x": 520,
+			"y": 0,
+			"width": 320,
+			"height": 95,
+			"color": "3"
+		},
+		{
+			"id": "acad2fecc7be7740",
+			"type": "text",
+			"text": "**7 cars, like gulf.glb**",
+			"x": 1040,
+			"y": 0,
+			"width": 320,
+			"height": 95,
+			"color": "2"
+		},
+		{
+			"id": "5e2f7ab09eceb1cb",
+			"type": "text",
+			"text": "**build_kits.py**\nMeasured on the car itself, then tested",
+			"x": 520,
+			"y": 135,
+			"width": 320,
+			"height": 95,
+			"color": "3"
+		},
+		{
+			"id": "7a44445aac20c3a3",
+			"type": "text",
+			"text": "**7 kits, like gulf_kit.glb**",
+			"x": 1040,
+			"y": 135,
+			"width": 320,
+			"height": 95,
+			"color": "2"
+		},
+		{
+			"id": "d82791d145918e83",
+			"type": "text",
+			"text": "**build_wheels.py**\nTires and rims at true size",
+			"x": 520,
+			"y": 270,
+			"width": 320,
+			"height": 95,
+			"color": "3"
+		},
+		{
+			"id": "90859ff43b0b36ff",
+			"type": "text",
+			"text": "**wheels.glb**",
+			"x": 1040,
+			"y": 270,
+			"width": 320,
+			"height": 95,
+			"color": "2"
+		},
+		{
+			"id": "a55a2deceb475441",
+			"type": "text",
+			"text": "**build_people.py**\nPortraits",
+			"x": 520,
+			"y": 405,
+			"width": 320,
+			"height": 95,
+			"color": "3"
+		},
+		{
+			"id": "c890ae594ecf43b9",
+			"type": "text",
+			"text": "**people.glb**",
+			"x": 1040,
+			"y": 405,
+			"width": 320,
+			"height": 95,
+			"color": "2"
+		},
+		{
+			"id": "c8248978bb5623d3",
+			"type": "text",
+			"text": "**build_parts.py**\nParts for shops and ads",
+			"x": 520,
+			"y": 540,
+			"width": 320,
+			"height": 95,
+			"color": "3"
+		},
+		{
+			"id": "84e585787e672b57",
+			"type": "text",
+			"text": "**parts.glb**",
+			"x": 1040,
+			"y": 540,
+			"width": 320,
+			"height": 95,
+			"color": "2"
+		},
+		{
+			"id": "5e264ff73d458857",
+			"type": "text",
+			"text": "**build_font.py**\nWrites a real font file",
+			"x": 520,
+			"y": 675,
+			"width": 320,
+			"height": 95,
+			"color": "3"
+		},
+		{
+			"id": "425c518788ed3eb0",
+			"type": "text",
+			"text": "**pixel.ttf**",
+			"x": 1040,
+			"y": 675,
+			"width": 320,
+			"height": 95,
+			"color": "2"
+		},
+		{
+			"id": "7a33f8568c46ce1d",
+			"type": "text",
+			"text": "**build_blocks.py**\nThe street",
+			"x": 520,
+			"y": 810,
+			"width": 320,
+			"height": 95,
+			"color": "3"
+		},
+		{
+			"id": "e3fb9d1e2c755ffc",
+			"type": "text",
+			"text": "**blocks.glb**",
+			"x": 1040,
+			"y": 810,
+			"width": 320,
+			"height": 95,
+			"color": "2"
+		},
+		{
+			"id": "a11c7e808c2de8b7",
+			"type": "text",
+			"text": "**build_home.py**\nThe driveway",
+			"x": 520,
+			"y": 945,
+			"width": 320,
+			"height": 95,
+			"color": "3"
+		},
+		{
+			"id": "7eebcd8f00f17f3c",
+			"type": "text",
+			"text": "**driveway.glb**",
+			"x": 1040,
+			"y": 945,
+			"width": 320,
+			"height": 95,
+			"color": "2"
+		},
+		{
+			"id": "2b4265ee5f27be60",
+			"type": "text",
+			"text": "**build_warehouse.py**\nThe warehouse and the lift",
+			"x": 520,
+			"y": 1080,
+			"width": 320,
+			"height": 95,
+			"color": "3"
+		},
+		{
+			"id": "0830fc0b175bbe50",
+			"type": "text",
+			"text": "**warehouse.glb**",
+			"x": 1040,
+			"y": 1080,
+			"width": 320,
+			"height": 95,
+			"color": "2"
+		},
+		{
+			"id": "b4e9a0230c23f5f1",
+			"type": "text",
+			"text": "**build_textures.py**\nAsphalt, brick, grass",
+			"x": 520,
+			"y": 1215,
+			"width": 320,
+			"height": 95,
+			"color": "3"
+		},
+		{
+			"id": "582b5d1542abca74",
+			"type": "text",
+			"text": "**textures/*.png**",
+			"x": 1040,
+			"y": 1215,
+			"width": 320,
+			"height": 95,
+			"color": "2"
+		},
+		{
+			"id": "b267ee0850238541",
+			"type": "text",
+			"text": "**build_sounds.py**\nShort sounds and loops",
+			"x": 520,
+			"y": 1350,
+			"width": 320,
+			"height": 95,
+			"color": "3"
+		},
+		{
+			"id": "88d532f59929d271",
+			"type": "text",
+			"text": "**sounds/*.wav**",
+			"x": 1040,
+			"y": 1350,
+			"width": 320,
+			"height": 95,
+			"color": "2"
+		},
+		{
+			"id": "0cbb74896789c730",
+			"type": "text",
+			"text": "### [[Code - car_view.gd]]\nEvery car, everywhere",
+			"x": 1560,
+			"y": 0,
+			"width": 320,
+			"height": 125,
+			"color": "5"
+		},
+		{
+			"id": "8f4fa81b83b1df3b",
+			"type": "text",
+			"text": "### [[Code - photo_booth.gd]]\nPhotos and portraits",
+			"x": 1560,
+			"y": 205,
+			"width": 320,
+			"height": 125,
+			"color": "5"
+		},
+		{
+			"id": "24438a1d6310cc4c",
+			"type": "text",
+			"text": "### Every text\nMenus, dials, signs. See [[Pixel font]]",
+			"x": 1560,
+			"y": 410,
+			"width": 320,
+			"height": 125,
+			"color": "5"
+		},
+		{
+			"id": "81878948c5e2d1e0",
+			"type": "text",
+			"text": "### [[Code - race.gd]]\nThe race",
+			"x": 1560,
+			"y": 615,
+			"width": 320,
+			"height": 125,
+			"color": "5"
+		},
+		{
+			"id": "b3f61d273b41650f",
+			"type": "text",
+			"text": "### [[Code - garage.gd]]\nDriveway and warehouse",
+			"x": 1560,
+			"y": 820,
+			"width": 320,
+			"height": 125,
+			"color": "5"
+		},
+		{
+			"id": "19bd67a1e9cfba9a",
+			"type": "text",
+			"text": "### [[Code - pixel_view.gd]]\nSurfaces, sky, rain",
+			"x": 1560,
+			"y": 1025,
+			"width": 320,
+			"height": 125,
+			"color": "5"
+		},
+		{
+			"id": "0b518440975852bf",
+			"type": "text",
+			"text": "### [[Code - game.gd]]\nPlays every short sound",
+			"x": 1560,
+			"y": 1230,
+			"width": 320,
+			"height": 125,
+			"color": "5"
+		}
+	],
+	"edges": [
+		{
+			"id": "bbc2bc7a0807f294",
+			"fromNode": "0ed3431abb3b651c",
+			"fromSide": "right",
+			"toNode": "acad2fecc7be7740",
+			"toSide": "left"
+		},
+		{
+			"id": "d52dc94f1626844c",
+			"fromNode": "5e2f7ab09eceb1cb",
+			"fromSide": "right",
+			"toNode": "7a44445aac20c3a3",
+			"toSide": "left"
+		},
+		{
+			"id": "1918b05aac6b4308",
+			"fromNode": "d82791d145918e83",
+			"fromSide": "right",
+			"toNode": "90859ff43b0b36ff",
+			"toSide": "left"
+		},
+		{
+			"id": "00804c98b0837172",
+			"fromNode": "a55a2deceb475441",
+			"fromSide": "right",
+			"toNode": "c890ae594ecf43b9",
+			"toSide": "left"
+		},
+		{
+			"id": "4833a6190368359d",
+			"fromNode": "c8248978bb5623d3",
+			"fromSide": "right",
+			"toNode": "84e585787e672b57",
+			"toSide": "left"
+		},
+		{
+			"id": "939a21aa19c34e41",
+			"fromNode": "5e264ff73d458857",
+			"fromSide": "right",
+			"toNode": "425c518788ed3eb0",
+			"toSide": "left"
+		},
+		{
+			"id": "000a4e9abb418715",
+			"fromNode": "7a33f8568c46ce1d",
+			"fromSide": "right",
+			"toNode": "e3fb9d1e2c755ffc",
+			"toSide": "left"
+		},
+		{
+			"id": "70cfc2a54af61648",
+			"fromNode": "a11c7e808c2de8b7",
+			"fromSide": "right",
+			"toNode": "7eebcd8f00f17f3c",
+			"toSide": "left"
+		},
+		{
+			"id": "c13fb9eb6a569bb6",
+			"fromNode": "2b4265ee5f27be60",
+			"fromSide": "right",
+			"toNode": "0830fc0b175bbe50",
+			"toSide": "left"
+		},
+		{
+			"id": "e99f34be6a11a1a5",
+			"fromNode": "b4e9a0230c23f5f1",
+			"fromSide": "right",
+			"toNode": "582b5d1542abca74",
+			"toSide": "left"
+		},
+		{
+			"id": "7ba69c0b28f29fcf",
+			"fromNode": "b267ee0850238541",
+			"fromSide": "right",
+			"toNode": "88d532f59929d271",
+			"toSide": "left"
+		},
+		{
+			"id": "658346d90e94cfd6",
+			"fromNode": "acad2fecc7be7740",
+			"fromSide": "right",
+			"toNode": "0cbb74896789c730",
+			"toSide": "left"
+		},
+		{
+			"id": "ff9e62b455f9c61f",
+			"fromNode": "7a44445aac20c3a3",
+			"fromSide": "right",
+			"toNode": "0cbb74896789c730",
+			"toSide": "left"
+		},
+		{
+			"id": "eed19848f12a5703",
+			"fromNode": "90859ff43b0b36ff",
+			"fromSide": "right",
+			"toNode": "0cbb74896789c730",
+			"toSide": "left"
+		},
+		{
+			"id": "df4440f87c78a645",
+			"fromNode": "c890ae594ecf43b9",
+			"fromSide": "right",
+			"toNode": "8f4fa81b83b1df3b",
+			"toSide": "left"
+		},
+		{
+			"id": "ea291b6e5f4a76fa",
+			"fromNode": "425c518788ed3eb0",
+			"fromSide": "right",
+			"toNode": "24438a1d6310cc4c",
+			"toSide": "left"
+		},
+		{
+			"id": "131d6b0f16ef4c6f",
+			"fromNode": "e3fb9d1e2c755ffc",
+			"fromSide": "right",
+			"toNode": "81878948c5e2d1e0",
+			"toSide": "left"
+		},
+		{
+			"id": "1fd5a69cfa2a9e2b",
+			"fromNode": "7eebcd8f00f17f3c",
+			"fromSide": "right",
+			"toNode": "b3f61d273b41650f",
+			"toSide": "left"
+		},
+		{
+			"id": "e37819641764f214",
+			"fromNode": "0830fc0b175bbe50",
+			"fromSide": "right",
+			"toNode": "b3f61d273b41650f",
+			"toSide": "left"
+		},
+		{
+			"id": "d742e4fa58769c64",
+			"fromNode": "84e585787e672b57",
+			"fromSide": "right",
+			"toNode": "8f4fa81b83b1df3b",
+			"toSide": "left"
+		},
+		{
+			"id": "1c610adb65d15584",
+			"fromNode": "582b5d1542abca74",
+			"fromSide": "right",
+			"toNode": "19bd67a1e9cfba9a",
+			"toSide": "left"
+		},
+		{
+			"id": "a0ec0e4ec7e6f580",
+			"fromNode": "88d532f59929d271",
+			"fromSide": "right",
+			"toNode": "0b518440975852bf",
+			"toSide": "left"
+		},
+		{
+			"id": "7a6b3a1557b94eb8",
+			"fromNode": "6d95a172c16a6ba3",
+			"fromSide": "right",
+			"toNode": "0ed3431abb3b651c",
+			"toSide": "left"
+		},
+		{
+			"id": "fddceb94acfb4ba2",
+			"fromNode": "10d06642c30c6955",
+			"fromSide": "right",
+			"toNode": "d82791d145918e83",
+			"toSide": "left"
+		},
+		{
+			"id": "8f5dc8f2fe1a3eb0",
+			"fromNode": "d2e3039691242e8b",
+			"fromSide": "right",
+			"toNode": "5e2f7ab09eceb1cb",
+			"toSide": "left"
+		},
+		{
+			"id": "e8490aa23090b5dd",
+			"fromNode": "08b7892422570c0d",
+			"fromSide": "right",
+			"toNode": "a55a2deceb475441",
+			"toSide": "left"
+		},
+		{
+			"id": "6a58024c4edf6418",
+			"fromNode": "0cf80c7a81ac5f17",
+			"fromSide": "right",
+			"toNode": "5e264ff73d458857",
+			"toSide": "left"
+		},
+		{
+			"id": "4705e5fc9c8d2da2",
+			"fromNode": "0ed3431abb3b651c",
+			"fromSide": "bottom",
+			"toNode": "5e2f7ab09eceb1cb",
+			"toSide": "top",
+			"label": "the kit follows the car"
+		}
+	]
+}

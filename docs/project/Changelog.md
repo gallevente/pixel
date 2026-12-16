@@ -1,0 +1,21 @@
+---
+tags: [project]
+---
+# Changelog
+
+Newest first. Every line has a zip in `backups`, see [[Backups]].
+
+| Date | What | Backup |
+|---|---|---|
+| 16 December 2026 | These notes and maps. See [[How to use this vault]] | `step4_obsidian_notes` |
+| 16 December 2026 | [[Car shapes]] rebuilt from measurements: real backs, boots and windows | `step4_car_shapes` |
+| 16 December 2026 | [[Warehouse]] replaces the rented garage, [[Two-post lift]], undersides for all cars | `step4_warehouse` |
+| 16 December 2026 | No more vibrating pixels. Detailed cars, street and home, wet reflections | `step4_graphics` |
+| 16 December 2026 | [[Pause menu]] | `step4_pause_menu` |
+| 16 December 2026 | Title screen, coached first races, [[Hints]], [[Pixel font]], [[Sounds and music]] | `step4_polish` |
+| 15 December 2026 | The Blocks: ten racers, [[Kevin]], [[Story]], [[Weather]] | `step4_the_blocks` |
+| 15 December 2026 | [[Body kits]] per car, [[Tires]] in real sizes | `step3_kits_and_tires` |
+| 15 December 2026 | Seven [[Cars]] | `step3_cars` |
+| 15 December 2026 | [[Makobook]], [[Tunershop]], [[ShitboxForum]] | `step3_makobook` |
+| 15 December 2026 | Driveway, [[Jobs]], [[Skills]], [[Wear and risk]], [[Tuning]] | `step2_garage` |
+| 15 December 2026 | The first race | `step1_race` |

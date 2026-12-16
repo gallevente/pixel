@@ -1,0 +1,432 @@
+class_name Phone extends Node
+## Your phone: Makobook, Tunershop, ShitboxForum and your own parts.
+## Fills the garage's side panel. The rules are in market.gd.
+
+const TEAL := Color("2f9c95")
+const YELLOW := Color("e8c230")
+const FORUM := Color("a8683c")
+const PINK := Color("b0587c")
+const SLATE := Color("7c90a8")
+const ME := Color("2f6f6a")
+const THEM := Color("3a3b48")
+var g ## the garage screen
+var page := "home"
+var ad := {}
+var item := {}
+var _size := "" ## tire size on the shop page
+var _type := "season"
+var _inch := 0
+var _chosen := {} ## what the order button buys
+
+var _market: Market = Game.market
+var booth := PhotoBooth.new()
+
+func _ready() -> void:
+	add_child(booth)
+
+# --- Building blocks --------------------------------------------------------
+
+func _header(title: String, color: Color, slogan: String, back := "home") -> void:
+	var bar := PanelContainer.new()
+	bar.add_theme_stylebox_override("panel", g.box(color))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	bar.add_child(row)
+	var b: Button = g.make_button("◀", open.bind(back))
+	row.add_child(b)
+	var texts := VBoxContainer.new()
+	texts.add_theme_constant_override("separation", -2)
+	for t in [[title, 30], [slogan, 20]]:
+		var l := Label.new()
+		l.text = t[0]
+		l.add_theme_font_size_override("font_size", t[1])
+		l.add_theme_color_override("font_color", g.INK)
+		texts.add_child(l)
+	row.add_child(texts)
+	g.list.add_child(bar)
+
+## A list row with a photo, two lines of text and something on the right.
+func _row(picture: TextureRect, title: String, line: String, right: String, action: Callable, right_color := Color("f0a03c")) -> void:
+	var b: Button = g.add_button("", action)
+	b.custom_minimum_size.y = 84
+	var row := HBoxContainer.new()
+	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 6)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", 12)
+	b.add_child(row)
+	row.add_child(picture)
+	var texts := VBoxContainer.new()
+	texts.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	texts.alignment = BoxContainer.ALIGNMENT_CENTER
+	texts.add_theme_constant_override("separation", 0)
+	row.add_child(texts)
+	for t in [[title, 20, g.PAPER], [line, 20, g.GREY]]:
+		var l := Label.new()
+		l.text = t[0]
+		l.clip_text = true
+		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		l.add_theme_font_size_override("font_size", t[1])
+		l.add_theme_color_override("font_color", t[2])
+		texts.add_child(l)
+	var r := Label.new()
+	r.text = right
+	r.add_theme_font_size_override("font_size", 20)
+	r.add_theme_color_override("font_color", right_color)
+	row.add_child(r)
+
+func _bubble(text: String, me: bool) -> void:
+	var line := HBoxContainer.new()
+	line.alignment = BoxContainer.ALIGNMENT_END if me else BoxContainer.ALIGNMENT_BEGIN
+	var bubble := PanelContainer.new()
+	var style: StyleBoxFlat = g.box(ME if me else THEM)
+	style.set_corner_radius_all(10)
+	bubble.add_theme_stylebox_override("panel", style)
+	var l := Label.new()
+	l.text = text
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = minf(ThemeDB.fallback_font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x + 4.0, 390.0)
+	l.add_theme_font_size_override("font_size", 20)
+	bubble.add_child(l)
+	line.add_child(bubble)
+	g.list.add_child(line)
+
+func _button_row(buttons: Array) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	for b: Button in buttons:
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(b)
+	g.list.add_child(row)
+
+func open(where: String) -> void:
+	page = where
+	g.to_top()
+	g.refresh()
+
+## Opens Makobook or Tunershop from a job.
+func go(where: String) -> void:
+	g.open_tab(g.PHONE_TAB)
+	open(where)
+
+func build() -> void:
+	match page:
+		"makobook": _page_makobook()
+		"ad": _page_ad()
+		"tunershop": _page_tunershop()
+		"tires": _page_tires()
+		"rims": _page_rims()
+		"place": _page_place()
+		"forum": _page_forum()
+		"parts": _page_parts()
+		"item": _page_item()
+		_: _page_home()
+
+# --- Pages ------------------------------------------------------------------
+
+func _page_home() -> void:
+	g.add_text("Your phone", 30, g.ORANGE)
+	g.add_text("Cracked screen, 14% battery", 20, g.GREY)
+	for app in [
+		["makobook", "makobook", "%d ads near you" % Game.data.ads.size(), TEAL],
+		["tunershop", "TUNERSHOP", "New parts, here tomorrow", YELLOW],
+		["forum", "ShitboxForum", "Learn what to look for", FORUM],
+		["parts", "Your parts", "%d lying around, %d for sale" % [Game.data.stash.size(), Game.data.selling.size()], PINK],
+		["place", "Walls & Roofs", "Warehouse to rent, 5 minutes away" if Game.data.place == "driveway" else "Your warehouse" if Game.has_lift() else "Your warehouse. It could use a lift", SLATE],
+	]:
+		var b: Button = g.add_button("%s\n%s" % [app[1], app[2]], open.bind(app[0]))
+		b.custom_minimum_size.y = 84
+		b.add_theme_stylebox_override("normal", g.box(app[3], 3))
+		b.add_theme_stylebox_override("hover", g.box(app[3].lightened(0.15), 3))
+		b.add_theme_color_override("font_color", g.INK)
+		b.add_theme_color_override("font_hover_color", g.INK)
+
+func _page_makobook() -> void:
+	Game.data.ads_day = Game.data.day
+	_header("makobook", TEAL, "Buy local. Regret local.")
+	for a in Game.data.ads:
+		var note: String = "%s   •   %s" % [a.who, "last day" if a.days <= 1 else "%d days left" % a.days]
+		if a.blocked: note = a.who + " blocked you"
+		elif a.seen: note = a.who + "   •   Seen ✓✓"
+		elif a.visited: note = a.who + "   •   you had a look"
+		elif a.chat: note = a.who + "   •   answered"
+		_row(booth.photo(a.item, _market.info.sellers[a.seller].photo, Vector2(96, 72)), a.item.name, note, "€%d" % a.price, func() -> void:
+			ad = a
+			open("ad"), g.GREY if a.seen or a.blocked else g.ORANGE)
+
+func _page_ad() -> void:
+	if ad not in Game.data.ads:
+		page = "makobook"
+		return _page_makobook()
+	var seller: Dictionary = _market.info.sellers[ad.seller]
+	_header("makobook", TEAL, ad.who, "makobook")
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 14)
+	g.list.add_child(top)
+	top.add_child(booth.photo(ad.item, seller.photo, Vector2(216, 162)))
+	var side := VBoxContainer.new()
+	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(side)
+	var whole_car: bool = ad.item.has("car")
+	var note := ""
+	if whole_car:
+		var spec: CarSpec = Game.specs[ad.item.car.model]
+		note = "%d hp, %d kg. %s" % [Game.power(spec), spec.mass - 75.0, Game.cars[ad.item.car.model].line]
+	else:
+		note = "New at Tunershop: €%d" % ad.item.new_price
+		var why := Game.misfit(ad.item)
+		if why or ad.item.has("size") or ad.item.has("model"):
+			note += "\n" + (why if why else "Fits your %s" % Game.base.name)
+	for t in [[ad.item.name, 20, g.PAPER], ["€%d" % ad.price, 30, g.ORANGE], [note, 20, g.GREY]]:
+		var l := Label.new()
+		l.text = t[0]
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.add_theme_font_size_override("font_size", t[1])
+		l.add_theme_color_override("font_color", t[2])
+		side.add_child(l)
+	g.add_text("\"%s\"" % ad.text, 20)
+
+	for line in ad.chat:
+		_bubble(line.text, line.me)
+	if ad.seen:
+		var l: Label = g.add_text("Seen ✓✓", 20, g.GREY)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		g.add_text("Maybe tomorrow.", 20, g.GREY)
+		return
+	if ad.blocked:
+		g.add_text("You can't reply to this conversation.", 20, g.GREY)
+		return
+
+	var expert := _market.expert(_market.subject(ad))
+	if ad.visited:
+		if expert:
+			g.add_text("You looked it over: %d%% condition." % ad.item.condition, 20, g.PAPER)
+			if whole_car:
+				var state := []
+				for slot in Game.info.slots:
+					state.append("%s %d%%" % [Game.info.slots[slot].to_lower(), ad.item.car.parts[slot].condition])
+				g.add_text(", ".join(state).capitalize().left(1) + ", ".join(state).substr(1), 20, g.GREY)
+		else:
+			g.add_text("You had a look: somewhere between %d and %d%%." % [ad.guess[0], ad.guess[1]], 20, g.PAPER)
+		if not ad.found:
+			g.add_text("Nothing wrong with it." if expert else "Looks fine to you. But you don't really know what to look for.", 20, g.GREEN if expert else g.GREY)
+	if ad.found:
+		g.add_text("Problem: %s." % _market.fault_text(ad.item.fault), 20, g.RED.lightened(0.25))
+	if ad.visited and expert:
+		g.add_text("Worth about €%d." % Market.round_price(_market.value(ad.item)), 20, g.GREEN)
+
+	if not ad.asked and not ad.visited:
+		g.add_button("ASK ABOUT THE CONDITION", func() -> void:
+			_market.ask(ad)
+			_after_message())
+	if ad.patience > 0:
+		_button_row(_market.offers(ad).map(func(o: int) -> Button:
+			return g.make_button("OFFER €%d" % o, func() -> void:
+				_market.offer(ad, o)
+				_after_message())))
+	if ad.visited:
+		if ad.found and not ad.get("pointed", false):
+			g.add_button("SHOW THEM THE PROBLEM", func() -> void:
+				_market.point_out(ad)
+				_after_message())
+		g.add_button("BUY IT   €%d" % ad.price, func() -> void:
+			if _market.buy(ad):
+				open("makobook" if whole_car else "parts")
+				if whole_car:
+					g.refresh(true)
+					g.say("It's yours", ["The %s is waiting at home." % ad.item.name, "Switch to it on the CAR page."]), Game.data.cash >= ad.price and (not whole_car or _market.room_for_car()))
+		if whole_car and not _market.room_for_car():
+			g.add_text("No room at home. Sell a car first.", 20, g.RED.lightened(0.25))
+		elif Game.data.cash < ad.price:
+			g.add_text("Not enough money", 20, g.RED.lightened(0.25))
+	else:
+		g.add_button("GO AND LOOK AT IT   1 h", func() -> void:
+			_market.visit(ad)
+			_after_message(), Game.hours_left() >= 1.0)
+		if Game.hours_left() < 1.0:
+			g.add_text("Too late to visit anyone today.", 20, g.GREY)
+
+func _after_message() -> void:
+	Game.play("seen" if ad.seen else "ping")
+	Game.save_game()
+	g.refresh()
+	g.to_bottom()
+
+func _page_tunershop() -> void:
+	_header("TUNERSHOP", YELLOW, "If it fits, it ships. If not, it also ships.")
+	for o in Game.data.orders:
+		g.add_text("On its way: %s" % o.item.name, 20, g.GREEN)
+	_button_row([g.make_button("TIRES", open.bind("tires")), g.make_button("WHEELS", open.bind("rims"))])
+	var kit: Dictionary = Game.cars[Game.data.model].kit
+	g.add_text("%s BODY KIT FOR YOUR %s" % [kit.name.to_upper(), Game.base.name.to_upper()], 20, g.ORANGE)
+	for slot in ["lip", "skirts", "diffuser", "wing"]:
+		var piece: Dictionary = Game.options(Game.job(slot))[-1]
+		_row(booth.photo({photo = "kit:%s:%s" % [Game.data.model, slot], condition = 100.0, uid = slot.hash() % 1000}, "stock", Vector2(96, 72)), piece.name, "Made for this car, arrives tomorrow", "€%d" % piece.price,
+			g.open_job_for.bind({job = slot, make = piece.make}))
+	g.add_text("EVERYTHING ELSE", 20, g.ORANGE)
+	for j in Game.info.jobs:
+		for i in j.get("products", []).size():
+			var p: Dictionary = j.products[i]
+			_row(booth.photo({photo = p.photo, condition = 100.0, uid = p.name.hash() % 1000}, "stock", Vector2(96, 72)), p.name, "100%, arrives tomorrow at 08:00", "€%d" % p.price,
+				g.open_job_for.bind({job = j.id, make = {job = j.id, product = i}}))
+
+## One toggle button per choice, three to a row.
+func _choices(all: Array, chosen: Variant, text: Callable, pick: Callable) -> void:
+	for i in range(0, all.size(), 3):
+		_button_row(all.slice(i, i + 3).map(func(c: Variant) -> Button:
+			var b: Button = g.make_button(text.call(c), func() -> void:
+				pick.call(c)
+				_chosen = {}
+				g.refresh())
+			b.toggle_mode = true
+			b.set_pressed_no_signal(c == chosen)
+			return b))
+
+func _order_button(make: Dictionary, price: int) -> void:
+	g.add_button("ORDER THIS SET   €%d" % price, func() -> void:
+		if _market.order(make):
+			_chosen = {}
+			g.refresh()
+			g.say("Ordered", ["It arrives tomorrow at 08:00."]), Game.data.cash >= price)
+
+func _page_tires() -> void:
+	_header("TUNERSHOP", YELLOW, "Tires, round ones", "tunershop")
+	var car: Dictionary = Game.cars[Game.data.model]
+	var stock := Game.size_of(car.tire)
+	if _size not in car.sizes:
+		_size = Game.tire_size()
+	g.add_text("Now: %s, %d%%" % [Game.data.parts.tires.name, Game.data.parts.tires.condition], 20, g.GREY)
+	g.add_text("Wheels: %d inch. Came from the factory on %s." % [Game.rim_inch(), car.tire], 20, g.GREY)
+	_choices(car.sizes, _size, func(s: String) -> String: return s, func(s: String) -> void: _size = s)
+	var s := Game.size_of(_size)
+	var notes := []
+	if s.w != stock.w:
+		notes.append("more grip, rolls heavier" if s.w > stock.w else "less grip, rolls easier")
+	if s.a != stock.a:
+		notes.append("low side: snaps loose suddenly" if s.a < stock.a else "tall side: forgives wheelspin")
+	if s.inch != stock.inch:
+		notes.append("looks great, heavier to spin up" if s.inch > stock.inch else "light, but looks like a shopping trolley")
+	g.add_text("%s: %s" % [_size, ", ".join(notes) if notes else "just as the factory liked it"], 20, g.PAPER)
+	if s.inch != Game.rim_inch():
+		g.add_text("You need %d inch wheels for these." % s.inch, 20, g.RED.lightened(0.25))
+	_choices(Game.tires.types.keys(), _type, func(t: String) -> String: return Game.tires.types[t], func(t: String) -> void: _type = t)
+	for l in Game.tires.lines:
+		if l.type != _type:
+			continue
+		var price := _market.tire_price(l, _size)
+		_row(booth.photo({photo = "tire:" + _size, condition = 100.0, uid = 7}, "stock", Vector2(96, 72)), "%s %s" % [l.brand, l.name],
+			"Grip %d   Life %d   Forgiving %d" % [_score(l.grip, 0.70, 1.10), _score(1.0 / l.wear, 0.35, 1.85), _score(l.slide, -0.10, 0.10)], "€%d" % price, func() -> void:
+				_chosen = {} if _chosen.get("line", "") == l.id else {job = "tires", line = l.id, size = _size}
+				g.refresh())
+		if _chosen.get("line", "") == l.id:
+			g.add_text(Game.tires.brands[l.brand], 20, g.GREY)
+			_order_button(_chosen, price)
+
+func _score(v: float, low: float, high: float) -> int:
+	return clampi(roundi(remap(v, low, high, 10.0, 100.0)), 10, 100)
+
+func _page_rims() -> void:
+	_header("TUNERSHOP", YELLOW, "Wheels", "tunershop")
+	var inches := Game.inches(Game.data.model)
+	if _inch not in inches:
+		_inch = Game.rim_inch()
+	g.add_text("You have %d inch wheels now." % Game.rim_inch(), 20, g.GREY)
+	_choices(inches, _inch, func(i: int) -> String: return "%d INCH" % i, func(i: int) -> void: _inch = i)
+	if _inch != Game.rim_inch():
+		var ready := Game.spare_tires(_inch).size()
+		g.add_text("You have tires for these." if ready else "You also need a set of %d inch tires." % _inch, 20, g.GREEN if ready else g.RED.lightened(0.25))
+	for id in Game.tires.rims:
+		var rim: Dictionary = Game.tires.rims[id]
+		if _inch > int(rim.max):
+			continue
+		var price := _market.rim_price(id, _inch)
+		var weight: float = rim.mass + (_inch - Game.size_of(Game.cars[Game.data.model].tire).inch) * 2.5
+		_row(booth.photo({photo = "rim:%s:%d" % [id, _inch], condition = 100.0, uid = 9}, "stock", Vector2(96, 72)), rim.name, "%+d kg   Style +%d" % [weight, rim.style + maxi(_inch - Game.size_of(Game.cars[Game.data.model].tire).inch, 0) * 6], "€%d" % price, func() -> void:
+			_chosen = {} if _chosen.get("style", "") == id else {job = "wheels", style = id, inch = _inch}
+			g.refresh())
+		if _chosen.get("style", "") == id:
+			g.add_text(rim.text, 20, g.GREY)
+			_order_button(_chosen, price)
+
+func _page_place() -> void:
+	_header("Walls & Roofs", SLATE, "Four walls. One of them is a door.")
+	var offer: Dictionary = Game.PLACES.warehouse
+	g.add_text("Old warehouse, behind the blocks", 20, g.ORANGE)
+	g.add_text("\"280 square metres. Roof only leaks in places where you would not stand. Fridge included, please do not open it yet.\"", 20)
+	for line in ["Rain no longer slows you down", "Everything you fit or paint turns out better", "Room for %d cars" % offer.cars, "High enough for a lift"]:
+		g.add_text("✓  " + line, 20, g.GREEN)
+	if Game.data.place != "warehouse":
+		g.add_button("TAKE IT   €%d" % offer.price, func() -> void:
+			if Game.move_to("warehouse"):
+				get_tree().reload_current_scene(), Game.data.cash >= offer.price)
+		if Game.data.cash < offer.price:
+			g.add_text("Not enough money yet", 20, g.RED.lightened(0.25))
+		return
+	g.add_text("This is yours.", 20, g.ORANGE)
+	var lift: Dictionary = Game.info.tools.lift
+	g.add_text(lift.name, 30, g.ORANGE)
+	g.add_text("Lifts 4.2 tonnes, which is four Corsettas. Work under the car takes a third less time, and you no longer need jack stands.", 20, g.GREY)
+	if Game.has_lift():
+		g.add_text("✓  Bolted to the floor. Raise the car on the CAR page.", 20, g.GREEN)
+		return
+	g.add_button("BUY IT   €%d" % lift.price, func() -> void:
+		if Game.buy_tool("lift"):
+			g.refresh(true)
+			g.say("The lift is in", ["Ferdi came by to check the bolts. He nodded. Once."]), Game.data.cash >= lift.price)
+	if Game.data.cash < lift.price:
+		g.add_text("Not enough money yet", 20, g.RED.lightened(0.25))
+func _page_forum() -> void:
+	_header("ShitboxForum", FORUM, "Use the search function!")
+	g.add_text("Read a thread once and you can spot that problem on every visit.", 20, g.GREY)
+	for id in _market.info.threads:
+		var known: bool = id in Game.data.threads
+		g.add_button("%s%s%s" % ["✓  " if known else "", _market.info.threads[id], "" if known else "   1 h"], func() -> void:
+			_market.read_thread(id)
+			g.refresh()
+			if id == "car":
+				g.say("Now you know", ["Look under the oil cap, listen to the clutch, try second gear and ask about the belt.", "You now see the real state of every car you visit."])
+			else:
+				g.say("Now you know", ["Bad %s usually means: %s." % [Game.job(id).get("short", Game.job(id).name.to_lower()), _market.fault_text(id)], "Ads often give it away: \"%s\"" % _market.info.faults[id].clue]),
+			not known and Game.hours_left() >= 1.0)
+	for dead in _market.info.dead_threads:
+		g.add_button(dead[0], func() -> void: g.say(dead[0], [dead[1]]))
+
+func _page_parts() -> void:
+	_header("Your parts", PINK, "It's not junk, it's stock")
+	if Game.data.stash.is_empty() and Game.data.selling.is_empty():
+		g.add_text("Nothing yet. Take something off the car, or buy something.", 20, g.GREY)
+	for i in Game.data.stash:
+		_row(booth.photo(i, "bench", Vector2(96, 72)), i.name, _state_of(i), "", func() -> void:
+			item = i
+			open("item"))
+	for s in Game.data.selling:
+		_row(booth.photo(s.item, "bench", Vector2(96, 72)), s.item.name, "For sale. Tap to take it back", "€%d" % s.price, func() -> void:
+			_market.take_back(s)
+			g.refresh(true))
+
+func _state_of(i: Dictionary) -> String:
+	if i.has("value"):
+		return "Came out of your car"
+	if i.get("unknown", false):
+		return "About %d%%, history unknown" % snappedi(int(i.condition), 10)
+	return "%d%%%s" % [i.condition, ", " + _market.fault_text(i.fault) if i.get("fault", "") else ""]
+
+func _page_item() -> void:
+	if item not in Game.data.stash:
+		page = "parts"
+		return _page_parts()
+	_header("Your parts", PINK, "Sell it or fit it", "parts")
+	g.list.add_child(booth.photo(item, "bench", Vector2(216, 162)))
+	g.add_text(item.name, 20, g.ORANGE)
+	g.add_text(_state_of(item), 20)
+	if item.has("job") and not Game.car_away():
+		var why := Game.misfit(item)
+		g.add_button("FIT IT", g.open_job_for.bind(item), why == "")
+		if why:
+			g.add_text(why, 20, g.RED.lightened(0.25))
+	g.add_text("Sell it on makobook", 20, g.GREY)
+	_button_row(Market.ASKS.keys().map(func(how: String) -> Button:
+		return g.make_button("%s  €%d" % [how.to_upper(), Market.round_price(_market.value(item) * Market.ASKS[how])], func() -> void:
+			_market.sell(item, how)
+			open("parts"))))
+	g.add_text("Cheap sells fast. Greedy mostly gets you \"Is this still available?\"", 20, g.GREY)

@@ -1,0 +1,181 @@
+{
+	"cars": {
+		"alba": {
+			"cylinders": 4,
+			"diesel": false,
+			"drive": "Front",
+			"eighth": 12.8916666666666,
+			"gears": 5,
+			"hp": 105,
+			"limiter": 6800.0,
+			"mass": 1210.0,
+			"name": "Alba Romera 174",
+			"quarter": 19.2749999999995,
+			"torque": 140.0,
+			"torque_rpm": 4200.0
+		},
+		"audax": {
+			"cylinders": 4,
+			"diesel": true,
+			"drive": "All",
+			"eighth": 11.9666666666666,
+			"gears": 5,
+			"hp": 130,
+			"limiter": 4800.0,
+			"mass": 1490.0,
+			"name": "Audax 4A 1.9 TD quattra",
+			"quarter": 18.4166666666663,
+			"torque": 285.0,
+			"torque_rpm": 1900.0
+		},
+		"bayern": {
+			"cylinders": 6,
+			"diesel": false,
+			"drive": "Rear",
+			"eighth": 12.3083333333333,
+			"gears": 5,
+			"hp": 150,
+			"limiter": 6600.0,
+			"mass": 1340.0,
+			"name": "Bayern 320 Coupe",
+			"quarter": 18.2499999999996,
+			"torque": 190.0,
+			"torque_rpm": 4200.0
+		},
+		"civet": {
+			"cylinders": 4,
+			"diesel": false,
+			"drive": "Front",
+			"eighth": 12.3916666666666,
+			"gears": 5,
+			"hp": 115,
+			"limiter": 7300.0,
+			"mass": 1080.0,
+			"name": "Hondo Civet 1.6",
+			"quarter": 18.4249999999996,
+			"torque": 139.0,
+			"torque_rpm": 4800.0
+		},
+		"corsetta": {
+			"cylinders": 4,
+			"diesel": false,
+			"drive": "Front",
+			"eighth": 13.9583333333332,
+			"gears": 5,
+			"hp": 59,
+			"limiter": 6400.0,
+			"mass": 900.0,
+			"name": "Opal Corsetta 1.2",
+			"quarter": 21.0333333333328,
+			"torque": 93.0,
+			"torque_rpm": 3500.0
+		},
+		"gulf": {
+			"cylinders": 4,
+			"diesel": true,
+			"drive": "Front",
+			"eighth": 13.1499999999999,
+			"gears": 5,
+			"hp": 90,
+			"limiter": 4700.0,
+			"mass": 1250.0,
+			"name": "Volkswerk Gulf 1.9 TD",
+			"quarter": 19.8916666666662,
+			"torque": 210.0,
+			"torque_rpm": 1900.0
+		},
+		"swallow": {
+			"cylinders": 4,
+			"diesel": false,
+			"drive": "Front",
+			"eighth": 12.8083333333332,
+			"gears": 5,
+			"hp": 69,
+			"limiter": 6500.0,
+			"mass": 800.0,
+			"name": "Suzumi Swallow 1.3",
+			"quarter": 19.3333333333329,
+			"torque": 103.0,
+			"torque_rpm": 3500.0
+		}
+	},
+	"racers": {
+		"dominik": {
+			"hp": 59,
+			"length": "1/8",
+			"mass": 900.0,
+			"rank": 50,
+			"time": 13.9583333333332
+		},
+		"giulia": {
+			"hp": 107,
+			"length": "1/8",
+			"mass": 1210.0,
+			"rank": 46,
+			"time": 12.5833333333333
+		},
+		"kevin": {
+			"hp": 148,
+			"length": "1/4",
+			"mass": 1270.0,
+			"rank": 40,
+			"time": 16.933333333333
+		},
+		"lars": {
+			"hp": 88,
+			"length": "1/4",
+			"mass": 690.0,
+			"rank": 42,
+			"time": 17.083333333333
+		},
+		"nadia": {
+			"hp": 124,
+			"length": "1/8",
+			"mass": 1005.0,
+			"rank": 43,
+			"time": 11.6
+		},
+		"ondra": {
+			"hp": 115,
+			"length": "1/4",
+			"mass": 1080.0,
+			"rank": 45,
+			"time": 18.2999999999996
+		},
+		"petra": {
+			"hp": 68,
+			"length": "1/8",
+			"mass": 800.0,
+			"rank": 48,
+			"time": 12.9583333333332
+		},
+		"rudi": {
+			"hp": 84,
+			"length": "1/8",
+			"mass": 1320.0,
+			"rank": 49,
+			"time": 13.5166666666665
+		},
+		"steve": {
+			"hp": 67,
+			"length": "1/8",
+			"mass": 830.0,
+			"rank": 47,
+			"time": 12.8499999999999
+		},
+		"toni": {
+			"hp": 166,
+			"length": "1/8",
+			"mass": 1270.0,
+			"rank": 41,
+			"time": 11.225
+		},
+		"uwe": {
+			"hp": 130,
+			"length": "1/8",
+			"mass": 1490.0,
+			"rank": 44,
+			"time": 11.9416666666666
+		}
+	}
+}

@@ -1,0 +1,636 @@
+"""Refreshes the Obsidian notes that come straight from the game, and checks every link in the vault.
+
+    D:\\5.3\\python\\bin\\python.exe D:\\pixel\\tools\\build_vault.py            notes from data and code
+    ... build_vault.py --facts    also runs the game once for horsepower, times and pictures
+    ... build_vault.py --maps     also draws the canvas maps again (your own changes to them are lost)
+
+Everything below "## My notes" in a note is kept. Notes this script doesn't make are never touched.
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import zlib
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DOCS, GAME, ART = (os.path.join(ROOT, d) for d in ("docs", "game", "art"))
+DATA, PICTURES = os.path.join(GAME, "data"), os.path.join(DOCS, "images")
+MINE = "## My notes"
+
+
+def read(*path):
+    with open(os.path.join(*path), encoding="utf-8") as f:
+        return f.read()
+
+
+if "--facts" in sys.argv:
+    env = dict(os.environ, APPDATA=os.path.join(ROOT, "tools", "_empty"))  # never near the real save
+    os.makedirs(env["APPDATA"], exist_ok=True)
+    subprocess.run([os.path.join(ROOT, "tools", "godot", "Godot_v4.8-stable_win64_console.exe"), "--path", GAME, "--resolution", "1600x720", "--quit-after", "20000",
+                    "--script", os.path.join(ROOT, "tools", "vault_facts.gd"), "--", PICTURES], env=env, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    shutil.rmtree(env["APPDATA"], ignore_errors=True)
+
+garage, cars, tires, shop, blocks = (json.loads(read(DATA, n + ".json")) for n in ("garage", "cars", "tires", "makobook", "blocks"))
+facts = json.loads(read(PICTURES, "facts.json"))
+racers = blocks["racers"] + [blocks["boss"]]
+people = blocks["people"]
+FIRST = blocks["first_rank"]
+
+# The real cars the shapes were measured from. Only for our own reference, these names never appear in the game.
+MEASURED = {
+    "corsetta": "Opel Corsa C, 3 doors, 3.82 m", "swallow": "Suzuki Swift, 3 doors, 3.75 m", "gulf": "VW Golf 4, 5 doors, 4.15 m",
+    "civet": "Honda Civic sedan (1996), 4.45 m", "alba": "Alfa Romeo 147, 3 doors, 4.22 m", "bayern": "BMW E36 coupe, 4.43 m", "audax": "Audi A4 B6 sedan, 4.55 m"}
+NOTE = {c: c.capitalize() for c in cars}             # id -> name of its note
+NAME = {r["id"]: r["name"] for r in racers}
+written = []
+
+
+def note(path, tags, body, source, props=None):
+    """Writes one note. Keeps what stands below My notes in the old version."""
+    full = os.path.join(DOCS, *path.split("/")) + ".md"
+    mine = "\n"
+    if os.path.exists(full):
+        old = read(full)
+        if MINE in old:
+            mine = old.split(MINE, 1)[1]
+    head = ["---", "tags: [%s]" % ", ".join(tags)] + ["%s: %s" % (k, v) for k, v in (props or {}).items()] + ["---", ""]
+    text = "\n".join(head) + body.strip() + "\n\n> [!info]- Made from %s\n> Refreshed by `tools/build_vault.py`. Write below **My notes**, that part is kept.\n\n%s" % (source, MINE) + mine
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    if not os.path.exists(full) or read(full) != text:
+        with open(full, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+        written.append(path)
+
+
+def table(head, rows):
+    cell = lambda v: str(v).replace("|", "\\|") if "[[" in str(v) else str(v)
+    return "\n".join(["| " + " | ".join(head) + " |", "|" + "---|" * len(head)] + ["| " + " | ".join(cell(v) for v in r) + " |" for r in rows])
+
+
+def effects(e):
+    """What a part does, in words."""
+    names = {"mass": ("%+d kg", 1), "torque": ("%+d%% torque", 100), "top": ("%+d%% at high revs", 100), "drag": ("%+d%% drag", 100), "clutch": ("holds %+d Nm", 1), "transfer": ("%+d%% weight shift", 100)}
+    out = [names[k][0] % round(v * names[k][1]) for k, v in e.items() if k in names and v]
+    return out + (["tires with grip %.2f" % e["grip"]] if "grip" in e else [])
+
+
+# --- Cars -------------------------------------------------------------------
+by_price = sorted(cars, key=lambda c: cars[c]["price"])
+for c in cars:
+    i, f = cars[c], facts["cars"][c]
+    drivers = [r for r in racers if r["model"] == c]
+    note("cars/" + NOTE[c], ["car"], f"""
+# {f['name']}
+
+*{i['line']}*
+
+![[car-{c}.png]]
+
+{table(["", ""], [
+    ["Price in good condition", "€%d" % i["price"]], ["Drive", f["drive"]], ["Engine", "%d cylinders, %s" % (f["cylinders"], "diesel" if f["diesel"] else "petrol")],
+    ["Power", "%d hp" % f["hp"]], ["Torque", "%d Nm at %d rpm" % (f["torque"], f["torque_rpm"])], ["Rev limit", "%d rpm" % f["limiter"]], ["Weight, empty", "%d kg" % f["mass"]],
+    ["Flawless 1/8 mile, stock", "%.2f s" % f["eighth"]], ["Flawless 1/4 mile, stock", "%.2f s" % f["quarter"]]])}
+
+## Wheels and tires
+
+Comes on **{i['tire']}**. These sizes fit: {", ".join(i['sizes'])}. See [[Tires]] and [[Wheels]].
+
+## Body kit: {i['kit']['name']}
+
+{table(["Piece", "Price"], [[p, "€%d" % i["kit"][k]] for k, p in (("lip", "Front lip"), ("skirts", "Side skirts"), ("diffuser", "Diffuser"), ("wing", "Wing"))])}
+
+More in [[Body kits]].
+
+## Who drives one
+
+{chr(10).join("- [[%s]], number %d: %s" % (r["name"], facts["racers"][r["id"]]["rank"], r["car"]) for r in drivers) or "Nobody on [[The Board]] yet."}{chr(10) + "- **You**, at the start" if c == "corsetta" else ""}
+
+## Behind the scenes
+
+- Shape measured from: {MEASURED[c]}. See [[Car shapes]].
+- Numbers: `game/data/{c}.tres`, prices and colours in `game/data/cars.json`.
+- Model: `{c}()` in `art/build_cars.py`, kit in `art/build_kits.py`. See [[Build scripts]].
+""", f"`cars.json` and `{c}.tres`", {"price": i["price"], "power_hp": f["hp"], "weight_kg": round(f["mass"]), "drive": f["drive"], "eighth_s": round(f["eighth"], 2), "quarter_s": round(f["quarter"], 2)})
+
+note("cars/Cars", ["car"], f"""
+# Cars
+
+Seven to start with, styled after cars you see in any European parking lot, with no badges and changed names. Side by side in [[Car line-up.canvas|Car line-up]], and why they look the way they do in [[Car shapes]].
+
+{table(["Car", "Price", "Drive", "Power", "Weight", "1/8 mile", "1/4 mile"], [["[[%s]]" % NOTE[c], "€%d" % cars[c]["price"], facts["cars"][c]["drive"], "%d hp" % facts["cars"][c]["hp"], "%d kg" % facts["cars"][c]["mass"], "%.2f s" % facts["cars"][c]["eighth"], "%.2f s" % facts["cars"][c]["quarter"]] for c in by_price])}
+
+Prices are for a car in good condition. A used one on [[Makobook]] costs less and hides more. Times are flawless runs in a stock car on a dry road.
+
+You need room to own more than one, see [[Places]].
+""", "`cars.json` and the car files")
+
+# --- People -----------------------------------------------------------------
+def scene(lines):
+    return "\n".join("> **%s:** %s" % (people[w]["name"], t) for w, t in lines)
+
+
+for n, r in enumerate(racers):
+    f, boss = facts["racers"][r["id"]], r is racers[-1]
+    changes = effects(r.get("effects", {}))
+    looks = ([{"replica": "Chinese replicas", "original": "original alloys", "mesh": "BBQ mesh wheels"}[r["rims"]["style"]] + ", %d inch" % r["rims"]["inch"]] if "rims" in r else []) + (["body kit: " + ", ".join(r["kit"])] if r.get("kit") else []) + (["sport exhaust"] if r.get("looks") else []) + (["purple underglow and a wall of bass"] if r.get("show") else [])
+    note("people/" + r["name"], ["person", "boss" if boss else "racer"], f"""
+# {r['name']}
+
+![[face-{r['id']}.png]]
+
+**Number {f['rank']}{" and boss of The Blocks" if boss else ""}** on [[The Board]]. {r['car']}.
+
+{table(["", ""], [
+    ["Car", "[[%s]]" % NOTE[r["model"]]], ["Race", "%s mile" % f["length"]], ["First win", "€%d%s" % (r["prize"], " and Kevin's subwoofer" if boss else "")], ["Rematch", "€%d" % (r["prize"] // 2)],
+    ["Power and weight", "%d hp, %d kg" % (f["hp"], f["mass"])], ["Flawless in this car", "%.2f s" % f["time"]], ["Driving skill", "%d%%" % round(r["skill"] * 100)]])}
+
+Changed on the car: {", ".join(changes) or "nothing, completely stock"}.{" Looks: " + ", ".join(looks) + "." if looks else ""}
+
+## Before the race
+
+{scene(r['before'])}
+
+## When you win
+
+{scene(r['beaten'])}
+
+## When you lose
+
+{scene(r['wins'])}
+
+{"Before: [[%s]]." % racers[n - 1]["name"] if n else "The first one you meet."} {"Next: [[%s]]." % racers[n + 1]["name"] if not boss else "After this, The Blocks is yours. See [[Story]]."}
+""", "`blocks.json`", {"rank": f["rank"], "prize": r["prize"], "race": '"%s"' % f["length"], "flawless_s": round(f["time"], 2)})
+
+note("systems/The Board", ["system"], f"""
+# The Board
+
+Fifty names, sprayed on the wall under the ring road bridge. [[Mia]] keeps it. Beat the next one and you take their place. Drawn out as a climb in [[The Blocks.canvas|The Blocks]].
+
+![[board.png]]
+
+{table(["Number", "Racer", "Car", "Race", "First win", "Flawless"], [[facts["racers"][r["id"]]["rank"], "[[%s]]%s" % (r["name"], " (boss)" if r is racers[-1] else ""), "[[%s]]" % NOTE[r["model"]], facts["racers"][r["id"]]["length"], "€%d" % r["prize"], "%.2f s" % facts["racers"][r["id"]]["time"]] for r in racers])}
+
+*Flawless* is what that car could do in perfect hands. The racers make mistakes, so you can win with a slightly slower car.
+
+- You go **in order**. Nobody can be skipped.
+- A **rematch** pays half and costs nobody their place.
+- Losing never costs you yours.
+- The page shows tonight's and tomorrow's road, see [[Weather]].
+
+Design: [[GDD#The Blocks, racer by racer]]
+""", "`blocks.json`", {"gdd": '"11"'})
+
+# --- Systems that are lists -------------------------------------------------
+tool = lambda t: garage["tools"][t]["name"] if t else "-"
+groups = {}
+for j in garage["jobs"]:
+    groups.setdefault(j["group"], []).append(j)
+
+
+def job_row(j):
+    products = " / ".join("%s €%d" % (p["name"], p["price"]) for p in j.get("products", [])) or ("€%d" % j["price"] if "price" in j else "its own shop page" if "shop" in j else "see [[Body kits]]" if j.get("kit") else "free")
+    what = effects(j.get("effects", {})) + [w for p in j.get("products", [])[-1:] for w in effects(p.get("effects", {}))]
+    return ["**%s**<br>*%s*" % (j["name"], j["text"]), "%s %d" % (garage["skills"][j["skill"]], j["level"]), "%d h%s" % (j["hours"], " ⬆" if j.get("lift") else ""), tool(j.get("tool")), {"yes": "Yes", "partly": "Partly", "none": "No"}.get(j.get("video"), "-"), products, ", ".join(what) or "-"]
+
+
+note("systems/Jobs", ["system", "garage"], f"""
+# Jobs
+
+{len(garage['jobs'])} things you can do to a car. Every job needs a skill level, hours of daylight and sometimes a tool. You do it yourself, or [[Uncle Ferdi]] does it for money.
+
+![[jobs.png]]
+
+- **Hours** are for a beginner. Every level makes you 6% faster, see [[Skills]].
+- **⬆** means the car has to go up. The [[Two-post lift]] takes a third off these.
+- **Video:** *Yes* lets you try two levels early, *Partly* one level, *No* not at all.
+
+{(chr(10) * 2).join("## %s%s%s%s" % (g, chr(10), chr(10), table(["Job", "Needs", "Time", "Tool", "Video", "Part or price", "Does"], [job_row(j) for j in js])) for g, js in groups.items())}
+
+Design: [[GDD#7. Garage, skills and jobs]]
+""", "`garage.json`", {"gdd": '"7"'})
+
+jobs_with = lambda t: ", ".join(j["name"].lower() for j in garage["jobs"] if j.get("tool") == t)
+note("systems/Tools", ["system", "garage"], f"""
+# Tools
+
+Bought once, kept forever. You buy them on the page of the job that needs them.
+
+{table(["Tool", "Price", "For"], [[t["name"], "€%d" % t["price"], "a third off every job under the car, see [[Two-post lift]]" if k == "lift" else jobs_with(k)] for k, t in garage["tools"].items()])}
+
+An engine hoist already stands in the [[Warehouse]], waiting for the first engine swap. See [[What is missing]].
+""", "`garage.json`", {"gdd": '"7"'})
+
+need = {j["slot"]: j["name"] for j in garage["jobs"] if "slot" in j}
+note("systems/Tuning", ["system", "garage"], f"""
+# Tuning
+
+Forza-style sliders on the TUNE page. The page always shows what a flawless 1/8 mile would be, so you can see what a change does. AUTO-TUNE finds a good setting for tonight's road.
+
+![[tune.png]]
+
+{table(["Slider", "Range", "Stock", "Unlocked by", "What it does"], [[s["name"], "%g to %g %s" % (s["min"], s["max"], s["unit"]), "%g" % s["stock"], need[s["needs"]] if "needs" in s else "Always there", s["text"]] for s in garage["sliders"]])}
+
+Aggressive ignition wears out the engine and can break it, see [[Wear and risk]]. On a wet road softer tires help, see [[Weather]].
+
+Design: [[GDD#9. Tuning]]
+""", "`garage.json`", {"gdd": '"9"'})
+
+types = {"season": "All-season", "sport": "Sport", "semi": "Semi-slick"}
+note("systems/Tires", ["system", "looks"], f"""
+# Tires
+
+The cheapest way to get faster. {len(tires['brands'])} brands, {len(tires['lines'])} tires, {len(tires['sizes'])} real sizes. Sold at [[Tunershop]].
+
+{table(["Tire", "Type", "From", "Grip", "Wears", "When it slides", "Rolls"], [["**%s** %s" % (t["brand"], t["name"]), types[t["type"]], "€%d" % t["price"], "%.2f" % t["grip"], "%d%%" % round(t["wear"] * 100), "nervous" if t["slide"] <= -0.03 else "forgiving" if t["slide"] >= 0.03 else "normal", "heavy" if t["rolling"] > 1.03 else "light" if t["rolling"] < 0.95 else "normal"] for t in tires["lines"]])}
+
+Prices are for a 175 wide tire on a 14 inch rim. Wider and bigger costs more.
+
+## Brands
+
+{chr(10).join("- **%s:** %s" % b for b in tires["brands"].items())}
+
+## Reading the size
+
+**195/55 R16:** 195 mm wide, the side is 55% of that, on a 16 inch rim.
+
+- **Wider** gives more grip, more drag and heavier rolling.
+- **A lower side** looks better, but lets go more suddenly.
+- **Taller overall** makes the gearing longer, so it pulls less and runs out of revs later.
+- **Bigger rims** are heavier to spin up.
+
+Sizes: {", ".join(tires['sizes'])}.
+
+Design: [[GDD#10. Customization]]
+""", "`tires.json`", {"gdd": '"10"'})
+
+note("systems/Wheels", ["system", "looks"], f"""
+# Wheels
+
+Original or Chinese? From ten metres nobody knows.
+
+{table(["Wheels", "From", "Weight", "Style", "Biggest", ""], [[w["name"], "€%d" % w["price"], "%+d kg" % w["mass"], w["style"], "%d inch" % w["max"], "*%s*" % w["text"]] for w in tires["rims"].values()])}
+
+- Prices are for 14 inch. Every inch more costs 18% extra.
+- Fitting another size needs [[Tires]] in that size.
+- On [[Makobook]], "original" alloys are sometimes replicas. See [[Hidden faults]].
+- Rims count for [[Style and crowd]].
+""", "`tires.json`", {"gdd": '"10"'})
+
+note("systems/Body kits", ["system", "looks"], f"""
+# Body kits
+
+Every car has its own kit, modelled on its own bodywork. Nothing floats, and nothing touches a wheel, the exhaust or the road. That is tested at every ride height and with every tire size.
+
+![[kits.png]]
+
+{table(["Car", "Kit", "Front lip", "Side skirts", "Diffuser", "Wing"], [["[[%s]]" % NOTE[c], cars[c]["kit"]["name"]] + ["€%d" % cars[c]["kit"][k] for k in ("lip", "skirts", "diffuser", "wing")] for c in by_price])}
+
+Lip, skirts and diffuser save a little drag. The wing costs some and *does nothing at these speeds, except everything*. How straight a piece sits depends on your skill, see [[Skills]]. Each piece counts for [[Style and crowd]].
+""", "`cars.json`", {"gdd": '"10"'})
+
+words = {"grandpa": "Grandpa", "flipper": "Flipper", "student": "Student", "carguy": "Car guy", "mystery": "Mystery man"}
+note("systems/Sellers", ["system", "trading"], f"""
+# Sellers
+
+Five kinds of people on [[Makobook]]. Learn to recognise them by how they write.
+
+{table(["Kind", "Honest about faults", "Chance of a fault", "Asks", "Leaves you on seen", "How it sounds"], [["**%s**" % words[k], "Yes" if s["tells"] else "No", "%d%%" % round(s["fault"] * 100), "%d to %d%% of its value" % (s["ask"][0] * 100, s["ask"][1] * 100), "%d%%" % round(s["seen"] * 100), "*%s*" % s["ads"][0].replace("{part}", "Sport exhaust").replace("{PART}", "SPORT EXHAUST")] for k, s in shop["sellers"].items()])}
+
+- **Flippers and mystery men** also make things sound better than they are.
+- **Grandpa** gets insulted by low offers and stops talking to you.
+- About one ad in thirty is a **bargain from somebody who has no idea** what they are selling.
+
+## Names
+
+{chr(10).join("- **%s:** %s" % (words[k], ", ".join(s["names"])) for k, s in shop["sellers"].items())}
+
+Buyers, when you sell something yourself: {", ".join(shop["buyers"])}.
+""", "`makobook.json`", {"gdd": '"6"'})
+
+part = {j["id"]: j["name"] for j in garage["jobs"]} | {"fake": "Wheels", "engine": "Engine (whole cars)"}
+note("systems/Hidden faults", ["system", "trading"], f"""
+# Hidden faults
+
+> [!tip] Every bad ad contains an honest clue
+> The seller always gives it away somewhere in the text. This is the list. Reading it here is cheating.
+
+{table(["Part", "What is wrong", "The clue in the ad", "Thread on [[ShitboxForum]]"], [[part.get(k, k), f["name"], "*%s*" % f["clue"], shop["threads"].get({"fake": "wheels", "skirts": "lip", "diffuser": "lip", "engine": "car", "belt": "car"}.get(k, k), "-")] for k, f in shop["faults"].items()])}
+
+A part with a fault is worth 40% of its price, wears twice as fast and can fail during a race. Buying blind? The truth comes out on the road. See [[Wear and risk]].
+
+Who hides them: [[Sellers]]. Design: [[GDD#How Makobook works]]
+""", "`makobook.json`", {"gdd": '"6"'})
+
+# --- Code -------------------------------------------------------------------
+scripts = {}
+for folder, _, files in os.walk(GAME):
+    if ".godot" in folder:
+        continue
+    for f in files:
+        if f.endswith(".gd"):
+            scripts[f] = read(folder, f), os.path.relpath(os.path.join(folder, f), ROOT).replace("\\", "/")
+symbol = {"Game": "game.gd"}
+for f, (text, _) in scripts.items():
+    m = re.search(r"^class_name (\w+)", text, re.M)
+    if m:
+        symbol[m.group(1)] = f
+strip = lambda text: re.sub(r'"[^"\n]*"|#.*', "", text)
+uses = {f: sorted({symbol[s] for s in symbol if symbol[s] != f and re.search(r"\b%s\b" % s, strip(text))}) for f, (text, _) in scripts.items()}
+uses["market.gd"] = sorted({*uses["market.gd"], "game.gd"})  # it gets the game handed over, so its name is not in the code
+reads = {f: sorted(set(re.findall(r"res://data/([\w%]+\.\w+)", text))) for f, (text, _) in scripts.items()}
+link = lambda f: "[[Code - %s]]" % f
+
+
+def about(text):
+    out = []
+    for l in text.splitlines()[:14]:
+        if l.startswith("##"):
+            out.append(l.lstrip("# ").strip())
+        elif out:
+            break
+    return " ".join(out[:3])
+
+
+def functions(text):
+    rows, lines = [], text.splitlines()
+    section = ""
+    for i, l in enumerate(lines):
+        s = re.match(r"# --- (.+?) -+$", l)
+        if s:
+            section = s.group(1)
+        m = re.match(r"(?:static )?func (\w+)\(", l)
+        if not m:
+            continue
+        doc, k = [], i - 1
+        while k >= 0 and lines[k].startswith("##"):
+            doc.insert(0, lines[k].lstrip("# ").strip())
+            k -= 1
+        if doc:
+            rows.append((section, "`%s()`" % m.group(1), " ".join(doc)))
+    return rows
+
+
+for f, (text, path) in scripts.items():
+    used_by = sorted(g for g in scripts if f in uses[g])
+    listed = functions(text)
+    note("code/Code - " + f, ["code"], f"""
+# {f}
+
+`{path}`, {len(text.splitlines())} lines
+
+{about(text)}
+
+{"**Uses:** " + " · ".join(map(link, uses[f])) if uses[f] else "Stands on its own."}
+
+{"**Used by:** " + " · ".join(map(link, used_by)) if used_by else "Nothing else uses it."}
+
+{"**Reads:** " + ", ".join("`data/%s`" % r.replace("%s", "<car>") for r in reads[f]) + ", see [[Data files]]" if reads[f] else ""}
+
+{"## What is in it" + chr(10) + chr(10) + table(["Part", "Function", "What it does"], listed) if listed else ""}
+
+Back to [[Architecture]] or [[Code files]].
+""", "`%s`" % path, {"lines": len(text.splitlines())})
+
+shaders = [(f, read(GAME, "race", f)) for f in sorted(os.listdir(os.path.join(GAME, "race"))) if f.endswith(".gdshader")]
+note("code/Code files", ["code"], f"""
+# Code files
+
+{len(scripts)} scripts, {sum(len(t.splitlines()) for t, _ in scripts.values())} lines. How they fit together: [[Architecture]] and [[Code map.canvas|Code map]].
+
+{table(["Script", "Lines", "What it is"], [[link(f), len(t.splitlines()), about(t).split(". ")[0].rstrip(".") + "."] for f, (t, _) in sorted(scripts.items(), key=lambda s: -len(s[1][0]))])}
+
+## Shaders
+
+{table(["Shader", "What it does"], [["`%s`" % f, re.search(r"^// (.+)", t, re.M).group(1)] for f, t in shaders])}
+
+See [[Textures and light]].
+""", "the scripts in `game`")
+
+makes = {"build_cars.py": "The seven cars", "build_kits.py": "A body kit per car", "build_wheels.py": "Tires and rims", "build_parts.py": "Loose parts for shops and ads", "build_blocks.py": "The street of The Blocks", "build_home.py": "The driveway", "build_warehouse.py": "The warehouse and the lift", "build_people.py": "Portraits", "build_textures.py": "Surface textures", "build_sounds.py": "Short sounds and background noise", "build_font.py": "The pixel font"}
+arts = {f: read(ART, f) for f in sorted(os.listdir(ART)) if f.endswith(".py")}
+note("look/Build scripts", ["look", "code"], f"""
+# Build scripts
+
+Every model, texture, sound and letter is made by a script in `art`. Run it, and the game has the new version. Drawn in [[Build pipeline.canvas|Build pipeline]].
+
+{table(["Script", "Makes", "About"], [["`%s`" % f, makes[f], t.splitlines()[0].strip('"')] for f, t in arts.items() if f in makes])}
+
+Shared toolboxes: {", ".join("`%s`" % f for f in arts if f not in makes)}.
+
+```powershell
+& D:\\blender.exe --background --factory-startup --python D:\\pixel\\art\\build_cars.py
+```
+
+For one car only, add its name: `-- gulf`. Changed a car? Run `build_kits.py` as well, so its kit fits again.
+
+> [!warning] Hand edits
+> Running a script overwrites the `.blend` file of the same name. Save your own version under another name.
+
+Related: [[Car shapes]], [[Textures and light]], [[Pixel font]], [[Sounds and music]].
+""", "the scripts in `art`")
+
+# --- Maps -------------------------------------------------------------------
+RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE = "123456"
+
+
+class Map:
+    def __init__(self, name):
+        self.name, self.nodes, self.edges, self.ids = name, [], [], {}
+
+    def _id(self, key):
+        n = "%08x%08x" % (zlib.crc32((self.name + key).encode()), zlib.crc32((key + self.name).encode()))
+        assert n not in self.ids.values(), "double id in %s: %s" % (self.name, key)
+        self.ids[key] = n
+        return n
+
+    def text(self, key, text, x, y, w=300, h=120, color=None):
+        self.nodes.append({"id": self._id(key), "type": "text", "text": text, "x": x, "y": y, "width": w, "height": h, **({"color": color} if color else {})})
+
+    def picture(self, key, file, x, y, w, h):
+        self.nodes.append({"id": self._id(key), "type": "file", "file": "docs/images/" + file, "x": x, "y": y, "width": w, "height": h})
+
+    def group(self, label, x, y, w, h, color):
+        self.nodes.insert(0, {"id": self._id("group " + label), "type": "group", "label": label, "x": x, "y": y, "width": w, "height": h, "color": color})
+
+    def edge(self, a, b, label="", out="right", into="left", color=None, both=False):
+        self.edges.append({"id": self._id("edge %s>%s%s" % (a, b, label)), "fromNode": self.ids[a], "fromSide": out, "toNode": self.ids[b], "toSide": into, **({"fromEnd": "arrow"} if both else {}), **({"label": label} if label else {}), **({"color": color} if color else {})})
+
+    def save(self):
+        boxes = [n for n in self.nodes if n["type"] != "group"]
+        for i, a in enumerate(boxes):
+            for b in boxes[i + 1:]:
+                if a["x"] < b["x"] + b["width"] and b["x"] < a["x"] + a["width"] and a["y"] < b["y"] + b["height"] and b["y"] < a["y"] + a["height"]:
+                    raise SystemExit("%s: two cards overlap: %s / %s" % (self.name, a.get("text", a.get("file"))[:40], b.get("text", b.get("file"))[:40]))
+        path = os.path.join(DOCS, "maps", self.name + ".canvas")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        if os.path.exists(path) and "--maps" not in sys.argv:
+            return
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            json.dump({"nodes": self.nodes, "edges": self.edges}, f, ensure_ascii=False, indent="\t")
+        written.append("maps/" + self.name)
+
+
+# One card is a linked note and one line about it
+def cards(m, items, x, y, per_row=2, w=300, h=120, gap=40, color=None):
+    for i, (name, line) in enumerate(items):
+        m.text(name, "### [[%s]]\n%s" % (name, line), x + (i % per_row) * (w + gap), y + (i // per_row) * (h + gap), w, h, color)
+
+
+m = Map("Game map")
+m.text("title", "# Project Pixel\nRace, earn, buy, build, and race again. Click a name to open its note. Start: [[Home]]", -380, -1140, 760, 120, PURPLE)
+m.group("RACE NIGHT", -380, -940, 760, 720, RED)
+cards(m, [("The Board", "Who is next, and what it pays"), ("Weather", "Dry, cold or rain. Tonight and tomorrow"), ("Drag race", "Launch, shift, 1/8 or 1/4 mile"), ("Controls", "Two thumbs, or W, S and Space"),
+          ("Driving physics", "The same for you and your rival"), ("Time slip", "Where you lost time, and how to fix it"), ("Pause menu", "Restart for free"), ("Story", "Short scenes between the wins")], -340, -880)
+m.group("YOUR GARAGE", 620, -940, 1100, 720, BLUE)
+cards(m, [("Jobs", "%d things to do to a car" % len(garage["jobs"])), ("Skills", "Learn by doing, from horrible to perfect"), ("Tools", "Some jobs need one"), ("Tuning", "Sliders, or AUTO-TUNE"), ("Wear and risk", "Everything you race with wears out"), ("Places", "Driveway first"),
+          ("Warehouse", "Dry, four cars, skylights"), ("Two-post lift", "A third off jobs under the car"), ("Uncle Ferdi", "Does any job, for money"), ("Cars", "Seven, from 59 to 150 hp"), ("Tires", "The cheapest way to get faster"), ("Wheels", "Original or Chinese?")], 660, -880, 3)
+m.group("YOUR PHONE", 620, 60, 1100, 400, GREEN)
+cards(m, [("Makobook", "Used parts and cars. Haggle"), ("Sellers", "Five kinds of people"), ("Hidden faults", "Every bad ad has a clue"), ("Tunershop", "New, here tomorrow"), ("ShitboxForum", "Learn what to look for")], 660, 120, 3)
+m.group("LOOKS", 1960, -780, 760, 400, YELLOW)
+cards(m, [("Paint jobs", "Spray cans and confidence"), ("Body kits", "One per car, always fits"), ("Style and crowd", "The crowd tips up to 30% extra"), ("Car shapes", "Measured, not guessed")], 2000, -720)
+m.group("GETTING AHEAD", -380, 60, 760, 560, ORANGE)
+cards(m, [("Core loop", "Earn, find, fit, tune, race"), ("Economy", "Where money comes from and goes"), ("Hints", "One line that takes you there"), ("First five minutes", "Coached until it clicks"), ("Mia", "Keeps the Board"), ("Kevin", "Boss of The Blocks")], -340, 120)
+m.edge("group YOUR GARAGE", "group RACE NIGHT", "a faster car", "left", "right", BLUE)  # a circle: race, earn, buy, build
+m.edge("group RACE NIGHT", "group GETTING AHEAD", "a place on the Board and prize money", "bottom", "top", RED)
+m.edge("group GETTING AHEAD", "group YOUR PHONE", "money to spend", "right", "left", ORANGE)
+m.edge("group YOUR PHONE", "group YOUR GARAGE", "parts and cars", "top", "bottom", GREEN)
+m.edge("group YOUR GARAGE", "group LOOKS", "your own work", "right", "left", BLUE)
+m.edge("group YOUR PHONE", "group LOOKS", "rims and kits", "right", "bottom", GREEN)
+m.save()
+
+m = Map("Player loop")
+m.text("title", "# One day\nTwelve hours of daylight, then race night. See [[Core loop]]", -220, -760, 440, 120, PURPLE)
+m.text("You", "## You\n**Money**, see [[Economy]]\n**Skill**, see [[Skills]]\n**A place on** [[The Board]]\n**A car that wears out**, see [[Wear and risk]]", -190, -130, 380, 260, PURPLE)
+ring = [("Morning", "## 08:00 Morning\nDeliveries from [[Tunershop]]. Answers on [[Makobook]]. [[Uncle Ferdi]] is done. New [[Weather]].", -190, -560), ("Phone", "## Hunt for parts\nRead ads, ask, haggle, go and look: 1 h a visit. Know what to look for: [[ShitboxForum]].", 420, -400),
+        ("Work", "## Work on the car\n[[Jobs]] cost hours. Do it yourself and learn, or pay [[Uncle Ferdi]]. Rain slows you down outside.", 560, -60), ("Tune", "## Set it up\n[[Tuning]] for tonight's road. Check the risk meter in [[Wear and risk]].", 420, 280),
+        ("Race", "## 20:00 Race night\n[[Drag race]] against the next name on [[The Board]]. Again and again, while the car lasts.", -190, 440), ("Slip", "## The slip\n[[Time slip]] says where you lost time. Win: their place and the prize. Lose: a little money and a lesson.", -800, 280),
+        ("Hint", "## What now?\n[[Hints]] name the cheapest thing that helps, and take you there.", -940, -60), ("Sleep", "## Sleep\nThe clock jumps to the next morning. Ads come and go.", -800, -400)]
+for k, t, x, y in ring:
+    m.text(k, t, x, y, 380, 180, {"Race": RED, "Slip": RED, "Phone": GREEN, "Work": BLUE, "Tune": BLUE}.get(k, ORANGE))
+sides = [("right", "top"), ("bottom", "top"), ("bottom", "top"), ("bottom", "right"), ("left", "bottom"), ("top", "bottom"), ("top", "bottom"), ("top", "left")]
+for (a, *_), (b, *_), (o, i) in zip(ring, ring[1:] + ring[:1], sides):
+    m.edge(a, b, "", o, i)
+m.edge("Race", "You", "prize, wear", "top", "bottom", RED)
+m.edge("Work", "You", "experience", "left", "right", BLUE)
+m.save()
+
+m = Map("The Blocks")
+m.text("title", "# The Blocks\nFrom nobody to number 40. Rules: [[The Board]]. Scenes: [[Story]]", 0, -420, 620, 120, PURPLE)
+m.text("start", "## You\nA red [[Corsetta]] with a blue door, €300, and [[Uncle Ferdi]].\n*\"I've seen better ones in the river.\"*", -560, 0, 400, 190, GREEN)
+scenes = {0: ("after 1", "**After 1 win**\nYour name is on the wall. [[Mia]] may have misspelled it."), 3: ("after 4", "**After 4**\n[[Uncle Ferdi]]: a [[Corsetta]] won't be enough any more. Start looking."), 6: ("after 7", "**After 7**\nPeople ask about you. [[Dominik]] is *in the area. A lot.*"),
+          9: ("after 10", "**After 10**\nFerdi was on that Board once. *Check your timing belt before you race the kid.*"), 10: ("after boss", "**After Kevin**\nSilence. The industrial zone has heard of you.")}
+before = "start"
+for n, r in enumerate(racers):  # left to right, then right to left, and so on
+    row, step = divmod(n, 4)
+    back, last = row % 2 == 1, step == 3
+    x, y = (3 - step if back else step) * 660, row * 500
+    f, boss = facts["racers"][r["id"]], r is racers[-1]
+    m.picture("face " + r["id"], "face-%s.png" % r["id"], x, y, 200, 150)
+    m.text(r["id"], "## %d  [[%s]]%s\n[[%s]], %d hp\n%s mile, %.2f s flawless\n**€%d**%s" % (f["rank"], r["name"], "  BOSS" if boss else "", NOTE[r["model"]], f["hp"], f["length"], f["time"], r["prize"], " and a subwoofer" if boss else ""), x + 210, y, 300, 190, RED if boss else ORANGE if f["length"] == "1/4" else None)
+    if n in scenes:  # below the racer, or beside the last one of a row
+        key, t = scenes[n]
+        m.text(key, t, x + 570 if last else x + 180, y + 25 if last else y + 250, 360, 140, PURPLE)
+        m.edge(r["id"], key, "", *(("right", "left") if last else ("bottom", "top")), PURPLE)
+    if n and step == 0:
+        m.edge(before, r["id"], "", "bottom", "top")
+    elif back:
+        m.edge("face " + before, r["id"], "", "left", "right")
+    else:
+        m.edge(before, "face " + r["id"])
+    before = r["id"]
+m.text("legend", "Orange: quarter mile\nRed: boss\nPurple: a story scene", 700, -420, 280, 120)
+m.save()
+
+m = Map("Car line-up")
+m.text("title", "# Car line-up\nCheapest first. Side, front and back. More: [[Cars]] and [[Car shapes]]", 0, -220, 780, 120, PURPLE)
+for n, c in enumerate(by_price):
+    f, y = facts["cars"][c], n * 220
+    m.picture("picture " + c, "car-%s.png" % c, 0, y, 780, 150)
+    m.text(c, "## [[%s]]\n**€%d**, %s-wheel drive, %d hp, %d kg\n1/8 mile %.2f s, 1/4 mile %.2f s\n*%s*" % (NOTE[c], cars[c]["price"], f["drive"].lower(), f["hp"], f["mass"], f["eighth"], f["quarter"], cars[c]["line"]), 820, y, 460, 160, {"Front": BLUE, "Rear": RED, "All": GREEN}[f["drive"]])
+    who = [r for r in racers if r["model"] == c]
+    m.text("drivers " + c, "Driven by " + ", ".join("[[%s]]" % r["name"] for r in who) if who else "Nobody on the Board drives one", 1320, y, 300, 110)
+    if n:
+        m.edge(by_price[n - 1], c, "+€%d" % (cars[c]["price"] - cars[by_price[n - 1]]["price"]), "bottom", "top")
+m.text("colours", "Blue: front-wheel drive\nRed: rear-wheel drive\nGreen: all-wheel drive", 820, -200, 300, 110)
+m.save()
+
+m = Map("Code map")
+m.text("title", "# Code map\nArrows mean *uses*. Drawn from the code itself. Explained in [[Architecture]]", 0, -320, 760, 110, PURPLE)
+blocks_ = [("SCREENS: what you see and press", BLUE, 540, 0, ["phone.gd", "garage.gd", "menu.gd", "talk.gd", "race.gd", "hud.gd"]), ("RULES AND PHYSICS: work without a window", GREEN, 0, 480, ["market.gd", "game.gd", "car_spec.gd", "car_sim.gd", "ai_driver.gd"]),
+           ("DRAWING: the pixel world", YELLOW, 1880, 480, ["car_view.gd", "pixel_view.gd", "photo_booth.gd", "sounds.gd"])]
+place = {}
+for label, color, x, y, files_ in blocks_:
+    m.group(label, x - 40, y - 60, len(files_) * 360 + 40, 260, color)
+    for k, f in enumerate(files_):
+        place[f] = y
+        m.text(f, "### %s\n%s" % (link(f), about(scripts[f][0]).split(". ")[0].rstrip(".") + "."), x + k * 360, y, 320, 160, color)
+m.group("DATA: all content, see Data files", -40, 900, 6 * 360 + 40, 190, ORANGE)
+for k, (f, t) in enumerate([("makobook.json", "Sellers and faults"), ("blocks.json", "Racers, story, weather"), ("cars.json", "Prices, colours, kits"), ("car files", "Engine, gears, weight"), ("tires.json", "Tires and rims"), ("garage.json", "Jobs, tools, sliders")]):
+    m.text(f, "**%s**\n%s" % (f, t), k * 360, 950, 320, 90, ORANGE)
+for f in place:  # from the screens down. Everything uses game.gd, so only the two main screens show that
+    for g in uses[f]:
+        if place[f] == 0 and place.get(g) == 480 and (g != "game.gd" or f in ("garage.gd", "race.gd")):
+            m.edge(f, g, "", "bottom", "top")
+for a, b, out, into in (("market.gd", "game.gd", "right", "left"), ("car_sim.gd", "car_spec.gd", "left", "right"), ("ai_driver.gd", "car_sim.gd", "left", "right"), ("car_view.gd", "car_sim.gd", "bottom", "bottom"), ("car_view.gd", "sounds.gd", "bottom", "bottom")):
+    assert b in uses[a], "%s does not use %s any more" % (a, b)
+    m.edge(a, b, "", out, into)
+for f in ("blocks.json", "cars.json", "car files", "tires.json", "garage.json"):
+    m.edge(f, "game.gd", "", "top", "bottom", ORANGE)
+m.edge("makobook.json", "market.gd", "", "top", "bottom", ORANGE)
+m.save()
+
+m = Map("Build pipeline")
+m.text("title", "# Build pipeline\nScript in, game out. How to run one: [[Build scripts]]", 0, -260, 620, 110, PURPLE)
+m.group("YOUR INPUT", -40, -60, 400, 900, GREEN)
+for k, (f, t) in enumerate([("Photos and dimensions", "What a car really looks like. See [[Car shapes]]"), ("cars.json ", "Which sizes fit which car"), ("tires.json ", "Every size and rim"), ("people in blocks.json", "Skin, hair, clothes"), ("Letters drawn as text", "See [[Pixel font]]")]):
+    m.text(f, "### %s\n%s" % (f, t), 0, k * 165, 320, 125, GREEN)
+m.group("SCRIPTS IN art, RUN BY BLENDER", 480, -60, 400, 1520, YELLOW)
+steps = [("build_cars.py", "7 cars and their undersides", "7 cars, like gulf.glb"), ("build_kits.py", "Measured on the car itself, then tested", "7 kits, like gulf_kit.glb"), ("build_wheels.py", "Tires and rims at true size", "wheels.glb"), ("build_people.py", "Portraits", "people.glb"), ("build_parts.py", "Parts for shops and ads", "parts.glb"), ("build_font.py", "Writes a real font file", "pixel.ttf"),
+         ("build_blocks.py", "The street", "blocks.glb"), ("build_home.py", "The driveway", "driveway.glb"), ("build_warehouse.py", "The warehouse and the lift", "warehouse.glb"), ("build_textures.py", "Asphalt, brick, grass", "textures/*.png"), ("build_sounds.py", "Short sounds and loops", "sounds/*.wav")]
+where = {"7 cars, like gulf.glb": "car_view.gd", "7 kits, like gulf_kit.glb": "car_view.gd", "wheels.glb": "car_view.gd", "people.glb": "photo_booth.gd", "pixel.ttf": "every text", "blocks.glb": "race.gd", "driveway.glb": "garage.gd", "warehouse.glb": "garage.gd", "parts.glb": "photo_booth.gd", "textures/*.png": "pixel_view.gd", "sounds/*.wav": "game.gd"}
+m.group("FILES THE GAME LOADS", 1000, -60, 400, 1520, ORANGE)
+m.group("WHERE THEY END UP", 1520, -60, 400, 1520, BLUE)
+for k, (s, t, o) in enumerate(steps):
+    m.text(s, "**%s**\n%s" % (s, t), 520, k * 135, 320, 95, YELLOW)
+    m.text(o, "**%s**" % o, 1040, k * 135, 320, 95, ORANGE)
+    m.edge(s, o)
+for k, (w, t) in enumerate([("car_view.gd", "Every car, everywhere"), ("photo_booth.gd", "Photos and portraits"), ("every text", "Menus, dials, signs. See [[Pixel font]]"), ("race.gd", "The race"), ("garage.gd", "Driveway and warehouse"), ("pixel_view.gd", "Surfaces, sky, rain"), ("game.gd", "Plays every short sound")]):
+    m.text(w, "### %s\n%s" % (link(w) if w in scripts else "Every text", t), 1560, k * 205, 320, 125, BLUE)
+for o, w in where.items():
+    m.edge(o, w)
+for a, b in (("Photos and dimensions", "build_cars.py"), ("tires.json ", "build_wheels.py"), ("cars.json ", "build_kits.py"), ("people in blocks.json", "build_people.py"), ("Letters drawn as text", "build_font.py")):
+    m.edge(a, b)
+m.edge("build_cars.py", "build_kits.py", "the kit follows the car", "bottom", "top")
+m.save()
+
+# --- Is everything connected? -----------------------------------------------
+notes, linked, problems = {}, {}, []
+files = {f: os.path.join(d, f) for d, _, fs in os.walk(DOCS) for f in fs} | {"GDD.md": os.path.join(ROOT, "GDD.md")}
+low = {f.lower() for f in files}
+headings = {f: {re.sub(r"[#|^:%\[\]\\]", "", h).strip().lower() for h in re.findall(r"^#+ (.+)$", read(p), re.M)} for f, p in files.items() if f.endswith(".md")}
+for f, p in files.items():
+    if not f.endswith((".md", ".canvas")) or f == "GDD.md":
+        continue
+    text = read(p)
+    if f.endswith(".canvas"):
+        board = json.loads(text)
+        ids = {n["id"] for n in board["nodes"]}
+        problems += ["%s: an arrow leads nowhere" % f for e in board["edges"] if e["fromNode"] not in ids or e["toNode"] not in ids]
+        problems += ["%s: no file %s" % (f, n["file"]) for n in board["nodes"] if n["type"] == "file" and not os.path.exists(os.path.join(ROOT, n["file"]))]
+    for target in re.findall(r"\[\[([^\]]+?)\]\]", re.sub(r"```.*?```", "", text, flags=re.S)):
+        goal, _, head = re.split(r"\\*\|", target)[0].partition("#")
+        name = goal if "." in goal and goal.lower() in low else goal + ".md"
+        if name.lower() not in low:
+            problems.append("%s: no note called %s" % (f, goal))
+        elif head and head.lower() not in headings[name]:
+            problems.append("%s: %s has no part called %s" % (f, goal, head))
+        linked.setdefault(name.lower(), set()).add(f)
+lonely = [f for f in files if f.endswith(".md") and f not in ("Home.md",) and f.lower() not in linked]
+pictures = [f for f in files if f.endswith(".png") and f.lower() not in linked and not any(f in read(p) for g, p in files.items() if g.endswith(".canvas"))]
+print("%d notes, %d maps, %d pictures, %d links" % (sum(f.endswith(".md") for f in files) - 1, sum(f.endswith(".canvas") for f in files), sum(f.endswith(".png") for f in files), sum(map(len, linked.values()))))
+print("rewritten: %s" % (", ".join(written) if 0 < len(written) < 12 else len(written)))
+for p in problems + ["nothing links to %s" % f for f in lonely] + ["unused picture %s" % f for f in pictures]:
+    print("  PROBLEM", p)
+print("ALL LINKS WORK" if not problems and not lonely else "CHECK THE LIST ABOVE")

@@ -1,0 +1,180 @@
+{
+	"nodes": [
+		{
+			"id": "7e2cfae39107a65c",
+			"type": "text",
+			"text": "# One day\nTwelve hours of daylight, then race night. See [[Core loop]]",
+			"x": -220,
+			"y": -760,
+			"width": 440,
+			"height": 120,
+			"color": "6"
+		},
+		{
+			"id": "2002e7255850b06d",
+			"type": "text",
+			"text": "## You\n**Money**, see [[Economy]]\n**Skill**, see [[Skills]]\n**A place on** [[The Board]]\n**A car that wears out**, see [[Wear and risk]]",
+			"x": -190,
+			"y": -130,
+			"width": 380,
+			"height": 260,
+			"color": "6"
+		},
+		{
+			"id": "86bba2ff7359f809",
+			"type": "text",
+			"text": "## 08:00 Morning\nDeliveries from [[Tunershop]]. Answers on [[Makobook]]. [[Uncle Ferdi]] is done. New [[Weather]].",
+			"x": -190,
+			"y": -560,
+			"width": 380,
+			"height": 180,
+			"color": "2"
+		},
+		{
+			"id": "d0943a51a224f884",
+			"type": "text",
+			"text": "## Hunt for parts\nRead ads, ask, haggle, go and look: 1 h a visit. Know what to look for: [[ShitboxForum]].",
+			"x": 420,
+			"y": -400,
+			"width": 380,
+			"height": 180,
+			"color": "4"
+		},
+		{
+			"id": "ecd860090eb6d621",
+			"type": "text",
+			"text": "## Work on the car\n[[Jobs]] cost hours. Do it yourself and learn, or pay [[Uncle Ferdi]]. Rain slows you down outside.",
+			"x": 560,
+			"y": -60,
+			"width": 380,
+			"height": 180,
+			"color": "5"
+		},
+		{
+			"id": "ee13991b6cc29690",
+			"type": "text",
+			"text": "## Set it up\n[[Tuning]] for tonight's road. Check the risk meter in [[Wear and risk]].",
+			"x": 420,
+			"y": 280,
+			"width": 380,
+			"height": 180,
+			"color": "5"
+		},
+		{
+			"id": "65f9b326760a916b",
+			"type": "text",
+			"text": "## 20:00 Race night\n[[Drag race]] against the next name on [[The Board]]. Again and again, while the car lasts.",
+			"x": -190,
+			"y": 440,
+			"width": 380,
+			"height": 180,
+			"color": "1"
+		},
+		{
+			"id": "42af4b71d6efc612",
+			"type": "text",
+			"text": "## The slip\n[[Time slip]] says where you lost time. Win: their place and the prize. Lose: a little money and a lesson.",
+			"x": -800,
+			"y": 280,
+			"width": 380,
+			"height": 180,
+			"color": "1"
+		},
+		{
+			"id": "8b500bdab6aface9",
+			"type": "text",
+			"text": "## What now?\n[[Hints]] name the cheapest thing that helps, and take you there.",
+			"x": -940,
+			"y": -60,
+			"width": 380,
+			"height": 180,
+			"color": "2"
+		},
+		{
+			"id": "9be86f20a0d5d6c1",
+			"type": "text",
+			"text": "## Sleep\nThe clock jumps to the next morning. Ads come and go.",
+			"x": -800,
+			"y": -400,
+			"width": 380,
+			"height": 180,
+			"color": "2"
+		}
+	],
+	"edges": [
+		{
+			"id": "b638356638e4485d",
+			"fromNode": "86bba2ff7359f809",
+			"fromSide": "right",
+			"toNode": "d0943a51a224f884",
+			"toSide": "top"
+		},
+		{
+			"id": "4fec9a4c70c24b36",
+			"fromNode": "d0943a51a224f884",
+			"fromSide": "bottom",
+			"toNode": "ecd860090eb6d621",
+			"toSide": "top"
+		},
+		{
+			"id": "be3ba9369ec14e67",
+			"fromNode": "ecd860090eb6d621",
+			"fromSide": "bottom",
+			"toNode": "ee13991b6cc29690",
+			"toSide": "top"
+		},
+		{
+			"id": "7b5305e73689f9ac",
+			"fromNode": "ee13991b6cc29690",
+			"fromSide": "bottom",
+			"toNode": "65f9b326760a916b",
+			"toSide": "right"
+		},
+		{
+			"id": "b639da2b1bceca03",
+			"fromNode": "65f9b326760a916b",
+			"fromSide": "left",
+			"toNode": "42af4b71d6efc612",
+			"toSide": "bottom"
+		},
+		{
+			"id": "04d35774d8b8bbff",
+			"fromNode": "42af4b71d6efc612",
+			"fromSide": "top",
+			"toNode": "8b500bdab6aface9",
+			"toSide": "bottom"
+		},
+		{
+			"id": "c15a70c92b7b61ac",
+			"fromNode": "8b500bdab6aface9",
+			"fromSide": "top",
+			"toNode": "9be86f20a0d5d6c1",
+			"toSide": "bottom"
+		},
+		{
+			"id": "7dd9e309a3461b64",
+			"fromNode": "9be86f20a0d5d6c1",
+			"fromSide": "top",
+			"toNode": "86bba2ff7359f809",
+			"toSide": "left"
+		},
+		{
+			"id": "4702c203d24460c8",
+			"fromNode": "65f9b326760a916b",
+			"fromSide": "top",
+			"toNode": "2002e7255850b06d",
+			"toSide": "bottom",
+			"label": "prize, wear",
+			"color": "1"
+		},
+		{
+			"id": "798492d105b68aba",
+			"fromNode": "ecd860090eb6d621",
+			"fromSide": "left",
+			"toNode": "2002e7255850b06d",
+			"toSide": "right",
+			"label": "experience",
+			"color": "5"
+		}
+	]
+}

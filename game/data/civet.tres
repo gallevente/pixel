@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Hondo Civet 1.6"
+drive = 0
+mass = 1155.0
+driven_load = 0.61
+cg_ratio = 0.21
+drag_area = 0.64
+torque = PackedVector2Array(800, 70, 1500, 100, 2500, 118, 3500, 130, 4800, 139, 5800, 134, 6500, 124, 7000, 108, 7300, 80)
+idle = 850.0
+limiter = 7300.0
+launch_rpm = 3400.0
+gears = PackedFloat32Array(3.25, 1.90, 1.25, 0.91, 0.70)
+final_drive = 4.3
+efficiency = 0.9
+clutch_torque = 280.0
+engine_inertia = 0.11
+wheel_inertia = 2.1
+wheel_radius = 0.29
+tire_grip = 0.72
+cylinders = 4
+diesel = false
