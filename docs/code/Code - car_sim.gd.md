@@ -1,16 +1,16 @@
 ---
 tags: [code]
-lines: 165
+lines: 185
 ---
 # car_sim.gd
 
-`game/race/car_sim.gd`, 165 lines
+`game/race/car_sim.gd`, 185 lines
 
 Straight-line car physics. The player and the AI use exactly the same code. Call step() at a fixed rate; it never looks at the frame rate.
 
 **Uses:** [[Code - car_spec.gd]]
 
-**Used by:** [[Code - ai_driver.gd]] · [[Code - car_view.gd]] · [[Code - game.gd]] · [[Code - hud.gd]] · [[Code - race.gd]] · [[Code - test_garage.gd]] · [[Code - test_physics.gd]]
+**Used by:** [[Code - ai_driver.gd]] · [[Code - car_view.gd]] · [[Code - game.gd]] · [[Code - garage.gd]] · [[Code - hud.gd]] · [[Code - race.gd]] · [[Code - test_garage.gd]] · [[Code - test_harbour.gd]] · [[Code - test_physics.gd]]
 
 
 
@@ -20,6 +20,7 @@ Straight-line car physics. The player and the AI use exactly the same code. Call
 |---|---|---|
 |  | `road_rpm()` | Engine speed the wheels would give at this road speed without any slip. |
 |  | `wheel_speed()` | Driven wheels, rad/s |
+|  | `nitro_floor()` | Nitrous below these revs explodes where it shouldn't. Diesels never rev high, so theirs is lower. |
 |  | `half_gas()` | The second gas key. Every car wants different revs on the line, so there it holds exactly those. |
 |  | `shift_up()` | Launches when staged, otherwise goes one gear up. |
 

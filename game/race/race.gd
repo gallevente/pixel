@@ -1,10 +1,11 @@
 extends Node
 ## One drag race: the lights, the two cars, the weather and the time slip. The street comes from street.gd.
 ## Touch: right thumb = gas (slide up for more), left thumb = GO / shift.
-## Keyboard: Up or W = full gas, Down or S = launch revs on the line and half gas after that, Space = GO / shift, Enter = again, Escape = pause.
+## Keyboard: Up or W = full gas, Down or S = launch revs on the line and half gas after that, Space = GO / shift, Right or D = nitrous, Enter = again, Escape = pause.
 
 const LANE := 2.0
 const PITCH := 16.0 ## low enough to see the buildings, high enough to see roofs and hoods
+const RIVER_PITCH := 10.0 ## in the Harbour: at 16 the top of the screen is the horizon, and there would be no other side
 
 enum State { STAGING, RACING, DONE }
 
@@ -29,6 +30,9 @@ var _message_time := 0.0
 var _rng := RandomNumberGenerator.new()
 var _coach := false ## explains the controls during the first two races
 var _steady := 0.0 ## how long a beginner has held good revs
+var _keys := false ## this one is for the cars
+var _pitch := PITCH
+var _hiss: AudioStreamPlayer
 
 var _view := PixelView.new()
 var _world := _view.world
@@ -53,7 +57,9 @@ func _ready() -> void:
 	_menu.theme = Menu.look()
 	add_child(_menu)
 
+	_keys = not Game.data.bet.is_empty()
 	_street = Street.new(_world, Game.district_of(Game.rival).id, _foe.get("road", "asphalt"), distance)
+	_pitch = RIVER_PITCH if _street.river else PITCH
 	_view.sun.rotation_degrees = Vector3(-52, 28, 0)
 	_player_view = CarView.new(Game.data.model, Game.colors(Game.data.color), 1.0, Game.data)
 	_rival_view = CarView.new(_foe.model, Game.colors(_foe.paint), 0.35, Game.rival_state(_foe))
@@ -61,7 +67,7 @@ func _ready() -> void:
 	_rival_view.position.z = -LANE
 	_world.add_child(_player_view)
 	_world.add_child(_rival_view)
-	_camera.rotation_degrees.x = -PITCH
+	_camera.rotation_degrees.x = -_pitch
 	if Game.road().get("loose", false):
 		for car in [_player_view, _rival_view]:
 			car.dusty()
@@ -75,6 +81,10 @@ func _ready() -> void:
 		get_tree().paused = false
 		_hud.show())
 	_hud.rival_name = _foe.name
+	_hud.keys = _keys
+	_hiss = AudioStreamPlayer.new()
+	_hiss.stream = load("res://sounds/nitro.wav")
+	add_child(_hiss)
 	restart()
 
 ## Stopping early is free, until something breaks: from then on the race counts as lost.
@@ -83,7 +93,7 @@ func _pause() -> void:
 		return
 	_hud.release()
 	_hud.hide()
-	_menu.choices = [["GIVE UP AND GO HOME", _give_up]] if _broken else [["RESTART RACE", restart], ["BACK TO GARAGE", _go_home]]
+	_menu.choices = [["GIVE UP: THE CAR IS LOST", _give_up]] if _keys else [["GIVE UP AND GO HOME", _give_up]] if _broken else [["RESTART RACE", restart], ["BACK TO GARAGE", _go_home]]
 	get_tree().paused = true
 	_menu.open()
 
@@ -129,7 +139,7 @@ func restart() -> void:
 	_steady = 0.0
 	_lead = 1.0
 	var road := Game.road()
-	_say("Hold revs in the green zone, GO on green" if player.surface == 1.0 else "%s. Easy on the gas" % road.name if road.has("text") and Game.wetness() < 0.2 else Game.district.weather[Game.sky()].text if Game.sky() != "dry" else "The road is still wet", 60.0)
+	_say("One try. For the cars" if _keys else "Hold revs in the green zone, GO on green" if player.surface == 1.0 else "%s. Easy on the gas" % road.name if road.has("text") and Game.wetness() < 0.2 else Game.district.weather[Game.sky()].text if Game.sky() != "dry" else "The road is still wet", 60.0)
 
 func _physics_process(dt: float) -> void:
 	var lights := _hud.lights
@@ -139,6 +149,8 @@ func _physics_process(dt: float) -> void:
 		clock += dt
 	var key := 1.0 if Input.is_physical_key_pressed(KEY_UP) or Input.is_physical_key_pressed(KEY_W) else player.half_gas() if Input.is_physical_key_pressed(KEY_DOWN) or Input.is_physical_key_pressed(KEY_S) else 0.0
 	player.throttle = maxf(key, _hud.thumb)
+	var bangs := player.backfire
+	player.nitro = _hud.nitro or Input.is_physical_key_pressed(KEY_RIGHT) or Input.is_physical_key_pressed(KEY_D)
 	_ai.update(dt, clock)
 	if state == State.STAGING:
 		_hud.lights = 5 if foul else clampi(int(floor((clock + 2.0) / 0.5)), 0, 3)
@@ -150,8 +162,13 @@ func _physics_process(dt: float) -> void:
 		Game.play("foul" if _hud.lights == 5 else "go" if _hud.lights == 4 else "beep")
 	_drive(player, _me, dt)
 	_drive(rival, _him, dt)
-	if _failure and not _broken and player.x > _failure.at * distance:
+	if _failure and not _broken and player.x > _failure.at * distance and (not _failure.get("nitro", false) or player.nitro_used > 0.3):
 		_break()
+	if player.backfire > bangs and _message_time < 0.8: # once per press is enough
+		Game.play("bang", 0.6)
+		_say("TOO EARLY! Not below %d rpm" % snappedi(int(player.nitro_floor()), 100), 1.4)
+	if player.spraying() != _hiss.playing:
+		_hiss.playing = player.spraying()
 	if _turn and player.x > _turn.x:
 		_turn_weather()
 	if state != State.RACING:
@@ -218,9 +235,16 @@ func _mood(kind: String, wet: float) -> void:
 		_:
 			_view.mood(Color("5a6880"), Color("8a9cc4"), 0.9, Color("b4c4e8"), 1.1) # overcast dusk
 	var raining := Game.raining(kind)
+	if _street.river: # darker, and clear enough to see the other side of the Danube
+		if kind == "dry":
+			_view.mood(Color("46587c"), Color("7488b8"), 0.85, Color("a4b6e0"), 0.9, 0.006, 0.05)
+		_view.env.fog_density *= 0.45
+		var water: ShaderMaterial = _street.river.material_override
+		water.set_shader_parameter("sky", _view.env.fog_light_color)
+		water.set_shader_parameter("rain", wet if raining else 0.0)
 	_view.wet(_world, wet > 0.15)
 	_view.rain(raining, kind == "storm")
-	_view.hum("rain" if raining else "night" if Game.district_of(Game.rival).id == "blocks" else "factory")
+	_view.hum("rain" if raining else {blocks = "night", harbour = "harbour"}.get(Game.district_of(Game.rival).id, "factory"))
 
 ## The weakest part gives up, and the car has to deal with it.
 func _break() -> void:
@@ -279,7 +303,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		return
 	if event.physical_keycode == KEY_SPACE:
 		_shift()
-	elif event.physical_keycode == KEY_ENTER and state == State.DONE:
+	elif event.physical_keycode == KEY_ENTER and state == State.DONE and _hud.can_repeat:
 		restart()
 	elif event.physical_keycode == KEY_ESCAPE:
 		_pause()
@@ -304,15 +328,18 @@ func _finish() -> void:
 	Game.play("cash")
 	_hud.point = ""
 	_after_words(won)
-	_hud.can_repeat = Game.can_race() == "" and not _foe.get("done", false)
+	_hud.can_repeat = Game.can_race() == "" and not _foe.get("done", false) and not _keys
 	_hud.slip_title = "RED LIGHT, YOU LOSE" if foul else "NUMBER %d IS YOURS!" % Game.my_rank() if Game.climbed else "YOU WIN" if won else "YOU BROKE DOWN" if out else "%s WINS" % _foe.name.to_upper()
 	_hud.slip_color = Hud.GREEN if won else Hud.RED
+	var pay := ["Prize", "€%d" % prize, "crowd: €%d" % Game.crowd if Game.crowd else "", Hud.INK]
+	if _keys:
+		pay = ["On the crate", "both keys", "YOURS" if won else "gone", Color("2f7a3a") if won else Color("b03028")]
 	if out:
 		_hud.slip = [
 			["Broken", Game.info.slots[_failure.slot], "", Hud.INK],
 			["Got to", "%.0f m" % player.x, "", Hud.INK],
 			[_foe.name, "%.2f s" % (rival_time - _ai.reaction), "", Hud.INK],
-			["Prize", "€%d" % prize, "crowd: €%d" % Game.crowd if Game.crowd else "", Hud.INK],
+			pay,
 		]
 		_hud.advice = "That part was worn or pushed too hard. Fix it at home, or ask Ferdi for a free patch-up."
 		_hud.release()
@@ -332,7 +359,7 @@ func _finish() -> void:
 		["%s mile, %.0f km/h" % [Game.mile(), _me.speed], "%.2f s" % run_time] + loss.call(run_time - _ideal.finish),
 		[_foe.name, "%.2f s" % (rival_time - _ai.reaction) if rival_time < INF else "still driving", ("%.2f behind" if rival_time > _me.finish else "%.2f ahead") % absf(rival_time - _me.finish) if rival_time < INF else "", Hud.INK],
 		["Your best", "%.2f s" % Game.data[record_key] if Game.data[record_key] else "-", "NEW!" if record else "", Color("2f7a3a")],
-		["Prize", "€%d" % prize, "crowd: €%d" % Game.crowd if Game.crowd else "", Hud.INK],
+		pay,
 	]
 	_hud.slip = rows
 	_hud.advice = _advice(launch, shifts, rest)
@@ -352,6 +379,8 @@ func _advice(launch: float, shifts: float, rest: float) -> String:
 		return "Your %s failed on the way. Fix it at home, or ask Ferdi for a free patch-up." % Game.info.slots[_failure.slot].to_lower()
 	var reaction: float = _me.reaction
 	var worst := maxf(maxf(reaction - 0.2, launch), maxf(shifts, rest))
+	if player.backfire > 0.1:
+		return "You pressed NITRO at low revs. It bangs, and the engine pays for it. Wait for %d rpm." % snappedi(int(player.nitro_floor()), 100)
 	if worst < 0.12 and _him.get("finish", INF) < _me.finish:
 		return "Clean run, but %s" % ("the light caught you out. Tap GO a touch sooner." if _me.finish - _me.reaction < _him.finish - _ai.reaction else "%s has the faster car. Time to wrench." % _foe.name)
 	if worst < 0.12:
@@ -383,5 +412,6 @@ func _process(dt: float) -> void:
 	var ahead := lerpf(1.2, 4.6, speed)
 	_lead = ahead if absf(ahead - _lead) < 0.01 else lerpf(_lead, ahead, minf(dt * 2.0, 1.0))
 	var far := lerpf(13.5, 16.0, speed)
-	var aim := deg_to_rad(PITCH + 1.0) # keeps the cars just above the dials
+	var aim := deg_to_rad(_pitch + 1.0) # keeps the cars just above the dials
 	_camera.position = Vector3(_player_view.position.x + _lead, 0.7 + far * sin(aim), LANE + far * cos(aim))
+	_street.update(_camera.position.x, dt)

@@ -4,7 +4,7 @@ gdd: "7"
 ---
 # Jobs
 
-28 things you can do to a car. Every job needs a skill level, hours of daylight and sometimes a tool. You do it yourself, or [[Uncle Ferdi]] does it for money.
+29 things you can do to a car. Every job needs a skill level, hours of daylight and sometimes a tool. You do it yourself, or [[Uncle Ferdi]] does it for money.
 
 ![[jobs.png]]
 
@@ -47,6 +47,7 @@ gdd: "7"
 | **ECU tune**<br>*Unlocks ignition and launch control.* | Electronics 3 | 5 h | Laptop and cable | Partly | Unlocked ECU €90 | +3% torque |
 | **Engine swap**<br>*Out with the old heart, in with a bigger one. It comes with its own gearbox.* | Engines 4 | 24 h | Engine hoist | Partly | see [[Engine swaps]] | - |
 | **Turbo kit**<br>*Free power, they said. Unlocks the boost slider.* | Engines 5 | 16 h ⬆ | Jack stands | Partly | Small turbo kit €690 / Big turbo kit €1250 | up to 1.5 bar, +18 kg |
+| **Nitrous kit**<br>*A bottle in the boot and a button under your thumb. Unlocks the shot slider.* | Engines 4 | 11 h | Torque wrench | Partly | Small nitrous kit €700 / Big nitrous kit €1400 | +17 kg |
 
 ## Handling
 

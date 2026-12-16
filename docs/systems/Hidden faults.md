@@ -24,6 +24,7 @@ gdd: "6"
 | Rear diffuser | half the fins are glued back on | *All fins present, most of them original.* | Curb victims support group |
 | Engine swap | one cylinder has almost no compression | *Idles with a lot of character.* | Compression test: what the numbers mean |
 | Turbo kit | the shaft wobbles and it eats oil | *Blue smoke is included in the price.* | Wiggle the shaft: the turbo thread |
+| Nitrous kit | the valve sticks, so only half of it comes out | *The bottle is a bit shy.* | Sticky valves and why my hood has a hole |
 | Engine (whole cars) | the head gasket is on its way out | *Only drinks a little water.* | Buying a used car: the checklist |
 | Timing belt | the timing belt has never been changed | *Everything on it is still original!* | Buying a used car: the checklist |
 

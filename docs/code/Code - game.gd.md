@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 1507
+lines: 1733
 ---
 # game.gd
 
-`game/game.gd`, 1507 lines
+`game/game.gd`, 1733 lines
 
 Everything that happens outside a race: money, clock, skills, jobs, wear and saving. Loaded once as the global "Game". No graphics here, so it can be tested on its own.
 
@@ -18,10 +18,12 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 
 | Part | Function | What it does |
 |---|---|---|
+|  | `_add_district()` | One long Board: the next district goes on where the last one stopped. |
 | Sound and settings | `play()` | Plays one of the sounds in game/sounds. |
 | Sound and settings | `first_car()` | The car you picked becomes yours, and makobook opens for real. |
 | Sound and settings | `skip_choice()` | For tests and for trying things out: the tired Corsetta that everything was tuned with, and €300. |
 | Sound and settings | `_try_chapter_two()` | For trying things out: starts the morning after Kevin, with a decent car. Never saves, so your own game is safe. |
+| Sound and settings | `_try_chapter_three()` | The same for the Harbour, which is not finished: its racers are guests from the Industrial zone until the real ones move in. |
 | Sound and settings | `is_fresh()` | Nothing has happened in this game yet. |
 | Sound and settings | `start_over()` | A new game. The old one is kept as a copy, under a name that is never used twice. |
 | Cars | `make_car()` | A used car in about this condition. An empty color means as modelled, an empty variant the type in its .tres file. |
@@ -47,7 +49,7 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | Roads | `grip_tonight()` | Grip against rival i at this minute of the night, for you or for them. |
 | Roads | `on_road()` | The car as it drives on the road of rival i. Grip comes separately, because the weather changes it. |
 | Roads | `run_time()` | A flawless run of you or of rival i, on the road you race them on. Dry, or as it is now. |
-| The Board | `foe()` | Opponent i, from the Board or one of tonight's strangers. |
+| The Board | `foe()` | Opponent i, from the Board or one of tonight's strangers. Whoever won your car brings it when you race for cars again. |
 | The Board | `district_of()` | Where opponent i races. Strangers come to wherever you are on the Board. |
 | The Board | `is_open()` | A district opens the morning after you beat the boss before it. |
 | The Board | `next_rival()` | The one to beat now. Once everybody is beaten it stays on the boss. |
@@ -67,6 +69,15 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | Money | `gigs()` | Two people a day who pay for a pair of hands: [{id, done}] |
 | Money | `meet()` | Three strangers who race for money tonight. They are as quick as the racers round your place on the Board, whatever you drive, so a better car makes this easier too. |
 | Money | `_stranger()` | k: 0 easy, 1 even, 2 hard. |
+| Races for cars, and what people think of you | `rep_counts()` | Reputation only counts once there is somewhere to race for cars. |
+| Races for cars, and what people think of you | `no_bet()` | Empty when racer i would race you for cars tonight, otherwise the reason why not. |
+| Races for cars, and what people think of you | `stake()` | The car racer i puts up: one they won from you, or their own. |
+| Races for cars, and what people think of you | `_car_of()` | The car of a racer as a real one, with everything that is on it, ready to change hands. |
+| Races for cars, and what people think of you | `spec_of()` | Everything a car of yours can do, also while you are in another one. |
+| Races for cars, and what people think of you | `bet_gap()` | How many seconds you are behind when both drive well, in the cars that would be on the line. Less than zero is good. |
+| Races for cars, and what people think of you | `put_keys_down()` | Both keys are on the crate. From here on there is no way back, not even by closing the game. |
+| Races for cars, and what people think of you | `take_prize()` | You won: the car comes home, or is sold on the quay for half of what it is worth. Returns the money. |
+| Races for cars, and what people think of you | `settle()` | You lost: hand over the car you raced in, or keep it and lose your name. |
 | Jobs | `_new()` | Something from the shop, described by what market.build() needs to make it. |
 | What fits what | `size_of()` | "195/55 R16" -> width in mm, side height in percent, rim in inches and the real outer radius in metres. |
 | What fits what | `spare_tires()` | Tires lying around that go on rims of this size, best first. |
@@ -87,17 +98,20 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | Engines | `engine_of()` | The engine that was swapped in, or {} while it is the one from the factory. |
 | Engines | `_put_engine()` | Torque curve, gears, clutch and weight of another engine. |
 | Engines | `_boost()` | kit: the effects of a turbo kit. Small ones wake up early, big ones need revs. |
+| Engines | `stress()` | The hardest pull there is, with the nitrous on top. That one only counts from 3000 rpm. |
+| Engines | `refill_price()` | Filling the bottle up again, in euro. |
 | Engines | `strength()` | Newton metres this part can take for a long time. |
 | Engines | `overload()` | How far you are over that, as a share. 0 is fine. |
 | Engines | `spec()` | Your car as it is now, ready for the physics. Pass a tune to try one out. |
 | Engines | `_on_the_road()` | Tire and rim size. Wide grips, narrow rolls. A tall side forgives, a low one snaps loose. Big rims look great and are heavy to spin up. |
-| Wear and risk | `risks()` | Chance that each part lets go in the next race. as_player leaves out faults you haven't found yet. |
+| Wear and risk | `risks()` | Chance that each part lets go in the next race. as_player leaves out faults you haven't found yet, gassed counts the nitrous. |
 | Wear and risk | `ferdi_patch()` | Free, so you can never get stuck. |
-| Wear and risk | `roll_failure()` | Picks what fails tonight, if anything: {slot, at} with at as a share of the distance. |
+| Wear and risk | `roll_failure()` | Picks what fails tonight, if anything: {slot, at} with at as a share of the distance. With nitro it only fails if you press the button. |
 | Wear and risk | `after_race()` | Pays out and wears the car. Returns the prize. |
 | Predictions | `flawless()` | A flawless run with this car: {launch, finish, spin, limiter}. Times are without reaction. turn: {at, grip} when the road changes on the way, see CarSim. dt: bigger is quicker to work out and a little less exact. The launch is always done in small steps. |
 | Predictions | `auto_tune()` | A safe, good tune. Not the best one: that is left for the player to find. |
 | Predictions | `_safe_boost()` | As much as everything behind the turbo can take. |
+| Predictions | `_safe_shot()` | The same for the nitrous, with the boost as it is. |
 
 Back to [[Architecture]] or [[Code files]].
 

@@ -7,24 +7,32 @@ const ZONE := preload("res://models/industrial.glb")
 var bulbs: Array[MeshInstance3D] = [] ## of the start light: red, three ambers, green
 var fans: Array[Node3D] = []
 
+const WATER := -1.5 ## how far below the quay the river is
+var river: MeshInstance3D ## only in the Harbour
+var _far := [] ## [node, where, share]: what is kilometres away comes along for a part of the way
+var _traffic := [] ## [node, metres per second, from, to]: cars on road 6, the train and a ship
+
 var _world: Node3D
 var _kits: Array[Node] = []
 var _rng := RandomNumberGenerator.new()
 var _length: float
 
-## district: "blocks" or "industrial". road: asphalt, concrete, cobbles or gravel.
+## district: "blocks", "industrial" or "harbour". road: asphalt, concrete, cobbles or gravel.
 func _init(world: Node3D, district: String, road: String, length: float) -> void:
 	_world = world
 	_length = length
 	_rng.seed = 4
-	for scene in [BLOCKS, ZONE]:
+	for scene in [BLOCKS, ZONE] + ([load("res://models/harbour.glb")] if district == "harbour" else []):
 		_kits.append(scene.instantiate())
 		PixelView.dress(_kits[-1])
 	if district == "blocks":
 		_blocks()
 	else:
 		_rng.seed = 4 + road.hash() % 50 # every road has its own row of buildings
-		_zone(road)
+		if district == "harbour":
+			_harbour(road)
+		else:
+			_zone(road)
 	_race_things()
 	for kit in _kits:
 		kit.free()
@@ -141,6 +149,109 @@ func _zone(road: String) -> void:
 			_put("wagon", Vector3(x, 0.28, -8.5))
 			x += 13.2
 		x += _rng.randf_range(50.0, 110.0)
+
+# --- The Harbour ------------------------------------------------------------
+
+## The Szabadkikoto in Csepel: quay, basin, the mole with the granary, the Danube, and road 6 on the other side.
+func _harbour(road: String) -> void:
+	_row("road_" + road, -80.0, 40.0, 160.0)
+	_row("quay", -80.0, 40.0, 160.0)
+	_put("gate_sign", Vector3(-7.6, 0.04, 0)) # left of the lights, where you can read it while you wait
+	_glow(Vector3(-7.6, 3.9, -5.4), Color(1.0, 0.78, 0.46), 1.2, 5.0)
+	_put("langos", Vector3(6.4, 0.04, 0))
+	_glow(Vector3(6.0, 2.2, -6.2), Color(1.0, 0.82, 0.5), 1.8, 6.0)
+	_put("key_crate", Vector3(1.9, 0.10, -4.85), 0.2)
+	var last := ""
+	for side in [[-12.0, -1.0, -70.0], [12.0, 1.0, _length + 130.0]]: # outwards, both ways, with the river in between
+		var x: float = side[0]
+		while (x - side[2]) * side[1] < 0.0:
+			var all := {"stack_0": 20.0, "stack_1": 20.0, "stack_2": 13.0, "scrap_0": 19.0, "scrap_1": 13.0, "portal_crane": 10.0, "shed": 27.0, "stacker": 9.0}
+			all.erase(last)
+			var part: String = all.keys()[_rng.randi() % all.size()]
+			last = part
+			var gap := _rng.randf_range(10.0, 26.0)
+			_put(part, Vector3(x + side[1] * (gap + all[part] / 2.0), 0.04, 0))
+			if part == "portal_crane": # floodlights are cold, street lamps are warm
+				_glow(Vector3(x + side[1] * (gap + all[part] / 2.0), 5.0, -6.8), Color(0.72, 0.88, 1.0), 4.0, 12.0)
+			if gap > 20.0:
+				_put(["billboard_papers", "billboard_ferry"][_rng.randi() % 2], Vector3(x + side[1] * 8.0, 0.04, -9.6))
+			x += side[1] * (gap + all[part])
+	var x := -50.0
+	while x < _length + 130.0:
+		_put("mast", Vector3(x, 0.1, -6.35))
+		_glow(Vector3(x, 5.8, -2.8), Color(1.0, 0.68, 0.36), 9.0, 11.5)
+		var extra: String = ["", "pallets", "barrels", "drum", "barriers", "forklift", ""][_rng.randi() % 7]
+		if extra and (x < -12.0 or x > 12.0):
+			_put(extra, Vector3(x + _rng.randf_range(5.0, 15.0), 0.1 if extra in ["barriers", "barrels"] else 0.04, -5.9 if extra in ["barriers", "barrels"] else -7.0), _rng.randf_range(-0.3, 0.3))
+		x += 20.0
+	_river()
+
+## What lies behind the quay. Everything there also stands upside down below the water, and the water blurs it.
+func _river() -> void:
+	river = MeshInstance3D.new()
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(_length + 900.0, 200.0)
+	river.mesh = plane
+	river.position = Vector3(_length / 2.0, WATER, -114.0)
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://race/water.gdshader")
+	river.material_override = m
+	river.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_world.add_child(river)
+	var x := -42.0
+	while x < _length + 110.0: # moored at the quay
+		_mirrored(["barge_scrap", "barge_grain"][_rng.randi() % 2], Vector3(x, WATER, -18.4))
+		x += _rng.randf_range(48.0, 84.0)
+	var ship := _mirrored("pusher", Vector3(60.0, WATER, -44.0))
+	_traffic.append([ship, 2.2, -90.0, _length + 160.0])
+	# one granary, and the mole in pieces, so there is always some Buda to see
+	_far_away("granary", Vector3(34.0, 0, -98.0), 0.45)
+	var row := ["mole_scrap", "mole_boxes", "mole_hall"]
+	for i in int(_length * 0.75 / 105.0) + 3:
+		_far_away(row[i % 3], Vector3(-58.0 + i * 108.0 + (22.0 if i else 0.0), 0, -62.0 - 3.0 * (i % 2)), 0.25)
+	var buda := Node3D.new()
+	_world.add_child(buda)
+	_far.append([buda, 0.0, 0.75])
+	for i in 3:
+		for part in _pair(["buda_a", "buda_b"][i % 2], Vector3(-168.0 + i * 260.0, 0, -200.0)):
+			part.reparent(buda)
+	for i in 26: # road 6: towards the city on the near side, towards Pecs on the far side
+		var near := i % 2 == 0
+		var car := _put(["car6_white", "car6_dark"][_rng.randi() % 2], Vector3(_rng.randf_range(-168.0, 350.0), 1.22, -201.8 if near else -205.4), 0.0 if near else PI)
+		car.reparent(buda)
+		_traffic.append([car, _rng.randf_range(8.0, 11.5) * (1.0 if near else -1.0), -168.0, 350.0])
+	var train := _put("train", Vector3(-120.0, 1.4, -208.4))
+	train.reparent(buda)
+	_traffic.append([train, 13.0, -168.0, 620.0])
+	update(0.0, 0.0)
+
+func _pair(part: String, pos: Vector3) -> Array[Node3D]:
+	var up := _put(part, pos)
+	var down := _put(part, Vector3(pos.x, 2.0 * WATER - pos.y, pos.z))
+	down.scale.y = -1.0
+	return [up, down]
+
+func _mirrored(part: String, pos: Vector3) -> Node3D:
+	var pair := _pair(part, Vector3(0, pos.y, 0))
+	var both := Node3D.new()
+	both.position = Vector3(pos.x, 0, pos.z)
+	_world.add_child(both)
+	for n in pair:
+		n.reparent(both, false)
+	return both
+
+func _far_away(part: String, pos: Vector3, share: float) -> void:
+	var both := _mirrored(part, pos)
+	_far.append([both, pos.x, share])
+
+## Called every frame. Far away things stay behind less than they should, which makes them look further away than they are.
+func update(camera_x: float, dt: float) -> void:
+	for f in _far:
+		f[0].position.x = f[1] + camera_x * f[2]
+	for t in _traffic:
+		t[0].position.x += t[1] * dt
+		if t[0].position.x > t[3] or t[0].position.x < t[2]:
+			t[0].position.x = t[2] if t[1] > 0.0 else t[3]
 
 # --- The same everywhere ----------------------------------------------------
 

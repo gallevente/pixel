@@ -7,6 +7,7 @@ Newest first. Every line has a zip in `backups`, see [[Backups]].
 
 | Date | What | Backup |
 |---|---|---|
+| 17 December 2026 | **Chapter three, step 3a:** [[The Harbour]], modelled on the Szabadkikötő with road 6 and Buda behind it, [[Races for cars]], [[Street reputation]] and [[Nitrous]]. Also fixed: Enter after a race let you win the same stranger's money again | `step5_harbour_3a` |
 | 16 December 2026 | [[The Board]]: the higher, the better the car. Eight racers drive one of the new [[Cars]], each tuned so the race is exactly as hard as before | step5_board_cars |
 | 16 December 2026 | Thirteen more [[Cars]], from the [[Trabent]] to the [[Evo]], with 135 types and a body kit each. They open up step by step. [[Hints]] now know about worn parts and better cars for sale | `step5_more_cars` |
 | 16 December 2026 | [[Game test]]: a bot plays the whole game. Eleven mistakes fixed, among them endless money from rematches | `step5_game_test` |

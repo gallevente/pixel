@@ -17,6 +17,8 @@ var x := 0.0
 var v := 0.0
 var slip := 0.0
 var accel := 0.0
+var nitro := false ## the button is held down
+var gas := 0.0 ## seconds left in the bottle
 
 # For the time slip
 var spin_time := 0.0
@@ -25,6 +27,8 @@ var limiter_time := 0.0
 var shift_loss := 0.0
 var launched_at := 0.0 ## rpm at launch
 var last_shift := "" ## "perfect", "good", "early" or "late"
+var nitro_used := 0.0
+var backfire := 0.0 ## seconds of nitrous at revs that were too low for it
 
 var _we: float ## engine speed, rad/s
 var _ww := 0.0 ## driven wheel speed, rad/s
@@ -37,6 +41,7 @@ func _init(car: CarSpec, surface_grip := 1.0) -> void:
 	spec = car
 	surface = surface_grip
 	_we = spec.idle / RPM
+	gas = spec.nitro_time
 
 func rpm() -> float:
 	return _we * RPM
@@ -54,6 +59,13 @@ func on_limiter() -> bool:
 
 func shifting() -> bool:
 	return _shift_left > 0.0
+
+## Nitrous below these revs explodes where it shouldn't. Diesels never rev high, so theirs is lower.
+func nitro_floor() -> float:
+	return minf(3000.0, spec.limiter * 0.55)
+
+func spraying() -> bool:
+	return nitro and spec.nitro > 0.0 and gas > 0.0 and gear > 0 and throttle > 0.5 and not shifting() and _cut <= 0.0
 
 ## The second gas key. Every car wants different revs on the line, so there it holds exactly those.
 func half_gas() -> float:
@@ -162,4 +174,12 @@ func _engine_torque(h: float) -> float:
 		return -friction
 	if r < spec.idle:
 		return spec.torque_at(r)
-	return throttle * spec.torque_at(r) - (1.0 - throttle) * friction
+	var shot := 0.0
+	if spraying():
+		gas = maxf(gas - h, 0.0)
+		nitro_used += h
+		if r < nitro_floor():
+			backfire += h
+			return throttle * spec.torque_at(r) * 0.5
+		shot = spec.nitro * 7023.0 / r
+	return throttle * spec.torque_at(r) + shot - (1.0 - throttle) * friction

@@ -98,6 +98,7 @@
 		"diffuser": {"name": "half the fins are glued back on", "clue": "All fins present, most of them original."},
 		"swap": {"name": "one cylinder has almost no compression", "clue": "Idles with a lot of character."},
 		"turbo": {"name": "the shaft wobbles and it eats oil", "clue": "Blue smoke is included in the price."},
+		"nitrous": {"name": "the valve sticks, so only half of it comes out", "clue": "The bottle is a bit shy."},
 		"engine": {"name": "the head gasket is on its way out", "clue": "Only drinks a little water."},
 		"belt": {"name": "the timing belt has never been changed", "clue": "Everything on it is still original!"}
 	},
@@ -114,7 +115,8 @@
 		"wing": "Post your worst glued wings here",
 		"lip": "Curb victims support group",
 		"swap": "Compression test: what the numbers mean",
-		"turbo": "Wiggle the shaft: the turbo thread"
+		"turbo": "Wiggle the shaft: the turbo thread",
+		"nitrous": "Sticky valves and why my hood has a hole"
 	},
 	"dead_threads": [
 		["SOLVED: strange noise at 60 km/h", "Photos no longer available. Last post: \"fixed it, thanks\""],

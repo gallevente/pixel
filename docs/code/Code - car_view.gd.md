@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 279
+lines: 313
 ---
 # car_view.gd
 
-`game/race/car_view.gd`, 279 lines
+`game/race/car_view.gd`, 313 lines
 
 Shows a CarSim: model, wheels, body movement, smoke and sound.
 
@@ -23,6 +23,7 @@ Shows a CarSim: model, wheels, body movement, smoke and sound.
 |  | `_show_off()` | Underglow and a sound system: {glow: color, bass: true}. |
 |  | `_fit_parts()` | Body kit and exhaust. Every kit is made for its car and shares the car's origin. |
 |  | `dusty()` | On loose ground the tires throw up dust instead of smoke. |
+|  | `_gas_up()` | Blue flames while the nitrous burns, and the white hiss at the line that gives it away. |
 
 Back to [[Architecture]] or [[Code files]].
 

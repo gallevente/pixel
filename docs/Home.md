@@ -12,6 +12,10 @@ Chapter two: the Industrial zone.
 
 ![[zone-truck.png]]
 
+Chapter three, in progress: [[The Harbour]].
+
+![[harbour-river.png]]
+
 ## Maps
 
 | Map | What it shows |
@@ -26,8 +30,8 @@ Chapter two: the Industrial zone.
 
 ## The game
 
-- **Racing:** [[Drag race]] · [[Controls]] · [[Driving physics]] · [[Weather]] · [[Roads]] · [[Time slip]] · [[Pause menu]]
-- **Building:** [[Jobs]] · [[Skills]] · [[Tools]] · [[Engine swaps]] · [[Turbos]] · [[Tuning]] · [[Wear and risk]] · [[Places]] · [[Warehouse]] · [[Two-post lift]]
+- **Racing:** [[Drag race]] · [[Controls]] · [[Driving physics]] · [[Weather]] · [[Roads]] · [[Time slip]] · [[Races for cars]] · [[Street reputation]] · [[Pause menu]]
+- **Building:** [[Jobs]] · [[Skills]] · [[Tools]] · [[Engine swaps]] · [[Turbos]] · [[Nitrous]] · [[Tuning]] · [[Wear and risk]] · [[Places]] · [[Warehouse]] · [[Two-post lift]]
 - **Trading:** [[Makobook]] · [[Factory types]] · [[Sellers]] · [[Hidden faults]] · [[Tunershop]] · [[ShitboxForum]]
 - **Looks:** [[Paint jobs]] · [[Body kits]] · [[Wheels]] · [[Tires]] · [[Style and crowd]]
 - **Getting ahead:** [[Core loop]] · [[Economy]] · [[Making money]] · [[The Board]] · [[Story]] · [[First five minutes]] · [[Hints]]
@@ -40,7 +44,7 @@ Chapter two: the Industrial zone.
 ## Making it
 
 - **Code:** [[Architecture]] · [[Code files]] · [[Data files]] · [[Save game]] · [[Tests]]
-- **Look and sound:** [[Art style]] · [[Car shapes]] · [[Textures and light]] · [[Pixel font]] · [[Sounds and music]] · [[Build scripts]]
+- **Look and sound:** [[Art style]] · [[The Harbour]] · [[Car shapes]] · [[Textures and light]] · [[Pixel font]] · [[Sounds and music]] · [[Build scripts]]
 - **Project:** [[Status]] · [[What is missing]] · [[Decisions]] · [[Open questions and risks]] · [[Changelog]] · [[How to run it]] · [[Backups]]
 
 New here? Read [[How to use this vault]]. The plan for the whole game, including what isn't built yet, is in [[GDD]].

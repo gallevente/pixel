@@ -556,7 +556,7 @@ note("code/Code files", ["code"], f"""
 See [[Textures and light]].
 """, "the scripts in `game`")
 
-makes = {"build_industrial.py": "The Industrial zone, with its four roads", "build_truck.py": "Frau Diesel's truck", "build_cars.py": "All cars you can own", "more_cars.py": "The thirteen newer ones, used by build_cars.py", "build_kits.py": "A body kit per car", "build_wheels.py": "Tires and rims", "build_parts.py": "Loose parts for shops and ads", "build_blocks.py": "The street of The Blocks", "build_home.py": "The driveway", "build_warehouse.py": "The warehouse and the lift", "build_people.py": "Portraits", "build_textures.py": "Surface textures", "build_sounds.py": "Short sounds and background noise", "build_font.py": "The pixel font"}
+makes = {"build_industrial.py": "The Industrial zone, with its four roads", "build_harbour.py": "The Harbour: quay, ships, granary, road 6 and Buda", "build_truck.py": "Frau Diesel's truck", "build_cars.py": "All cars you can own", "more_cars.py": "The thirteen newer ones, used by build_cars.py", "build_kits.py": "A body kit per car", "build_wheels.py": "Tires and rims", "build_parts.py": "Loose parts for shops and ads", "build_blocks.py": "The street of The Blocks", "build_home.py": "The driveway", "build_warehouse.py": "The warehouse and the lift", "build_people.py": "Portraits", "build_textures.py": "Surface textures", "build_sounds.py": "Short sounds and background noise", "build_font.py": "The pixel font"}
 arts = {f: read(ART, f) for f in sorted(os.listdir(ART)) if f.endswith(".py")}
 note("look/Build scripts", ["look", "code"], f"""
 # Build scripts

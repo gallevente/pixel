@@ -12,7 +12,7 @@ const AD_COUNT := 9
 const NEW_PER_DAY := 4
 const CAR_SHARE := 0.30 ## how many ads are whole cars
 const CAR_FAULTS := ["engine", "belt", "clutch", "gearbox", "shafts"]
-const USED_WEIGHT := {"tires": 5, "wheels": 4, "clutch": 2, "shafts": 1, "gearbox": 1, "intake": 2, "exhaust": 2, "coilovers": 2, "wing": 1, "lip": 1, "skirts": 1, "diffuser": 1, "swap": 4, "turbo": 2}
+const USED_WEIGHT := {"tires": 5, "wheels": 4, "clutch": 2, "shafts": 1, "gearbox": 1, "intake": 2, "exhaust": 2, "coilovers": 2, "wing": 1, "lip": 1, "skirts": 1, "diffuser": 1, "swap": 4, "turbo": 2, "nitrous": 2}
 const KIT_NAMES := {"lip": "front lip", "skirts": "side skirts", "diffuser": "diffuser", "wing": "wing"}
 
 var info: Dictionary
@@ -174,6 +174,8 @@ func _make_car_item(condition: float, faulty: bool) -> Dictionary:
 	var types := {}
 	for type in game.variants[id].types:
 		types[type] = game.variants[id].types[type].weight
+		if types[type] <= 2.0 and game.rep_counts() and game.data.rep >= game.SOLID: # people offer you the good ones first
+			types[type] *= 2.0
 	var car: Dictionary = game.make_car(id, _pick(game.cars[id].colors), condition, _weighted(types)) # with luck, the one everybody wants
 	if game.rng.randf() < 0.3: # one panel came from somewhere else
 		car.paint[_pick(["door_r", "hood", "bumper_f"])] = {color = _pick(game.cars[id].colors), quality = 70.0, seed = game.rng.randi() % 1000}
@@ -235,6 +237,8 @@ func make_ad() -> Dictionary:
 	var price: float = value(item, claim) * game.rng.randf_range(s.ask[0], s.ask[1]) * (0.35 if gold else 1.0)
 	if fault and s.tells: # honest people price the fault in
 		price *= 0.65
+	if game.rep_counts(): # word gets round, also on makobook
+		price *= 0.9 if game.data.rep >= game.SOLID else 1.1 if game.data.rep < game.SHADY else 1.0
 	var text: String = _pick(s.car_ads if whole_car else s.ads).format({part = item.name if whole_car else item.name.to_lower(), PART = item.name.to_upper(), km = "%d.000" % game.rng.randi_range(128, 290)})
 	if fault: # every bad ad has an honest clue in it
 		text += ("" if text.right(1) in [".", "!", "?", ")"] else ".") + " " + info.faults[fault].clue
@@ -274,6 +278,8 @@ func _line(ad: Dictionary, line: Variant) -> String:
 
 ## True when the seller reads the message and simply never answers.
 func _left_on_seen(ad: Dictionary, extra := 0.0) -> bool:
+	if game.rep_counts():
+		extra += -0.08 if game.data.rep >= game.SOLID else 0.15 if game.data.rep < game.TRUST else 0.0
 	if ad.visited or ad.get("scripted", false) or game.rng.randf() >= info.sellers[ad.seller].seen + extra:
 		return false
 	ad.seen = true

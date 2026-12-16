@@ -19,6 +19,8 @@ static var _voices := {} ## finished sounds, one per engine type
 var _nose := 2.0 ## model centre to front bumper, so sim.x is the nose
 var _radius := 0.3 ## of the tires that are on it
 var _soot: CPUParticles3D
+var _flame: CPUParticles3D ## blue, from the exhaust
+var _purge: CPUParticles3D ## white, at the line: somebody has a bottle
 var _bass := false ## the whole car jumps to the beat
 
 ## id: the car model. colors: material name -> Color, to repaint it.
@@ -199,6 +201,30 @@ func dusty() -> void:
 		s.amount = 40
 		s.lifetime = 1.3
 
+## Blue flames while the nitrous burns, and the white hiss at the line that gives it away.
+func _gas_up() -> void:
+	_flame = _make_smoke()
+	_flame.color = Color(0.45, 0.72, 1.0, 0.95)
+	_flame.amount = 30
+	_flame.lifetime = 0.16
+	_flame.gravity = Vector3.ZERO
+	_flame.initial_velocity_min = 3.0
+	_flame.initial_velocity_max = 6.0
+	_flame.scale_amount_min = 0.25
+	_flame.scale_amount_max = 0.55
+	_flame.spread = 8.0
+	_flame.direction = Vector3(-1, 0.05, 0)
+	_purge = _make_smoke()
+	_purge.color = Color(0.92, 0.96, 1.0, 0.75)
+	_purge.direction = Vector3(-0.25, 1, 0)
+	_purge.spread = 10.0
+	_purge.lifetime = 0.5
+	_purge.amount = 30
+	_purge.initial_velocity_min = 3.5
+	_purge.initial_velocity_max = 5.5
+	for p in [_flame, _purge]:
+		get_parent().add_child(p)
+
 func _make_smoke() -> CPUParticles3D:
 	var p := CPUParticles3D.new()
 	var quad := QuadMesh.new()
@@ -271,6 +297,14 @@ func _process(dt: float) -> void:
 			get_parent().add_child(_soot)
 		_soot.global_position = _chassis.find_child("mount_exhaust", true, false).global_position
 		_soot.emitting = (sim.throttle > 0.55 and not sim.shifting()) or (sim.spec.mass > 3000.0 and sim.v > 0.5)
+
+	if sim.spec.nitro > 0.0:
+		if not _flame:
+			_gas_up()
+		_flame.global_position = _chassis.find_child("mount_exhaust", true, false).global_position
+		_flame.emitting = sim.spraying()
+		_purge.global_position = Vector3(position.x + _nose - 1.1, 0.95, position.z)
+		_purge.emitting = sim.gear == 0 and sim.gas > 0.0 and fmod(_time, 1.9) > 1.45 and _time < 6.0
 
 	var gain: float = _engine.get_meta("gain")
 	_engine.pitch_scale = maxf(sim.rpm() / Sounds.ENGINE_RPM, 0.3)

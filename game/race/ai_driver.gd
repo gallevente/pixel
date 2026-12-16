@@ -29,6 +29,8 @@ func update(dt: float, since_green: float) -> void:
 	# Ease off as the tires start to spin, squeeze back on when they grip
 	var wanted := clampf(1.0 - (_sim.slip - _slip_target) * 5.0, 0.15, 1.0)
 	_sim.throttle = move_toward(_sim.throttle, wanted, dt * 8.0)
+	# Nitrous only helps while the tires have grip to spare
+	_sim.nitro = _sim.gear >= 2 and wanted > 0.95 and _sim.rpm() > _sim.nitro_floor() + 200.0
 	# Revs from wheelspin or a slipping clutch don't count as a reason to shift
 	if _sim.rpm() >= _next_shift and _sim.road_rpm() > _next_shift * 0.7 and not _sim.shifting():
 		_sim.shift_up()

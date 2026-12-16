@@ -27,6 +27,9 @@ var slip_color := GREEN
 var advice := ""
 var rival_name := ""
 var can_repeat := true
+var keys := false ## a race for cars: no second try
+var nitro := false ## the button is held
+var _nitro_finger := -1
 var point := "" ## "gas" or "go": a pulsing ring shows beginners where to press
 
 var _throttle_finger := -1
@@ -44,6 +47,10 @@ func _pad() -> Rect2:
 
 func _shift_button() -> Vector2:
 	return Vector2(135, size.y - 135)
+
+## Next to the gas, above the dials, so the thumb that shifts can reach it too.
+func _nitro_button() -> Vector2:
+	return Vector2(135, size.y - 305)
 
 func _pause_button() -> Rect2:
 	return Rect2(20, 16, 72, 68)
@@ -64,6 +71,12 @@ func _input(event: InputEvent) -> void:
 			return
 		if event.pressed and _pause_button().has_point(event.position):
 			pause_pressed.emit()
+		elif event.pressed and sim and sim.spec.nitro > 0.0 and event.position.distance_to(_nitro_button()) < 72.0:
+			_nitro_finger = event.index
+			nitro = true
+		elif event.index == _nitro_finger and not event.pressed:
+			_nitro_finger = -1
+			nitro = false
 		elif event.pressed and event.position.x > size.x * 0.6:
 			_throttle_finger = event.index
 			_set_thumb(event.position.y)
@@ -81,6 +94,8 @@ func _set_thumb(y: float) -> void:
 
 func release() -> void:
 	_throttle_finger = -1
+	_nitro_finger = -1
+	nitro = false
 	thumb = 0.0
 
 func _text(pos: Vector2, text: String, font_size: int, color := PAPER, align := HORIZONTAL_ALIGNMENT_CENTER, width := 400.0) -> void:
@@ -167,6 +182,15 @@ func _draw_controls() -> void:
 	draw_circle(b, 88, PANEL)
 	draw_arc(b, 88, 0, TAU, 40, PAPER, 5)
 	_text(b + Vector2(0, 11), label, 30)
+	if sim.spec.nitro > 0.0: # the ring is what is left in the bottle
+		var n := _nitro_button()
+		var full: float = clampf(sim.gas / maxf(sim.spec.nitro_time, 0.01), 0.0, 1.0) if sim.spec.nitro_time > 0.0 else 0.0
+		var ready := sim.gas > 0.0 and sim.gear > 0 and sim.rpm() > sim.nitro_floor()
+		draw_circle(n, 58, Color(0.18, 0.34, 0.62, 0.9) if sim.spraying() else PANEL)
+		draw_arc(n, 58, 0, TAU, 36, DIM, 7)
+		if full > 0.01:
+			draw_arc(n, 58, -PI / 2, -PI / 2 + TAU * full, 36, BLUE if ready else BLUE.darkened(0.45), 7)
+		_text(n + Vector2(0, 8), "NITRO" if full > 0.01 else "EMPTY", 20, PAPER if ready else Color("8a8c96"))
 	var pad := _pad()
 	draw_rect(pad, PANEL)
 	var spinning := sim.gear > 0 and sim.slip > 0.25

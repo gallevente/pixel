@@ -154,12 +154,37 @@ def horn():
     return tone * np.clip(t / 0.04, 0, 1) * np.clip((1.5 - t) / 0.25, 0, 1)
 
 
+def nitro():
+    """Gas that comes out of a bottle much too fast."""
+    t = time(1.4)
+    return (noise(1.4, 1400, 7000) * 0.5 + noise(1.4, 90, 400) * 0.35) * np.clip(t / 0.03, 0, 1) * (0.8 + 0.2 * np.sin(2 * np.pi * 23 * t))
+
+
+def harbour():
+    """Water against stone, road 6 on the other side, a hoist, and now and then a gull that can't sleep."""
+    t = time(10)
+    out = noise(10, 50, 240) * 0.13
+    lap = noise(10, 250, 1100)
+    out += lap * 0.10 * np.clip(np.sin(2 * np.pi * 0.4 * t), 0, 1) ** 2 + lap * 0.05 * np.clip(np.sin(2 * np.pi * 0.7 * t + 1), 0, 1) ** 3
+    for at in (1.2, 1.55, 1.9, 7.4):  # chains
+        put(out, at, hit(0.25, 700, 2600, 20) * 0.05)
+    put(out, 4.6, hit(0.9, 60, 300, 5) * 0.22)  # something heavy, set down carefully
+    for at in (3.0, 3.42, 8.6):
+        g = time(0.30)
+        put(out, at, np.sin(2 * np.pi * (1250 * g - 900 * g * g)) * np.sin(np.pi * g / 0.30) ** 2 * 0.030)
+    h = time(1.8)  # a ship, far down the river
+    put(out, 5.8, sum(np.sin(2 * np.pi * f * h) for f in (110, 165, 221)) * np.sin(np.pi * h / 1.8) ** 2 * 0.022)
+    return out
+
+
 SHORT.update(flutter=flutter, horn=horn)  # added later: at the end, so the older sounds come out the same as before
 LOOPS.update(factory=factory)
+NEWEST = dict(nitro=nitro, harbour=harbour)
+SHORT["nitro"], LOOPS["harbour"] = nitro, harbour
 
 os.makedirs(OUT, exist_ok=True)
-OLD = [n for n in {**SHORT, **LOOPS} if n not in ("flutter", "horn", "factory")]
-for name, make in sorted({**SHORT, **LOOPS}.items(), key=lambda s: s[0] not in OLD):
+OLD = [n for n in {**SHORT, **LOOPS} if n not in ("flutter", "horn", "factory", *NEWEST)]
+for name, make in sorted({**SHORT, **LOOPS}.items(), key=lambda s: (s[0] not in OLD) + (s[0] in NEWEST)):
     sound = make()
     peak = np.abs(sound).max()
     if name in ("cheer", "bang"):

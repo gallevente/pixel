@@ -17,6 +17,12 @@ In PowerShell.
 & D:\pixel\tools\godot\Godot_v4.8-stable_win64.exe --path D:\pixel\game -- chapter2
 ```
 
+**Look at the Harbour,** chapter three. Starts the morning after [[Frau Diesel]] with a fast Bayern Neo, a spare car and €9,000. Its racers are guests for now. It never saves.
+
+```powershell
+& D:\pixel\tools\godot\Godot_v4.8-stable_win64.exe --path D:\pixel\game -- chapter3
+```
+
 **A second game next to your own,** starting with the empty driveway and the choice of three cars. It saves in its own file and goes on where you left it. Choose START OVER in its menu for a fresh one.
 
 ```powershell
@@ -39,6 +45,10 @@ In PowerShell.
 
 ```powershell
 & D:\pixel\tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path D:\pixel\game --script res://test_start.gd
+```
+
+```powershell
+& D:\pixel\tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path D:\pixel\game --script res://test_harbour.gd
 ```
 
 **Let a bot play the whole game.** It has a save of its own, so yours is safe. `car` is the first car, 0 to 2. See [[Game test]].

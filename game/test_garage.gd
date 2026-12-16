@@ -137,7 +137,7 @@ func _init() -> void:
 
 	print("Best setting per slider (should not sit at the end of the range):")
 	for s in game.info.sliders:
-		if s.id in ["launch", "boost"]: continue
+		if s.id in ["launch", "boost", "shot"]: continue # the last two are limited by what the other parts can take
 		var tune: Dictionary = game.data.tune.duplicate()
 		var best := [INF, 0.0]
 		var line := ""

@@ -10,6 +10,7 @@ Every model, texture, sound and letter is made by a script in `art`. Run it, and
 | `build_blocks.py` | The street of The Blocks | The Blocks: street, apartment buildings and props for district 1. |
 | `build_cars.py` | All cars you can own | The seven starter cars, and the two that come with the Industrial zone. The thirteen in more_cars.py are built here too. |
 | `build_font.py` | The pixel font | Draws the game's own pixel font and writes game/font/pixel.ttf. |
+| `build_harbour.py` | The Harbour: quay, ships, granary, road 6 and Buda | The Harbour, district 3, modelled on the Szabadkikoto in Csepel, Budapest: quay, cranes, barges, the mole with the |
 | `build_home.py` | The driveway | Where you start: your parents' driveway. |
 | `build_industrial.py` | The Industrial zone, with its four roads | The Industrial zone: four kinds of road, a railway track, factories and props for district 2. |
 | `build_kits.py` | A body kit per car | A fitted body kit for each car: lip, side skirts, diffuser and spoiler. |

@@ -14,6 +14,7 @@ Forza-style sliders on the TUNE page. The page always shows what a flawless 1/8 
 | Launch control | 1500 to 6000 rpm | 6000 | ECU tune | Holds these revs while you floor the gas at the lights. |
 | Ignition timing | -10 to 10 ° | 0 | ECU tune | More gives power until about +6. Past that it knocks and eats the engine. |
 | Boost | 0 to 1.5 bar | 0.5 | Turbo kit | More air, more power. Watch what the engine, gearbox and driveshafts can take. |
+| Nitrous shot | 25 to 200 hp | 50 | Nitrous kit | How hard it pushes while you hold the button. Wasted on spinning wheels, and it bangs below 3000 rpm. |
 | Ride height | -80 to 20 mm | 0 | Coilovers | Lower keeps weight on the front wheels at launch. Too low and it hits the bump stops. |
 | Final drive | 3 to 6.5  | 4.2 | Adjustable final drive | Higher pulls harder but runs out of revs sooner. |
 

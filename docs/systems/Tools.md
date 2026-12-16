@@ -10,7 +10,7 @@ Bought once, kept forever. You buy them on the page of the job that needs them.
 |---|---|---|
 | Jack stands | €35 | clutch, driveshafts, replacement gearbox, bolt-on exhaust, turbo kit |
 | Spring compressor | €25 | coilovers |
-| Torque wrench | €40 | timing belt, refresh the engine |
+| Torque wrench | €40 | timing belt, refresh the engine, nitrous kit |
 | Laptop and cable | €120 | ecu tune |
 | Workshop press | €900 | adjustable final drive |
 | Butterfly two-post lift | €900 | a third off every job under the car, see [[Two-post lift]] |

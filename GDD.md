@@ -1,7 +1,7 @@
 # Game Design Document
 
 Working title: **Project Pixel** (placeholder)
-Version 4, 17 December 2026. New in this version: the design of chapter three, the Harbour (sections 2, 4, 5, 6, 8, 11, 12 and 14). Not built yet
+Version 4, 17 December 2026. New in this version: chapter three, the Harbour (sections 2, 4, 5, 6, 8, 11, 12 and 14). Built so far: step 3a and the place itself
 
 **How to read this:** section 2 holds the decisions you made. Everything else is a proposal built on them, so change anything you don't like. All numbers are starting values to be tuned by playing. Open questions are in section 16.
 
@@ -67,6 +67,7 @@ You live in a grey European city with no money, no garage and the worst hatchbac
 | First car | The player buys it on Makobook, scripted: the Corsetta, the Swallow or the Loganov |
 | Story of chapter two | Ferdi's past, and a zone where somebody from The Blocks is not welcome |
 | Races in chapter three | Every racer in the Harbour can be raced for money or for cars, your choice. The boss only races for cars, and Dominik's car can only be won that way |
+| Place of chapter three | Modelled on the Szabadkikötő in Csepel, Budapest. Far in the background, on the other side of the Danube: road 6 and the hills of Buda |
 | Losing a race for cars | No restart. You hand over the car, or you refuse and lose street reputation |
 | Street reputation | Opens and closes doors: races for cars, containers, better sellers and rare cars. The Board itself always stays open |
 | New in chapter three | Nitrous, sealed containers, carbon parts and a race gearbox. The equipped workshop is not part of it, so four cars stay the limit |
@@ -106,7 +107,7 @@ Long jobs carry over to the next day, but a car in pieces can't race that night.
 |---|---|---|
 | Right thumb | Hold throttle | Hold throttle |
 | Left thumb | Tap to shift up | Hold clutch and move the gear lever |
-| Extra | Nitro button, if fitted | Nitro button, if fitted |
+| Extra | Nitro button above SHIFT, if fitted. Right arrow or D on a keyboard | The same |
 | Reward | Normal payout | Faster possible shifts, plus a 15% cash bonus |
 
 Throttle is analog: sliding the thumb up gives more gas. This is how the player controls wheelspin.
@@ -435,7 +436,7 @@ Each missing level adds a 20% chance of damaging the part, and makes the result 
 | Turbo kit | Engines 5 | Jack stands, then an ECU tune | Driveway | Partly | 11 | 6.5 |
 | Plastic windows | Body 3 | Basic set | Driveway | Yes | 5 | 2.5 |
 | Carbon hood, boot lid or doors | Body 4 | Basic set | Driveway | Partly | 3 | 1.5 |
-| Nitrous kit | Engines 4 | Torque wrench, then an ECU tune | Driveway | Partly | 8 | 4.5 |
+| Nitrous kit | Engines 4 | Torque wrench, then an ECU tune | Driveway | Partly | 8.5 | 4.5 |
 | Race gearbox | Mechanics 6 | Workshop press | Driveway | No | 16 | 10 |
 | Gearbox or differential rebuild | Mechanics 6 | Press, bearing puller | Warehouse | No | 13 | 8 |
 | Professional paint | Body 6 | Paint booth, spray gun | Industrial unit | No | 19 | 12 |
@@ -547,10 +548,10 @@ Arrives in the Harbour. A bottle in the boot and a button under your thumb.
 - **You choose when.** Hold the NITRO button and the bottle empties. The small one lasts about 4 seconds, the big one about 7, so it never lasts the whole race.
 - **The shot slider** sets how hard it pushes: 25 to 100 hp with the small kit, up to 200 hp with the big one.
 - **Too early is wasted.** In the first gears the wheels spin anyway. The physics already shows it: 75 hp more gain 0.8 seconds over a quarter mile in a car with grip to spare, and nothing at all in a 600 hp car with rear-wheel drive.
-- **Below 3,000 rpm it bangs.** That hurts the engine at once.
+- **Below 3,000 rpm it bangs.** Half the power is gone for that moment, and the engine loses 10% of its condition per second. Diesels rev lower, so their limit is lower too.
 - It adds torque like a turbo does, so the risk meter counts it and names the part that goes first.
 - **Rivals have it too,** from Dino on. You can tell: they let off a white hiss at the start line.
-- Kits cost €700 and €1,400. A refill is €35 and belongs to the normal service.
+- Kits cost €700 and €1,400. A refill is up to €35, one button on the RACE page, and you only pay for what you used.
 
 ### Race gearbox and carbon
 
@@ -715,7 +716,7 @@ You climb **the Board**, a ranking of 50 street racers sprayed on a wall under t
 |---|---|---|---|---|
 | 1 | **The Blocks**, apartment parking lots (playable) | E | 1/8 and 1/4 mile, cold and damp roads | **Kevin**, 19, whose car is mostly subwoofer |
 | 2 | **Industrial zone** | D | Engine swaps, turbos, 1/2 mile, four kinds of road, weather that turns | **Frau Diesel**, a trucker who rolls coal |
-| 3 | **The Harbour** (designed) | C | Races for cars, reputation, nitrous, containers, carbon | **The Importer**, whose cars arrive "without paperwork" |
+| 3 | **The Harbour** (place and races for cars built, its own racers not yet) | C | Races for cars, reputation, nitrous, containers, carbon | **The Importer**, whose cars arrive "without paperwork" |
 | 4 | **The Ring Road** | B | Roll racing | **Dr. Novak**, a surgeon with too much money |
 | 5 | **The Old Airfield** | A | Prepped strip, all race types | **The GOAT**, number 1 for eleven years |
 
@@ -774,6 +775,8 @@ Ferdi's whole story stays secret here. Chapter two only shows that there is one.
 
 ### Chapter three: the Harbour, racer by racer
 
+**The place is the Szabadkikötő in Csepel,** built from photos (section 17). From front to back: the road, the quay with its crane rails, scrap barges and grain barges, the basin, the mole with scrap, containers and the granary of 1928, the Danube, and on the other side road 6 with its lamps and cars, the railway to Pécs, the flats, and the hills of Buda. The old name hangs over the gate.
+
 Container stacks, cranes, a ferry that is always late, and black water right next to the road. Everything here came from somewhere else, and nobody asks how. They don't look at you, they look at your car and work out the price.
 
 **It opens** the morning after Frau Diesel. The Board goes on from 29 to 20.
@@ -816,7 +819,7 @@ A number from 0 to 100, shown on the Board as a word. It starts at 50 when the H
 | 25 to 39 | **Careful with that one** | Nobody races you for cars. Sellers ignore you more often |
 | 0 to 24 | **Rat** | The same, sellers ask 10% more, and no bidding on containers |
 
-**Never stuck:** the Board, races for money, jobs, Ferdi and the shops never close. Somebody who refuses once falls from 50 to 15, and needs 25 points to be Known again: about twelve wins, or three good nights.
+**Never stuck:** the Board, races for money, jobs, Ferdi and the shops never close. Somebody who refuses once falls from 50 to 15, and needs 25 points to be Known again: about fifteen wins, or four nights.
 
 **Story: what is it worth?**
 
@@ -904,7 +907,7 @@ There are no forced ads. The economy is balanced as if nobody watches any, and n
 
 - The 3D world renders at **about 360 lines** and is enlarged by a whole number, so every pixel is exactly 2 by 2, 3 by 3 or more. Uneven pixels shimmer.
 - Edges are smoothed before the enlargement, so thin lines fade instead of flickering. A screen effect then reduces the colours a little, with light dithering. Cars have dark outlines.
-- **Nothing may move by less than a pixel.** No idle shake, no slowly drifting cameras. When nothing happens, zero pixels change.
+- **Nothing may move by less than a pixel.** No idle shake, no slowly drifting cameras. When nothing happens, zero pixels change. The one exception is the river: it moves six times a second, in whole steps.
 - Surfaces get grey textures from `art/build_textures.py`, multiplied by the colour of their material. Which material gets which texture is listed at the top of `game/pixel_view.gd`.
 - Car paint is one shader with reflections of the sky, road dirt and the quality of the paint job. Wet ground mirrors what is on the screen.
 - Menus, chats and numbers render at full resolution in our own pixel font, so Makobook stays readable. It is drawn letter by letter in `art/build_font.py`. Use sizes 20, 30, 40 and 60 only, because those keep the dots sharp.
@@ -912,7 +915,7 @@ There are no forced ads. The economy is balanced as if nobody watches any, and n
 
 ### Screen and camera
 
-Landscape only. The race camera follows the player, tilted down about 16°, with slight zoom-out at speed. (25° was tried first, but it hid the buildings.) The garage camera orbits freely, with separate close-ups for engine bay and interior.
+Landscape only. The race camera follows the player, tilted down about 16°, with slight zoom-out at speed. (25° was tried first, but it hid the buildings.) In the Harbour it is 10°: at 16° the top of the screen is exactly the horizon, so there would be no river and no Buda. Things kilometres away are built half as big and travel along for a part of the way, which makes them look far. The garage camera orbits freely, with separate close-ups for engine bay and interior.
 
 ### The first five minutes
 
@@ -1003,6 +1006,8 @@ Checked on 15 December 2026. **Installed:** Blender 5.3, Node, Godot 4.8 (in `to
 |---|---|
 | Play | `tools\godot\Godot_v4.8-stable_win64.exe --path game` |
 | Look at chapter two straight away, without saving | `tools\godot\Godot_v4.8-stable_win64.exe --path game -- chapter2` |
+| Look at the Harbour, without saving | `tools\godot\Godot_v4.8-stable_win64.exe --path game -- chapter3` |
+| Check nitrous, reputation and races for cars | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_harbour.gd` |
 | Check the physics | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://race/test_physics.gd` |
 | Check jobs, wear and tuning | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --quit-after 3 --script res://test_garage.gd` |
 | Refresh the Obsidian notes in `docs` | `D:\5.3\python\bin\python.exe tools\build_vault.py`, with `--facts` for new times and pictures |
@@ -1010,14 +1015,14 @@ Checked on 15 December 2026. **Installed:** Blender 5.3, Node, Godot 4.8 (in `to
 | Check the first day | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_start.gd` |
 | Let a bot play the whole game | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_play.gd -- car=0 seed=1 days=150` |
 | Check the pause menu | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_pause.gd` |
-| Rebuild a model | `D:\blender.exe --background --factory-startup --python art\build_cars.py -- gulf` (or `build_kits.py`, `build_wheels.py`, `build_blocks.py`, `build_industrial.py`, `build_truck.py`, `build_home.py`, `build_warehouse.py`, `build_parts.py`). Trees, people, windows and signs are shared in `scenery.py` |
+| Rebuild a model | `D:\blender.exe --background --factory-startup --python art\build_cars.py -- gulf` (or `build_kits.py`, `build_wheels.py`, `build_blocks.py`, `build_industrial.py`, `build_harbour.py`, `build_truck.py`, `build_home.py`, `build_warehouse.py`, `build_parts.py`). Trees, people, windows and signs are shared in `scenery.py` |
 | Change tire sizes, brands or rims | Edit `game\data\tires.json`. New sizes also need `build_wheels.py` |
 | Change car prices, colors or how often they are for sale | Edit `game\data\cars.json` |
 | Change how a car drives | Edit its file in `game\data`, such as `bayern.tres`, then run the physics check |
 | Change jobs, parts, prices, rivals or sliders | Edit `game\data\garage.json`, then run the check above |
 | Change which engine fits where, and how strong it is | Edit `swaps` in `game\data\cars.json` and `game\data\engines.json` |
 | Change which types a car is sold as, and how rare they are | Edit `game\data\variants.json` |
-| Change racers, the boss, dialogue, story or weather | Edit `game\data\blocks.json` or `industrial.json`. New faces also need `build_people.py` |
+| Change racers, the boss, dialogue, story or weather | Edit `game\data\blocks.json`, `industrial.json` or `harbour.json`. New faces also need `build_people.py` |
 | Change how a surface looks | Edit `art\build_textures.py` and run it like a model script |
 | Redraw a letter of the font, or add one | Edit `art\build_font.py`, then run it like a model script |
 | Change a short sound | Edit `art\build_sounds.py` and run it the same way, or replace the WAV in `game\sounds` |
@@ -1031,7 +1036,7 @@ Models are built by scripts in `art/`. Rebuilding overwrites the `.blend` file, 
 
 Each step ends in something playable. Don't start the next one until its test is passed.
 
-**Status, 17 December 2026:** the Harbour is designed (sections 4, 5, 6, 8 and 11), and not built. Step 1 is approved. Steps 2 and 3 are playable: driveway, jobs, skills, wear, tuning, Makobook, Tunershop, ShitboxForum, seven cars with their own body kits, tires in real sizes from nine brands. Step 4 is playable and polished once: the Board with ten racers and Kevin, story scenes, weather, the warehouse with its lift, a title screen with settings, coached first races, hints that lead somewhere, our own pixel font, sky, rain and sounds, a pause menu, and a detailed street, driveway and warehouse. Step 5 has started: the Industrial zone is playable with ten racers and Frau Diesel, realistic engine swaps, turbos, four kinds of road, weather that turns during the night, half mile races and two new cars. **Still open in step 4:** wraps, real sound recordings, and the real test, strangers finishing the district without help. Not in yet: nasty surprises during jobs, saved tune presets, burnout, nitro and expert mode. The phone port waits for step 6.
+**Status, 17 December 2026:** the Harbour is designed, and its first step is built: races for cars, reputation, nitrous, and the place itself, modelled on the Szabadkikötő. It can be tried with `-- chapter3` and is not part of the normal game until its own cars and racers are in. Step 1 is approved. Steps 2 and 3 are playable: driveway, jobs, skills, wear, tuning, Makobook, Tunershop, ShitboxForum, seven cars with their own body kits, tires in real sizes from nine brands. Step 4 is playable and polished once: the Board with ten racers and Kevin, story scenes, weather, the warehouse with its lift, a title screen with settings, coached first races, hints that lead somewhere, our own pixel font, sky, rain and sounds, a pause menu, and a detailed street, driveway and warehouse. Step 5 has started: the Industrial zone is playable with ten racers and Frau Diesel, realistic engine swaps, turbos, four kinds of road, weather that turns during the night, half mile races and two new cars. **Still open in step 4:** wraps, real sound recordings, and the real test, strangers finishing the district without help. Not in yet: nasty surprises during jobs, saved tune presets, burnout, nitro and expert mode. The phone port waits for step 6.
 
 | Step | Build | Done when |
 |---|---|---|
@@ -1048,9 +1053,9 @@ Each step ends in something playable. Don't start the next one until its test is
 
 | Step | Build | Done when |
 |---|---|---|
-| **3a** | Races for cars, reputation, nitrous. Tried out with the racers that exist already | Losing a car hurts, refusing hurts differently, and nobody gets stuck |
+| **3a** (built) | Races for cars, reputation, nitrous, and the place. Tried out with four guests from the Industrial zone | Losing a car hurts, refusing hurts differently, and nobody gets stuck |
 | **3b** | The ten cars, with body kits and all factory types | Every car passes the clipping check and has a checked engine list |
-| **3c** | The Harbour itself: quay, ships, water, ten faces, the racers and the story | You can play from Ines to the Importer |
+| **3c** | Ten faces, the racers and the story. Then the Harbour opens in the normal game | You can play from Ines to the Importer |
 | **3d** | Containers, carbon, plastic windows, race gearbox | Reading the paper pays off, bidding blind doesn't |
 | **3e** | The bot plays all three chapters, then fixes and notes | It finishes every time, and chapters one and two are as hard as before |
 
@@ -1148,6 +1153,16 @@ Looked up on 15 December 2026. **Read** means the page itself was opened. **Summ
 **Swaps in the newer cars** (bigger engines in the Oktavia, the Lado, the Trabent, the Passage and the Fiver, and the 3.4 in the Bokster) are things people are known to do, from memory and not looked up.
 | Loganov | Dacia Logan, first generation | Read: [Wikipedia](https://de.wikipedia.org/wiki/Dacia_Logan), [torque](https://en.wikipedia.org/wiki/Dacia_Logan) |
 | Volta | Volvo 940 estate | Read: [Wikipedia](https://de.wikipedia.org/wiki/Volvo_940), [torque](https://en.wikipedia.org/wiki/Volvo_900_Series) |
+
+**The Harbour,** looked up on 17 December 2026.
+
+| What | Used for | Source |
+|---|---|---|
+| The granary of 1928: 95.8 m long, 36.3 m wide, 43.6 m high, tower 52.5 m. Photos with the yellow and the blue crane | The granary and the cranes | Read: [Industrial Heritage Hungary](https://industrialheritagehungary.com/02-Industrial-Heritages/01-Food/csepel-freeport-granary.html) |
+| The whole harbour from the roof of the granary, by day and by night | Quay wall, barges, scrap, containers, the brick warehouses, the light, the view of Buda | Read: [We Love Budapest](https://welovebudapest.com/cikk/2014/02/24/csepeli-szabadkikoto-gigaepitmenyek-titkai/) |
+| Road 6 runs between the Danube and the railway to Murakeresztúr | The order of things on the other side | Read: [Wikipedia](https://hu.wikipedia.org/wiki/6-os_f%C5%91%C3%BAt_(Magyarorsz%C3%A1g)) |
+
+No photo of Buda as seen from the quay was found, so which house stands where on the other side is made up. Company names on containers, shops and the granary are changed like everywhere else. Only the name over the gate is real.
 
 **One exception:** games started before 16 December 2026 have a Corsetta 1.2 with 59 hp, which never existed. New games sell you the real 1.0.
 

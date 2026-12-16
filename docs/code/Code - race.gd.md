@@ -1,12 +1,12 @@
 ---
 tags: [code]
-lines: 387
+lines: 417
 ---
 # race.gd
 
-`game/race/race.gd`, 387 lines
+`game/race/race.gd`, 417 lines
 
-One drag race: the lights, the two cars, the weather and the time slip. The street comes from street.gd. Touch: right thumb = gas (slide up for more), left thumb = GO / shift. Keyboard: Up or W = full gas, Down or S = launch revs on the line and half gas after that, Space = GO / shift, Enter = again, Escape = pause.
+One drag race: the lights, the two cars, the weather and the time slip. The street comes from street.gd. Touch: right thumb = gas (slide up for more), left thumb = GO / shift. Keyboard: Up or W = full gas, Down or S = launch revs on the line and half gas after that, Space = GO / shift, Right or D = nitrous, Enter = again, Escape = pause.
 
 **Uses:** [[Code - ai_driver.gd]] · [[Code - car_sim.gd]] · [[Code - car_view.gd]] · [[Code - game.gd]] · [[Code - hud.gd]] · [[Code - menu.gd]] · [[Code - pixel_view.gd]] · [[Code - street.gd]] · [[Code - talk.gd]]
 

@@ -1,16 +1,16 @@
 ---
 tags: [code]
-lines: 48
+lines: 50
 ---
 # car_spec.gd
 
-`game/race/car_spec.gd`, 48 lines
+`game/race/car_spec.gd`, 50 lines
 
 Everything the physics needs to know about one car. SI units unless noted.
 
 Stands on its own.
 
-**Used by:** [[Code - car_sim.gd]] · [[Code - car_view.gd]] · [[Code - game.gd]] · [[Code - test_garage.gd]] · [[Code - test_physics.gd]]
+**Used by:** [[Code - car_sim.gd]] · [[Code - car_view.gd]] · [[Code - game.gd]] · [[Code - test_garage.gd]] · [[Code - test_harbour.gd]] · [[Code - test_physics.gd]]
 
 
 
