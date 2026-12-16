@@ -3,25 +3,25 @@ tags: [person, racer]
 rank: 34
 prize: 1750
 race: "1/4"
-flawless_s: 15.97
+flawless_s: 16.23
 ---
 # Olli and Ulli
 
 ![[face-olli.png]] ![[face-ulli.png]]
 
-**Number 34** on [[The Board]], Industrial zone. Hondo Civet 1.6 VTi. Two owners, one licence.
+**Number 34** on [[The Board]], Industrial zone. Mitsubashi Lanser Evo VIII. Two owners, one licence.
 
 |  |  |
 |---|---|
-| Car | [[Civet]] |
+| Car | [[Evo]] |
 | Race | 1/4 mile on cobblestones |
 | First win | €1750 |
 | Rematch | €875 |
-| Power and weight | 212 hp, 1005 kg |
-| Flawless in this car | 15.97 s |
+| Power and weight | 225 hp, 1390 kg |
+| Flawless in this car | 16.23 s |
 | Driving skill | 84% |
 
-Changed on the car: -90 kg, +4% torque, tires with grip 1.08, engine: Hondo 1.6 VTi, turbo at 0.6 bar. Looks: BBQ mesh wheels, 16 inch, body kit: lip, skirts, wing, sport exhaust.
+Changed on the car: -20 kg, -15% torque, tires with grip 0.90, engine: Mitsubashi 2.0 Turbo 265. Looks: Chinese replicas, 18 inch, body kit: lip, skirts, sport exhaust.
 
 ## Before the race
 

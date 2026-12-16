@@ -3,30 +3,30 @@ tags: [person, racer]
 rank: 37
 prize: 1100
 race: "1/8"
-flawless_s: 11.44
+flawless_s: 11.78
 ---
 # Miro
 
 ![[face-miro.png]]
 
-**Number 37** on [[The Board]], Industrial zone. Suzumi Swallow with a turbo from something bigger.
+**Number 37** on [[The Board]], Industrial zone. Lado Semyorka with an Alba engine out of his own pile.
 
 |  |  |
 |---|---|
-| Car | [[Swallow]] |
+| Car | [[Semyorka]] |
 | Race | 1/8 mile on cobblestones |
 | First win | €1100 |
 | Rematch | €550 |
-| Power and weight | 133 hp, 730 kg |
-| Flawless in this car | 11.44 s |
+| Power and weight | 132 hp, 972 kg |
+| Flawless in this car | 11.78 s |
 | Driving skill | 80% |
 
-Changed on the car: -80 kg, tires with grip 0.98, engine: Suzumi 1.3 GTy, turbo at 0.7 bar. Looks: Chinese replicas, 14 inch, body kit: lip, sport exhaust.
+Changed on the car: -90 kg, -12% torque, tires with grip 1.02, engine: Alba 2.0 Twin Flame. Looks: Chinese replicas, 14 inch, body kit: lip, sport exhaust.
 
 ## Before the race
 
 > **Miro:** Everything on this car came out of my own pile.
-> **Miro:** Including the turbo. It was on a tractor. Probably.
+> **Miro:** Including the engine. It was in an Alba once. Probably.
 
 ## When you win
 
@@ -34,7 +34,7 @@ Changed on the car: -80 kg, tires with grip 0.98, engine: Suzumi 1.3 GTy, turbo 
 
 ## When you lose
 
-> **Miro:** Seven hundred kilos of rubbish, and you're behind it.
+> **Miro:** A thousand kilos of rubbish, and you're behind it.
 
 Before: [[Pavel]]. Next: [[Birgit]].
 

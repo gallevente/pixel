@@ -64,7 +64,7 @@ More in [[Body kits]].
 
 ## Who drives one
 
-Nobody on [[The Board]] yet.
+- [[Miro]], number 37: Lado Semyorka with an Alba engine out of his own pile
 
 ## Behind the scenes
 

@@ -3,25 +3,25 @@ tags: [person, racer]
 rank: 31
 prize: 2700
 race: "1/2"
-flawless_s: 22.58
+flawless_s: 22.43
 ---
 # Viktor
 
 ![[face-viktor.png]]
 
-**Number 31** on [[The Board]], Industrial zone. Bayern 3.0 M six. He has never told anyone what's in it.
+**Number 31** on [[The Board]], Industrial zone. Bayern Fiver M. He has never told anyone what's in it.
 
 |  |  |
 |---|---|
-| Car | [[Bayern]] |
+| Car | [[Fiver]] |
 | Race | 1/2 mile on concrete slabs |
 | First win | €2700 |
 | Rematch | €1350 |
-| Power and weight | 256 hp, 1280 kg |
-| Flawless in this car | 22.58 s |
+| Power and weight | 352 hp, 1478 kg |
+| Flawless in this car | 22.43 s |
 | Driving skill | 90% |
 
-Changed on the car: -80 kg, +2% torque, tires with grip 1.12, engine: Bayern 3.0 M six, turbo at 0.1 bar. Looks: BBQ mesh wheels, 17 inch, body kit: lip, skirts, diffuser, sport exhaust.
+Changed on the car: -40 kg, -12% torque, tires with grip 0.96, engine: Bayern M 4.9 V8. Looks: BBQ mesh wheels, 18 inch, body kit: lip, skirts, diffuser, sport exhaust.
 
 ## Before the race
 

@@ -61,7 +61,7 @@ More in [[Body kits]].
 
 ## Who drives one
 
-Nobody on [[The Board]] yet.
+- [[Lars]], number 42: Trabent with a supercharged 1.3. No interior, no heating, no mercy
 
 ## Behind the scenes
 

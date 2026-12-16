@@ -68,7 +68,6 @@ More in [[Body kits]].
 ## Who drives one
 
 - [[Toni]], number 41: Bayern 320 Coupe, sideways since 1997
-- [[Viktor]], number 31: Bayern 3.0 M six. He has never told anyone what's in it
 
 ## Behind the scenes
 

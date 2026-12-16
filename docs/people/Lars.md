@@ -3,25 +3,25 @@ tags: [person, racer]
 rank: 42
 prize: 600
 race: "1/4"
-flawless_s: 17.08
+flawless_s: 16.98
 ---
 # Lars
 
 ![[face-lars.png]]
 
-**Number 42** on [[The Board]], The Blocks. Suzumi Swallow with no interior, no heating and no mercy.
+**Number 42** on [[The Board]], The Blocks. Trabent with a supercharged 1.3. No interior, no heating, no mercy.
 
 |  |  |
 |---|---|
-| Car | [[Swallow]] |
+| Car | [[Trabent]] |
 | Race | 1/4 mile on asphalt |
 | First win | €600 |
 | Rematch | €300 |
-| Power and weight | 88 hp, 690 kg |
-| Flawless in this car | 17.08 s |
+| Power and weight | 99 hp, 603 kg |
+| Flawless in this car | 16.98 s |
 | Driving skill | 80% |
 
-Changed on the car: -110 kg, +16% torque, +12% at high revs, tires with grip 1.00. Looks: BBQ mesh wheels, 15 inch, body kit: lip, wing, sport exhaust.
+Changed on the car: -80 kg, -12% torque, tires with grip 0.94, engine: Volkswerk 1.3 G. Looks: BBQ mesh wheels, 15 inch, body kit: lip, wing, sport exhaust.
 
 ## Before the race
 
@@ -34,7 +34,7 @@ Changed on the car: -110 kg, +16% torque, +12% at high revs, tires with grip 1.0
 
 ## When you lose
 
-> **Lars:** Six hundred and ninety kilos. I weigh the dust.
+> **Lars:** Six hundred kilos, with me in it. I weigh the dust.
 
 Before: [[Nadia]]. Next: [[Toni]].
 

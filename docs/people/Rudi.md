@@ -3,25 +3,25 @@ tags: [person, racer]
 rank: 49
 prize: 130
 race: "1/8"
-flawless_s: 13.52
+flawless_s: 13.53
 ---
 # Rudi
 
 ![[face-rudi.png]]
 
-**Number 49** on [[The Board]], The Blocks. Volkswerk Gulf, 380,000 km, still on the first clutch.
+**Number 49** on [[The Board]], The Blocks. Merkedis Klassik 300 D. 900,000 km, three taxi companies, one engine.
 
 |  |  |
 |---|---|
-| Car | [[Gulf]] |
+| Car | [[Klassik]] |
 | Race | 1/8 mile on asphalt |
 | First win | €130 |
 | Rematch | €65 |
-| Power and weight | 84 hp, 1320 kg |
-| Flawless in this car | 13.52 s |
-| Driving skill | 72% |
+| Power and weight | 108 hp, 1414 kg |
+| Flawless in this car | 13.53 s |
+| Driving skill | 48% |
 
-Changed on the car: +70 kg, -6% torque, tires with grip 0.72.
+Changed on the car: +40 kg, -1% torque, tires with grip 0.74, engine: Merkedis 3.0 D. Looks: plain steel wheels, 15 inch.
 
 ## Before the race
 

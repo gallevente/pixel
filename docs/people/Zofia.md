@@ -3,25 +3,25 @@ tags: [person, racer]
 rank: 33
 prize: 2000
 race: "1/2"
-flawless_s: 22.82
+flawless_s: 22.86
 ---
 # Zofia
 
 ![[face-zofia.png]]
 
-**Number 33** on [[The Board]], Industrial zone. Alba 3.2 V6. Eleven layers of paint.
+**Number 33** on [[The Board]], Industrial zone. Porsha Bokster S. Eleven layers of paint.
 
 |  |  |
 |---|---|
-| Car | [[Alba]] |
+| Car | [[Bokster]] |
 | Race | 1/2 mile on asphalt |
 | First win | €2000 |
 | Rematch | €1000 |
-| Power and weight | 250 hp, 1215 kg |
-| Flawless in this car | 22.82 s |
+| Power and weight | 250 hp, 1212 kg |
+| Flawless in this car | 22.86 s |
 | Driving skill | 85% |
 
-Changed on the car: -70 kg, tires with grip 1.04, engine: Alba 3.2 V6. Looks: BBQ mesh wheels, 18 inch, body kit: lip, skirts, diffuser, wing, sport exhaust.
+Changed on the car: -60 kg, -4% torque, tires with grip 0.98, engine: Porsha S 3.2 flat six 260. Looks: BBQ mesh wheels, 18 inch, body kit: lip, skirts, diffuser, wing, sport exhaust.
 
 ## Before the race
 

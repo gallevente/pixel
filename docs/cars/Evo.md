@@ -61,7 +61,7 @@ More in [[Body kits]].
 
 ## Who drives one
 
-Nobody on [[The Board]] yet.
+- [[Olli and Ulli]], number 34: Mitsubashi Lanser Evo VIII. Two owners, one licence
 
 ## Behind the scenes
 

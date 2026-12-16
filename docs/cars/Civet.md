@@ -68,8 +68,6 @@ More in [[Body kits]].
 ## Who drives one
 
 - [[Ondra]], number 45: Hondo Civet 1.6, borrowed from his sister
-- [[Nadia]], number 43: Hondo Civet, stripped and tuned
-- [[Olli and Ulli]], number 34: Hondo Civet 1.6 VTi. Two owners, one licence
 
 ## Behind the scenes
 

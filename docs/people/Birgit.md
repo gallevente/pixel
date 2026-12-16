@@ -3,25 +3,25 @@ tags: [person, racer]
 rank: 36
 prize: 1300
 race: "1/2"
-flawless_s: 24.24
+flawless_s: 24.23
 ---
 # Birgit
 
 ![[face-birgit.png]]
 
-**Number 36** on [[The Board]], Industrial zone. Audax with the 1.8 Turbo. Serviced on time, every time.
+**Number 36** on [[The Board]], Industrial zone. Merkedis Avantgard 320 CDT. Serviced on time, every time.
 
 |  |  |
 |---|---|
-| Car | [[Audax]] |
+| Car | [[Avantgard]] |
 | Race | 1/2 mile on asphalt |
 | First win | €1300 |
 | Rematch | €650 |
-| Power and weight | 221 hp, 1420 kg |
-| Flawless in this car | 24.24 s |
+| Power and weight | 244 hp, 1577 kg |
+| Flawless in this car | 24.23 s |
 | Driving skill | 82% |
 
-Changed on the car: -60 kg, +4% torque, tires with grip 0.96, engine: Volkswerk 1.8 Turbo, turbo at 0.6 bar. Looks: original alloys, 17 inch, body kit: lip, wing.
+Changed on the car: -40 kg, +9% torque, tires with grip 0.96, engine: Merkedis 3.0 V6 CDT. Looks: original alloys, 17 inch, body kit: lip.
 
 ## Before the race
 

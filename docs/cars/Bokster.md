@@ -62,7 +62,7 @@ More in [[Body kits]].
 
 ## Who drives one
 
-Nobody on [[The Board]] yet.
+- [[Zofia]], number 33: Porsha Bokster S. Eleven layers of paint
 
 ## Behind the scenes
 

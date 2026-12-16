@@ -72,7 +72,7 @@ More in [[Body kits]].
 
 ## Who drives one
 
-Nobody on [[The Board]] yet.
+- [[Birgit]], number 36: Merkedis Avantgard 320 CDT. Serviced on time, every time
 
 ## Behind the scenes
 

@@ -72,7 +72,7 @@ More in [[Body kits]].
 
 ## Who drives one
 
-Nobody on [[The Board]] yet.
+- [[Nadia]], number 43: Skado Oktavia 1.8 Turbo, chipped on her own laptop
 
 ## Behind the scenes
 

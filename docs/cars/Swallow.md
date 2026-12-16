@@ -64,8 +64,6 @@ More in [[Body kits]].
 ## Who drives one
 
 - [[Petra]], number 48: Suzumi Swallow 1.3, stock and screaming
-- [[Lars]], number 42: Suzumi Swallow with no interior, no heating and no mercy
-- [[Miro]], number 37: Suzumi Swallow with a turbo from something bigger
 - **You**, if you pick it as your first car. See [[First five minutes]]
 
 ## Behind the scenes

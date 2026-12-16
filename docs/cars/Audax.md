@@ -75,7 +75,6 @@ More in [[Body kits]].
 ## Who drives one
 
 - [[Uwe]], number 44: Audax 4A quattra. Never smiles
-- [[Birgit]], number 36: Audax with the 1.8 Turbo. Serviced on time, every time
 
 ## Behind the scenes
 

@@ -3,25 +3,25 @@ tags: [person, racer]
 rank: 43
 prize: 500
 race: "1/8"
-flawless_s: 11.6
+flawless_s: 11.32
 ---
 # Nadia
 
 ![[face-nadia.png]]
 
-**Number 43** on [[The Board]], The Blocks. Hondo Civet, stripped and tuned.
+**Number 43** on [[The Board]], The Blocks. Skado Oktavia 1.8 Turbo, chipped on her own laptop.
 
 |  |  |
 |---|---|
-| Car | [[Civet]] |
+| Car | [[Oktavia]] |
 | Race | 1/8 mile on asphalt |
 | First win | €500 |
 | Rematch | €250 |
-| Power and weight | 124 hp, 1005 kg |
-| Flawless in this car | 11.60 s |
+| Power and weight | 156 hp, 1176 kg |
+| Flawless in this car | 11.32 s |
 | Driving skill | 78% |
 
-Changed on the car: -75 kg, +4% torque, +4% at high revs, tires with grip 0.90. Looks: Chinese replicas, 16 inch, body kit: wing, lip, sport exhaust.
+Changed on the car: -40 kg, +4% torque, tires with grip 0.86, engine: Volkswerk 1.8 Turbo 150. Looks: original alloys, 17 inch, body kit: lip, wing, sport exhaust.
 
 ## Before the race
 

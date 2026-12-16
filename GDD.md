@@ -632,17 +632,18 @@ You climb **the Board**, a ranking of 50 street racers sprayed on a wall under t
 | Number | Racer | Car | Race | First win |
 |---|---|---|---|---|
 | 50 | Dominik | Corsetta, stock | 1/8 | €90 |
-| 49 | Rudi | Gulf with 380,000 km | 1/8 | €130 |
+| 49 | Rudi | Merkedis Klassik 300 D, 900,000 km as a taxi | 1/8 | €130 |
 | 48 | Petra | Swallow | 1/8 | €170 |
 | 47 | Big Steve | Corsetta, fully built | 1/8 | €230 |
 | 46 | Giulia | Alba on good tires | 1/8 | €290 |
 | 45 | Ondra | His sister's Civet | 1/4 | €350 |
 | 44 | Uwe | Audax | 1/8 | €420 |
-| 43 | Nadia | Tuned Civet | 1/8 | €500 |
-| 42 | Lars | Swallow with nothing left inside | 1/4 | €600 |
+| 43 | Nadia | Oktavia 1.8 Turbo, chipped by herself | 1/8 | €500 |
+| 42 | Lars | Trabent with a supercharged 1.3 and nothing left inside | 1/4 | €600 |
 | 41 | Toni | Bayern | 1/8 | €700 |
 | **40** | **Kevin** | Gulf "Bassline", all turbo and subwoofer | 1/4 | €1,500 and his subwoofer |
 
+- **The higher, the better the car.** Stock cheap cars at the bottom, tuned ones in the middle, a Bokster, an Evo and an M car near the top. Every car is tuned so its driver, mistakes included, is exactly as quick as the climb needs.
 - Racers fall in order. One rematch a night pays half and costs nobody their place. Losing never costs you yours, and pays a little once a night. More races are for fun: nothing in this game pays better the more often you repeat it.
 - **Pace:** a bot that plays the real game needs about 45 to 75 races and 20 to 45 in-game days for The Blocks, and 85 to 130 races and 40 to 95 days for both districts. An average driver needs three times as many races.
 - **Hints:** one line under the clock always says who is next, how much time you are missing and the cheapest thing that helps. It warns first when something is about to break, and never runs out of ideas.
@@ -659,13 +660,13 @@ Factories, container yards and railway tracks on the other side of the ring road
 |---|---|---|---|---|---|
 | 39 | Jana | Crane operator | Loganov 1.6 16V | 1/4, concrete | €800 |
 | 38 | Pavel | Night watchman | Volta 2.3 Turbo | 1/8, gravel | €950 |
-| 37 | Miro | Runs the scrapyard | Swallow with a small turbo | 1/8, cobbles | €1,100 |
-| 36 | Birgit | Plans the trucks | Audax with the 1.8 Turbo | 1/2, asphalt | €1,300 |
+| 37 | Miro | Runs the scrapyard | Lado Semyorka with an Alba engine from his pile | 1/8, cobbles | €1,100 |
+| 36 | Birgit | Plans the trucks | Merkedis Avantgard 320 CDT | 1/2, asphalt | €1,300 |
 | 35 | Tarek | Welder | Gulf 1.9 TD Sport | 1/4, concrete | €1,500 |
-| 34 | Olli and Ulli | Twins. Nobody knows who is driving | Civet 1.6 VTi | 1/4, cobbles | €1,750 |
-| 33 | Zofia | Paint shop | Alba 3.2 V6 | 1/2, asphalt | €2,000 |
+| 34 | Olli and Ulli | Twins. Nobody knows who is driving | Lanser Evo VIII | 1/4, cobbles | €1,750 |
+| 33 | Zofia | Paint shop | Bokster S 3.2 | 1/2, asphalt | €2,000 |
 | 32 | Henk | Trucker from the harbour | Volta with a Toyama six | 1/4, gravel | €2,300 |
-| 31 | Viktor | Foreman, thirty years on the Board | Bayern 3.0 M six | 1/2, concrete | €2,700 |
+| 31 | Viktor | Foreman, thirty years on the Board | Bayern Fiver M | 1/2, concrete | €2,700 |
 | **30** | **Frau Diesel** | Owns eleven trucks | Her truck, "Brunhilde" | 1/2, asphalt | €5,000 and her air horn |
 
 **Story: not welcome, until you are**

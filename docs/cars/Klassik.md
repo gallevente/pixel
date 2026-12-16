@@ -72,7 +72,7 @@ More in [[Body kits]].
 
 ## Who drives one
 
-Nobody on [[The Board]] yet.
+- [[Rudi]], number 49: Merkedis Klassik 300 D. 900,000 km, three taxi companies, one engine
 
 ## Behind the scenes
 

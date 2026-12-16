@@ -78,7 +78,6 @@ More in [[Body kits]].
 
 ## Who drives one
 
-- [[Rudi]], number 49: Volkswerk Gulf, 380,000 km, still on the first clutch
 - [[Kevin]], number 40: Volkswerk Gulf "Bassline". Mostly subwoofer, the rest is turbo
 - [[Tarek]], number 35: Volkswerk Gulf 1.9 TD Sport. The welds are nicer than the car
 

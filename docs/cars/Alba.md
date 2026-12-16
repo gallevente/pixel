@@ -70,7 +70,6 @@ More in [[Body kits]].
 ## Who drives one
 
 - [[Giulia]], number 46: Alba Romera 174 on good tires. Today it starts
-- [[Zofia]], number 33: Alba 3.2 V6. Eleven layers of paint
 
 ## Behind the scenes
 
