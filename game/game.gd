@@ -29,7 +29,7 @@ const WEAR := {"tires": 2.0, "oil": 3.0, "clutch": 1.0, "belt": 0.5, "shafts": 0
 
 var info: Dictionary ## data/garage.json
 var data: Dictionary ## the save game
-var rival := 0 ## chosen opponent for tonight
+var rival := 0 ## chosen opponent for tonight: a place on the Board, or -1, -2 and -3 for the strangers who race for money
 var rng := RandomNumberGenerator.new()
 var cars: Dictionary ## data/cars.json
 var tires: Dictionary ## data/tires.json
@@ -39,6 +39,7 @@ var districts := [] ## data/blocks.json and so on: racers, boss, people, story a
 var district := {people = {}, weather = {}, story = {}} ## the same for all districts together
 var crowd := 0 ## what the crowd added to the last prize
 var climbed := false ## the last race took somebody's place on the Board
+var _pace := [] ## [power per kilo, model, type] of every car there is
 var specs := {} ## model -> CarSpec
 var base: CarSpec: ## the current car as it left the factory
 	get: return specs[data.model]
@@ -130,6 +131,7 @@ func new_game() -> void:
 		progress = 0, heard = [], weather = ["dry", "dry"], # beaten so far, scenes seen, today and tomorrow
 		boss_day = 0, minute = 0.0, turns = [[], []], # last boss beaten, minutes since 20:00, when the weather changes
 		rented = {}, # tool -> the day you have it
+		meet_day = 0, meet = [], gig_day = 0, gigs = [], # who races for money tonight, and who pays for a pair of hands today
 		stash = [], ads = [], orders = [], selling = [], threads = [], news = [], next_uid = 0,
 	}
 	var car := make_car("corsetta", "") # nobody sees this one. The rules always need a car, until you buy yours
@@ -401,7 +403,7 @@ func sleep() -> void:
 	data.weather = [data.weather[1], _tomorrow()]
 	data.turns = [data.turns[1], _turns(data.weather[1])]
 	data.minute = 0.0
-	if data.boss_day == data.day - 1: # a new district opened overnight
+	if data.boss_day == data.day - 1 or rival < 0: # a new district opened overnight, or the strangers went home
 		rival = next_rival()
 	_for_each_car(func() -> void:
 		var tool: String = job(data.working.id).get("tool", "") if data.working and not data.working.ferdi else ""
@@ -488,7 +490,7 @@ func wet_work() -> bool:
 # --- Roads ------------------------------------------------------------------
 
 func road(i := rival) -> Dictionary:
-	return info.roads[info.rivals[i].get("road", "asphalt")]
+	return info.roads[foe(i).get("road", "asphalt")]
 
 ## Share of its best grip a tire has on this road. tire: its effects, with wet and loose.
 func grip_on(on: Dictionary, tire: Dictionary, wet: float, kind: String) -> float:
@@ -496,7 +498,7 @@ func grip_on(on: Dictionary, tire: Dictionary, wet: float, kind: String) -> floa
 
 ## Grip against rival i at this minute of the night, for you or for them.
 func grip_tonight(mine := true, i := rival, minute: float = data.minute) -> float:
-	var tire: Dictionary = data.parts.tires.get("effects", {}) if mine else info.rivals[i].get("tire", {})
+	var tire: Dictionary = data.parts.tires.get("effects", {}) if mine else foe(i).get("tire", {})
 	return grip_on(road(i), tire, wetness(minute), sky(minute))
 
 ## The car as it drives on the road of rival i. Grip comes separately, because the weather changes it.
@@ -510,14 +512,21 @@ func run_time(mine: bool, i := rival, now := false) -> float:
 	var old := rival
 	rival = i
 	var s := on_road(spec() if mine else rival_spec(), i)
-	var tire: Dictionary = data.parts.tires.get("effects", {}) if mine else info.rivals[i].get("tire", {})
+	var tire: Dictionary = data.parts.tires.get("effects", {}) if mine else foe(i).get("tire", {})
 	var grip := grip_tonight(mine, i) if now else grip_on(road(i), tire, 0.0, "dry")
 	rival = old
 	return flawless(s, distance(i), grip).finish
 
 # --- The Board --------------------------------------------------------------
 
+## Opponent i, from the Board or one of tonight's strangers.
+func foe(i := rival) -> Dictionary:
+	return meet()[-1 - i] if i < 0 else info.rivals[i]
+
+## Where opponent i races. Strangers come to wherever you are on the Board.
 func district_of(i: int) -> Dictionary:
+	if i < 0:
+		i = next_rival()
 	var out: Dictionary = districts[0]
 	for d in districts:
 		if i >= d.from:
@@ -545,14 +554,14 @@ func can_challenge(i: int) -> bool:
 
 ## "1/8", "1/4" or "1/2"
 func mile(i := rival) -> String:
-	return info.rivals[i].get("mile", "1/8")
+	return foe(i).get("mile", "1/8")
 
 func distance(i := rival) -> float:
 	return MILES[mile(i)]
 
 ## Full prize for taking somebody's place, half for beating them again.
 func prize(i := rival) -> int:
-	return int(info.rivals[i].prize * (1.0 if i >= int(data.progress) else 0.5))
+	return int(foe(i).prize * (1.0 if i < 0 or i >= int(data.progress) else 0.5))
 
 ## Lines that were not heard yet. They count as heard from now on.
 func tell(key: String, lines: Array) -> Array:
@@ -563,8 +572,8 @@ func tell(key: String, lines: Array) -> Array:
 	return lines
 
 ## What a racer says. Lines that only make sense with a certain car stand under "special", and the first that is true wins.
-func lines_of(foe: Dictionary, what: String) -> Array:
-	return _special(foe, what, foe[what])
+func lines_of(who: Dictionary, what: String) -> Array:
+	return _special(who, what, who[what])
 
 func _special(from: Dictionary, what: String, usual: Array) -> Array:
 	for case in from.get("special", {}):
@@ -619,8 +628,7 @@ func hint() -> String:
 	if i < data.progress:
 		hint_to = "sleep"
 		return "%s is yours. Get some sleep. The %s opens tomorrow." % [district_of(i).name, districts[districts.find(district_of(i)) + 1].name]
-	var foe: Dictionary = info.rivals[i]
-	var target := "Next: %s, number %d." % [foe.name, rank_of(i)]
+	var target := "Next: %s, number %d." % [info.rivals[i].name, rank_of(i)]
 	if can_race():
 		hint_to = "car" if data.working.is_empty() else "jobs"
 		return "%s %s." % [target, can_race()]
@@ -635,7 +643,11 @@ func hint() -> String:
 		return target + " Your car can do it, but not on a road like tonight's. Wait for a better one."
 	if gap < 0.12:
 		return target + " Your car can do it."
-	return "%s You are about %.1f s too slow. %s" % [target, gap, _idea()]
+	var idea := _idea()
+	if data.cash < 60 and hint_to not in ["seats", "spare", "carpet", "tune", "ad"]: # good advice costs money
+		hint_to = "money"
+		return "%s You are about %.1f s too slow, and short on money. Race for some tonight, or find work on your phone." % [target, gap]
+	return "%s You are about %.1f s too slow. %s" % [target, gap, idea]
 
 ## The cheapest thing that still helps. Looks at today's ads first, because used is cheaper.
 func _idea() -> String:
@@ -708,12 +720,92 @@ func learn(skill: String, xp: float) -> int:
 		gained += 1
 	return gained
 
+## Ferdi doesn't pay. He teaches.
 func shift_at_ferdis(skill: String) -> int:
 	data.hour += 6.0
-	data.cash += 40
 	var gained := learn(skill, 60.0)
 	save_game()
 	return gained
+
+# --- Money ------------------------------------------------------------------
+
+## Two people a day who pay for a pair of hands: [{id, done}]
+func gigs() -> Array:
+	if data.gig_day != data.day:
+		data.gig_day = data.day
+		var all: Array = info.work.map(func(w: Dictionary) -> String: return w.id)
+		data.gigs = []
+		for i in 2:
+			data.gigs.append({id = all.pop_at(rng.randi() % all.size()), done = false})
+	return data.gigs
+
+func gig(id: String) -> Dictionary:
+	return info.work.filter(func(w: Dictionary) -> bool: return w.id == id)[0]
+
+func do_gig(g: Dictionary) -> bool:
+	var w := gig(g.id)
+	if g.done or hours_left() < w.hours:
+		return false
+	g.done = true
+	data.hour += float(w.hours)
+	data.cash += int(w.pay)
+	save_game()
+	return true
+
+## Three strangers who race for money tonight. They are as quick as the racers round your place on the Board,
+## whatever you drive, so a better car makes this easier too.
+func meet() -> Array:
+	if data.meet_day != data.day:
+		data.meet_day = data.day
+		var names: Array = district_of(next_rival()).strangers.duplicate()
+		data.meet = []
+		for k in 3:
+			data.meet.append(_stranger(k, names.pop_at(rng.randi() % names.size())))
+	return data.meet
+
+## k: 0 easy, 1 even, 2 hard.
+func _stranger(k: int, who: Array) -> Dictionary:
+	var here := next_rival()
+	var level := clampi(here + [-3, -1, 1][k], 0, info.rivals.size() - 2) # nobody brings another truck
+	var like: Dictionary = info.rivals[level]
+	var worth: int = info.rivals[level - int(like.get("boss", false))].prize # a boss pays more than he is fast
+	var zone: bool = here >= districts[1].from
+	var out := {
+		id = "stranger", name = who[0], line = who[1], like = like.name, done = false, before = [], beaten = [], wins = [],
+		skill = clampf(like.skill + rng.randf_range(-0.06, 0.02), 0.4, 0.9), prize = maxi(Market.round_price(worth * [0.25, 0.4, 0.6][k]), 20),
+		mile = market._pick(["1/8", "1/4", "1/4", "1/2"] if zone else ["1/8", "1/8", "1/4"]), road = market._pick([["asphalt", "concrete"], ["asphalt", "concrete", "cobbles"], info.roads.keys()][k]) if zone else "asphalt",
+	}
+	if road_is_loose(out.road):
+		out.tire = {loose = 1.35}
+	# a car that is about right from the factory, and then tuned until it is exactly right
+	var goal := rival_spec(like)
+	var want := power(goal) / goal.mass
+	if _pace.is_empty():
+		for id in variants:
+			for type in variants[id].types:
+				var s := factory({model = id, variant = type})
+				_pace.append([power(s) / s.mass, id, type])
+	var all := _pace.filter(func(c: Array) -> bool: return unlocked(cars[c[1]]))
+	all.sort_custom(func(a: Array, b: Array) -> bool: return absf(log(a[0] / want)) < absf(log(b[0] / want)))
+	var car: Array = all[rng.randi() % 12]
+	out.merge({model = car[1], variant = car[2], engine = engine_id(car[1], car[2]), paint = market._pick(cars[car[1]].colors), car = car_name({model = car[1], variant = car[2]}),
+		effects = {grip = like.get("effects", {}).get("grip", 0.72), mass = -40.0, torque = 0.0}})
+	if rng.randf() < 0.45:
+		var style: String = market._pick(["replica", "original", "mesh"])
+		out.rims = {style = style, inch = market._pick(inches(out.model).filter(func(i: int) -> bool: return i <= tires.rims[style].max))}
+	var time := _rough(goal, out.mile)
+	for step in 2: # time goes roughly with the cube root of power, so two steps come close enough
+		var off := _rough(rival_spec(out), out.mile) / time
+		if absf(off - 1.0) < 0.003:
+			break
+		out.effects.torque = clampf((1.0 + out.effects.torque) * pow(off, 3.5) - 1.0, -0.45, 1.0)
+	return out
+
+func _rough(s: CarSpec, length: String) -> float:
+	return flawless(s, MILES[length], 1.0, {}, 1.0 / 35.0).finish
+
+func road_is_loose(id: String) -> bool:
+	return info.roads[id].get("loose", false)
 
 # --- Jobs -------------------------------------------------------------------
 
@@ -821,16 +913,16 @@ func style(car: Dictionary = data) -> int:
 		points += (car.paint[panel].quality - 40.0) / 20.0
 	return maxi(roundi(points), 0)
 
-func rival_state(foe: Dictionary) -> Dictionary:
-	var parts := {engine = {engine = foe.get("engine", "")}}
-	for look in foe.get("looks", []) + foe.get("kit", []):
+func rival_state(who: Dictionary) -> Dictionary:
+	var parts := {engine = {engine = who.get("engine", "")}}
+	for look in who.get("looks", []) + who.get("kit", []):
 		parts[look] = {look = look, fit = 100.0}
-	if foe.has("rims"):
-		parts.wheels = foe.rims
-		for s in cars[foe.model].sizes:
-			if size_of(s).inch == int(foe.rims.inch):
+	if who.has("rims"):
+		parts.wheels = who.rims
+		for s in cars[who.model].sizes:
+			if size_of(s).inch == int(who.rims.inch):
 				parts.tires = {size = s}
-	return {model = foe.model, parts = parts, show = foe.get("show", {})}
+	return {model = who.model, parts = parts, show = who.get("show", {})}
 
 ## How long it takes you today. Rain on the driveway adds half, a lift takes a third off.
 func my_hours(j: Dictionary, option := {}) -> float:
@@ -1156,14 +1248,17 @@ func _on_the_road(s: CarSpec) -> void:
 	s.mass += bigger * 2.5
 	s.wheel_inertia *= maxf(1.0 + bigger * 0.07 + rim.get("inertia", 0.0), 0.7)
 
-func rival_spec() -> CarSpec:
-	var foe: Dictionary = info.rivals[rival]
-	var s := _stock(specs[foe.model])
-	var e: Dictionary = engines.get(foe.get("engine", ""), {})
-	_put_engine(s, e, foe.model)
-	_apply(s, foe.get("effects", {}))
-	if foe.has("boost"): # bars, from a big or a small kit
-		_boost(s, job("turbo").products[1 if foe.boost > 0.8 else 0].effects, foe.boost, e.get("turbo", s.diesel))
+func rival_spec(who: Dictionary = foe()) -> CarSpec:
+	var s := _stock(specs[who.model])
+	var e: Dictionary = engines.get(who.get("engine", ""), {})
+	if who.has("variant"):
+		_set_drive(s, type_of(who).get("drive", ""))
+	_put_engine(s, e, who.model)
+	_apply(s, who.get("effects", {}))
+	if who.has("variant"):
+		s.clutch_torque = maxf(s.clutch_torque, peak_torque(s) * 1.6)
+	if who.has("boost"): # bars, from a big or a small kit
+		_boost(s, job("turbo").products[1 if who.boost > 0.8 else 0].effects, who.boost, e.get("turbo", s.diesel))
 		s.clutch_torque = maxf(s.clutch_torque, peak_torque(s) * 1.6) # and a clutch that holds it
 	return s
 
@@ -1246,10 +1341,12 @@ func roll_failure() -> Dictionary:
 
 ## Pays out and wears the car. Returns the prize.
 func after_race(sim: CarSim, won: bool, run_time: float, failure := {}) -> int:
-	var paid := prize() if won else int(10 + prize() * 0.08)
+	var paid := prize() if won else 0 if rival < 0 else int(10 + prize() * 0.08) # strangers race for all or nothing
 	crowd = int(paid * mini(style(), 60) / 200.0) # up to 30% extra for a good looking car
 	paid += crowd
 	data.cash += paid
+	if won and rival < 0: # and go home once they have lost it
+		foe().done = true
 	climbed = won and rival == int(data.progress)
 	if climbed:
 		data.progress += 1
@@ -1297,12 +1394,12 @@ func after_race(sim: CarSim, won: bool, run_time: float, failure := {}) -> int:
 
 ## A flawless run with this car: {launch, finish, spin, limiter}. Times are without reaction.
 ## turn: {at, grip} when the road changes on the way, see CarSim.
-func flawless(s: CarSpec, length := EIGHTH, grip := 1.0, turn := {}) -> Dictionary:
+## dt: bigger is quicker to work out and a little less exact.
+func flawless(s: CarSpec, length := EIGHTH, grip := 1.0, turn := {}, dt := 1.0 / 120.0) -> Dictionary:
 	var sim := CarSim.new(s, grip)
 	sim.turn = turn
 	var ai := AiDriver.new(sim, 1.0, RandomNumberGenerator.new())
 	var out := {}
-	var dt := 1.0 / 120.0
 	var t := -2.0
 	while not out.has("finish") and t < 60.0:
 		t += dt

@@ -62,6 +62,7 @@ You live in a grey European city with no money, no garage and the worst hatchbac
 | Power in chapter two | Engine swaps **and** turbos. Swaps stay realistic: a car only takes engines people really put in it |
 | Races in chapter two | The weather changes during the night, races differ in length as in CSR2, and roads differ in surface |
 | Vehicles in chapter two | Frau Diesel's truck and two new cars, the Volta 940 Kombi and the Dacha Loganov |
+| Money and skill | Ferdi teaches and does not pay. Money comes from racing, also off the ladder, and from regular jobs that take up time |
 | First car | The player buys it on Makobook, scripted: the Corsetta, the Swallow or the Loganov |
 | Story of chapter two | Ferdi's past, and a zone where somebody from The Blocks is not welcome |
 
@@ -362,7 +363,7 @@ The order and hours lean on what real people report (section 17).
 | **WrenchTube** videos | 1 hour | Lets you try a job early, and double experience on your next attempt. Some start with "first, put the car on your lift" |
 | **ShitboxForum** threads | 1 hour | Teaches you to spot one kind of fault on every visit from then on. Later also half the chance of nasty surprises. Some threads are dead: the photos are gone and the last post says "fixed it, thanks" |
 | **Workshop manual** | €30 per car model | Better results on that car forever |
-| **A shift at Ferdi's** | 6 hours | €40 and experience in a skill you choose |
+| **A lesson at Ferdi's** | 6 hours | Experience in a skill you choose. He does not pay |
 | **Practice parts** | Cheap scrap | Wrap a junk door or weld old sheet metal before touching your own car |
 | **Failing** | Your pride | A quarter of the normal experience |
 
@@ -685,17 +686,24 @@ Dialogue is short: a few chat bubbles before and after a race, always skippable.
 | Warehouse / two-post lift | €2,000 / €900 |
 | Engine hoist, rent / buy | €25 a day / €200 |
 | Ferdi's labour | €20 per hour, plus parts |
-| Shift at Ferdi's, 6 hours | €40 and experience |
+| Lesson at Ferdi's, 6 hours | Experience, no money |
+| Races for money, three a night | 25, 40 and 60% of what a racer of that level pays |
+| Regular jobs, two a day | About €8 an hour, €60 a day together |
 | Upkeep | 10 to 20% of race income |
 | Payout growth per class | About ×3 |
 
 **Goals:** something affordable every 2 to 3 races, and a big purchase (car, garage or engine) every 15 to 35 races.
 
+**Skill or money.** A day has twelve hours, and the player chooses what they are for. Ferdi's lessons give skill, regular jobs give a little money, and the night is for racing.
+
+- **Races for money.** Every night three strangers turn up who are not on the Board. They are as quick as the racers around the player's place, whatever the player drives, so a better car always pays off. All or nothing: losing pays nothing, but they stay until they are beaten.
+- **Regular jobs.** Two a day, each once: delivering pizza, carrying a piano, counting screws. Safe, never as good as racing, and impossible to spam.
+
 **Never stuck, guaranteed:**
 
 - there is always a race without an entry fee
 - the last car can't be sold, lost or bet
-- Ferdi always has a paid shift for you
+- there are two paid jobs on your phone every day
 - Ferdi will always get a broken car running again, badly, for free
 
 **What you can pay for with real money**

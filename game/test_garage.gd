@@ -780,8 +780,81 @@ func _init() -> void:
 			game.sleep()
 		for i in 15: game.sleep()
 		profit += game.data.cash - 300
-	print("  a full-time expert flipper earns €%d a day, a shift at Ferdi's pays €40" % (profit / 5 / 20))
+	print("  a full-time expert flipper earns €%d a day" % (profit / 5 / 20))
 	check(profit / 100 < 90, "racing stays worth it")
+
+	print("Money:")
+	fresh()
+	game.data.progress = 5
+	var purse: int = game.data.cash
+	game.shift_at_ferdis("engines")
+	check(game.data.cash == purse and game.data.skills.engines.level == 1 and game.data.hour == 14.0, "Ferdi teaches, and doesn't pay")
+	game.sleep()
+	var work: Array = game.gigs()
+	check(work.size() == 2 and work[0].id != work[1].id and game.gigs() == work, "two regular jobs a day")
+	var w: Dictionary = game.gig(work[0].id)
+	check(game.do_gig(work[0]) and game.data.cash == purse + w.pay and game.data.hour == 8.0 + w.hours, "%s: €%d for %d hours" % [w.name, w.pay, w.hours])
+	check(not game.do_gig(work[0]) and game.data.cash == purse + w.pay, "every job can be done once, so there is nothing to spam")
+	game.data.hour = 19.5
+	check(not game.do_gig(work[1]), "and not late in the evening")
+	var all_pay := 0.0
+	for d in 200:
+		game.data.day += 1
+		for x in game.gigs(): all_pay += game.gig(x.id).pay
+	check(all_pay / 200.0 > 50.0 and all_pay / 200.0 < 80.0, "taking every job brings in €%d a day" % (all_pay / 200.0))
+	for x in game.info.work:
+		if x.pay / x.hours < 7.0 or x.pay / x.hours > 10.0: check(false, "%s pays €%.1f an hour" % [x.name, x.pay / x.hours])
+
+	var seen_before := []
+	var slowest := 0.0
+	var off := 0
+	for at in [0, 3, 8, 11, 14, 20]:
+		game.data.progress = at
+		game.data.boss_day = 0
+		for night in 3:
+			game.data.day += 1
+			var t0 := Time.get_ticks_usec()
+			var three: Array = game.meet()
+			slowest = maxf(slowest, (Time.get_ticks_usec() - t0) / 1000.0)
+			if three.size() != 3 or three[0].name == three[1].name or three[1].name == three[2].name: check(false, "three different strangers")
+			if three[0].prize >= three[2].prize: check(false, "the hard one should pay more")
+			for k in 3:
+				var who: Dictionary = three[k]
+				if who.model == "truck" or not game.unlocked(game.cars[who.model]): check(false, "%s comes in a %s" % [who.name, who.model])
+				if at < zone and (who.road != "asphalt" or who.mile == "1/2"): check(false, "no gravel or half miles in The Blocks")
+				if "{" in who.line or who.line == "": check(false, "%s says %s" % [who.name, who.line])
+				var model: Dictionary = game.info.rivals.filter(func(r: Dictionary) -> bool: return r.name == who.like)[0]
+				var apart: float = game.flawless(game.rival_spec(who), game.MILES[who.mile]).finish - game.flawless(game.rival_spec(model), game.MILES[who.mile]).finish
+				off += int(absf(apart) > 0.35)
+			seen_before.append_array(three.map(func(x: Dictionary) -> String: return x.name))
+	check(off <= 8, "strangers are about as quick as the racer they are compared with (%d of 54 are not)" % off)
+	check(slowest < 1500.0, "and turn up in %d ms at most" % slowest)
+
+	fresh()
+	game.data.progress = 5
+	game.rival = -1
+	var before_car: String = JSON.stringify(game.meet())
+	take("audax")
+	check(JSON.stringify(game.meet()) == before_car, "they don't care what you drive")
+	purse = game.data.cash
+	var stranger: Dictionary = game.foe()
+	var run := CarSim.new(game.spec())
+	game.rival = -1
+	check(game.after_race(run, false, 14.0) == 0 and not game.foe().done and game.data.cash == purse, "losing pays nothing, and you can try again")
+	var won: int = game.after_race(run, true, 14.0)
+	check(won >= stranger.prize and game.foe().done and game.data.progress == 5 and not game.climbed, "winning pays €%d, and moves nobody on the Board" % won)
+	check(game.data.minute == 40.0, "every race takes 20 minutes of the night")
+	var copy_meet = JSON.parse_string(JSON.stringify(game.data.meet))
+	game.data.meet = copy_meet
+	game.rival = -3
+	check(game.rival_spec().mass > 500.0 and game.rival_state(game.foe()).has("model") and game.distance() > 100.0 and game.run_time(false) > 5.0, "they survive saving")
+	game.sleep()
+	check(game.rival == 5 and JSON.stringify(game.meet()) != before_car, "tomorrow somebody else comes")
+	game.data.cash = 20
+	take("corsetta", 60.0)
+	game.data.removed = ["seats", "spare", "carpet"]
+	game.data.ads = []
+	check("short on money" in game.hint() and game.hint_to == "money", "without money the hint says where to get some: %s" % game.hint())
 
 	print("Hints:")
 	fresh()
@@ -805,7 +878,7 @@ func _init() -> void:
 	offer.seen = false
 	game.data.cash = 50
 	game.hint()
-	check(game.hint_to == "tires", "and not when you cannot pay for it")
+	check(game.hint_to == "money", "and when you cannot pay for it, the hint is about money")
 
 	print("Saving:")
 	var text := JSON.stringify(game.data)

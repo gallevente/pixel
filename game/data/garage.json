@@ -60,6 +60,20 @@
 		{"id": "practice_body", "group": "Practice", "name": "Paint a scrap door", "skill": "body", "level": 0, "hours": 3, "kind": "practice", "price": 5, "text": "Ruin this one instead of your own."},
 		{"id": "practice_engine", "group": "Practice", "name": "Take apart a dead engine", "skill": "engines", "level": 0, "hours": 4, "kind": "practice", "price": 10, "text": "It was broken before. Now it is broken and educational."}
 	],
+	"work": [
+		{"id": "pizza", "name": "Deliver pizza", "hours": 4, "pay": 34, "text": "By bicycle. Your car doesn't like stopping.", "done": "Eleven pizzas, two dogs, and a tip of thirty cents."},
+		{"id": "piano", "name": "Help carry a piano", "hours": 3, "pay": 30, "text": "Fourth floor. No elevator.", "done": "It's up there. It was the wrong house."},
+		{"id": "flyers", "name": "Hand out flyers for Tunershop", "hours": 2, "pay": 15, "text": "Nobody wants one.", "done": "You kept the last forty yourself."},
+		{"id": "dogs", "name": "Walk four dogs", "hours": 1, "pay": 8, "text": "One of them might be a horse.", "done": "The dogs walked you."},
+		{"id": "shelves", "name": "Stack shelves", "hours": 5, "pay": 41, "text": "Supermarket, the cold aisle.", "done": "You will never again wonder where the yoghurt is."},
+		{"id": "wash", "name": "Work at the car wash", "hours": 4, "pay": 33, "text": "Other people's cars. Better ones.", "done": "Somebody came in with a V6. You washed it twice."},
+		{"id": "parcels", "name": "Sort parcels", "hours": 6, "pay": 50, "text": "Most of them say FRAGILE.", "done": "Some of them still are."},
+		{"id": "fence", "name": "Paint a fence", "hours": 4, "pay": 34, "text": "It's long. It's also green.", "done": "Nobody would let you do this to a car."},
+		{"id": "market", "name": "Set up market stalls", "hours": 3, "pay": 27, "text": "Next to the fish.", "done": "Paid in cash, plus one fish."},
+		{"id": "lawn", "name": "Mow a lawn for Josef, 81", "hours": 2, "pay": 17, "text": "He will watch.", "done": "He showed you how he used to do it. That took an hour."},
+		{"id": "moving", "name": "Help Tim move out", "hours": 5, "pay": 43, "text": "Again.", "done": "Three rooms, one van, no boxes. He had forgotten about boxes."},
+		{"id": "screws", "name": "Count screws", "hours": 6, "pay": 47, "text": "Stocktaking at the hardware store.", "done": "14,212. You only started over once."}
+	],
 	"roads": {
 		"asphalt": {"name": "Asphalt", "grip": 1.0, "soaked": 0.62},
 		"concrete": {"name": "Concrete slabs", "grip": 0.94, "soaked": 0.68, "rolling": 0.001, "text": "A little less grip. Rain runs off quickly."},

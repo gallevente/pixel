@@ -315,6 +315,45 @@ Sizes: {", ".join(tires['sizes'])}.
 Design: [[GDD#10. Customization]]
 """, "`tires.json`", {"gdd": '"10"'})
 
+note("systems/Making money", ["system"], f"""
+# Making money
+
+Skill comes from [[Uncle Ferdi]]. Money comes from racing and from regular jobs.
+
+| | Costs | Brings in | Risk |
+|---|---|---|---|
+| **[[The Board]]** | A race each | The most, once per racer. A rematch pays half | None, losing still pays a little |
+| **Races for money** | 20 minutes of the night each | About €90 to €425 a night in The Blocks, more later | All or nothing, and the car wears |
+| **Regular jobs** | Hours of the day | About €60 a day | None |
+| **[[Makobook]]** | Hours, and money first | Depends on your eye for a bargain | You can be wrong |
+| **A lesson at Ferdi's** | 6 hours | Nothing, but 60 experience | None. See [[Skills]] |
+
+## Races for money
+
+![[money-races.png]]
+
+Every night three strangers come to the parking lot. They are not on the Board and don't want to be.
+
+- They are **about as quick as racers near your place on the Board**: one from three places back, one from just below, and one above your next rival. The page says who.
+- They pay **25%, 40% and 60%** of what that racer is worth.
+- They don't care what you drive, so a **better car really does make this easier**.
+- **All or nothing.** Losing pays nothing, but you can try again until you win. Then they go home.
+- In the Industrial zone they also race on other [[Roads]] and up to half a mile. The easy one never picks cobbles or gravel.
+- Tomorrow three others come.
+
+## Regular jobs
+
+![[money-work.png]]
+
+The app is called Helping Hands. Two jobs a day, each once, so there is nothing to spam.
+
+{table(["Job", "Hours", "Pays", "What they say", "How it went"], [["**%s**" % w["name"], w["hours"], "€%d" % w["pay"], "*%s*" % w["text"], "*%s*" % w["done"]] for w in garage["work"]])}
+
+## Who comes to race
+
+{(chr(10) * 2).join("**%s:** %s" % (d["name"], ", ".join(n for n, _ in d["strangers"])) for d in districts)}
+""", "`garage.json`, `blocks.json` and `industrial.json`", {"gdd": '"12"'})
+
 fits = {e: [(c, cars[c]["swaps"][e]) for c in cars if e in cars[c]["swaps"]] for e in engines}
 note("systems/Engine swaps", ["system", "garage"], f"""
 # Engine swaps

@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 893
+lines: 915
 ---
 # garage.gd
 
-`game/garage/garage.gd`, 893 lines
+`game/garage/garage.gd`, 915 lines
 
 The driveway: your car on the left, what you can do with it on the right. Drag on the car to look around. All rules live in game.gd; this only shows them.
 
@@ -26,6 +26,7 @@ Nothing else uses it.
 | Pages | `welcome()` | The first car has just been paid for: it stands on the driveway, and the story can begin. |
 | Pages | `open_job_for()` | Opens the job that fits this part, with the part already picked. Works for parts you own and new ones. |
 | Pages | `_describe_engine()` | What this engine would do for the car, before you pay for it. |
+| Pages | `_stranger_row()` | Somebody who isn't on the Board and doesn't want to be. The picture shows the car. |
 | Doing things | `_work()` | Plays a short scene while the clock runs, then shows how it went. |
 
 Back to [[Architecture]] or [[Code files]].

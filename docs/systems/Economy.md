@@ -10,7 +10,8 @@ gdd: "12"
 | Rematch | Half |
 | Losing | €10 plus 8% of the prize |
 | The crowd | Up to 30% extra for a good looking car, see [[Style and crowd]] |
-| A shift at [[Uncle Ferdi]]'s | €40 for 6 hours, plus 60 experience |
+| Races for money, three a night | 25 to 60% of what a racer of that level pays, see [[Making money]] |
+| Regular jobs, two a day | About €8 an hour, see [[Making money]] |
 | Selling on [[Makobook]] | Parts, leftovers and whole cars |
 
 | Money out | |
@@ -29,6 +30,8 @@ You start with €1,000 and no car. After buying one, €285 to €465 is left, 
 
 The Industrial zone has only been checked race by race, not as a whole climb: bolt-on parts win against the first three, an engine gets you to about the middle, and a turbo to the end.
 
-You can never get stuck: Ferdi patches a broken car for free, and losing still pays something.
+You can never get stuck: Ferdi patches a broken car for free, there are two paid jobs every day, and losing on the Board still pays something.
+
+Until 16 December 2026 Ferdi paid €40 a shift. Doing that for a week was the best way to get money, and the dullest, so now he only teaches.
 
 Design: [[GDD#12. Economy]]

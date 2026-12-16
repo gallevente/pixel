@@ -7,6 +7,7 @@ const YELLOW := Color("e8c230")
 const FORUM := Color("a8683c")
 const PINK := Color("b0587c")
 const SLATE := Color("7c90a8")
+const MOSS := Color("8ca05c")
 const ME := Color("2f6f6a")
 const THEM := Color("3a3b48")
 var g ## the garage screen
@@ -117,6 +118,7 @@ func build() -> void:
 		"tires": _page_tires()
 		"rims": _page_rims()
 		"place": _page_place()
+		"work": _page_work()
 		"forum": _page_forum()
 		"parts": _page_parts()
 		"item": _page_item()
@@ -130,6 +132,7 @@ func _page_home() -> void:
 	for app in [
 		["makobook", "makobook", "%d ads near you" % Game.data.ads.size(), TEAL],
 		["tunershop", "TUNERSHOP", "New parts, here tomorrow", YELLOW],
+		["work", "Helping Hands", "%d jobs today, paid in cash" % Game.gigs().filter(func(w: Dictionary) -> bool: return not w.done).size(), MOSS],
 		["forum", "ShitboxForum", "Learn what to look for", FORUM],
 		["parts", "Your parts", "%d lying around, %d for sale" % [Game.data.stash.size(), Game.data.selling.size()], PINK],
 		["place", "Walls & Roofs", "Warehouse to rent, 5 minutes away" if Game.data.place == "driveway" else "Your warehouse" if Game.has_lift() else "Your warehouse. It could use a lift", SLATE],
@@ -367,6 +370,21 @@ func _page_rims() -> void:
 		if _chosen.get("style", "") == id:
 			g.add_text(rim.text, 20, g.GREY)
 			_order_button(_chosen, price)
+
+func _page_work() -> void:
+	_header("Helping Hands", MOSS, "Honest work. Mostly.")
+	g.add_text("Regular jobs. They pay less than racing, but nobody is faster than you.", 20, g.GREY)
+	for w in Game.gigs():
+		var what := Game.gig(w.id)
+		g.add_text("%s%s" % ["✓  " if w.done else "", what.name], 20, g.ORANGE)
+		g.add_text(what.text, 20, g.GREY)
+		g.add_button("DONE FOR TODAY" if w.done else "DO IT   %d h   +€%d" % [what.hours, what.pay], func() -> void:
+			if Game.do_gig(w):
+				g.refresh(true) # the hint may have been about money
+				g.say("+€%d" % what.pay, [what.done], Color("2f7a3a")), not w.done and Game.hours_left() >= what.hours)
+		if not w.done and Game.hours_left() < what.hours:
+			g.add_text("Not enough hours left today.", 20, g.GREY)
+	g.add_text("Two new ones every day.", 20, g.GREY)
 
 func _page_place() -> void:
 	_header("Walls & Roofs", SLATE, "Four walls. One of them is a door.")

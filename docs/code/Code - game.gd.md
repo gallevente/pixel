@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 1332
+lines: 1429
 ---
 # game.gd
 
-`game/game.gd`, 1332 lines
+`game/game.gd`, 1429 lines
 
 Everything that happens outside a race: money, clock, skills, jobs, wear and saving. Loaded once as the global "Game". No graphics here, so it can be tested on its own.
 
@@ -47,6 +47,8 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | Roads | `grip_tonight()` | Grip against rival i at this minute of the night, for you or for them. |
 | Roads | `on_road()` | The car as it drives on the road of rival i. Grip comes separately, because the weather changes it. |
 | Roads | `run_time()` | A flawless run of you or of rival i, on the road you race them on. Dry, or as it is now. |
+| The Board | `foe()` | Opponent i, from the Board or one of tonight's strangers. |
+| The Board | `district_of()` | Where opponent i races. Strangers come to wherever you are on the Board. |
 | The Board | `is_open()` | A district opens the morning after you beat the boss before it. |
 | The Board | `next_rival()` | The one to beat now. Once everybody is beaten it stays on the boss. |
 | The Board | `my_rank()` | Your own place, or 0 while you are not on the Board yet. |
@@ -60,6 +62,10 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | The Board | `_idea()` | The cheapest thing that still helps. Looks at today's ads first, because used is cheaper. |
 | The Board | `_find()` | Points at the best affordable ad for this job, or at the job itself when there is none. |
 | Skills | `learn()` | Returns how many levels were gained. |
+| Skills | `shift_at_ferdis()` | Ferdi doesn't pay. He teaches. |
+| Money | `gigs()` | Two people a day who pay for a pair of hands: [{id, done}] |
+| Money | `meet()` | Three strangers who race for money tonight. They are as quick as the racers round your place on the Board, whatever you drive, so a better car makes this easier too. |
+| Money | `_stranger()` | k: 0 easy, 1 even, 2 hard. |
 | Jobs | `_new()` | Something from the shop, described by what market.build() needs to make it. |
 | What fits what | `size_of()` | "195/55 R16" -> width in mm, side height in percent, rim in inches and the real outer radius in metres. |
 | What fits what | `spare_tires()` | Tires lying around that go on rims of this size, best first. |
@@ -87,7 +93,7 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | Wear and risk | `ferdi_patch()` | Free, so you can never get stuck. |
 | Wear and risk | `roll_failure()` | Picks what fails tonight, if anything: {slot, at} with at as a share of the distance. |
 | Wear and risk | `after_race()` | Pays out and wears the car. Returns the prize. |
-| Predictions | `flawless()` | A flawless run with this car: {launch, finish, spin, limiter}. Times are without reaction. turn: {at, grip} when the road changes on the way, see CarSim. |
+| Predictions | `flawless()` | A flawless run with this car: {launch, finish, spin, limiter}. Times are without reaction. turn: {at, grip} when the road changes on the way, see CarSim. dt: bigger is quicker to work out and a little less exact. |
 | Predictions | `auto_tune()` | A safe, good tune. Not the best one: that is left for the player to find. |
 
 Back to [[Architecture]] or [[Code files]].

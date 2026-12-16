@@ -64,6 +64,8 @@ func _ready() -> void:
 	if Game.climbed: # on to the next name
 		Game.climbed = false
 		Game.rival = Game.next_rival()
+	elif Game.foe().get("done", false): # that money is yours already
+		Game.rival = Game.next_rival()
 	if Game.data.choosing: # nothing to do here yet except look for a car
 		_tab = PHONE_TAB
 		_phone.page = "makobook"
@@ -441,7 +443,7 @@ func _follow_hint() -> void:
 		"jobs": open_tab(0)
 		"tune": open_tab(1)
 		"car": open_tab(2)
-		"race": open_tab(4)
+		"race", "money": open_tab(4)
 		"makobook": _phone.go("makobook")
 		"sleep": _sleep()
 		"ad":
@@ -649,8 +651,8 @@ func _page_tune() -> void:
 	var result := add_text("", 20, GREEN)
 	var show_time := func() -> void:
 		result.text = "A flawless 1/8 mile: %.2f s" % Game.flawless(Game.spec()).finish
-		if Game.rival >= Game.districts[1].from:
-			result.text += "\nTonight against %s, %s mile on %s: %.2f s" % [Game.info.rivals[Game.rival].name, Game.mile(), Game.road().name.to_lower(), Game.run_time(true, Game.rival, true)]
+		if Game.rival < 0 or Game.rival >= Game.districts[1].from:
+			result.text += "\nTonight against %s, %s mile on %s: %.2f s" % [Game.foe().name, Game.mile(), Game.road().name.to_lower(), Game.run_time(true, Game.rival, true)]
 	show_time.call()
 	if Game.sky() != "dry":
 		add_text("Tonight: %s. Softer tires help." % Game.district.weather[Game.sky()].text.to_lower(), 20, ORANGE)
@@ -759,20 +761,21 @@ func _page_skills() -> void:
 		var lvl := Game.level(skill)
 		add_text("%s   level %d" % [Game.info.skills[skill], lvl], 20, ORANGE)
 		add_bar("To next level", Game.data.skills[skill].xp / Game.xp_needed(skill), GREEN, "%d / %d" % [Game.data.skills[skill].xp, Game.xp_needed(skill)])
-		add_button("WORK A SHIFT AT FERDI'S   6 h   +€40", func() -> void:
+		add_button("LEARN AT FERDI'S   6 h", func() -> void:
 			var gained := Game.shift_at_ferdis(skill)
 			refresh()
 			if gained:
 				Game.play("level")
 				say("Level up!", ["%s is now level %d." % [Game.info.skills[skill], Game.level(skill)]], Color("2f7a3a")),
 			Game.hours_left() >= 6.0 and not _busy)
+	add_text("Ferdi doesn't pay. \"You want money? Then race, or look at your phone. Here you learn something.\"", 20, PAPER)
 	add_text("Every level makes you faster and tidier. Jobs on your own car count too, once a day each. Videos double what you learn.", 20, GREY)
 
 func _page_race() -> void:
 	var d: Dictionary = Game.data
 	var names: Dictionary = Game.district.weather
 	var zone: bool = Game.unlocked(Game.districts[1])
-	var foe: Dictionary = Game.info.rivals[Game.rival]
+	var foe := Game.foe()
 	var climbing: bool = Game.rival == int(d.progress)
 	add_text("THE BOARD   %s" % Game.district_of(Game.rival).name, 30, ORANGE)
 	var place := "You are number %d" % Game.my_rank() if Game.my_rank() else "You are not on it yet"
@@ -787,6 +790,8 @@ func _page_race() -> void:
 		add_text(why + ".", 20, RED.lightened(0.2))
 	else:
 		add_text("You drive the %s. Risk: %s, weakest: %s" % [Game.car_name(), r.word.to_lower(), Game.info.slots[r.weakest].to_lower()], 20, {Safe = GREEN, Spicy = ORANGE, Stupid = RED.lightened(0.2)}[r.word])
+	if foe.has("like"):
+		add_text("%s About as quick as %s. All or nothing." % [foe.line, foe.like], 20, GREY)
 	if Game.road().has("text"):
 		add_text("%s. %s" % [Game.road().name, Game.road().text], 20, GREY)
 	add_button("RACE %s   %s mile   €%d%s" % [foe.name.to_upper(), Game.mile(), Game.prize(), "   (skips to 20:00)" if Game.hours_left() > 0.0 else ""], _go_racing, not why and not _busy)
@@ -796,12 +801,29 @@ func _page_race() -> void:
 			refresh(true), not _busy)
 	if climbing:
 		_board_row(Game.rival, "YOUR NEXT RIVAL")
-	var above := range(int(d.progress) + (1 if climbing else 0), Game.info.rivals.size())
+	elif Game.next_rival() == int(d.progress): # somebody else is picked, but the climb stays in sight
+		_board_row(Game.next_rival(), "YOUR NEXT RIVAL")
+	add_text("RACES FOR MONEY, ONLY TONIGHT", 20, ORANGE)
+	for k in Game.meet().size():
+		_stranger_row(k)
+	var above := range(Game.next_rival() + 1, Game.info.rivals.size())
 	for i in above:
 		var first: bool = i == above[0] or Game.districts.any(func(z: Dictionary) -> bool: return z.from == i)
 		_board_row(i, "" if not first else "STILL TO COME" if Game.district_of(i) == Game.district_of(Game.next_rival()) else "%s, AFTER %s" % [Game.district_of(i).name.to_upper(), Game.info.rivals[i - 1].name.to_upper()])
 	for i in range(int(d.progress) - 1, -1, -1):
 		_board_row(i, "BEATEN, HALF PRIZE FOR A REMATCH" if i == int(d.progress) - 1 else "")
+
+## Somebody who isn't on the Board and doesn't want to be. The picture shows the car.
+func _stranger_row(k: int) -> void:
+	var who: Dictionary = Game.meet()[k]
+	var picture := {photo = "car", uid = 90000 + int(Game.data.day) * 10 + k, condition = 100.0, car = {model = who.model, variant = who.variant, color = who.paint, parts = Game.rival_state(who).parts, paint = {}}}
+	_phone._row(_phone.booth.photo(picture, "bench", Vector2(96, 72)), "%s%s" % ["✓ " if who.done else "", who.name], "%s mile%s. %s" % [who.mile, "" if who.road == "asphalt" else ", " + Game.road(-1 - k).name.to_lower(), who.car], "€%d" % who.prize, func() -> void:
+		if who.done:
+			say(who.name, ["Went home without the money. Somebody new comes tomorrow."])
+		else:
+			Game.rival = -1 - k
+			to_top()
+			refresh(), GREY if who.done else ORANGE)
 
 func _board_row(i: int, heading: String) -> void:
 	var foe: Dictionary = Game.info.rivals[i]
@@ -818,7 +840,7 @@ func _board_row(i: int, heading: String) -> void:
 			say(foe.name, ["Beat %s first." % Game.info.rivals[Game.next_rival()].name if i > Game.data.progress or Game.next_rival() == Game.data.progress else "Tomorrow. Get some sleep first."]), ORANGE if open else GREY)
 
 func _go_racing() -> void:
-	var foe: Dictionary = Game.info.rivals[Game.rival]
+	var foe := Game.foe()
 	await _talk.play(Game.tell("before " + foe.id, Game.lines_of(foe, "before")))
 	Game.data.hour = maxf(Game.data.hour, Game.DAY_END)
 	Game.save_game()

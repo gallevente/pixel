@@ -44,7 +44,7 @@ var _rival_view: CarView
 func _ready() -> void:
 	process_priority = 1 # the cars move first, then the camera follows. The other way round they jitter.
 	_rng.randomize()
-	_foe = Game.info.rivals[Game.rival]
+	_foe = Game.foe()
 	distance = Game.distance()
 	add_child(_view)
 	add_child(_hud)
@@ -304,7 +304,7 @@ func _finish() -> void:
 	Game.play("cash")
 	_hud.point = ""
 	_after_words(won)
-	_hud.can_repeat = Game.can_race() == ""
+	_hud.can_repeat = Game.can_race() == "" and not _foe.get("done", false)
 	_hud.slip_title = "RED LIGHT, YOU LOSE" if foul else "NUMBER %d IS YOURS!" % Game.my_rank() if Game.climbed else "YOU WIN" if won else "YOU BROKE DOWN" if out else "%s WINS" % _foe.name.to_upper()
 	_hud.slip_color = Hud.GREEN if won else Hud.RED
 	if out:

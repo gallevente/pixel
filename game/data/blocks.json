@@ -73,6 +73,22 @@
 		"before": [["kevin", "WHAT? I can't hear you! Let me turn it down!"], ["kevin", "...No. I don't want to."], ["kevin", "Nineteen years old, number forty on the Board. You know how many followers that is?"], ["mia", "Quarter mile. Clean start. Loser turns the music off."], ["kevin", "WHAT?"]],
 		"beaten": [["kevin", "..."], ["mia", "Listen. Do you hear that?"], ["mia", "Silence. The whole block can sleep again."], ["kevin", "Take the subwoofer. I can't look at it any more."], ["kevin", "But tell me one thing. How did you launch like that?"]],
 		"wins": [["kevin", "DROP! THE! BASS!"], ["mia", "You can try again whenever you like. Please do. I live here."]]},
+	"strangers": [
+		["Pizza Dennis", "Has two deliveries in the back. They're getting cold."],
+		["Night Nurse Olga", "On her way to work. Has four minutes."],
+		["Somebody's Dad", "Only came to pick up his son."],
+		["Ring Road Rita", "Never indicates. Never lifts either."],
+		["The Baker", "Smells of bread. Gets up at three, so this is late for him."],
+		["Bus Driver Milan", "Finally something without passengers."],
+		["Quiet Erik", "Said hello. That was all of it."],
+		["Two Phones Timo", "One for work, one for excuses."],
+		["Dominik's Cousin", "Don't mention it to Dominik."],
+		["Grandma Lotte", "Bought it new. Has never needed third gear before."],
+		["Student Loan", "That's not her name. It's just what she keeps talking about."],
+		["Fish Market Franz", "Keep your windows closed."],
+		["The Substitute Teacher", "Nobody remembers his name. He's used to it."],
+		["Karaoke Karl", "Sings while he drives. You will hear it."]
+	],
 	"special": {
 		"quick": {"4": [["ferdi", "You beat Steve? Well, in that {car} I'd have been worried if you hadn't."], ["ferdi", "It'll carry you a good bit further. Look after it. The fast ones break more expensively."]]},
 		"more cars": {"4": [["ferdi", "You beat Steve? In that?"], ["ferdi", "From here on, that {car} won't be enough. Let's hope your other one is faster."], ["mia", "One to drive and one to cry about. Like everybody here."]]}

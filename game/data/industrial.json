@@ -62,6 +62,18 @@
 		"beaten": [["diesel", "..."], ["diesel", "Nobody has passed her since 2009. Nobody on fewer than six wheels, ever."], ["diesel", "Give me that can. No, the good one. The truck paint."], ["mia", "She's writing your name. Herself. In letters this big."], ["diesel", "There. That doesn't wash off. And take the horn, so people hear you coming."]],
 		"wins": [["diesel", "Did you feel that? That was just the wind from her."], ["mia", "Are you all right? You have soot on your teeth."]]},
 	"intro": [["mia", "Welcome to the Industrial zone. Don't touch the fences. Or the dogs. Or the people."], ["mia", "They work nights and race in their breaks. Every road is different here, and so is every distance."], ["jana", "Who's this? The Blocks? Did you get lost looking for a parking space?"], ["mia", "I'll put your name on the wall in chalk. They said paint is for people who stay."], ["mia", "One more thing: the weather turns fast out here. Look at the Board before you go. Good luck. I'm parked round the corner. Far round the corner."]],
+	"strangers": [
+		["Shift Leader Sam", "Off at ten, back at six. This is his evening."],
+		["Forklift Fritzi", "Just as quick in reverse."],
+		["The Welder's Brother", "Would rather not talk about the gate."],
+		["Night Bus Nora", "Came eleven kilometres for this. In a straight line."],
+		["Crane Number Two", "Jana is crane number one. He knows."],
+		["Cement Igor", "Everything he owns is grey."],
+		["Overtime Ulla", "Technically, she is being paid for this."],
+		["The Auditor", "Came to count pallets. Stayed."],
+		["Dogwalker Dimi", "The dog is in the back. The dog likes it."],
+		["Rolf from Accounting", "Writes this off as travel expenses."]
+	],
 	"special": {
 		"swapped|quick": {"13": [["ferdi", "Somebody wrote GO HOME in the dust on your car. Nice handwriting, at least."], ["ferdi", "Filters and exhausts don't get anybody far in this place. But what sits in that {car} will do for a while."], ["ferdi", "When it stops being enough: a hoist, two days and some nerve. Or ask me. My cousin rebuilds engines. He's expensive, but they run."]]}
 	},

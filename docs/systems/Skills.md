@@ -31,7 +31,7 @@ Quality is visible on the car: crooked bumpers, runs in the paint. And it counts
 ## How you learn
 
 - Doing [[Jobs]]: 10 experience per hour of work, once a day per job.
-- A shift at [[Uncle Ferdi]]'s: 60 experience and €40 for 6 hours.
+- A lesson at [[Uncle Ferdi]]'s: 60 experience for 6 hours. He doesn't pay, see [[Making money]].
 - Watching a video first **doubles** what you learn, adds 10 points of quality, and lets you try some jobs one or two levels early.
 - Practising on scrap: a door or a dead engine.
 
