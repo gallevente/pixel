@@ -279,7 +279,7 @@ func _page_tunershop() -> void:
 	var kit: Dictionary = Game.cars[Game.data.model].kit
 	g.add_text("%s BODY KIT FOR YOUR %s" % [kit.name.to_upper(), Game.variants[Game.data.model].title.to_upper()], 20, g.ORANGE)
 	for slot in ["lip", "skirts", "diffuser", "wing"]:
-		var piece: Dictionary = Game.options(Game.job(slot))[-1]
+		var piece: Dictionary = Game.options(Game.job(slot)).filter(func(o: Dictionary) -> bool: return o.has("make"))[0]
 		_row(booth.photo({photo = "kit:%s:%s" % [Game.data.model, slot], condition = 100.0, uid = slot.hash() % 1000}, "stock", Vector2(96, 72)), piece.name, "Made for this car, arrives tomorrow", "€%d" % piece.price,
 			g.open_job_for.bind({job = slot, make = piece.make}))
 	g.add_text("EVERYTHING ELSE", 20, g.ORANGE)

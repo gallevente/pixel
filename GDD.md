@@ -619,9 +619,9 @@ You climb **the Board**, a ranking of 50 street racers sprayed on a wall under t
 | 41 | Toni | Bayern | 1/8 | €700 |
 | **40** | **Kevin** | Gulf "Bassline", all turbo and subwoofer | 1/4 | €1,500 and his subwoofer |
 
-- Racers fall in order. A rematch pays half and costs nobody their place, and losing never costs you yours.
-- **Pace:** a simulated decent player finishes in about 50 to 65 races and 14 to 17 in-game days, buying a first faster car around day 4.
-- **Hints:** one line under the clock always says who is next, how much time you are missing and the cheapest thing that helps.
+- Racers fall in order. One rematch a night pays half and costs nobody their place. Losing never costs you yours, and pays a little once a night. More races are for fun: nothing in this game pays better the more often you repeat it.
+- **Pace:** a bot that plays the real game needs about 45 to 75 races and 20 to 45 in-game days for The Blocks, and 85 to 130 races and 40 to 95 days for both districts. An average driver needs three times as many races.
+- **Hints:** one line under the clock always says who is next, how much time you are missing and the cheapest thing that helps. It warns first when something is about to break, and never runs out of ideas.
 - **Weather:** tonight's and tomorrow's road are on the Board. Dry 60%, cold 20% (12% less grip), rain 20% (23% less grip). Waiting for a better night is a valid tactic.
 - Scenes play once and can be skipped.
 
@@ -679,7 +679,7 @@ Dialogue is short: a few chat bubbles before and after a race, always skippable.
 | Item | Starting value |
 |---|---|
 | Starting cash | €1,000, for the first car. About €300 to €450 is left after that |
-| Class E win / rematch / loss | €90 to €700 / half / about a tenth |
+| Class E win / rematch / loss | €90 to €700 / half, once a night / about a tenth, once a night |
 | Class E boss | €1,500 |
 | Used bolt-on part | €20 to €80 |
 | Second car on Makobook | €900 to €1,500 |
@@ -828,6 +828,7 @@ Checked on 15 December 2026. **Installed:** Blender 5.3, Node, Godot 4.8 (in `to
 | Refresh the Obsidian notes in `docs` | `D:\5.3\python\bin\python.exe tools\build_vault.py`, with `--facts` for new times and pictures |
 | Play a second game with its own save, from the first day | `tools\godot\Godot_v4.8-stable_win64.exe --path game -- newgame` |
 | Check the first day | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_start.gd` |
+| Let a bot play the whole game | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_play.gd -- car=0 seed=1 days=150` |
 | Check the pause menu | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_pause.gd` |
 | Rebuild a model | `D:\blender.exe --background --factory-startup --python art\build_cars.py -- gulf` (or `build_kits.py`, `build_wheels.py`, `build_blocks.py`, `build_industrial.py`, `build_truck.py`, `build_home.py`, `build_warehouse.py`, `build_parts.py`). Trees, people, windows and signs are shared in `scenery.py` |
 | Change tire sizes, brands or rims | Edit `game\data\tires.json`. New sizes also need `build_wheels.py` |

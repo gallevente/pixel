@@ -58,7 +58,7 @@ func photo(what: Dictionary, style: String, size: Vector2) -> TextureRect:
 	frame.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	frame.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var key := "%s %s %s %d" % [what.photo, what.get("uid", 0), style, what.condition]
+	var key := "%s %s %s %d %d" % [what.photo, what.get("uid", 0), style, what.condition, what.get("car", {}).hash()] # uids start again in a new game
 	if _film.has(key):
 		frame.texture = _film[key]
 	else:

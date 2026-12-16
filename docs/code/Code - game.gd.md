@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 1432
+lines: 1483
 ---
 # game.gd
 
-`game/game.gd`, 1432 lines
+`game/game.gd`, 1483 lines
 
 Everything that happens outside a race: money, clock, skills, jobs, wear and saving. Loaded once as the global "Game". No graphics here, so it can be tested on its own.
 
@@ -53,13 +53,14 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | The Board | `next_rival()` | The one to beat now. Once everybody is beaten it stays on the boss. |
 | The Board | `my_rank()` | Your own place, or 0 while you are not on the Board yet. |
 | The Board | `mile()` | "1/8", "1/4" or "1/2" |
-| The Board | `prize()` | Full prize for taking somebody's place, half for beating them again. |
+| The Board | `prize()` | Full prize for taking somebody's place. One rematch a night pays half, after that it is only for fun. |
 | The Board | `tell()` | Lines that were not heard yet. They count as heard from now on. |
 | The Board | `lines_of()` | What a racer says. Lines that only make sense with a certain car stand under "special", and the first that is true wins. |
 | The Board | `is_so()` | Is this true right now? Used by the dialogue, so nobody talks about a car you don't have. |
 | The Board | `fill()` | Puts the name of your car into a line of dialogue. |
 | The Board | `hint()` | One sentence on what to do next, so nobody has to guess. Also sets hint_to, the place to do it. |
 | The Board | `_idea()` | The cheapest thing that still helps. Looks at today's ads first, because used is cheaper. |
+| The Board | `_faster_car()` | The fastest car in today's ads that you can pay for and that is clearly quicker from the factory than yours, or {}. |
 | The Board | `_find()` | Points at the best affordable ad for this job, or at the job itself when there is none. |
 | Skills | `learn()` | Returns how many levels were gained. |
 | Skills | `shift_at_ferdis()` | Ferdi doesn't pay. He teaches. |
@@ -93,8 +94,9 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | Wear and risk | `ferdi_patch()` | Free, so you can never get stuck. |
 | Wear and risk | `roll_failure()` | Picks what fails tonight, if anything: {slot, at} with at as a share of the distance. |
 | Wear and risk | `after_race()` | Pays out and wears the car. Returns the prize. |
-| Predictions | `flawless()` | A flawless run with this car: {launch, finish, spin, limiter}. Times are without reaction. turn: {at, grip} when the road changes on the way, see CarSim. dt: bigger is quicker to work out and a little less exact. |
+| Predictions | `flawless()` | A flawless run with this car: {launch, finish, spin, limiter}. Times are without reaction. turn: {at, grip} when the road changes on the way, see CarSim. dt: bigger is quicker to work out and a little less exact. The launch is always done in small steps. |
 | Predictions | `auto_tune()` | A safe, good tune. Not the best one: that is left for the player to find. |
+| Predictions | `_safe_boost()` | As much as everything behind the turbo can take. |
 
 Back to [[Architecture]] or [[Code files]].
 

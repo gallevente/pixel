@@ -388,7 +388,7 @@ func add_bar(text: String, share: float, color: Color, right := "") -> void:
 	bar.add_theme_stylebox_override("fill", box(color))
 	row.add_child(bar)
 	var value := Label.new()
-	value.text = right
+	value.text = right + " " # room for the scroll bar
 	value.custom_minimum_size.x = 120
 	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	row.add_child(value)
@@ -509,7 +509,7 @@ func _page_jobs() -> void:
 		add_text(current.name, 30, ORANGE)
 		if w.ferdi:
 			add_text("Ferdi has the car. Ready on day %d at 08:00." % w.ready_day)
-			add_text("You can still take a shift at his place, or go to sleep.", 20, GREY)
+			add_text("You can still learn at his place, earn some money or go to sleep.", 20, GREY)
 		else:
 			add_text("%s to go. The car is in pieces until it's done." % _hours(w.left))
 			add_button("KEEP WORKING", _work, not _busy and Game.hours_left() > 0.0)
@@ -554,6 +554,9 @@ func _page_job() -> void:
 	if j.has("slot") and Game.has(j.slot) and Game.info.slots.has(j.slot):
 		add_text("Now: %s, %d%%" % [Game.data.parts[j.slot].name, Game.data.parts[j.slot].condition], 20, GREY)
 
+	if options.is_empty() and j.id == "swap":
+		add_text("You already have the strongest engine anybody has ever fitted in a %s." % Game.variants[Game.data.model].short, 20, GREEN)
+		return
 	if options.is_empty(): # tires and wheels come from their own shop page
 		add_text("You have none lying around.", 20)
 		add_button("NEW AT TUNERSHOP", _phone.go.bind(j.shop))
@@ -794,7 +797,7 @@ func _page_race() -> void:
 		add_text("%s About as quick as %s. All or nothing." % [foe.line, foe.like], 20, GREY)
 	if Game.road().has("text"):
 		add_text("%s. %s" % [Game.road().name, Game.road().text], 20, GREY)
-	add_button("RACE %s   %s mile   €%d%s" % [foe.name.to_upper(), Game.mile(), Game.prize(), "   (skips to 20:00)" if Game.hours_left() > 0.0 else ""], _go_racing, not why and not _busy)
+	add_button("RACE %s   %s mile   %s%s" % [foe.name.to_upper(), Game.mile(), _prize_text(Game.rival), "   (skips to 20:00)" if Game.hours_left() > 0.0 else ""], _go_racing, not why and not _busy)
 	if zone and d.minute < Game.NIGHT:
 		add_button("WAIT 20 MINUTES%s" % ("   (skips to 20:20)" if Game.hours_left() > 0.0 else ""), func() -> void:
 			Game.wait()
@@ -811,7 +814,7 @@ func _page_race() -> void:
 		var first: bool = i == above[0] or Game.districts.any(func(z: Dictionary) -> bool: return z.from == i)
 		_board_row(i, "" if not first else "STILL TO COME" if Game.district_of(i) == Game.district_of(Game.next_rival()) else "%s, AFTER %s" % [Game.district_of(i).name.to_upper(), Game.info.rivals[i - 1].name.to_upper()])
 	for i in range(int(d.progress) - 1, -1, -1):
-		_board_row(i, "BEATEN, HALF PRIZE FOR A REMATCH" if i == int(d.progress) - 1 else "")
+		_board_row(i, "BEATEN. ONE REMATCH A NIGHT PAYS HALF" if i == int(d.progress) - 1 else "")
 
 ## Somebody who isn't on the Board and doesn't want to be. The picture shows the car.
 func _stranger_row(k: int) -> void:
@@ -825,13 +828,16 @@ func _stranger_row(k: int) -> void:
 			to_top()
 			refresh(), GREY if who.done else ORANGE)
 
+func _prize_text(i: int) -> String:
+	return "€%d" % Game.prize(i) if Game.prize(i) else "for fun"
+
 func _board_row(i: int, heading: String) -> void:
 	var foe: Dictionary = Game.info.rivals[i]
 	var open := Game.can_challenge(i)
 	if heading:
 		add_text(heading, 20, ORANGE)
 	var mark := "✓ " if i < int(Game.data.progress) else ""
-	_phone._row(_phone.booth.photo({photo = "face:" + foe.id, condition = 100.0}, "stock", Vector2(96, 72)), "%s#%d  %s%s" % [mark, Game.rank_of(i), foe.name, "  BOSS" if foe.get("boss", false) else ""], ("%s mile, %s. " % [Game.mile(i), Game.road(i).name.to_lower()] if i >= Game.districts[1].from else "") + foe.car, "€%d" % Game.prize(i), func() -> void:
+	_phone._row(_phone.booth.photo({photo = "face:" + foe.id, condition = 100.0}, "stock", Vector2(96, 72)), "%s#%d  %s%s" % [mark, Game.rank_of(i), foe.name, "  BOSS" if foe.get("boss", false) else ""], ("%s mile, %s. " % [Game.mile(i), Game.road(i).name.to_lower()] if i >= Game.districts[1].from else "") + foe.car, _prize_text(i), func() -> void:
 		if open:
 			Game.rival = i
 			to_top()

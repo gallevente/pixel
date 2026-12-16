@@ -10,7 +10,7 @@ Drives a CarSim with human mistakes. skill 1.0 = flawless, 0.0 = first day with 
 
 **Uses:** [[Code - car_sim.gd]]
 
-**Used by:** [[Code - game.gd]] · [[Code - race.gd]] · [[Code - test_garage.gd]] · [[Code - test_physics.gd]]
+**Used by:** [[Code - game.gd]] · [[Code - race.gd]] · [[Code - test_garage.gd]] · [[Code - test_physics.gd]] · [[Code - test_play.gd]]
 
 
 

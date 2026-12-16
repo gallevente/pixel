@@ -160,6 +160,7 @@ func _init() -> void:
 	game.data.progress = 3 # rematches against Petra
 	game.rival = 2
 	while races < 100:
+		game.data.day += 1 # a rematch pays once a night
 		var sim := CarSim.new(game.spec())
 		var ai := AiDriver.new(sim, 0.7, rng)
 		var t := -2.0
@@ -422,6 +423,9 @@ func _init() -> void:
 	check(game.climbed and game.my_rank() == 50 and first == 90, "beating Dominik makes you number 50")
 	check(game.after_race(dummy, true, 14.0) == 45 and not game.climbed and game.data.progress == 1, "a rematch pays half and moves nobody")
 	check(game.after_race(dummy, false, 14.0) > 0 and game.data.progress == 1, "losing costs no place")
+	check(game.after_race(dummy, true, 14.0) == 0 and game.after_race(dummy, false, 14.0) == 0, "one rematch and one lost race a night pay, so the Board can't be spammed")
+	game.data.day += 1
+	check(game.prize() == 45, "tomorrow they pay again")
 	game.rival = game.districts[1].from - 1
 	game.data.progress = game.rival
 	check(game.distance() == game.QUARTER and game.after_race(dummy, true, 17.0) >= 1500, "Kevin races a quarter mile and pays €1500")
@@ -765,6 +769,50 @@ func _init() -> void:
 		elif build[1] == "opal20t":
 			check(gaps.all(func(g: float) -> bool: return g < 0.9), "a Corsetta with the big engine can beat nearly everybody")
 
+	print("The hint never runs out of ideas:")
+	fresh()
+	game.data.merge(game.make_car("gulf", "", 90.0), true)
+	game.data.merge({progress = 19, boss_day = 0, cash = 20000, removed = ["seats", "spare", "carpet"], ads = []}, true)
+	game.data.weather[0] = "dry"
+	for make in [{job = "intake", product = 0}, {job = "exhaust", product = 0}, {job = "ecu", product = 0}, {job = "coilovers", product = 0}, {job = "final", product = 0}, {job = "turbo", product = 1}, {job = "tires", line = "toy_semi", size = game.tire_size()}, {job = "swap", engine = "volk18t"}]:
+		game.data.parts[game.job(make.job).slot] = m.build(make, 90.0).merged({fit = 90.0})
+	game.auto_tune()
+	var idea: String = game._idea()
+	check(game.hint_to == "swap", "everything fitted: %s" % idea)
+	game.data.parts.engine = m.build(game.options(game.job("swap"))[-1].make, 90.0).merged({fit = 90.0})
+	idea = game._idea()
+	check(game.hint_to == "makobook" and game.options(game.job("swap")).is_empty(), "the strongest engine too: %s" % idea)
+
+	fresh()
+	game.data.parts.belt.condition = 8.0
+	check("timing belt" in game.hint() and game.hint_to == "belt", "it warns before something breaks: %s" % game.hint())
+	game.data.parts.belt.condition = 80.0
+	game.data.progress = 11
+	for slot in ["shafts", "engine"]: # what came off is not what you want back
+		var taken: Dictionary = game.data.parts[slot].merged({uid = 900, job = "swap" if slot == "engine" else slot, engine = "", model = game.data.model, condition = 5.0}, true)
+		game.data.stash.append(taken)
+	check(game.options(game.job("shafts"))[0].has("order") and game.options(game.job("shafts"))[-1].has("uid") and game.options(game.job("swap"))[0].has("order"), "broken parts are never picked for you")
+	game.data.stash.clear()
+	for slot in game.info.slots:
+		game.hint_to = {engine = "refresh"}.get(slot, slot)
+		if not game.job(game.hint_to): check(false, "no job to repair the %s" % slot)
+
+	fresh()
+	game.data.merge({progress = 14, cash = 9000, place = "warehouse"}, true)
+	game.data.parts.ecu = m.build({job = "ecu", product = 0}, 90.0).merged({fit = 90.0}) # a turbo needs one
+	game.data.tune.boost = 0.0
+	game.auto_tune() # before there is a turbo
+	var without: int = game.power(game.spec())
+	finish("turbo", 0, true)
+	while game.car_away(): game.sleep()
+	check(game.data.tune.boost > 0.05 and game.power(game.spec()) > without + 5, "a new turbo works right away: %.1f bar, %d hp instead of %d" % [game.data.tune.boost, game.power(game.spec()), without])
+	game.data.merge(game.make_car("civet", "", 90.0), true) # on gravel, with gravel tires, it must not send you back to road tires
+	game.data.removed = ["seats", "spare", "carpet"]
+	game.data.progress = 18
+	game.data.parts.tires = m.build({job = "tires", line = "dun_loose", size = game.tire_size()}, 90.0).merged({fit = 100.0})
+	idea = game._idea()
+	check(game.road(18).get("loose", false) and game.hint_to not in ["tires", "ad"], "gravel tires on gravel are fine: %s" % idea)
+
 	print("Is flipping parts a money machine?")
 	var profit := 0
 	for round in 5:
@@ -885,6 +933,13 @@ func _init() -> void:
 	var copy = JSON.parse_string(text)
 	game.data = copy
 	check(absf(time() - game.flawless(game.spec()).finish) < 0.001 and game.level("body") == 0, "a saved game loads and drives the same")
+	var on_offer: Array = game.data.ads.map(func(a: Dictionary) -> float: return float(a.id))
+	on_offer.pop_back()
+	game.data.ads.pop_back() # you bought it
+	var saved_game: String = JSON.stringify(game.data)
+	game.data = JSON.parse_string(saved_game)
+	m.modernize()
+	check(game.data.ads.map(func(a: Dictionary) -> float: return float(a.id)) == on_offer, "starting the game again brings no new ads")
 	var dir := DirAccess.open("user://") # a file of its own, next to the real one
 	var mine_before := FileAccess.get_file_as_string("user://save.json")
 	game.slot = "selftest"

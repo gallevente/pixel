@@ -41,6 +41,12 @@ In PowerShell.
 & D:\pixel\tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path D:\pixel\game --script res://test_start.gd
 ```
 
+**Let a bot play the whole game.** It has a save of its own, so yours is safe. `car` is the first car, 0 to 2. See [[Game test]].
+
+```powershell
+& D:\pixel\tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path D:\pixel\game --script res://test_play.gd -- car=0 seed=1 days=150
+```
+
 **Rebuild a model**, for example the cars. See [[Build scripts]].
 
 ```powershell

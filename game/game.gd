@@ -39,6 +39,7 @@ var district := {people = {}, weather = {}, story = {}} ## the same for all dist
 var crowd := 0 ## what the crowd added to the last prize
 var climbed := false ## the last race took somebody's place on the Board
 var _pace := [] ## [power per kilo, model, type] of every car there is
+var _goals := {} ## times of the racers on the Board, for making strangers who are as quick
 var specs := {} ## model -> CarSpec
 var base: CarSpec: ## the current car as it left the factory
 	get: return specs[data.model]
@@ -132,6 +133,7 @@ func new_game() -> void:
 		boss_day = 0, minute = 0.0, turns = [[], []], # last boss beaten, minutes since 20:00, when the weather changes
 		rented = {}, # tool -> the day you have it
 		meet_day = 0, meet = [], gig_day = 0, gigs = [], # who races for money tonight, and who pays for a pair of hands today
+		rematch_day = 0, lost_day = 0, # the last time a rematch paid, and a lost race
 		stash = [], ads = [], orders = [], selling = [], threads = [], news = [], next_uid = 0,
 	}
 	var car := make_car("corsetta", "") # nobody sees this one. The rules always need a car, until you buy yours
@@ -562,9 +564,9 @@ func mile(i := rival) -> String:
 func distance(i := rival) -> float:
 	return MILES[mile(i)]
 
-## Full prize for taking somebody's place, half for beating them again.
+## Full prize for taking somebody's place. One rematch a night pays half, after that it is only for fun.
 func prize(i := rival) -> int:
-	return int(foe(i).prize * (1.0 if i < 0 or i >= int(data.progress) else 0.5))
+	return int(foe(i).prize * (1.0 if i < 0 or i >= int(data.progress) else 0.5 if data.rematch_day != data.day else 0.0))
 
 ## Lines that were not heard yet. They count as heard from now on.
 func tell(key: String, lines: Array) -> Array:
@@ -635,6 +637,13 @@ func hint() -> String:
 	if can_race():
 		hint_to = "car" if data.working.is_empty() else "jobs"
 		return "%s %s." % [target, can_race()]
+	var danger := risk()
+	if danger.word == "Stupid":
+		if has("turbo") and data.tune.boost > 0.0 and overload(danger.weakest, peak_torque(spec())) > 0.0 or danger.weakest == "engine" and has("ecu") and data.tune.ignition > 6:
+			hint_to = "tune"
+			return "%s But your %s can't take this tune. Turn it down first." % [target, info.slots[danger.weakest].to_lower()]
+		hint_to = {engine = "refresh"}.get(danger.weakest, danger.weakest)
+		return "%s But your %s could give up any moment. See to that first." % [target, info.slots[danger.weakest].to_lower()]
 	var gap := run_time(true, i) - run_time(false, i)
 	var tonight := gap
 	if wetness() > 0.0 or sky() != "dry":
@@ -658,10 +667,11 @@ func _idea() -> String:
 		if not is_done(job(id)):
 			hint_to = id
 			return "Take out weight, it's free."
-	if road(next_rival()).get("loose", false) and data.parts.tires.get("effects", {}).get("loose", 1.0) < 1.3:
+	var loose: bool = road(next_rival()).get("loose", false)
+	if loose and (data.parts.tires.get("effects", {}).get("loose", 1.0) < 1.3 or data.parts.tires.condition < 35.0):
 		hint_to = "tires"
-		return "This one runs on gravel, and gravel tires would help a lot."
-	var grip: float = data.parts.tires.get("effects", {}).get("grip", 0.8)
+		return "This one runs on gravel, and a good set of gravel tires would help a lot."
+	var grip: float = 1.1 if loose else data.parts.tires.get("effects", {}).get("grip", 0.8) # gravel tires are the best there is for gravel
 	if grip < 0.80 and data.parts.tires.get("effects", {}).has("wet") and data.progress >= districts[1].from: # gravel tires on a proper road
 		hint_to = "tires"
 		return "Sport tires would help on this road."
@@ -682,13 +692,35 @@ func _idea() -> String:
 				return _find("ecu", "An ECU tune, and after that a turbo.")
 			return _find("turbo", "Time for a turbo.")
 	elif data.garage.is_empty():
-		hint_to = "makobook"
-		return "This car is nearly at its limit. Look for a faster one on makobook."
+		hint_ad = _faster_car()
+		if hint_ad:
+			hint_to = "ad"
+			return "This car is nearly at its limit. %s sells a faster one on makobook for €%d." % [hint_ad.who, hint_ad.price]
 	for slot in ["ecu", "coilovers", "final"]:
 		if not has(slot):
 			return _find(slot, "Next step: %s." % job(slot).name.to_lower())
-	hint_to = "tires"
-	return "Semi-slicks, or a faster car."
+	var now := engine_power(data.parts.engine.get("engine", ""), data.model)
+	var bigger: Array = cars[data.model].swaps.keys().filter(func(id: String) -> bool: return engine_power(id, data.model) > now * 1.15)
+	if unlocked(job("swap")) and bigger:
+		var cheapest: int = bigger.map(func(id: String) -> int: return int(engines[id].price)).min()
+		hint_to = "swap" if data.cash >= cheapest else "money"
+		return "What it needs now is a bigger engine, from €%d." % cheapest
+	if grip < 1.0:
+		return _find("tires", "Semi-slicks would help now.", 1.0)
+	hint_to = "makobook"
+	return "This car can't do more. Only a faster one helps now."
+
+## The fastest car in today's ads that you can pay for and that is clearly quicker from the factory than yours, or {}.
+func _faster_car() -> Dictionary:
+	var best := {}
+	var most := power(factory()) / factory().mass * 1.25
+	for a in data.ads:
+		if a.item.has("car") and a.price <= data.cash and market.can_message(a) and not (a.found and a.item.fault):
+			var s := factory(a.item.car)
+			if power(s) / s.mass > most:
+				most = power(s) / s.mass
+				best = a
+	return best
 
 ## Points at the best affordable ad for this job, or at the job itself when there is none.
 func _find(id: String, advice: String, min_grip := 0.0) -> String:
@@ -796,12 +828,18 @@ func _stranger(k: int, who: Array) -> Dictionary:
 	if rng.randf() < 0.45:
 		var style: String = market._pick(["replica", "original", "mesh"])
 		out.rims = {style = style, inch = market._pick(inches(out.model).filter(func(i: int) -> bool: return i <= tires.rims[style].max))}
-	var time := _rough(goal, out.mile)
-	for step in 2: # time goes roughly with the cube root of power, so two steps come close enough
+	if not _goals.has([level, out.mile]):
+		_goals[[level, out.mile]] = _rough(goal, out.mile)
+	var time: float = _goals[[level, out.mile]]
+	var best := [INF, 0.0] # how far off, and with how much torque
+	for step in 3: # time goes roughly with the cube root of power, so this comes close enough
 		var off := _rough(rival_spec(out), out.mile) / time
-		if absf(off - 1.0) < 0.003:
+		if absf(off - 1.0) < best[0]:
+			best = [absf(off - 1.0), out.effects.torque]
+		if best[0] < 0.01:
 			break
 		out.effects.torque = clampf((1.0 + out.effects.torque) * pow(off, 3.5) - 1.0, -0.45, 1.0)
+	out.effects.torque = best[1]
 	return out
 
 func _rough(s: CarSpec, length: String) -> float:
@@ -825,18 +863,20 @@ func options(j: Dictionary) -> Array:
 		var now := engine_power(data.parts.engine.get("engine", ""), data.model)
 		var fits: Array = cars[data.model].swaps.keys().filter(func(id: String) -> bool: return engine_power(id, data.model) > now + 1.0) # nobody rebuilds a weaker one
 		fits.sort_custom(func(a: String, b: String) -> bool: return engines[a].price < engines[b].price)
-		return data.stash.filter(func(i: Dictionary) -> bool: return i.get("job", "") == "swap" and misfit(i) == "") \
-			+ fits.map(func(id: String) -> Dictionary: return _new({job = "swap", engine = id}))
-	if j.kind == "part": # what you own first, then new ones that Ferdi can order
+		var mine: Array = data.stash.filter(func(i: Dictionary) -> bool: return i.get("job", "") == "swap" and misfit(i) == "")
+		var better := func(i: Dictionary) -> bool: return engine_power(i.engine, data.model) > now + 1.0
+		return mine.filter(better) + fits.map(func(id: String) -> Dictionary: return _new({job = "swap", engine = id})) \
+			+ mine.filter(func(i: Dictionary) -> bool: return not better.call(i))
+	if j.kind == "part": # good ones you own first, then new ones that Ferdi can order, and what is worn out or doesn't fit last
 		var mine: Array = data.stash.filter(func(i: Dictionary) -> bool: return i.get("job", "") == j.id)
-		# what fits this car comes first
-		var out: Array = mine.filter(func(i: Dictionary) -> bool: return misfit(i) == "") + mine.filter(func(i: Dictionary) -> bool: return misfit(i) != "")
+		var good := func(i: Dictionary) -> bool: return misfit(i) == "" and i.get("condition", 100.0) >= 40.0
+		var out: Array = mine.filter(good)
 		if j.get("kit", false):
 			out.append(_new({job = j.id, model = data.model}))
 		for i in j.get("products", []).size():
 			if unlocked(j.products[i]):
 				out.append(_new({job = j.id, product = i}))
-		return out # tires and wheels have their own shop pages
+		return out + mine.filter(func(i: Dictionary) -> bool: return not good.call(i)) # tires and wheels have their own shop pages
 	return [{name = j.name, price = j.get("price", 0)}]
 
 ## Something from the shop, described by what market.build() needs to make it.
@@ -1090,6 +1130,8 @@ func _complete() -> Dictionary:
 				data.parts.gearbox = part.get("gearbox", {name = "Gearbox of the " + part.name, condition = part.condition, fit = fit})
 				part.erase("gearbox")
 				data.tune.final = e.get("final", base.final_drive)
+			if j.id == "turbo": # it should do something right away
+				_safe_boost()
 			if w.get("tires", {}):
 				_take_off(job("tires"))
 				data.parts.tires = w.tires
@@ -1344,7 +1386,11 @@ func roll_failure() -> Dictionary:
 
 ## Pays out and wears the car. Returns the prize.
 func after_race(sim: CarSim, won: bool, run_time: float, failure := {}) -> int:
-	var paid := prize() if won else 0 if rival < 0 else int(10 + prize() * 0.08) # strangers race for all or nothing
+	var paid := prize() if won else 0 if rival < 0 or data.lost_day == data.day else int(10 + prize() * 0.08) # strangers race for all or nothing
+	if not won and rival >= 0: # losing pays once a night, or it would be a way to earn money
+		data.lost_day = data.day
+	elif rival >= 0 and rival < int(data.progress):
+		data.rematch_day = data.day
 	crowd = int(paid * mini(style(), 60) / 200.0) # up to 30% extra for a good looking car
 	paid += crowd
 	data.cash += paid
@@ -1397,7 +1443,7 @@ func after_race(sim: CarSim, won: bool, run_time: float, failure := {}) -> int:
 
 ## A flawless run with this car: {launch, finish, spin, limiter}. Times are without reaction.
 ## turn: {at, grip} when the road changes on the way, see CarSim.
-## dt: bigger is quicker to work out and a little less exact.
+## dt: bigger is quicker to work out and a little less exact. The launch is always done in small steps.
 func flawless(s: CarSpec, length := EIGHTH, grip := 1.0, turn := {}, dt := 1.0 / 120.0) -> Dictionary:
 	var sim := CarSim.new(s, grip)
 	sim.turn = turn
@@ -1405,9 +1451,10 @@ func flawless(s: CarSpec, length := EIGHTH, grip := 1.0, turn := {}, dt := 1.0 /
 	var out := {}
 	var t := -2.0
 	while not out.has("finish") and t < 60.0:
-		t += dt
-		ai.update(dt, t)
-		sim.step(dt)
+		var step := dt if t < 0.0 or sim.x > 30.0 else 1.0 / 120.0
+		t += step
+		ai.update(step, t)
+		sim.step(step)
 		if not out.has("launch") and sim.x >= 20.0:
 			out.launch = t
 		if sim.x >= length:
@@ -1419,12 +1466,16 @@ func flawless(s: CarSpec, length := EIGHTH, grip := 1.0, turn := {}, dt := 1.0 /
 ## A safe, good tune. Not the best one: that is left for the player to find.
 func auto_tune() -> void:
 	var e := engine_of()
-	data.tune.merge({pressure = 1.5, launch = int(e.get("launch", base.launch_rpm)), ignition = 3, height = -35, final = snappedf(e.get("final", base.final_drive) * 1.1, 0.1), boost = 0.0}, true)
-	if has("turbo"): # as much as everything behind it can take
-		data.tune.boost = data.parts.turbo.effects.boost
-		while data.tune.boost > 0.05 and _too_much():
-			data.tune.boost = snappedf(data.tune.boost - 0.1, 0.1)
+	data.tune.merge({pressure = 1.5, launch = int(e.get("launch", base.launch_rpm)), ignition = 3, height = -35, final = snappedf(e.get("final", base.final_drive) * 1.1, 0.1)}, true)
+	if has("turbo"):
+		_safe_boost()
 	save_game()
+
+## As much as everything behind the turbo can take.
+func _safe_boost() -> void:
+	data.tune.boost = data.parts.turbo.effects.boost
+	while data.tune.boost > 0.05 and _too_much():
+		data.tune.boost = snappedf(data.tune.boost - 0.1, 0.1)
 
 func _too_much() -> bool:
 	var s := spec()

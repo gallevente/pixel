@@ -8,7 +8,7 @@ Skill comes from [[Uncle Ferdi]]. Money comes from racing and from regular jobs.
 
 | | Costs | Brings in | Risk |
 |---|---|---|---|
-| **[[The Board]]** | A race each | The most, once per racer. A rematch pays half | None, losing still pays a little |
+| **[[The Board]]** | A race each | The most, once per racer. One rematch a night pays half | None, losing still pays a little |
 | **Races for money** | 20 minutes of the night each | About €90 to €425 a night in The Blocks, more later | All or nothing, and the car wears |
 | **Regular jobs** | Hours of the day | About €60 a day | None |
 | **[[Makobook]]** | Hours, and money first | Depends on your eye for a bargain | You can be wrong |

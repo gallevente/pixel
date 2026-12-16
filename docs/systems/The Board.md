@@ -43,7 +43,8 @@ Fifty names, sprayed on the wall under the ring road bridge. [[Mia]] keeps it. B
 *Flawless* is what that car could do in perfect hands. The racers make mistakes, so you can win with a slightly slower car.
 
 - You go **in order**. Nobody can be skipped.
-- A **rematch** pays half and costs nobody their place.
+- A **rematch** pays half, once a night, and costs nobody their place. After that it is for fun.
+- **Losing** pays a little, also once a night.
 - Losing never costs you yours.
 - The page shows tonight's and tomorrow's road, see [[Weather]].
 - The Industrial zone opens the morning after [[Kevin]]. The Blocks stays open for rematches.

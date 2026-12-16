@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 915
+lines: 921
 ---
 # garage.gd
 
-`game/garage/garage.gd`, 915 lines
+`game/garage/garage.gd`, 921 lines
 
 The driveway: your car on the left, what you can do with it on the right. Drag on the car to look around. All rules live in game.gd; this only shows them.
 

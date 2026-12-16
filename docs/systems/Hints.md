@@ -11,8 +11,13 @@ It is a button. Tapping it goes to the place it talks about:
 - the job for taking out weight, as long as that is still free
 - a **fitting ad on [[Makobook]]** that you can afford, if there is one
 - otherwise the job or shop page itself
-- [[Tuning]], when your tires are too hard
+- [[Tuning]], when your tires are too hard, or the car can't take what you asked of it
+- the **repair**, when something is about to break. That comes before everything else
+- the **ad of a faster car**, when yours is at its limit and you can pay for it. If nobody sells one today: the next upgrade
+- the Board, when you are short on money: [[Making money|race for some]], or find work on your phone
+
+When everything is fitted it names what is left, the biggest step first: a bigger engine, semi-slicks, or a faster car.
 
 It was added because in 13 days of playing, not one ad had been opened. Text alone wasn't enough.
 
-Code: `hint()`, `_idea()` and `_find()` in [[Code - game.gd]].
+Code: `hint()`, `_idea()`, `_find()` and `_faster_car()` in [[Code - game.gd]].
