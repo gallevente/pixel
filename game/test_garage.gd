@@ -51,6 +51,9 @@ func take(id: String, condition := 90.0) -> void:
 	for k in game.CAR_KEYS: game.data[k] = game.make_car(id, "")[k]
 	for slot in game.data.parts: game.data.parts[slot].condition = condition
 
+func people_names() -> Dictionary:
+	return game.district.people
+
 func time() -> float:
 	return game.flawless(game.spec()).finish
 
@@ -386,7 +389,7 @@ func _init() -> void:
 	var too_big: Dictionary = m.build({job = "wheels", style = "mesh", inch = 18})
 	check(game.misfit(too_big).contains("don't fit"), "18 inch wheels don't fit a Corsetta")
 	var foreign: Dictionary = m.build({job = "lip", model = "bayern"})
-	check(game.misfit(foreign) == "Made for the Bayern 320 Coupe", "a Bayern lip only fits a Bayern")
+	check(game.misfit(foreign) == "Made for the Bayern", "a Bayern lip only fits a Bayern")
 	var plain: int = game.style()
 	for slot in ["lip", "skirts", "diffuser", "wing"]:
 		finish(slot, 0, true)
@@ -423,6 +426,74 @@ func _init() -> void:
 	game.data.progress = game.rival
 	check(game.distance() == game.QUARTER and game.after_race(dummy, true, 17.0) >= 1500, "Kevin races a quarter mile and pays €1500")
 	check(game.my_rank() == 40 and game.data.stash.any(func(i: Dictionary) -> bool: return i.name.contains("subwoofer")) and game.data.best_quarter == 17.0, "and you get number 40 and the subwoofer")
+
+	print("Nobody talks about a car you don't have:")
+	var wrong_lines := []
+	var cases := []
+	for d in game.districts:
+		var all := [] # [where, lines, the car this person drives]
+		for k in d.story: all.append(["story " + k, d.story[k], ""])
+		all.append(["intro", d.get("intro", []), ""])
+		for case in d.get("special", {}):
+			cases.append(case)
+			for k in d.special[case]: all.append(["story %s, %s" % [k, case], d.special[case][k], ""])
+		for r in d.racers + [d.boss]:
+			for what in ["before", "beaten", "wins"]: all.append(["%s %s" % [r.id, what], r[what], r.model])
+			for case in r.get("special", {}):
+				cases.append(case)
+				for what in r.special[case]:
+					if not r.has(what): wrong_lines.append("%s has no lines called %s" % [r.id, what])
+					all.append(["%s %s, %s" % [r.id, what, case], r.special[case][what], r.model])
+		for scene in all:
+			for l in scene[1]:
+				if not people_names().has(l[0]): wrong_lines.append("%s: nobody is called %s" % [scene[0], l[0]])
+				for id in cars(): # say {car} instead. Only your opponent's own car may be named, and Kevin's is talked about
+					if game.variants[id].short in l[1] and id != scene[2] and not (id == "gulf" and "his Gulf" in l[1]):
+						wrong_lines.append("%s names a %s: %s" % [scene[0], game.variants[id].short, l[1]])
+				if "{" in l[1].replace("{car}", ""): wrong_lines.append("%s: unknown word in brackets" % scene[0])
+	check(wrong_lines.is_empty(), "no line names a car you may not have %s" % [wrong_lines])
+	var known := ["seats in", "gravel tires", "nice paint", "swapped", "more cars", "quick"]
+	check(cases.all(func(case: String) -> bool: return Array(case.split("|")).all(func(c: String) -> bool: return c in known or (c.get_slice(" ", 0) in ["bought", "drives"] and game.cars.has(c.get_slice(" ", 1))))), "every condition exists: %s" % [cases])
+
+	fresh()
+	var said := func(lines: Array) -> String: return " / ".join(lines.map(func(l: Array) -> String: return game.fill(l[1])))
+	for id in cars():
+		take(id)
+		game.data.progress = 4
+		game.data.heard = []
+		var talk: String = said.call(game.story())
+		if not game.variants[id].short in talk or "{" in talk: check(false, "after four wins in a %s: %s" % [id, talk])
+	var dominik: Dictionary = game.info.rivals[0]
+	var steve: Dictionary = game.info.rivals[3]
+	for f in m.info.first.ads: # as you buy them, and after painting over the joke
+		var starter: Dictionary = m.first_ad(f).item.car
+		for k in game.CAR_KEYS: game.data[k] = starter[k]
+		var funny: String = said.call(game.lines_of(dominik, "before"))
+		for panel in ["hood", "door_r", "body"]: game.data.paint[panel] = {color = "3a64a8", quality = 20.0, seed = 1.0}
+		var blue: String = said.call(game.lines_of(dominik, "before"))
+		if funny == blue or not game.variants[f.model].short in blue: check(false, "Dominik about a repainted %s: %s" % [f.model, blue])
+		if ("Same car" in said.call(game.lines_of(steve, "before"))) != (f.model == "corsetta"): check(false, "Steve about a %s" % f.model)
+	game.data.progress = 4 # the blue Loganov that this was found with
+	game.data.heard = []
+	var found_bug: String = said.call(game.story())
+	check("Loganov won't be enough" in found_bug and not "Corsetta" in found_bug, "a blue Loganov after Steve: %s" % found_bug)
+	take("audax")
+	for k in game.CAR_KEYS: game.data[k] = game.make_car("audax", "", 80.0, "audax42")[k]
+	game.data.heard = []
+	check("carry you a good bit further" in said.call(game.story()), "nobody calls 344 hp too slow")
+	take("swallow")
+	game.data.heard = []
+	game.data.garage = [game.make_car("gulf", "")]
+	check("other one" in said.call(game.story()), "with two cars you are not told to buy a second one")
+	var zone_at: int = game.districts[1].from
+	check("back seats in" in said.call(game.lines_of(game.info.rivals[2], "beaten")), "Petra sees the seats")
+	game.data.removed = ["seats"]
+	check("took the seats out" in said.call(game.lines_of(game.info.rivals[2], "beaten")), "and sees when they are gone")
+	var pavel: Dictionary = game.info.rivals[zone_at + 1]
+	check("road tires" in said.call(game.lines_of(pavel, "before")), "Pavel laughs at road tires")
+	game.data.parts.tires = m.build({job = "tires", line = "moc_loose", size = game.tire_size()})
+	check("Gravel tires" in said.call(game.lines_of(pavel, "before")), "but not at gravel tires")
+	check(m.build({job = "wing", model = "bayern"}).name.ends_with("(Bayern)") and m.build({job = "lip", model = "volta"}).name.ends_with("(Volta)"), "parts are named after the car, not after a number")
 
 	print("Weather and places:")
 	fresh()

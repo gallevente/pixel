@@ -165,7 +165,18 @@ You need room to own more than one, see [[Places]].
 
 # --- People -----------------------------------------------------------------
 def scene(lines):
-    return "\n".join("> **%s:** %s" % (people[w]["name"], t) for w, t in lines)
+    return "\n".join("> **%s:** %s" % (people[w]["name"], t.replace("{car}", "*[your car]*")) for w, t in lines)
+
+
+WHEN = {"seats in": "with the back seats still in", "gravel tires": "on gravel tires", "nice paint": "with clean paint", "swapped": "after an engine swap", "more cars": "with more than one car", "quick": "in a car that is fast enough"}
+
+
+def special(r):
+    """Lines that are only said when something is true about your car."""
+    told = {"before": "Before the race", "beaten": "When you win", "wins": "When you lose"}
+    case = lambda c: " or ".join(WHEN.get(x) or ("in the %s you started with" if x.startswith("bought") else "in a %s") % variants[x.split(" ")[1]]["short"] for x in c.split("|"))
+    parts = ["**%s, %s**%s%s" % (told[w], case(c), chr(10) * 2, scene(lines)) for c, s in r.get("special", {}).items() for w, lines in s.items()]
+    return "## If it fits your car" + chr(10) * 2 + (chr(10) * 2).join(parts) + chr(10) * 2 if parts else ""
 
 
 for n, r in enumerate(racers):
@@ -197,7 +208,7 @@ Changed on the car: {", ".join(changes) or "nothing, completely stock"}.{" Looks
 
 {scene(r['wins'])}
 
-{"Before: [[%s]]." % racers[n - 1]["name"] if n else "The first one you meet."} {"Next: [[%s]]." % racers[n + 1]["name"] if n + 1 < len(racers) else ""}{" After this, %s is yours. See [[Story]]." % where if boss else ""}
+{special(r)}{"Before: [[%s]]." % racers[n - 1]["name"] if n else "The first one you meet."} {"Next: [[%s]]." % racers[n + 1]["name"] if n + 1 < len(racers) else ""}{" After this, %s is yours. See [[Story]]." % where if boss else ""}
 """, "`blocks.json`" if where == "The Blocks" else "`industrial.json`", {"rank": f["rank"], "prize": r["prize"], "race": '"%s"' % f["length"], "flawless_s": round(f["time"], 2)})
 
 note("systems/The Board", ["system"], f"""

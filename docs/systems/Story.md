@@ -35,4 +35,11 @@ Every racer also has lines before the race, when you beat them and when they win
 - Dominik wants to belong somewhere.
 - In the Harbour they don't race for money. They race for cars.
 
+## Lines that know your car
+
+You can arrive in any car, so nobody may assume which one it is. `test_garage.gd` checks every line for that.
+
+- Write `{car}` where the name of your car belongs: *"that {car} won't be enough"*.
+- Lines that are only true sometimes stand under `special`, with a condition: `seats in`, `gravel tires`, `nice paint`, `swapped`, `more cars`, `quick`, `drives corsetta`, `bought swallow`. The first one that is true replaces the usual lines. `a|b` means either of them.
+
 Write or change lines in `game/data/blocks.json` and `industrial.json`. Scenes are played by [[Code - talk.gd]]. Design: [[GDD#11. Story and progression]]

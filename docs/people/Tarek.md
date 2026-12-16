@@ -30,11 +30,17 @@ Changed on the car: -90 kg, +14% torque, tires with grip 1.14, engine: Volkswerk
 
 ## When you win
 
-> **Tarek:** Who did your engine mounts? You? Hm. They'll hold. Barely.
+> **Tarek:** Who keeps that *[your car]* together? You? Hm. It'll hold. Barely.
 
 ## When you lose
 
 > **Tarek:** Good welds don't break. Come by, I'll teach you. No. I won't.
+
+## If it fits your car
+
+**When you win, after an engine swap**
+
+> **Tarek:** Who did your engine mounts? You? Hm. They'll hold. Barely.
 
 Before: [[Birgit]]. Next: [[Olli and Ulli]].
 

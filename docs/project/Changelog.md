@@ -7,6 +7,7 @@ Newest first. Every line has a zip in `backups`, see [[Backups]].
 
 | Date | What | Backup |
 |---|---|---|
+| 16 December 2026 | Fixed: people talked about a Corsetta, a blue door or road tires you didn't have. Lines now follow your car, see [[Story]] | in Git |
 | 16 December 2026 | You buy your first car yourself: [[Corsetta]], [[Swallow]] or [[Loganov]]. See [[First five minutes]] | `step5_first_car` |
 | 16 December 2026 | [[Factory types]]: every car for sale has one of the engines its real counterpart was sold with. 98 types, 95 engines | `step5_factory_types` |
 | 16 December 2026 | **Chapter two, the Industrial zone:** ten racers and [[Frau Diesel]], [[Engine swaps]], [[Turbos]], four [[Roads]], [[Weather]] that turns, half mile races, the [[Loganov]] and the [[Volta]]. Also Git | `step5_industrial_zone` |

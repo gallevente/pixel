@@ -36,6 +36,12 @@ Changed on the car: -2% torque, tires with grip 0.69.
 
 > **Petra:** Less weight, less talk. Think about it.
 
+## If it fits your car
+
+**When you win, with the back seats still in**
+
+> **Petra:** Huh. And you still have the back seats in. Take them out, then we talk again.
+
 Before: [[Rudi]]. Next: [[Big Steve]].
 
 > [!info]- Made from `blocks.json`

@@ -181,7 +181,7 @@ func _page_ad() -> void:
 	elif ad.item.get("engine", ""):
 		var fits: Array = Game.market_cars().filter(func(id: String) -> bool: return ad.item.engine in Game.cars[id].swaps)
 		var e: Dictionary = Game.engines[ad.item.engine]
-		note = "%d hp. Rebuilt: €%d\n%s" % [roundi(e.power), ad.item.new_price, "Fits your %s" % Game.variants[Game.data.model].title if Game.data.model in fits else "Goes into: " + ", ".join(fits.map(func(id: String) -> String: return Game.specs[id].name.get_slice(" ", 1)))]
+		note = "%d hp. Rebuilt: €%d\n%s" % [roundi(e.power), ad.item.new_price, "Fits your %s" % Game.variants[Game.data.model].title if Game.data.model in fits else "Goes into: " + ", ".join(fits.map(func(id: String) -> String: return Game.variants[id].short))]
 	else:
 		note = "New at Tunershop: €%d" % ad.item.new_price
 		var why := Game.misfit(ad.item)

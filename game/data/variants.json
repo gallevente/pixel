@@ -1,5 +1,5 @@
 {
-	"corsetta": {"title": "Opal Corsetta", "types": {
+	"corsetta": {"title": "Opal Corsetta", "short": "Corsetta", "types": {
 		"": {"label": "1.2", "weight": 0},
 		"opal10": {"label": "1.0", "weight": 8},
 		"opal10d": {"label": "1.0 Doubleport", "weight": 7},
@@ -12,14 +12,14 @@
 		"opal17cdt": {"label": "1.7 CDT", "weight": 2},
 		"opal18": {"label": "1.8 GSX", "weight": 3}
 	}},
-	"swallow": {"title": "Suzumi Swallow", "types": {
+	"swallow": {"title": "Suzumi Swallow", "short": "Swallow", "types": {
 		"": {"label": "1.3", "weight": 24},
 		"suzumi10": {"label": "1.0", "weight": 13},
 		"suzumi13v": {"label": "1.3 16V", "weight": 8},
 		"4x4": {"label": "1.3 4x4", "weight": 2, "engine": "suzumi13v", "drive": "all"},
 		"suzumi13": {"label": "GTy", "weight": 3}
 	}},
-	"alba": {"title": "Alba Romera 174", "types": {
+	"alba": {"title": "Alba Romera 174", "short": "Romera", "types": {
 		"": {"label": "1.6", "weight": 13},
 		"alba16": {"label": "1.6 120", "weight": 11},
 		"alba20": {"label": "2.0 Twin Flame", "weight": 7},
@@ -32,7 +32,7 @@
 		"alba19f": {"label": "1.9 JTX 150", "weight": 2},
 		"alba19g": {"label": "1.9 JTX 170", "weight": 1}
 	}},
-	"gulf": {"title": "Volkswerk Gulf", "types": {
+	"gulf": {"title": "Volkswerk Gulf", "short": "Gulf", "types": {
 		"": {"label": "1.9 TD", "weight": 8},
 		"volk14": {"label": "1.4", "weight": 7},
 		"volk16": {"label": "1.6", "weight": 6},
@@ -53,7 +53,7 @@
 		"volk19d": {"label": "1.9 TD 131", "weight": 2},
 		"volk19": {"label": "1.9 TD 150", "weight": 1}
 	}},
-	"civet": {"title": "Hondo Civet", "types": {
+	"civet": {"title": "Hondo Civet", "short": "Civet", "types": {
 		"": {"label": "1.6", "weight": 12},
 		"hondo14": {"label": "1.4", "weight": 12},
 		"hondo14s": {"label": "1.4 S", "weight": 9},
@@ -64,7 +64,7 @@
 		"hondo16": {"label": "1.6 VTi", "weight": 3},
 		"hondo16j": {"label": "1.6 SiX import", "weight": 1}
 	}},
-	"audax": {"title": "Audax 4A", "types": {
+	"audax": {"title": "Audax 4A", "short": "Audax", "types": {
 		"": {"label": "1.9 TD quattra", "weight": 6},
 		"audax19a": {"label": "1.9 TD 101", "weight": 4, "drive": "front"},
 		"audax19b": {"label": "1.9 TD 115", "weight": 1, "drive": "front"},
@@ -82,7 +82,7 @@
 		"audax30": {"label": "3.0 V6 quattra", "weight": 1},
 		"audax42": {"label": "S 4.2 V8 quattra", "weight": 1}
 	}},
-	"bayern": {"title": "Bayern", "types": {
+	"bayern": {"title": "Bayern", "short": "Bayern", "types": {
 		"": {"label": "320 Coupe", "weight": 13},
 		"bayern16": {"label": "316 Coupe", "weight": 10},
 		"bayern18": {"label": "318 iS Coupe", "weight": 9},
@@ -93,7 +93,7 @@
 		"bayernm32": {"label": "M Coupe 3.2", "weight": 1},
 		"bayernmgt": {"label": "M Coupe GT", "weight": 0.3}
 	}},
-	"loganov": {"title": "Dacha Loganov", "types": {
+	"loganov": {"title": "Dacha Loganov", "short": "Loganov", "types": {
 		"": {"label": "1.4", "weight": 17},
 		"dacha12": {"label": "1.2", "weight": 6},
 		"dacha16m": {"label": "1.6", "weight": 10},
@@ -102,7 +102,7 @@
 		"dacha15c": {"label": "1.5 dX 86", "weight": 4},
 		"dacha16": {"label": "1.6 16V", "weight": 3}
 	}},
-	"volta": {"title": "Volta 940", "types": {
+	"volta": {"title": "Volta 940", "short": "Volta", "types": {
 		"": {"label": "Kombi", "weight": 10},
 		"volta20": {"label": "Kombi 2.0", "weight": 5},
 		"volta20v": {"label": "Kombi 2.0 16V", "weight": 1},

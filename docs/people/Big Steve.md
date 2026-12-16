@@ -25,7 +25,7 @@ Changed on the car: -70 kg, +9% torque, +5% at high revs, tires with grip 0.91. 
 
 ## Before the race
 
-> **Big Steve:** Same car as yours, friend. Except I finished building mine.
+> **Big Steve:** Nice *[your car]*, friend. Really. The difference is that mine is finished.
 > **Big Steve:** Every bolt on it, I turned myself. Took me four years.
 
 ## When you win
@@ -36,6 +36,13 @@ Changed on the car: -70 kg, +9% torque, +5% at high revs, tires with grip 0.91. 
 ## When you lose
 
 > **Big Steve:** Don't be sad. It's just physics and four years.
+
+## If it fits your car
+
+**Before the race, in a Corsetta**
+
+> **Big Steve:** Same car as yours, friend. Except I finished building mine.
+> **Big Steve:** Every bolt on it, I turned myself. Took me four years.
 
 Before: [[Petra]]. Next: [[Giulia]].
 

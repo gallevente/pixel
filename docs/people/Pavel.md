@@ -36,6 +36,13 @@ Changed on the car: -60 kg, +5% torque, tires with grip 0.86, engine: Volta 2.3 
 
 > **Pavel:** Gravel has no mercy and no grip. Good night.
 
+## If it fits your car
+
+**Before the race, on gravel tires**
+
+> **Pavel:** I guard this yard. At night it's mine. All of it. The gravel too.
+> **Pavel:** Gravel tires. So somebody can read. Good, this will be fun.
+
 Before: [[Jana]]. Next: [[Miro]].
 
 > [!info]- Made from `industrial.json`

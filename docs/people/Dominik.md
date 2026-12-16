@@ -25,8 +25,8 @@ Changed on the car: nothing, completely stock.
 
 ## Before the race
 
-> **Dominik:** Is that a blue door? On a red car? Did you lose a bet?
-> **Dominik:** Mine is all one colour. That's called class.
+> **Dominik:** So that's your *[your car]*. It looked sadder in the photos. No, wait. It didn't.
+> **Dominik:** Mine is a Corsetta, all original. That's called class.
 
 ## When you win
 
@@ -35,7 +35,36 @@ Changed on the car: nothing, completely stock.
 
 ## When you lose
 
+> **Dominik:** Ha! Tell your *[your car]* I said hi.
+
+## If it fits your car
+
+**Before the race, in the Corsetta you started with**
+
+> **Dominik:** Is that a blue door? On a red car? Did you lose a bet?
+> **Dominik:** Mine is all one colour. That's called class.
+
+**When you lose, in the Corsetta you started with**
+
 > **Dominik:** Ha! Tell your door I said hi.
+
+**Before the race, in the Swallow you started with**
+
+> **Dominik:** Your hood is red. The car isn't. Does the rest of it know?
+> **Dominik:** Mine is all one colour. That's called class.
+
+**When you lose, in the Swallow you started with**
+
+> **Dominik:** Ha! Careful on the way home, your hood wants to leave you too.
+
+**Before the race, in the Loganov you started with**
+
+> **Dominik:** Taxi! Oh. Sorry. Is this one still working?
+> **Dominik:** How many kinds of white is that? Mine is all one colour. That's called class.
+
+**When you lose, in the Loganov you started with**
+
+> **Dominik:** Ha! What do I owe you for the ride?
 
 The first one you meet. Next: [[Rudi]].
 

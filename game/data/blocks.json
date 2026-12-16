@@ -23,12 +23,13 @@
 	},
 	"racers": [
 		{"id": "dominik", "name": "Dominik", "model": "corsetta", "car": "Opal Corsetta 1.0, stock", "skill": 0.45, "prize": 90, "paint": "3f5f8f",
-			"before": [["dominik", "Is that a blue door? On a red car? Did you lose a bet?"], ["dominik", "Mine is all one colour. That's called class."]],
+			"before": [["dominik", "So that's your {car}. It looked sadder in the photos. No, wait. It didn't."], ["dominik", "Mine is a Corsetta, all original. That's called class."]],
 			"beaten": [["dominik", "My foot slipped. The sun was in my eyes."], ["mia", "It's nine in the evening, Dominik."]],
-			"wins": [["dominik", "Ha! Tell your door I said hi."]],
+			"wins": [["dominik", "Ha! Tell your {car} I said hi."]],
 			"special": {
-				"swallow": {"before": [["dominik", "Your hood is red. The car isn't. Does the rest of it know?"], ["dominik", "Mine is all one colour. That's called class."]], "wins": [["dominik", "Ha! Careful on the way home, your hood wants to leave you too."]]},
-				"loganov": {"before": [["dominik", "Taxi! Oh. Sorry. Is this one still working?"], ["dominik", "How many kinds of white is that? Mine is all one colour. That's called class."]], "wins": [["dominik", "Ha! What do I owe you for the ride?"]]}}},
+				"bought corsetta": {"before": [["dominik", "Is that a blue door? On a red car? Did you lose a bet?"], ["dominik", "Mine is all one colour. That's called class."]], "wins": [["dominik", "Ha! Tell your door I said hi."]]},
+				"bought swallow": {"before": [["dominik", "Your hood is red. The car isn't. Does the rest of it know?"], ["dominik", "Mine is all one colour. That's called class."]], "wins": [["dominik", "Ha! Careful on the way home, your hood wants to leave you too."]]},
+				"bought loganov": {"before": [["dominik", "Taxi! Oh. Sorry. Is this one still working?"], ["dominik", "How many kinds of white is that? Mine is all one colour. That's called class."]], "wins": [["dominik", "Ha! What do I owe you for the ride?"]]}}},
 		{"id": "rudi", "name": "Rudi", "model": "gulf", "car": "Volkswerk Gulf, 380,000 km, still on the first clutch", "skill": 0.72, "prize": 130, "paint": "8c9098", "effects": {"grip": 0.72, "mass": 70, "torque": -0.06},
 			"before": [["rudi", "I drive to work with this. Twenty two years, same oil."], ["rudi", "One race, then I have to be in bed."]],
 			"beaten": [["rudi", "Good. Now I can finally change that oil."]],
@@ -36,9 +37,11 @@
 		{"id": "petra", "name": "Petra", "model": "swallow", "car": "Suzumi Swallow 1.3, stock and screaming", "skill": 0.6, "prize": 170, "paint": "7a4a86", "effects": {"grip": 0.69, "torque": -0.02},
 			"before": [["petra", "It weighs less than your excuses."], ["petra", "Try to keep up, I have a night shift."]],
 			"beaten": [["petra", "Huh. You took the seats out, didn't you? Clever."]],
+			"special": {"seats in": {"beaten": [["petra", "Huh. And you still have the back seats in. Take them out, then we talk again."]]}},
 			"wins": [["petra", "Less weight, less talk. Think about it."]]},
 		{"id": "steve", "name": "Big Steve", "model": "corsetta", "car": "Opal Corsetta, everything bolted on", "skill": 0.68, "prize": 230, "paint": "d8a030", "rims": {"style": "original", "inch": 16}, "kit": ["lip", "skirts", "diffuser", "wing"], "looks": ["exhaust"], "effects": {"grip": 0.91, "mass": -70, "torque": 0.09, "top": 0.05},
-			"before": [["steve", "Same car as yours, friend. Except I finished building mine."], ["steve", "Every bolt on it, I turned myself. Took me four years."]],
+			"before": [["steve", "Nice {car}, friend. Really. The difference is that mine is finished."], ["steve", "Every bolt on it, I turned myself. Took me four years."]],
+			"special": {"drives corsetta": {"before": [["steve", "Same car as yours, friend. Except I finished building mine."], ["steve", "Every bolt on it, I turned myself. Took me four years."]]}},
 			"beaten": [["steve", "Well done. Really. Come by some time, I'll show you my garage."], ["mia", "He never shows anybody his garage."]],
 			"wins": [["steve", "Don't be sad. It's just physics and four years."]]},
 		{"id": "giulia", "name": "Giulia", "model": "alba", "car": "Alba Romera 174 on good tires. Today it starts", "skill": 0.7, "prize": 290, "paint": "b01822", "rims": {"style": "mesh", "inch": 17}, "kit": ["lip"], "effects": {"grip": 0.86, "torque": 0.02},
@@ -70,10 +73,14 @@
 		"before": [["kevin", "WHAT? I can't hear you! Let me turn it down!"], ["kevin", "...No. I don't want to."], ["kevin", "Nineteen years old, number forty on the Board. You know how many followers that is?"], ["mia", "Quarter mile. Clean start. Loser turns the music off."], ["kevin", "WHAT?"]],
 		"beaten": [["kevin", "..."], ["mia", "Listen. Do you hear that?"], ["mia", "Silence. The whole block can sleep again."], ["kevin", "Take the subwoofer. I can't look at it any more."], ["kevin", "But tell me one thing. How did you launch like that?"]],
 		"wins": [["kevin", "DROP! THE! BASS!"], ["mia", "You can try again whenever you like. Please do. I live here."]]},
+	"special": {
+		"quick": {"4": [["ferdi", "You beat Steve? Well, in that {car} I'd have been worried if you hadn't."], ["ferdi", "It'll carry you a good bit further. Look after it. The fast ones break more expensively."]]},
+		"more cars": {"4": [["ferdi", "You beat Steve? In that?"], ["ferdi", "From here on, that {car} won't be enough. Let's hope your other one is faster."], ["mia", "One to drive and one to cry about. Like everybody here."]]}
+	},
 	"story": {
 		"0": [["ferdi", "So this is your car. I've seen better ones in the river."], ["ferdi", "But it runs, and it's yours. That's more than most people start with."], ["mia", "Hi, I'm Mia. I run the races round here, and I keep the Board."], ["mia", "Fifty names, sprayed on the wall under the ring road bridge. Yours isn't on it."], ["mia", "Beat Dominik tonight and you're number fifty. Beat them all and you get Kevin."], ["ferdi", "Take the back seats out first. It's free, and nobody will miss them."]],
 		"1": [["mia", "Number fifty! I sprayed your name up there. I may have spelled it wrong."], ["ferdi", "Look on Makobook for parts. And read up first. People lie, especially about gearboxes."]],
-		"4": [["ferdi", "You beat Steve? In that?"], ["ferdi", "From here on, a Corsetta won't be enough. Start looking for something faster."], ["mia", "Two cars fit on a driveway. Just saying."]],
+		"4": [["ferdi", "You beat Steve? In that?"], ["ferdi", "From here on, that {car} won't be enough. Start looking for something faster."], ["mia", "Two cars fit on a driveway. Just saying."]],
 		"7": [["mia", "People are asking about you. Good people. And Dominik."], ["dominik", "I'm not asking. I'm just... in the area. A lot."], ["dominik", "If you need somebody to hold a lamp some evening, I have a lamp."]],
 		"10": [["mia", "Toni too. That's all of them. Ten names, and yours on top."], ["mia", "Only Kevin left. Quarter mile, and his Gulf is faster than it sounds."], ["ferdi", "I was on that Board once. A long time ago, and a lot higher up."], ["ferdi", "Doesn't matter now. Check your timing belt before you race the kid."]],
 		"11": [["mia", "Number forty. The Blocks is yours."], ["dominik", "I told everybody I trained you. Hope that's okay."], ["ferdi", "Not bad. Not bad at all. In the river they'd be proud of you."], ["mia", "The industrial zone has its own Board, and its own people. They have already heard of you."], ["mia", "But that's for another night. Go home. Sleep. It's finally quiet here."]]

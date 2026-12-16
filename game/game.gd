@@ -562,14 +562,48 @@ func tell(key: String, lines: Array) -> Array:
 	save_game()
 	return lines
 
-## What a racer says. Some have something to say about the car you came with.
+## What a racer says. Lines that only make sense with a certain car stand under "special", and the first that is true wins.
 func lines_of(foe: Dictionary, what: String) -> Array:
-	return foe.get("special", {}).get(data.model, {}).get(what, foe[what])
+	return _special(foe, what, foe[what])
+
+func _special(from: Dictionary, what: String, usual: Array) -> Array:
+	for case in from.get("special", {}):
+		if from.special[case].has(what) and Array(case.split("|")).any(is_so):
+			return from.special[case][what]
+	return usual
+
+## Is this true right now? Used by the dialogue, so nobody talks about a car you don't have.
+func is_so(case: String) -> bool:
+	var tire: Dictionary = data.parts.tires.get("effects", {})
+	match case:
+		"seats in": return "seats" not in data.removed
+		"gravel tires": return tire.get("loose", 1.0) >= 1.3
+		"nice paint": return data.paint.values().all(func(job: Dictionary) -> bool: return job.quality >= 75.0)
+		"swapped": return data.parts.engine.get("engine", "") != engine_id(data.model, data.variant)
+		"more cars": return not data.garage.is_empty()
+		"quick": # good enough for the racers after the next one too
+			var i := mini(int(data.progress) + 2, info.rivals.size() - 1)
+			return run_time(true, i) - run_time(false, i) < 0.3
+	if case.begins_with("drives "):
+		return data.model == case.get_slice(" ", 1)
+	if case.begins_with("bought "): # one of the three first cars, and nobody has painted over what is funny about it
+		for f in market.info.first.ads:
+			if f.model == case.get_slice(" ", 1):
+				return data.model == f.model and data.color == f.color and data.paint.get(f.flaw, {}).get("color", "") == f.paint.get(f.flaw, "")
+	return false
+
+## Puts the name of your car into a line of dialogue.
+func fill(text: String) -> String:
+	return text.replace("{car}", variants[data.model].short)
 
 func story() -> Array:
 	if data.choosing:
 		return tell("first car", market.info.first.intro)
-	var lines := tell("story %d" % data.progress, district.story.get(str(int(data.progress)), []))
+	var key := str(int(data.progress))
+	var usual: Array = district.story.get(key, [])
+	for d in districts:
+		usual = _special(d, key, usual)
+	var lines := tell("story " + key, usual)
 	var here := district_of(next_rival())
 	return lines if lines else tell("intro " + here.id, here.get("intro", []))
 
@@ -750,9 +784,9 @@ func misfit(item: Dictionary) -> String:
 	match item.get("job", ""):
 		"swap":
 			if item.engine == "" and item.model != data.model:
-				return "Came out of a %s, and only fits there" % specs[item.model].name
+				return "Came out of a %s, and only fits there" % variants[item.model].title
 			if item.engine and item.engine not in cars[data.model].swaps:
-				return "Nobody has ever made this fit in a %s" % specs[data.model].name.get_slice(" ", 1)
+				return "Nobody has ever made this fit in a %s" % variants[data.model].short
 		"tires":
 			if item.size not in cars[data.model].sizes:
 				return "%s doesn't fit this car" % item.size
@@ -765,7 +799,7 @@ func misfit(item: Dictionary) -> String:
 				return "Get a set of %d inch tires first" % item.inch
 		_:
 			if item.has("model") and item.model != data.model:
-				return "Made for the %s" % specs[item.model].name
+				return "Made for the %s" % variants[item.model].title
 	return ""
 
 ## How much people turn their heads, from 0 to about 100. The crowd tips for it.

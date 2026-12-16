@@ -73,7 +73,7 @@ func _next() -> void:
 		c.queue_free()
 	_face.add_child(_booth.photo({photo = "face:" + who, condition = 100.0}, "stock", Vector2(192, 144)))
 	_name.text = Game.district.people[who].name.to_upper()
-	_text.text = _lines[_at][1]
+	_text.text = Game.fill(_lines[_at][1])
 	_text.visible_ratio = 0.0
 	_shown = 0.0
 

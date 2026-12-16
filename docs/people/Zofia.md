@@ -25,16 +25,27 @@ Changed on the car: -70 kg, tires with grip 1.04, engine: Alba 3.2 V6. Looks: BB
 
 ## Before the race
 
-> **Zofia:** Did you paint that yourself? With what, a broom?
+> **Zofia:** Who painted that? With what, a broom?
 > **Zofia:** Stay behind me. The view is better there anyway.
 
 ## When you win
 
-> **Zofia:** Fine. Bring it round some time. I can't look at that door any longer.
+> **Zofia:** Fine. Bring it round some time. I can't look at that paint any longer.
 
 ## When you lose
 
 > **Zofia:** You can look at it all the way home. From behind.
+
+## If it fits your car
+
+**Before the race, with clean paint**
+
+> **Zofia:** Clean paint. I looked for something to laugh at. Give me a minute.
+> **Zofia:** Stay behind me. The view is better there anyway.
+
+**When you win, with clean paint**
+
+> **Zofia:** Fine. Bring it round some time. I'll show you what a second layer does.
 
 Before: [[Olli and Ulli]]. Next: [[Henk]].
 

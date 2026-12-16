@@ -53,7 +53,7 @@ func build(make: Dictionary, condition := 100.0, fault := "") -> Dictionary:
 			item = {name = rim_name(make.style, int(make.inch)), style = real, inch = int(make.inch), photo = "rim:%s:%d" % [real, make.inch], new_price = rim_price(make.style, int(make.inch)),
 				effects = {mass = rim.mass, inertia = rim.inertia}}
 		_: # body kit
-			item = {name = "%s %s (%s)" % [game.cars[make.model].kit.name, KIT_NAMES[make.job], game.specs[make.model].name.get_slice(" ", 1)], model = make.model, look = make.job,
+			item = {name = "%s %s (%s)" % [game.cars[make.model].kit.name, KIT_NAMES[make.job], game.variants[make.model].short], model = make.model, look = make.job,
 				photo = "kit:%s:%s" % [make.model, make.job], new_price = int(game.cars[make.model].kit[make.job]), effects = game.job(make.job).effects}
 	game.data.next_uid += 1
 	item.merge({uid = game.data.next_uid, job = make.job, condition = condition, fault = fault, unknown = false, fit = 100.0, look = ""})

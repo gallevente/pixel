@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 1298
+lines: 1332
 ---
 # game.gd
 
-`game/game.gd`, 1298 lines
+`game/game.gd`, 1332 lines
 
 Everything that happens outside a race: money, clock, skills, jobs, wear and saving. Loaded once as the global "Game". No graphics here, so it can be tested on its own.
 
@@ -53,7 +53,9 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | The Board | `mile()` | "1/8", "1/4" or "1/2" |
 | The Board | `prize()` | Full prize for taking somebody's place, half for beating them again. |
 | The Board | `tell()` | Lines that were not heard yet. They count as heard from now on. |
-| The Board | `lines_of()` | What a racer says. Some have something to say about the car you came with. |
+| The Board | `lines_of()` | What a racer says. Lines that only make sense with a certain car stand under "special", and the first that is true wins. |
+| The Board | `is_so()` | Is this true right now? Used by the dialogue, so nobody talks about a car you don't have. |
+| The Board | `fill()` | Puts the name of your car into a line of dialogue. |
 | The Board | `hint()` | One sentence on what to do next, so nobody has to guess. Also sets hint_to, the place to do it. |
 | The Board | `_idea()` | The cheapest thing that still helps. Looks at today's ads first, because used is cheaper. |
 | The Board | `_find()` | Points at the best affordable ad for this job, or at the job itself when there is none. |
