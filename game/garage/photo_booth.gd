@@ -6,7 +6,7 @@ const WHEELS := preload("res://models/wheels.glb")
 const PEOPLE := preload("res://models/people.glb")
 const BACKDROPS := {"lawn": "5c7a48", "stock": "8fa3b0", "carpet": "7a5c68", "bench": "a07c54", "dark": "1c1c24"}
 ## Which way round each part looks best, in degrees
-const TURN := {"tire": -60, "rim": -66, "kit": -38, "pile_spare": 0, "clutch": -58, "exhaust": 125, "shaft": 18, "gearbox": 28, "intake": 22, "gearset": -55, "ecu": 20, "oil": 25, "belt": 12, "coilover": 0, "pile_seats": 200, "pile_carpet": 30, "engine_4": 24, "engine_4t": 24, "engine_6": 24, "engine_v6": 24, "turbo": 40, "horn": 25}
+const TURN := {"tire": -60, "rim": -66, "kit": -38, "pile_spare": 0, "clutch": -58, "exhaust": 125, "shaft": 18, "gearbox": 28, "intake": 22, "gearset": -55, "ecu": 20, "oil": 25, "belt": 12, "coilover": 0, "pile_seats": 200, "pile_carpet": 30, "engine_3": 24, "engine_5": 24, "engine_v8": 24, "engine_4": 24, "engine_4t": 24, "engine_6": 24, "engine_v6": 24, "turbo": 40, "horn": 25}
 
 var _booth := SubViewport.new()
 var _stage := Node3D.new()

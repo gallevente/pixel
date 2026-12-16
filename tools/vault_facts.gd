@@ -15,7 +15,16 @@ func _initialize() -> void:
 func _run() -> void:
 	await create_timer(0.3).timeout
 	game.new_game()
-	var facts := {cars = {}, racers = {}}
+	var facts := {cars = {}, racers = {}, engines = {}, types = {}}
+	for id in game.engines:
+		var e: Dictionary = game.engines[id]
+		facts.engines[id] = {hp = roundi(e.power), torque = e.curve.reduce(func(best: float, p: Array) -> float: return maxf(best, p[1]), 0.0), holds = e.strength, price = e.price}
+	for id in game.variants:
+		facts.types[id] = {}
+		for type in game.variants[id].types:
+			var car: Dictionary = game.make_car(id, "", 100.0, type)
+			var s = game.factory(car)
+			facts.types[id][type] = {name = game.car_name(car), hp = game.power(s), torque = game.peak_torque(s), mass = s.mass - 75.0, drive = ["Front", "Rear", "All"][s.drive], price = game.car_price(car), quarter = game.flawless(s, game.QUARTER).finish}
 	for id in game.specs:
 		var s = game.specs[id]
 		var most := Vector2.ZERO

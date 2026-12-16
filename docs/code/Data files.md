@@ -8,7 +8,8 @@ Everything you can change without programming. All in `game/data`.
 | File | What is in it | Notes made from it |
 |---|---|---|
 | `blocks.json`, `industrial.json` | One district each: racers, boss, dialogue, story, weather | [[The Board]] and every racer |
-| `engines.json` | Engines you can swap in: torque, gears, what they hold | [[Engine swaps]] |
+| `variants.json` | The types every car was sold as, and how rare each one is | [[Factory types]] |
+| `engines.json` | All engines. Litres, horsepower and torque are enough, the game works out the rest | [[Engine swaps]] |
 | `cars.json` | Prices, colours, tire sizes and engines that fit, body kits | [[Cars]] |
 | `<car>.tres` | Engine, gears, weight, drive, grip | [[Cars]] |
 | `tires.json` | Sizes, brands, tire lines, rims | [[Tires]], [[Wheels]] |

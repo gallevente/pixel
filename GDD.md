@@ -194,6 +194,14 @@ Style rule: keep the overall look of the real car, leave off every badge and log
 | **Audax 4A 1.9 TD quattra** | Early 2000s sedan | All | 130 hp diesel, 1490 kg | 11.97 s | Best launch, heavy |
 | **Bayern 320 Coupe** | 90s coupe with two nostrils | Rear | 150 hp, 1340 kg | 12.31 s | Six cylinders. Punishes too much gas the hardest |
 
+**Every car comes in its factory types.** The real counterparts were sold with up to nineteen different engines, so the cars on Makobook are too: 98 types in total. A Romera can be a 105 hp 1.6, one of seven diesels, or the GTX with a 250 hp V6.
+
+- **Rare is rare.** How often each type turns up is an estimate of what you would see in a European parking lot, not a count. Over 30 days there is about a 50% chance of seeing anything with 200 hp or more.
+- **The price follows the engine,** but sellers have moods. A quarter of the time, one of those can be had for under €2,500. Finding it is the hunt from section 1.
+- **Drive differs too:** a plain Audax has front-wheel drive, the R version of the Gulf has four.
+- **Real figures.** Horsepower, torque and revs are those of the real engines (section 17). Types that differ by one or two horsepower are counted once. Only types sold with this body count, so no diesel Bayern Coupe.
+- All types look the same for now.
+
 **New in chapter two**
 
 | Working name | Looks like | Drive | Power and weight | Character |
@@ -807,6 +815,7 @@ Checked on 15 December 2026. **Installed:** Blender 5.3, Node, Godot 4.8 (in `to
 | Change how a car drives | Edit its file in `game\data`, such as `bayern.tres`, then run the physics check |
 | Change jobs, parts, prices, rivals or sliders | Edit `game\data\garage.json`, then run the check above |
 | Change which engine fits where, and how strong it is | Edit `swaps` in `game\data\cars.json` and `game\data\engines.json` |
+| Change which types a car is sold as, and how rare they are | Edit `game\data\variants.json` |
 | Change racers, the boss, dialogue, story or weather | Edit `game\data\blocks.json` or `industrial.json`. New faces also need `build_people.py` |
 | Change how a surface looks | Edit `art\build_textures.py` and run it like a model script |
 | Redraw a letter of the font, or add one | Edit `art\build_font.py`, then run it like a model script |
@@ -896,6 +905,22 @@ Looked up on 15 December 2026. **Read** means the page itself was opened. **Summ
 | Swallow | Opinions differ on the 1.6. People had to move a mount and change the oil pickup | [Grassroots Motorsports](https://grassrootsmotorsports.com/forum/grm/i-have-a-geo-metro-question/45344/page1), [BigJimny](https://bigjimny.com/forum/6-jimny-chat/64492-g16b-1999-baleno-engine-in-a-1999-jimny?start=0) |
 | Alba | The V6 was built into this car by the factory, with 250 hp. Retrofitting one is a huge job, mostly because of the wiring | [Wikipedia](https://www.wikipedia.com/wiki/Alfa_147), [Alfa Club Victoria](https://www.alfaclubvic.org.au/forum/index.php?msg=100874) |
 | Corsetta, Gulf | Conversion mounts are sold for the 2.0 turbo in the Corsetta. Nothing solid was found for the Gulf, so its list is an estimate | [Z22SE forum](https://z22se.co.uk/threads/corsa-c-z22se-fitting-guide.28952/page-2) |
+
+**Factory engines,** looked up on 16 December 2026. **Read** means the tables on the page itself. Weight, gearing and price of these engines are worked out by the game, not looked up.
+
+| Car | Real counterpart | Source |
+|---|---|---|
+| Corsetta | Opel Corsa C | Read: [Wikipedia](https://de.wikipedia.org/wiki/Opel_Corsa_C) |
+| Swallow | Suzuki Swift, second generation | Read: [Wikipedia](https://de.wikipedia.org/wiki/Suzuki_Swift), [G engines](https://en.wikipedia.org/wiki/Suzuki_G_engine). Torque of the 1.0: summary from [Autogidas](https://autogidas.lt/en/auto-katalogas/suzuki/swift/ii-1.0-ga-1989-1995-k5357). Torque of the 1.3 16V is an estimate within the range given |
+| Alba | Alfa Romeo 147 | Read: [Wikipedia](https://de.wikipedia.org/wiki/Alfa_Romeo_147) |
+| Gulf | VW Golf IV | Read: [Wikipedia](https://de.wikipedia.org/wiki/VW_Golf_IV) |
+| Civet | Honda Civic sedan, sixth generation | Read: [Wikipedia](https://en.wikipedia.org/wiki/Honda_Civic_(sixth_generation)), [D engines](https://en.wikipedia.org/wiki/Honda_D_engine). The 1.5: summary from [auto-data](https://www.auto-data.net/en/honda-civic-vi-fastback-1.5-16v-vtec-e-114hp-12243). Torque of the two diesels and the Japanese 1.6 is from memory |
+| Audax | Audi A4 B6 sedan | Read: [Wikipedia](https://de.wikipedia.org/wiki/Audi_A4_B6) |
+| Bayern | BMW E36 coupe | Read: [Wikipedia](https://de.wikipedia.org/wiki/BMW_E36) |
+| Loganov | Dacia Logan, first generation | Read: [Wikipedia](https://de.wikipedia.org/wiki/Dacia_Logan), [torque](https://en.wikipedia.org/wiki/Dacia_Logan) |
+| Volta | Volvo 940 estate | Read: [Wikipedia](https://de.wikipedia.org/wiki/Volvo_940), [torque](https://en.wikipedia.org/wiki/Volvo_900_Series) |
+
+**One exception:** the Corsetta you start with. Its 1.2 makes 59 hp, while the real 1.2 made 75 and the 1.0 made 58. It stays as it is because the whole first chapter is tuned around it.
 
 **Borrowed from Project Zomboid** (all from summaries of player guides, since its wiki blocks automated reading):
 

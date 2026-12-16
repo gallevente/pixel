@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 454
+lines: 460
 ---
 # market.gd
 
-`game/market.gd`, 454 lines
+`game/market.gd`, 460 lines
 
 Buying and selling: Makobook ads, haggling, visits, Tunershop orders and the forum. Works on the save game in Game.data. No graphics here. 
 

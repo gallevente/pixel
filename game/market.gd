@@ -105,6 +105,9 @@ func modernize() -> void:
 		if not s.item.has("car"):
 			s.item = renew.call(s.item)
 	d.ads = d.ads.filter(func(a: Dictionary) -> bool: return a.item.has("car") or a.item.has("new_price"))
+	for offer in d.ads + d.selling: # cars that were for sale before there were types and half miles
+		if offer.item.has("car"):
+			offer.item.car.merge({variant = "", best_quarter = 0.0, best_half = 0.0})
 	fill(AD_COUNT - d.ads.size())
 
 ## What an honest person would pay for it used.
@@ -114,7 +117,7 @@ func value(item: Dictionary, condition := -1.0) -> float:
 		return item.value
 	if item.has("car"):
 		var state: float = item.condition if condition < 0.0 else condition
-		return game.cars[item.car.model].price * (0.22 + 0.78 * state / 100.0) * (0.65 if item.fault and state == item.condition else 1.0)
+		return game.car_price(item.car) * (0.22 + 0.78 * state / 100.0) * (0.65 if item.fault and state == item.condition else 1.0)
 	var products: Array = game.job(item.job).get("products", [])
 	if item.has("new_price"):
 		new_price = item.new_price
@@ -160,14 +163,17 @@ func car_item(car: Dictionary) -> Dictionary:
 		if game.info.slots.has(slot):
 			sum += car.parts[slot].condition
 	game.data.next_uid += 1
-	return {uid = game.data.next_uid, car = car, name = game.specs[car.model].name, condition = snappedf(sum / game.info.slots.size(), 1.0), fault = "", unknown = false, photo = "car"}
+	return {uid = game.data.next_uid, car = car, name = game.car_name(car), condition = snappedf(sum / game.info.slots.size(), 1.0), fault = "", unknown = false, photo = "car"}
 
 func _make_car_item(condition: float, faulty: bool) -> Dictionary:
 	var weights := {}
 	for id in game.market_cars():
 		weights[id] = game.cars[id].weight
 	var id := _weighted(weights)
-	var car: Dictionary = game.make_car(id, _pick(game.cars[id].colors), condition)
+	var types := {}
+	for type in game.variants[id].types:
+		types[type] = game.variants[id].types[type].weight
+	var car: Dictionary = game.make_car(id, _pick(game.cars[id].colors), condition, _weighted(types)) # with luck, the one everybody wants
 	if game.rng.randf() < 0.3: # one panel came from somewhere else
 		car.paint[_pick(["door_r", "hood", "bumper_f"])] = {color = _pick(game.cars[id].colors), quality = 70.0, seed = game.rng.randi() % 1000}
 	var fault := ""
@@ -193,7 +199,7 @@ func _random_part(job_id: String, condition: float, faulty: bool, gold: bool) ->
 			var all: Array = game.inches(id).filter(func(i: int) -> bool: return i <= game.tires.rims[kind].max)
 			return build({job = "wheels", style = kind, inch = _pick(all)}, condition, "" if not faulty else "fake" if kind == "original" else job_id)
 		"swap":
-			return build({job = "swap", engine = _pick(game.cars[id].swaps.keys())}, condition, job_id if faulty else "")
+			return build({job = "swap", engine = _pick(game.cars[id].swaps.keys().filter(func(e: String) -> bool: return game.engine_power(e, id) > game.engine_power("", id) + 5.0))}, condition, job_id if faulty else "")
 	if game.job(job_id).get("kit", false):
 		return build({job = job_id, model = id}, condition, job_id if faulty else "")
 	var products: Array = game.job(job_id).products.filter(game.unlocked)

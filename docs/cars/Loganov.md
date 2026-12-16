@@ -25,14 +25,28 @@ quarter_s: 20.09
 | Flawless 1/8 mile, stock | 13.30 s |
 | Flawless 1/4 mile, stock | 20.09 s |
 
+## Types
+
+All of them look the same from the outside. See [[Factory types]].
+
+| Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
+|---|---|---|---|---|---|---|---|
+| **1.5 dX 68** | 1.5 dCi 68 | 68 hp | 160 Nm | Front | €1236 | 20.6 s | 12 in 100 |
+| **1.4** | 1.4 MPI | 75 hp | 112 Nm | Front | €1300 | 20.1 s | 34 in 100 |
+| **1.2** | 1.2 16V | 75 hp | 107 Nm | Front | €1300 | 20.3 s | 12 in 100 |
+| **1.5 dX 75** | 1.5 dCi 75 | 75 hp | 160 Nm | Front | €1300 | 20.2 s | 8 in 100 |
+| **1.5 dX 86** | 1.5 dCi 86 | 86 hp | 200 Nm | Front | €1412 | 19.5 s | 8 in 100 |
+| **1.6** | 1.6 MPI | 87 hp | 128 Nm | Front | €1428 | 19.5 s | 20 in 100 |
+| **1.6 16V** | 1.6 16V | 105 hp | 148 Nm | Front | €1668 | 18.5 s | 6 in 100 |
+
 ## Other engines
 
 | Engine | Power | Rebuilt | Fits |
 |---|---|---|---|
-| Dacha 1.6 16V | 104 hp | €420 | Bolts in |
-| Renolt 2.0 Sport | 171 hp | €1450 | Needs mounts |
+| Dacha 1.6 16V | 105 hp | €420 | Bolts in |
+| Renolt 2.0 Sport | 172 hp | €1450 | Needs mounts |
 
-More in [[Engine swaps]].
+And every engine from the list above. More in [[Engine swaps]].
 
 ## Wheels and tires
 

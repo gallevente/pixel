@@ -28,7 +28,7 @@ Chapter two: the Industrial zone.
 
 - **Racing:** [[Drag race]] · [[Controls]] · [[Driving physics]] · [[Weather]] · [[Roads]] · [[Time slip]] · [[Pause menu]]
 - **Building:** [[Jobs]] · [[Skills]] · [[Tools]] · [[Engine swaps]] · [[Turbos]] · [[Tuning]] · [[Wear and risk]] · [[Places]] · [[Warehouse]] · [[Two-post lift]]
-- **Trading:** [[Makobook]] · [[Sellers]] · [[Hidden faults]] · [[Tunershop]] · [[ShitboxForum]]
+- **Trading:** [[Makobook]] · [[Factory types]] · [[Sellers]] · [[Hidden faults]] · [[Tunershop]] · [[ShitboxForum]]
 - **Looks:** [[Paint jobs]] · [[Body kits]] · [[Wheels]] · [[Tires]] · [[Style and crowd]]
 - **Getting ahead:** [[Core loop]] · [[Economy]] · [[The Board]] · [[Story]] · [[First five minutes]] · [[Hints]]
 

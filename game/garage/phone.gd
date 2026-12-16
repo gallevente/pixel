@@ -170,18 +170,17 @@ func _page_ad() -> void:
 	var whole_car: bool = ad.item.has("car")
 	var note := ""
 	if whole_car:
-		var spec: CarSpec = Game.specs[ad.item.car.model]
-		note = "%d hp, %d kg. %s" % [Game.power(spec), spec.mass - 75.0, Game.cars[ad.item.car.model].line]
+		var spec := Game.factory(ad.item.car)
+		note = "%d hp, %d kg. %s" % [Game.power(spec), spec.mass - 75.0, Game.car_line(ad.item.car)]
 	elif ad.item.get("engine", ""):
 		var fits: Array = Game.market_cars().filter(func(id: String) -> bool: return ad.item.engine in Game.cars[id].swaps)
 		var e: Dictionary = Game.engines[ad.item.engine]
-		var hp: float = e.curve.reduce(func(best: float, p: Array) -> float: return maxf(best, p[0] * p[1] / 7023.0), 0.0)
-		note = "%d hp. Rebuilt: €%d\n%s" % [roundi(hp), ad.item.new_price, "Fits your %s" % Game.base.name if Game.data.model in fits else "Goes into: " + ", ".join(fits.map(func(id: String) -> String: return Game.specs[id].name.get_slice(" ", 1)))]
+		note = "%d hp. Rebuilt: €%d\n%s" % [roundi(e.power), ad.item.new_price, "Fits your %s" % Game.variants[Game.data.model].title if Game.data.model in fits else "Goes into: " + ", ".join(fits.map(func(id: String) -> String: return Game.specs[id].name.get_slice(" ", 1)))]
 	else:
 		note = "New at Tunershop: €%d" % ad.item.new_price
 		var why := Game.misfit(ad.item)
 		if why or ad.item.has("size") or ad.item.has("model"):
-			note += "\n" + (why if why else "Fits your %s" % Game.base.name)
+			note += "\n" + (why if why else "Fits your %s" % Game.variants[Game.data.model].title)
 	for t in [[ad.item.name, 20, g.PAPER], ["€%d" % ad.price, 30, g.ORANGE], [note, 20, g.GREY]]:
 		var l := Label.new()
 		l.text = t[0]
@@ -263,7 +262,7 @@ func _page_tunershop() -> void:
 		g.add_text("On its way: %s" % o.item.name, 20, g.GREEN)
 	_button_row([g.make_button("TIRES", open.bind("tires")), g.make_button("WHEELS", open.bind("rims"))])
 	var kit: Dictionary = Game.cars[Game.data.model].kit
-	g.add_text("%s BODY KIT FOR YOUR %s" % [kit.name.to_upper(), Game.base.name.to_upper()], 20, g.ORANGE)
+	g.add_text("%s BODY KIT FOR YOUR %s" % [kit.name.to_upper(), Game.variants[Game.data.model].title.to_upper()], 20, g.ORANGE)
 	for slot in ["lip", "skirts", "diffuser", "wing"]:
 		var piece: Dictionary = Game.options(Game.job(slot))[-1]
 		_row(booth.photo({photo = "kit:%s:%s" % [Game.data.model, slot], condition = 100.0, uid = slot.hash() % 1000}, "stock", Vector2(96, 72)), piece.name, "Made for this car, arrives tomorrow", "€%d" % piece.price,

@@ -29,7 +29,7 @@ static func engine(cylinders := 4, diesel := false) -> AudioStreamWAV:
 	var out := PackedFloat32Array()
 	out.resize(fire * bangs)
 	for n in bangs:
-		var strength: float = (1.0 - uneven * [0.0, 0.6, 0.2, 1.0, 0.4, 0.8][n % cylinders]) * rng.randf_range(0.93, 1.07)
+		var strength: float = (1.0 - uneven * [0.0, 0.6, 0.2, 1.0, 0.4, 0.8, 0.1, 0.7][n % cylinders]) * rng.randf_range(0.93, 1.07)
 		for i in fire * 2: # let each bang ring into the next one
 			var t := float(i) / RATE
 			var s := sin(TAU * tone * t) + 0.6 * sin(TAU * tone * 2.0 * t + 0.5) + 0.3 * sin(TAU * tone * 4.6 * t) + 0.12 * rng.randf_range(-1.0, 1.0)

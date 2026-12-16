@@ -25,6 +25,22 @@ quarter_s: 18.42
 | Flawless 1/8 mile, stock | 12.39 s |
 | Flawless 1/4 mile, stock | 18.42 s |
 
+## Types
+
+All of them look the same from the outside. See [[Factory types]].
+
+| Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
+|---|---|---|---|---|---|---|---|
+| **1.4** | 1.4i | 75 hp | 109 Nm | Front | €1672 | 20.5 s | 24 in 100 |
+| **2.0 TD 86** | 2.0 TDi 86, from Rover | 86 hp | 170 Nm | Front | €1784 | 19.9 s | 4 in 100 |
+| **1.4 S** | 1.4iS | 90 hp | 124 Nm | Front | €1832 | 19.4 s | 18 in 100 |
+| **2.0 TD 105** | 2.0 TDi 105, from Rover | 105 hp | 210 Nm | Front | €2040 | 19.0 s | 4 in 100 |
+| **1.5 VTX** | 1.5i VTEC-E | 114 hp | 134 Nm | Front | €2184 | 18.7 s | 12 in 100 |
+| **1.6** | 1.6i | 115 hp | 139 Nm | Front | €2200 | 18.4 s | 24 in 100 |
+| **1.6 SR** | 1.6 VTEC, 125 hp | 125 hp | 144 Nm | Front | €2376 | 18.3 s | 6 in 100 |
+| **1.6 VTi** | 1.6 VTi, B16A2 | 160 hp | 148 Nm | Front | €3368 | 17.6 s | 6 in 100 |
+| **1.6 SiX import** | Civic Ferio Si, only sold in Japan | 170 hp | 157 Nm | Front | €3768 | 17.5 s | 2 in 100 |
+
 ## Other engines
 
 | Engine | Power | Rebuilt | Fits |
@@ -32,7 +48,7 @@ quarter_s: 18.42
 | Hondo 1.6 VTi | 160 hp | €1250 | Bolts in |
 | Hondo 2.0 Type K | 200 hp | €2300 | Needs mounts |
 
-More in [[Engine swaps]].
+And every engine from the list above. More in [[Engine swaps]].
 
 ## Wheels and tires
 

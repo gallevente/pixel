@@ -9,7 +9,7 @@ const DAY_START := 8.0
 const DAY_END := 20.0
 const FERDI_RATE := 20 ## euro per hour
 ## The car you are working on lives directly in `data`, the others wait in data.garage with the same keys
-const CAR_KEYS := ["model", "color", "parts", "paint", "removed", "tune", "working", "best", "best_quarter", "best_half"]
+const CAR_KEYS := ["model", "variant", "color", "parts", "paint", "removed", "tune", "working", "best", "best_quarter", "best_half"]
 const EIGHTH := 201.168
 const QUARTER := 402.336
 const HALF := 804.672
@@ -33,7 +33,8 @@ var rival := 0 ## chosen opponent for tonight
 var rng := RandomNumberGenerator.new()
 var cars: Dictionary ## data/cars.json
 var tires: Dictionary ## data/tires.json
-var engines: Dictionary ## data/engines.json: what you can swap in
+var engines: Dictionary ## data/engines.json: from the factory or to swap in
+var variants: Dictionary ## data/variants.json: the types every car was sold as, and how rare they are
 var districts := [] ## data/blocks.json and so on: racers, boss, people, story and weather
 var district := {people = {}, weather = {}, story = {}} ## the same for all districts together
 var crowd := 0 ## what the crowd added to the last prize
@@ -54,6 +55,13 @@ func _init() -> void:
 	cars = JSON.parse_string(FileAccess.get_file_as_string("res://data/cars.json"))
 	tires = JSON.parse_string(FileAccess.get_file_as_string("res://data/tires.json"))
 	engines = JSON.parse_string(FileAccess.get_file_as_string("res://data/engines.json"))
+	for id in engines:
+		_complete_engine(engines[id])
+	variants = JSON.parse_string(FileAccess.get_file_as_string("res://data/variants.json"))
+	for id in variants: # what the factory fitted always bolts in
+		for type in variants[id].types:
+			if type and not cars[id].swaps.has(engine_id(id, type)):
+				cars[id].swaps[engine_id(id, type)] = "bolt"
 	info.rivals = []
 	for id in DISTRICTS: # one long Board: the next district goes on where the last one stopped
 		var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/%s.json" % id))
@@ -193,7 +201,7 @@ func load_game() -> void:
 			if data.place == "garage": # what the warehouse used to be
 				data.place = "warehouse"
 			for car in [data] + data.garage:
-				car.merge({best_quarter = 0.0, best_half = 0.0})
+				car.merge({best_quarter = 0.0, best_half = 0.0, variant = ""})
 			_for_each_car(_modernize)
 			rival = next_rival()
 			market.modernize()
@@ -205,8 +213,8 @@ func load_game() -> void:
 
 # --- Cars -------------------------------------------------------------------
 
-## A used car in about this condition. An empty color means as modelled.
-func make_car(id: String, color: String, condition := 50.0) -> Dictionary:
+## A used car in about this condition. An empty color means as modelled, an empty variant the type in its .tres file.
+func make_car(id: String, color: String, condition := 50.0, variant := "") -> Dictionary:
 	var parts := {}
 	for slot in info.slots:
 		parts[slot] = {name = "Stock " + info.slots[slot].to_lower(), condition = clampf(snappedf(condition + rng.randf_range(-14.0, 14.0), 1.0), 8.0, 95.0), fit = 100.0}
@@ -215,7 +223,11 @@ func make_car(id: String, color: String, condition := 50.0) -> Dictionary:
 	for s in info.sliders:
 		tune[s.id] = s.stock
 	tune.final = specs[id].final_drive
-	return {model = id, color = color, parts = parts, paint = {}, removed = [], tune = tune, working = {}, best = 0.0, best_quarter = 0.0, best_half = 0.0}
+	var engine := engine_id(id, variant)
+	if engine:
+		parts.engine.merge({name = engines[engine].name, engine = engine}, true)
+		tune.final = engines[engine].final
+	return {model = id, variant = variant, color = color, parts = parts, paint = {}, removed = [], tune = tune, working = {}, best = 0.0, best_quarter = 0.0, best_half = 0.0}
 
 ## Saves from before tire sizes and fitted body kits.
 func _modernize() -> void:
@@ -227,6 +239,84 @@ func _modernize() -> void:
 		p.tires.size = cars[data.model].tire
 	if p.has("wheels") and not p.wheels.has("style"):
 		p.wheels.merge({style = "original" if p.wheels.get("look", "") == "wheel_original" else "replica", inch = size_of(cars[data.model].tire).inch})
+
+# --- Types ------------------------------------------------------------------
+
+func type_of(car: Dictionary = data) -> Dictionary:
+	return variants[car.model].types.get(car.get("variant", ""), variants[car.model].types[""])
+
+## The engine this type left the factory with. "" is the one in the car's own .tres file.
+func engine_id(id: String, variant: String) -> String:
+	return variants[id].types.get(variant, {}).get("engine", variant)
+
+## "Alba Romera 174 GTX 3.2 V6". Keeps its name when you swap the engine, as in real life.
+func car_name(car: Dictionary = data) -> String:
+	return "%s %s" % [variants[car.model].title, type_of(car).label]
+
+## A car of this type as it left the factory.
+func factory(car: Dictionary = data) -> CarSpec:
+	var s := _stock(specs[car.model])
+	_set_drive(s, type_of(car).get("drive", ""))
+	_put_engine(s, engines.get(engine_id(car.model, car.get("variant", "")), {}), car.model)
+	return s
+
+func car_line(car: Dictionary = data) -> String:
+	if not car.get("variant", ""):
+		return cars[car.model].line
+	return "%s-wheel drive. %s" % [["Front", "Rear", "All"][factory(car).drive], engines[engine_id(car.model, car.variant)].text]
+
+func engine_power(id: String, model_id: String) -> float:
+	return engines[id].power if id else float(power(specs[model_id]))
+
+## What it costs in good condition. A stronger type is worth more, but only while that engine is still in it.
+func car_price(car: Dictionary) -> float:
+	var basic: float = cars[car.model].price
+	var usual := _engine_price(power(specs[car.model]))
+	var worth := func(id: String) -> float:
+		return maxf(basic + 1.6 * (engines[id].price - usual), basic * 0.55) if id else basic
+	return minf(worth.call(engine_id(car.model, car.get("variant", ""))), worth.call(car.parts.engine.get("engine", ""))) \
+		* {"front": 0.9, "all": 1.1}.get(type_of(car).get("drive", ""), 1.0)
+
+## Some types came with other driven wheels than the rest.
+func _set_drive(s: CarSpec, to: String) -> void:
+	if to == "all" and s.drive != CarSpec.Drive.ALL:
+		s.drive = CarSpec.Drive.ALL
+		s.driven_load = 1.0
+		s.efficiency -= 0.07
+		s.wheel_inertia *= 2.0
+		s.mass += 90.0
+	elif to == "front" and s.drive == CarSpec.Drive.ALL:
+		s.drive = CarSpec.Drive.FRONT
+		s.driven_load = 0.61
+		s.efficiency += 0.07
+		s.wheel_inertia *= 0.5
+		s.mass -= 90.0
+
+static func _engine_price(hp: float) -> float:
+	return snappedf(0.0078 * pow(hp, 2.34), 10.0)
+
+## The list holds what you can look up: litres, horsepower and torque with their revs. This works out the rest.
+## Engines that were tuned by hand have a curve of their own and keep it.
+func _complete_engine(e: Dictionary) -> void:
+	if not e.has("curve"):
+		var hp: float = e.hp[0]
+		var top: float = e.hp[1]
+		var nm: float = e.nm[0]
+		var turbo: bool = e.get("turbo", false)
+		var diesel: bool = e.get("diesel", false)
+		e.limiter = top + (800.0 if diesel else 600.0 if top < 6500.0 else 400.0)
+		e.curve = [[700, nm * (0.35 if turbo else 0.52)], [(700.0 + e.nm[1]) / 2.0, nm * (0.72 if turbo else 0.87)], [e.nm[1], nm]]
+		if e.nm.size() > 2: # flat until here, as turbo engines like it
+			e.curve.append([e.nm[2], nm])
+		e.curve.append_array([[top, hp * 7023.0 / top], [e.limiter + 100.0, hp * 7023.0 / top * (0.45 if diesel else 0.6)]])
+		e.merge({idle = 750 if e.cylinders > 4 else 850, kg = 60.0 + 32.0 * e.litres + (25.0 if diesel else 0.0) + (12.0 if turbo else 0.0) + 8.0 * (e.cylinders - 4),
+			inertia = 0.06 + 0.04 * e.litres + (0.05 if diesel else 0.0), clutch = nm * 1.6 + 20.0, strength = nm * 1.5, price = _engine_price(hp),
+			launch = clampf(e.nm[1] + 300.0, 2000.0, 2600.0) if turbo or diesel else clampf(4600.0 - nm * 8.0, 1800.0, 3800.0)})
+		e.gears = [3.75, 2.15, 1.48, 1.14, 0.94, 0.80] if e.get("speeds", 5) == 6 else [3.70, 2.05, 1.36, 1.00, 0.78] if diesel else [3.55, 2.05, 1.38, 1.05, 0.85]
+		var fast := 0.93 * pow(hp * 1588.0, 1.0 / 3.0) # top speed in m/s, from power against wind. Top gear is made for it.
+		e.final = snappedf(top / 9.55 * 0.305 / (fast * e.gears[-1]), 0.01)
+	e.power = e.curve.reduce(func(best: float, p: Array) -> float: return maxf(best, p[0] * p[1] / 7023.0), 0.0)
+	e.merge({turbo = false, diesel = false})
 
 func model(id: String) -> PackedScene:
 	return load("res://models/%s.glb" % id)
@@ -301,7 +391,7 @@ func sleep() -> void:
 			data.news.append("Another day with the %s: €%d." % [info.tools[tool].name.to_lower(), info.tools[tool].rent])
 		if data.working.get("ferdi", false) and data.day >= data.working.ready_day:
 			_complete()
-			data.news.append("Ferdi is done. The %s is back home." % base.name))
+			data.news.append("Ferdi is done. The %s is back home." % car_name()))
 	data.news.append_array(market.new_day())
 	save_game()
 
@@ -506,7 +596,7 @@ func _idea() -> String:
 		if not has(slot):
 			return _find(slot, "Get a sport %s." % slot)
 	if unlocked(job("swap")):
-		if not engine_of():
+		if data.parts.engine.get("engine", "") == engine_id(data.model, data.variant) and power(spec()) < 190:
 			hint_to = "swap"
 			return "Bolt-on parts won't do it here. You need another engine."
 		if not has("turbo"):
@@ -574,9 +664,11 @@ func options(j: Dictionary) -> Array:
 	if j.kind == "paint":
 		return info.paints.keys().map(func(c: String) -> Dictionary: return {name = c, price = j.get("price", 12), color = info.paints[c]})
 	if j.id == "swap": # only what people really fit in this car
-		var fits: Dictionary = cars[data.model].swaps
+		var now := engine_power(data.parts.engine.get("engine", ""), data.model)
+		var fits: Array = cars[data.model].swaps.keys().filter(func(id: String) -> bool: return engine_power(id, data.model) > now + 1.0) # nobody rebuilds a weaker one
+		fits.sort_custom(func(a: String, b: String) -> bool: return engines[a].price < engines[b].price)
 		return data.stash.filter(func(i: Dictionary) -> bool: return i.get("job", "") == "swap" and misfit(i) == "") \
-			+ fits.keys().map(func(id: String) -> Dictionary: return _new({job = "swap", engine = id}))
+			+ fits.map(func(id: String) -> Dictionary: return _new({job = "swap", engine = id}))
 	if j.kind == "part": # what you own first, then new ones that Ferdi can order
 		var mine: Array = data.stash.filter(func(i: Dictionary) -> bool: return i.get("job", "") == j.id)
 		# what fits this car comes first
@@ -866,7 +958,8 @@ func _take_off(j: Dictionary) -> void:
 	data.next_uid += 1
 	old.merge({uid = data.next_uid, job = j.id, product = -1, fault = "", unknown = false})
 	if j.id == "swap": # the engine it was built with, or the one you put in before
-		old.merge({engine = "", model = data.model, new_price = int(cars[data.model].price * 0.2), photo = "engine_6" if base.cylinders > 4 else "engine_4t" if base.diesel else "engine_4"})
+		var e: Dictionary = engines.get(old.get("engine", ""), {})
+		old.merge({engine = "", model = data.model, new_price = int(e.get("price", cars[data.model].price * 0.2)), photo = e.get("photo", "engine_6" if base.cylinders > 4 else "engine_4t" if base.diesel else "engine_4")})
 		old.gearbox = data.parts.gearbox
 	if j.id == "tires":
 		old.merge({new_price = 60, photo = "tire:" + old.size})
@@ -939,8 +1032,8 @@ func peak_torque(s: CarSpec) -> float:
 ## Newton metres this part can take for a long time.
 func strength(slot: String) -> float:
 	var stock: float = cars[data.model].get("strength", 1.0)
-	if slot == "shafts": # they stay in the car, whatever you bolt in front of them
-		return stock * 1.25 * data.parts.shafts.get("effects", {}).get("hold", 1.0)
+	if slot == "shafts": # made for the engine it was built with, and they stay in the car
+		return maxf(stock, engines.get(engine_id(data.model, data.variant), {}).get("strength", 0.0)) * 1.25 * data.parts.shafts.get("effects", {}).get("hold", 1.0)
 	return engine_of().get("strength", stock)
 
 ## How far you are over that, as a share. 0 is fine.
@@ -950,6 +1043,7 @@ func overload(slot: String, torque: float) -> float:
 ## Your car as it is now, ready for the physics. Pass a tune to try one out.
 func spec(tune: Dictionary = data.tune) -> CarSpec:
 	var s := _stock()
+	_set_drive(s, type_of().get("drive", ""))
 	_put_engine(s, engine_of(), data.model)
 	for id in data.removed:
 		_apply(s, job(id).effects)

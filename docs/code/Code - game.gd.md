@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 1175
+lines: 1269
 ---
 # game.gd
 
-`game/game.gd`, 1175 lines
+`game/game.gd`, 1269 lines
 
 Everything that happens outside a race: money, clock, skills, jobs, wear and saving. Loaded once as the global "Game". No graphics here, so it can be tested on its own.
 
@@ -12,7 +12,7 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 
 **Used by:** [[Code - car_view.gd]] · [[Code - garage.gd]] · [[Code - market.gd]] · [[Code - menu.gd]] · [[Code - phone.gd]] · [[Code - photo_booth.gd]] · [[Code - race.gd]] · [[Code - street.gd]] · [[Code - talk.gd]]
 
-**Reads:** `data/<car>.json`, `data/<car>.tres`, `data/cars.json`, `data/engines.json`, `data/garage.json`, `data/tires.json`, see [[Data files]]
+**Reads:** `data/<car>.json`, `data/<car>.tres`, `data/cars.json`, `data/engines.json`, `data/garage.json`, `data/tires.json`, `data/variants.json`, see [[Data files]]
 
 ## What is in it
 
@@ -22,13 +22,19 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | Sound and settings | `_try_chapter_two()` | For trying things out: starts the morning after Kevin, with a decent car. Never saves, so your own game is safe. |
 | Sound and settings | `is_fresh()` | Nothing has happened in this game yet. |
 | Sound and settings | `start_over()` | A new game. The old one is kept as a copy, under a name that is never used twice. |
-| Cars | `make_car()` | A used car in about this condition. An empty color means as modelled. |
+| Cars | `make_car()` | A used car in about this condition. An empty color means as modelled, an empty variant the type in its .tres file. |
 | Cars | `_modernize()` | Saves from before tire sizes and fitted body kits. |
-| Cars | `colors()` | Material colors for CarView. The dark lines round doors follow the paint. |
-| Cars | `market_cars()` | Cars you can own and buy at this point. Frau Diesel's truck is not one of them. |
-| Cars | `unlocked()` | Jobs, parts, tires, cars and weather with a "from" wait until you are that far up the Board. |
-| Cars | `switch_car()` | Makes data.garage[i] the current car and parks this one in its place. |
-| Cars | `_for_each_car()` | Runs something for every car you own, whichever one is current. |
+| Types | `engine_id()` | The engine this type left the factory with. "" is the one in the car's own .tres file. |
+| Types | `car_name()` | "Alba Romera 174 GTX 3.2 V6". Keeps its name when you swap the engine, as in real life. |
+| Types | `factory()` | A car of this type as it left the factory. |
+| Types | `car_price()` | What it costs in good condition. A stronger type is worth more, but only while that engine is still in it. |
+| Types | `_set_drive()` | Some types came with other driven wheels than the rest. |
+| Types | `_complete_engine()` | The list holds what you can look up: litres, horsepower and torque with their revs. This works out the rest. Engines that were tuned by hand have a curve of their own and keep it. |
+| Types | `colors()` | Material colors for CarView. The dark lines round doors follow the paint. |
+| Types | `market_cars()` | Cars you can own and buy at this point. Frau Diesel's truck is not one of them. |
+| Types | `unlocked()` | Jobs, parts, tires, cars and weather with a "from" wait until you are that far up the Board. |
+| Types | `switch_car()` | Makes data.garage[i] the current car and parks this one in its place. |
+| Types | `_for_each_car()` | Runs something for every car you own, whichever one is current. |
 | Weather | `_turns()` | In The Blocks a night stays as it starts. Later the sky changes its mind: [{at = minute, to = kind}, ...] |
 | Weather | `sky()` | What the sky does at this minute of race night. |
 | Weather | `wetness()` | How wet the road is, from 0 to 1. Rain soaks it in ten minutes, drying takes about an hour. |

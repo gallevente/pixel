@@ -33,6 +33,7 @@ if "--facts" in sys.argv:
     shutil.rmtree(env["APPDATA"], ignore_errors=True)
 
 garage, cars, tires, shop, engines = (json.loads(read(DATA, n + ".json")) for n in ("garage", "cars", "tires", "makobook", "engines"))
+variants = json.loads(read(DATA, "variants.json"))
 districts = [json.loads(read(DATA, n + ".json")) for n in ("blocks", "industrial")]
 cars = {c: i for c, i in cars.items() if not i.get("npc")}  # her truck is not for sale
 facts = json.loads(read(PICTURES, "facts.json"))
@@ -49,7 +50,6 @@ MEASURED = {
 NOTE = {c: c.capitalize() for c in cars}             # id -> name of its note
 NAME = {r["id"]: r["name"] for r in racers}
 car_link = lambda r: "[[%s]]" % NOTE[r["model"]] if r["model"] in cars else "Brunhilde, a truck"
-peak = lambda e: max(a * b / 7023 for a, b in e["curve"])
 written = []
 
 
@@ -82,6 +82,25 @@ def effects(e):
     return out + (["tires with grip %.2f" % e["grip"]] if "grip" in e else [])
 
 
+# What each type really was. Only for our own reference, these names never appear in the game.
+REAL = {
+    "corsetta": {"": "made up, between the 1.0 and the 1.2", "opal10": "1.0 12V, Z10XE", "opal10d": "1.0 Twinport, Z10XEP", "opal12": "1.2 16V, Z12XE", "opal12d": "1.2 Twinport, Z12XEP", "opal14": "1.4 16V, Z14XE", "opal18": "1.8 GSi, Z18XE", "opal13cdt": "1.3 CDTI, Z13DT", "opal17di": "1.7 DI, Y17DTL", "opal17dt": "1.7 DTI, Y17DT", "opal17cdt": "1.7 CDTI, Z17DTH"},
+    "swallow": {"": "1.3, 68 hp", "suzumi10": "1.0, G10A", "suzumi13v": "1.3 16V, G13BB", "4x4": "1.3 with four-wheel drive, 2000", "suzumi13": "GTi, G13B"},
+    "alba": {"": "1.6 TS ECO", "alba16": "1.6 TS", "alba20": "2.0 TS", "alba32": "3.2 GTA V6 24V", "alba19a": "1.9 JTD 101", "alba19b": "1.9 JTD 110", "alba19c": "1.9 JTD 116", "alba19d": "1.9 JTD M-Jet 120", "alba19e": "1.9 JTD 16V 140", "alba19f": "1.9 JTD 16V 150", "alba19g": "1.9 JTD 16V 170"},
+    "gulf": {"": "1.9 TDI 90", "volk14": "1.4 16V", "volk16": "1.6 8V", "volk16v": "1.6 16V", "volk16f": "1.6 FSI", "volk18": "1.8 20V", "volk20": "2.0", "volk18a": "1.8 T 150", "volk18t": "1.8 T 180", "volk23": "2.3 V5, 10 valves", "volk23v": "2.3 V5, 20 valves", "volk28": "2.8 V6 4Motion", "volk32": "R32", "volk19s": "1.9 SDI", "volk19a": "1.9 TDI 101", "volk19b": "1.9 TDI 110", "volk19c": "1.9 TDI 115", "volk19d": "1.9 TDI 131", "volk19": "1.9 TDI 150"},
+    "civet": {"": "1.6i", "hondo14": "1.4i", "hondo14s": "1.4iS", "hondo15": "1.5i VTEC-E", "hondo16s": "1.6 VTEC, 125 hp", "hondo20d": "2.0 TDi 86, from Rover", "hondo20t": "2.0 TDi 105, from Rover", "hondo16": "1.6 VTi, B16A2", "hondo16j": "Civic Ferio Si, only sold in Japan"},
+    "audax": {"": "1.9 TDI 130 quattro", "audax19a": "1.9 TDI 100", "audax19b": "1.9 TDI 115", "audax19c": "1.9 TDI 131", "audax16": "1.6", "audax20": "2.0", "audax20f": "2.0 FSI", "audax18a": "1.8 T 150", "audax18b": "1.8 T 163 quattro", "audax18c": "1.8 T 190 quattro", "audax24": "2.4 V6", "audax25a": "2.5 TDI 155", "audax25b": "2.5 TDI 163", "audax25c": "2.5 TDI 180 quattro", "audax30": "3.0 V6 quattro", "audax42": "S4 4.2 V8"},
+    "bayern": {"": "320i", "bayern16": "316i", "bayern18": "318is", "bayern23": "323i", "bayern25": "325i", "bayern28": "328i", "bayernm30": "M3 3.0", "bayernm32": "M3 3.2", "bayernmgt": "M3 GT, 1995"},
+    "loganov": {"": "1.4 MPI", "dacha12": "1.2 16V", "dacha16m": "1.6 MPI", "dacha15a": "1.5 dCi 68", "dacha15b": "1.5 dCi 75", "dacha15c": "1.5 dCi 86", "dacha16": "1.6 16V"},
+    "volta": {"": "2.3, B230F", "volta20": "2.0, B200F", "volta20v": "2.0 16V, B204E", "volta20t": "2.0 Turbo, B200FT", "volta23": "2.3, B230FB", "volta23l": "2.3 light pressure turbo, B230FK", "volta23v": "2.3 16V, B234F", "volta23t": "2.3 Turbo, B230FT", "volta24d": "2.4 diesel, D24", "volta24t": "2.4 turbodiesel, D24T", "volta24i": "2.4 turbodiesel with intercooler, D24TIC"}}
+rare = lambda id, t: "never for sale" if not variants[id]["types"][t]["weight"] else "%.1g in 100" % (100 * variants[id]["types"][t]["weight"] / sum(v["weight"] for v in variants[id]["types"].values())) if variants[id]["types"][t]["weight"] < 5 else "%d in 100" % round(100 * variants[id]["types"][t]["weight"] / sum(v["weight"] for v in variants[id]["types"].values()))
+
+
+def type_table(c):
+    rows = sorted(facts["types"][c].items(), key=lambda t: t[1]["hp"])
+    return table(["Type", "Really", "Power", "Torque", "Drive", "Good condition", "1/4 mile", "Of all these cars"], [["**%s**" % f["name"].replace(variants[c]["title"] + " ", "", 1), REAL[c][t], "%d hp" % f["hp"], "%d Nm" % f["torque"], f["drive"], "€%d" % f["price"], "%.1f s" % f["quarter"], rare(c, t)] for t, f in rows])
+
+
 # --- Cars -------------------------------------------------------------------
 by_price = sorted(cars, key=lambda c: cars[c]["price"])
 for c in cars:
@@ -99,11 +118,17 @@ for c in cars:
     ["Power", "%d hp" % f["hp"]], ["Torque", "%d Nm at %d rpm" % (f["torque"], f["torque_rpm"])], ["Rev limit", "%d rpm" % f["limiter"]], ["Weight, empty", "%d kg" % f["mass"]],
     ["Flawless 1/8 mile, stock", "%.2f s" % f["eighth"]], ["Flawless 1/4 mile, stock", "%.2f s" % f["quarter"]]])}
 
+## Types
+
+All of them look the same from the outside. See [[Factory types]].
+
+{type_table(c)}
+
 ## Other engines
 
-{table(["Engine", "Power", "Rebuilt", "Fits"], [[engines[e]["name"], "%d hp" % peak(engines[e]), "€%d" % engines[e]["price"], "Bolts in" if how == "bolt" else "Needs mounts"] for e, how in i["swaps"].items()])}
+{table(["Engine", "Power", "Rebuilt", "Fits"], [[engines[e]["name"], "%d hp" % facts["engines"][e]["hp"], "€%d" % facts["engines"][e]["price"], "Bolts in" if how == "bolt" else "Needs mounts"] for e, how in i["swaps"].items()])}
 
-More in [[Engine swaps]].
+And every engine from the list above. More in [[Engine swaps]].
 
 ## Wheels and tires
 
@@ -287,8 +312,9 @@ Out with the old heart, in with a bigger one. From the Industrial zone on, bolt-
 
 ![[swap.png]]
 
-{table(["Engine", "Power", "Torque", "Holds", "Rebuilt", "Goes into"], [["**%s**<br>*%s*" % (e["name"], e["text"]), "%d hp%s" % (peak(e), ", diesel" if e.get("diesel") else ""), "%d Nm" % max(p[1] for p in e["curve"]), "%d Nm" % e["strength"], "€%d" % e["price"], ", ".join("[[%s]]%s" % (NOTE[c], "" if how == "bolt" else " (mounts)") for c, how in fits[k])] for k, e in engines.items()])}
+{table(["Engine", "Power", "Torque", "Holds", "Rebuilt", "Goes into"], [["**%s**<br>*%s*" % (e["name"], e["text"]), "%d hp%s" % (facts["engines"][k]["hp"], ", diesel" if e.get("diesel") else ""), "%d Nm" % facts["engines"][k]["torque"], "%d Nm" % facts["engines"][k]["holds"], "€%d" % facts["engines"][k]["price"], ", ".join("[[%s]]%s" % (NOTE[c], "" if how == "bolt" else " (mounts)") for c, how in fits[k])] for k, e in engines.items() if fits[k]])}
 
+- **Every engine a car was ever sold with** bolts in as well: {len(engines)} engines in total. They are in [[Factory types]]. Ferdi only offers the ones stronger than what you have.
 - **Only realistic swaps.** A car takes the engines people really fit in it, and no others. Where that comes from: [[GDD#17. Real-life examples behind the jobs]].
 - **Mounts:** these don't bolt straight in. A kit costs €240, and the job takes half as long again.
 - An engine comes with its **own gearbox**. The old engine is yours to sell or to put back.
@@ -298,6 +324,26 @@ Out with the old heart, in with a bigger one. From the Industrial zone on, bolt-
 
 Design: [[GDD#Engine swaps]]
 """, "`engines.json` and `cars.json`", {"gdd": '"8"'})
+
+note("systems/Factory types", ["system", "trading"], f"""
+# Factory types
+
+Every car was sold with several engines, and the ones on [[Makobook]] are no different. Most are ordinary. Some are not.
+
+![[types-makobook.png]]
+
+- The ad says which type it is, and the price follows. A strong type costs a lot more, but **sellers differ**: an old man with no idea, a student who needs the rent, or somebody who wants it gone. That is where the luck is.
+- In about 30 days of looking there is a **50% chance** of seeing a car with 200 hp or more, and **25%** that a healthy one can be had for under €2,500.
+- A cheap fast car often has a reason to be cheap. See [[Hidden faults]].
+- A swapped engine does not make it a rare type, and a rare type without its own engine is worth no more than an ordinary one.
+- **Bodies look the same** for now. A GTX has no wide arches yet.
+
+![[types-ad.png]]
+
+{(chr(10) * 2).join("## [[%s]]%s*%s*%s%s" % (NOTE[c], chr(10) * 2, MEASURED[c], chr(10) * 2, type_table(c)) for c in by_price)}
+
+The quarter mile is a flawless run on the worn tires it comes with. Where the figures come from: [[GDD#17. Real-life examples behind the jobs]].
+""", "`variants.json` and `engines.json`", {"gdd": '"5"'})
 
 note("systems/Wheels", ["system", "looks"], f"""
 # Wheels

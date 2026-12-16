@@ -25,14 +25,26 @@ quarter_s: 19.33
 | Flawless 1/8 mile, stock | 12.81 s |
 | Flawless 1/4 mile, stock | 19.33 s |
 
+## Types
+
+All of them look the same from the outside. See [[Factory types]].
+
+| Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
+|---|---|---|---|---|---|---|---|
+| **1.0** | 1.0, G10A | 53 hp | 76 Nm | Front | €772 | 21.2 s | 26 in 100 |
+| **1.3** | 1.3, 68 hp | 69 hp | 103 Nm | Front | €900 | 19.3 s | 48 in 100 |
+| **1.3 4x4** | 1.3 with four-wheel drive, 2000 | 86 hp | 108 Nm | All | €1166 | 19.0 s | 4 in 100 |
+| **1.3 16V** | 1.3 16V, G13BB | 86 hp | 108 Nm | Front | €1060 | 18.9 s | 16 in 100 |
+| **GTy** | GTi, G13B | 101 hp | 113 Nm | Front | €1508 | 18.1 s | 6 in 100 |
+
 ## Other engines
 
 | Engine | Power | Rebuilt | Fits |
 |---|---|---|---|
 | Suzumi 1.3 GTy | 101 hp | €540 | Bolts in |
-| Suzumi 1.6 16V | 106 hp | €480 | Needs mounts |
+| Suzumi 1.6 16V | 107 hp | €480 | Needs mounts |
 
-More in [[Engine swaps]].
+And every engine from the list above. More in [[Engine swaps]].
 
 ## Wheels and tires
 

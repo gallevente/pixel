@@ -7,6 +7,7 @@ Newest first. Every line has a zip in `backups`, see [[Backups]].
 
 | Date | What | Backup |
 |---|---|---|
+| 16 December 2026 | [[Factory types]]: every car for sale has one of the engines its real counterpart was sold with. 98 types, 95 engines | `step5_factory_types` |
 | 16 December 2026 | **Chapter two, the Industrial zone:** ten racers and [[Frau Diesel]], [[Engine swaps]], [[Turbos]], four [[Roads]], [[Weather]] that turns, half mile races, the [[Loganov]] and the [[Volta]]. Also Git | `step5_industrial_zone` |
 | 16 December 2026 | These notes and maps. See [[How to use this vault]] | `step4_obsidian_notes` |
 | 16 December 2026 | [[Car shapes]] rebuilt from measurements: real backs, boots and windows | `step4_car_shapes` |

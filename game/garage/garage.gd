@@ -685,8 +685,8 @@ func _page_tune() -> void:
 
 func _page_car() -> void:
 	var s := Game.spec()
-	add_text(Game.base.name, 30, ORANGE)
-	add_text(Game.cars[Game.data.model].line, 20, GREY)
+	add_text(Game.car_name(), 30, ORANGE)
+	add_text(Game.car_line(), 20, GREY)
 	add_text("%d hp   •   %d kg with you in it%s" % [Game.power(s), s.mass, "   •   best %.2f s" % Game.data.best if Game.data.best else ""])
 	add_text("%s on %d inch %s" % [Game.data.parts.tires.name, Game.rim_inch(), "wheels" if not Game.has("wheels") else Game.tires.rims[Game.data.parts.wheels.style].name.to_lower()], 20, GREY)
 	var looks := Game.style()
@@ -700,7 +700,7 @@ func _page_car() -> void:
 			_look_under = not _look_under
 			_set_lift(false)
 			refresh(), not _busy)
-	if Game.engine_of():
+	if Game.data.parts.engine.get("engine", "") != Game.engine_id(Game.data.model, Game.data.variant):
 		add_text("Engine: %s" % Game.data.parts.engine.name, 20, ORANGE)
 	for slot in Game.info.slots.keys() + (["turbo"] if Game.has("turbo") else []):
 		var c: float = Game.data.parts[slot].condition
@@ -720,7 +720,7 @@ func _page_car() -> void:
 	add_text("Fitted: " + (", ".join(extras) if extras else "nothing yet"), 20, GREY)
 	for i in Game.data.garage.size():
 		var other: Dictionary = Game.data.garage[i]
-		var its_name: String = Game.specs[other.model].name
+		var its_name := Game.car_name(other)
 		add_text(its_name, 20, ORANGE)
 		if not other.working.is_empty():
 			add_text("At Ferdi's until day %d" % other.working.ready_day if other.working.ferdi else "In pieces: %s" % Game.job(other.working.id).name.to_lower(), 20, GREY)
@@ -771,7 +771,7 @@ func _page_race() -> void:
 	if why:
 		add_text(why + ".", 20, RED.lightened(0.2))
 	else:
-		add_text("You drive the %s. Risk: %s, weakest: %s" % [Game.base.name, r.word.to_lower(), Game.info.slots[r.weakest].to_lower()], 20, {Safe = GREEN, Spicy = ORANGE, Stupid = RED.lightened(0.2)}[r.word])
+		add_text("You drive the %s. Risk: %s, weakest: %s" % [Game.car_name(), r.word.to_lower(), Game.info.slots[r.weakest].to_lower()], 20, {Safe = GREEN, Spicy = ORANGE, Stupid = RED.lightened(0.2)}[r.word])
 	if Game.road().has("text"):
 		add_text("%s. %s" % [Game.road().name, Game.road().text], 20, GREY)
 	add_button("RACE %s   %s mile   €%d%s" % [foe.name.to_upper(), Game.mile(), Game.prize(), "   (skips to 20:00)" if Game.hours_left() > 0.0 else ""], _go_racing, not why and not _busy)

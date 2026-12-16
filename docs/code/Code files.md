@@ -3,15 +3,15 @@ tags: [code]
 ---
 # Code files
 
-19 scripts, 5889 lines. How they fit together: [[Architecture]] and [[Code map.canvas|Code map]].
+19 scripts, 6055 lines. How they fit together: [[Architecture]] and [[Code map.canvas|Code map]].
 
 | Script | Lines | What it is |
 |---|---|---|
-| [[Code - game.gd]] | 1175 | Everything that happens outside a race: money, clock, skills, jobs, wear and saving. |
+| [[Code - game.gd]] | 1269 | Everything that happens outside a race: money, clock, skills, jobs, wear and saving. |
+| [[Code - test_garage.gd]] | 745 | Run: godot --headless --path game --script res://test_garage.gd Checks jobs, skills, wear, tuning and saving. |
 | [[Code - garage.gd]] | 878 | The driveway: your car on the left, what you can do with it on the right. |
-| [[Code - test_garage.gd]] | 678 | Run: godot --headless --path game --script res://test_garage.gd Checks jobs, skills, wear, tuning and saving. |
-| [[Code - phone.gd]] | 443 | Your phone: Makobook, Tunershop, ShitboxForum and your own parts. |
-| [[Code - market.gd]] | 454 | Buying and selling: Makobook ads, haggling, visits, Tunershop orders and the forum. |
+| [[Code - phone.gd]] | 442 | Your phone: Makobook, Tunershop, ShitboxForum and your own parts. |
+| [[Code - market.gd]] | 460 | Buying and selling: Makobook ads, haggling, visits, Tunershop orders and the forum. |
 | [[Code - race.gd]] | 387 | One drag race: the lights, the two cars, the weather and the time slip. |
 | [[Code - car_view.gd]] | 279 | Shows a CarSim: model, wheels, body movement, smoke and sound. |
 | [[Code - photo_booth.gd]] | 197 | Takes pixel photos of parts, cars and people with a tiny camera of its own. |

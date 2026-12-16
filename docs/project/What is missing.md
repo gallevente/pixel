@@ -6,6 +6,7 @@ tags: [project]
 ## To finish the first version
 
 - [ ] Wraps and stickers, see [[Paint jobs]]
+- [ ] Strong types that also look the part: wide arches, bigger wheels, see [[Factory types]]
 - [ ] Real sound recordings, see [[Sounds and music]]
 - [ ] A stranger plays from START to [[Kevin]] without help
 

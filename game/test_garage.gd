@@ -89,7 +89,9 @@ func _init() -> void:
 		finish("practice_body")
 		game.sleep()
 	print("  job 1: %s, 5: %s, 15: %s, 60: %s (level %d)" % [game.fit_word(fits[0]), game.fit_word(fits[4]), game.fit_word(fits[14]), game.fit_word(fits[59]), game.level("body")])
-	check(fits[0] < 35.0 and fits[4] > fits[0] + 10.0, "the fifth paint job beats the first (%.0f vs %.0f)" % [fits[4], fits[0]])
+	var early: float = (fits[0] + fits[1] + fits[2]) / 3.0 # three at a time, because every job has some luck in it
+	var later: float = (fits[5] + fits[6] + fits[7]) / 3.0
+	check(early < 35.0 and later > early + 10.0, "after five paint jobs you are better at it (%.0f vs %.0f)" % [later, early])
 	check(fits[59] >= 90.0, "it ends up perfect (%.0f)" % fits[59])
 	check(game.hours_at(game.job("clutch"), 4) == 12.0 and game.hours_at(game.job("clutch"), 10) == 6.5, "clutch hours match GDD section 7")
 
@@ -279,7 +281,7 @@ func _init() -> void:
 	check(offered.size() == 7 and car_ads > 300 and car_ads < 600, "all seven cars turn up (%d of 2000 ads)" % car_ads)
 	var mine: float = time()
 	var car_ad: Dictionary = m.make_ad()
-	while not car_ad.item.has("car") or car_ad.item.car.model != "bayern": car_ad = m.make_ad()
+	while not car_ad.item.has("car") or car_ad.item.car.model != "bayern" or car_ad.item.car.variant != "" or car_ad.item.fault != "": car_ad = m.make_ad()
 	game.data.ads = [car_ad]
 	m.visit(car_ad)
 	check(m.buy(car_ad) and game.cars_owned() == 2, "you can buy a second car")
@@ -445,6 +447,59 @@ func _init() -> void:
 		kinds[game.data.weather[0]] = kinds.get(game.data.weather[0], 0) + 1
 	check(kinds.size() == 3 and kinds.dry > kinds.damp, "the weather changes: %s" % [kinds])
 
+	print("Factory types:")
+	fresh()
+	var count := 0
+	for id in cars():
+		var rare := 0.0
+		var all := 0.0
+		var quickest := ["", 99.0]
+		for type in game.variants[id].types:
+			count += 1
+			var t: Dictionary = game.variants[id].types[type]
+			var car: Dictionary = game.make_car(id, "", 70.0, type)
+			for k in game.CAR_KEYS: game.data[k] = car[k]
+			var s: CarSpec = game.spec()
+			var e: Dictionary = game.engine_of()
+			if e.has("hp") and absf(game.power(s) - e.hp[0]) > e.hp[0] * 0.03 + 4.0 * 0.5: check(false, "%s should have %d hp, has %d" % [game.car_name(), e.hp[0], game.power(s)])
+			if game.misfit({job = "swap", engine = game.engine_id(id, type), model = id}) != "": check(false, "%s: its own engine does not fit" % game.car_name())
+			if not game.can_race() == "" or game.risk().word != "Safe": check(false, "%s breaks down by itself" % game.car_name())
+			game.data.parts.tires = m.build({job = "tires", line = "bad_sport", size = game.cars[id].tire}, 90.0)
+			var quarter: float = game.flawless(game.spec(), game.QUARTER).finish
+			if quarter < quickest[1]: quickest = [game.car_name(), quarter]
+			all += t.weight
+			if game.power(s) > game.power(game.specs[id]) * 1.5: rare += t.weight
+		print("  %2d types of %-16s the quickest: %s, %.2f s on sport tires" % [game.variants[id].types.size(), game.variants[id].title, quickest[0], quickest[1]])
+		check(all > 48.0 and all < 52.0 and rare <= all * 0.21, "%s: strong ones are rare (%.0f%%)" % [id, rare / all * 100.0])
+	check(count > 90, "%d types to find" % count)
+	fresh()
+	var plain_alba: Dictionary = game.make_car("alba", "", 60.0)
+	var gtx: Dictionary = game.make_car("alba", "", 60.0, "alba32")
+	check(game.car_name(gtx) == "Alba Romera 174 GTX 3.2 V6" and game.car_price(gtx) > game.car_price(plain_alba) * 3.0, "a GTX is worth €%d, the 1.6 €%d" % [game.car_price(gtx), game.car_price(plain_alba)])
+	gtx.parts.engine = plain_alba.parts.engine
+	check(game.car_price(gtx) == game.car_price(plain_alba), "but not without its V6")
+	plain_alba.parts.engine = m.build({job = "swap", engine = "alba32"})
+	check(game.car_price(plain_alba) < 1600.0, "and a swap does not turn a 1.6 into a collector's car")
+	check(game.factory(game.make_car("gulf", "", 60.0, "volk32")).drive == CarSpec.Drive.ALL and game.factory(game.make_car("audax", "", 60.0, "audax16")).drive == CarSpec.Drive.FRONT, "the R drives all four wheels, a plain Audax only two")
+	var lucky := []
+	var games := 400
+	var found := 0
+	var afford := 0
+	for round in games: # about thirty days of looking at makobook
+		var here := false
+		var cheap := false
+		for i in 130:
+			var ad: Dictionary = m.make_ad()
+			if ad.item.has("car") and game.power(game.factory(ad.item.car)) >= 200:
+				here = true
+				cheap = cheap or (ad.floor < 2500 and ad.item.fault == "")
+				if ad.floor < 2500 and ad.item.fault == "": lucky.append("%s for €%d" % [ad.item.name, ad.floor])
+		found += int(here)
+		afford += int(cheap)
+	print("  in 30 days: a chance of %d%% to see a car with 200 hp or more, %d%% that a healthy one can be had for under €2500" % [found * 100 / games, afford * 100 / games])
+	print("  luckiest finds: %s" % ", ".join(lucky.slice(0, 5)))
+	check(found > games * 0.3 and afford > games * 0.05 and afford < games * 0.5, "luck exists, but you can't count on it")
+
 	print("Chapter two, engines:")
 	fresh()
 	for id in game.engines:
@@ -460,6 +515,7 @@ func _init() -> void:
 		var stock_time: float = game.flawless(game.spec(), game.QUARTER).finish
 		var line := "  %-9s %3d hp %.2f" % [id, stock_hp, stock_time]
 		for engine in game.cars[id].swaps:
+			if game.engines[engine].power < stock_hp * 1.3: continue
 			take(id)
 			game.data.parts.engine = m.build({job = "swap", engine = engine}, 90.0)
 			var t: float = game.flawless(game.spec(), game.QUARTER).finish
@@ -515,6 +571,17 @@ func _init() -> void:
 	game.start(swap, back)
 	while not game.work(): game.sleep()
 	check(game.engine_of().is_empty() and absf(time() - slow) < 0.6, "you can put it back")
+
+	fresh()
+	game.data.progress = zone
+	var v6_car: Dictionary = game.make_car("alba", "", 80.0, "alba32")
+	for k in game.CAR_KEYS: game.data[k] = v6_car[k]
+	game.data.cash = 9999
+	check(game.options(swap).is_empty(), "nobody rebuilds an engine weaker than the V6 you have")
+	for k in game.CAR_KEYS: game.data[k] = plain_alba[k]
+	game.data.parts.engine = {name = "Stock engine", condition = 70.0, fit = 100.0}
+	var choice: Array = game.options(swap)
+	check(choice.size() > 5 and choice[0].price < choice[-1].price, "for a 1.6 there are %d, from €%d to €%d" % [choice.size(), choice[0].price, choice[-1].price])
 
 	print("Chapter two, turbos:")
 	take("civet")

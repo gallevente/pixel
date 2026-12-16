@@ -25,14 +25,32 @@ quarter_s: 19.52
 | Flawless 1/8 mile, stock | 12.98 s |
 | Flawless 1/4 mile, stock | 19.52 s |
 
+## Types
+
+All of them look the same from the outside. See [[Factory types]].
+
+| Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
+|---|---|---|---|---|---|---|---|
+| **Kombi 2.4 D** | 2.4 diesel, D24 | 82 hp | 145 Nm | Rear | €1220 | 21.9 s | 4 in 100 |
+| **Kombi 2.4 TD 109** | 2.4 turbodiesel, D24T | 109 hp | 190 Nm | Rear | €1588 | 20.3 s | 4 in 100 |
+| **Kombi 2.0** | 2.0, B200F | 112 hp | 158 Nm | Rear | €1636 | 19.9 s | 10 in 100 |
+| **Kombi** | 2.3, B230F | 116 hp | 185 Nm | Rear | €1700 | 19.5 s | 20 in 100 |
+| **Kombi 2.4 TD 122** | 2.4 turbodiesel with intercooler, D24TIC | 122 hp | 240 Nm | Rear | €1796 | 19.4 s | 8 in 100 |
+| **Kombi 2.3** | 2.3, B230FB | 131 hp | 185 Nm | Rear | €1972 | 19.2 s | 22 in 100 |
+| **Kombi 2.3 light Turbo** | 2.3 light pressure turbo, B230FK | 135 hp | 230 Nm | Rear | €2052 | 19.0 s | 12 in 100 |
+| **Kombi 2.0 16V** | 2.0 16V, B204E | 139 hp | 181 Nm | Rear | €2148 | 18.9 s | 2 in 100 |
+| **Kombi 2.0 Turbo** | 2.0 Turbo, B200FT | 155 hp | 230 Nm | Rear | €2516 | 18.5 s | 6 in 100 |
+| **Kombi 2.3 16V** | 2.3 16V, B234F | 155 hp | 204 Nm | Rear | €2516 | 18.7 s | 4 in 100 |
+| **Kombi 2.3 Turbo** | 2.3 Turbo, B230FT | 165 hp | 264 Nm | Rear | €2212 | 18.3 s | 6 in 100 |
+
 ## Other engines
 
 | Engine | Power | Rebuilt | Fits |
 |---|---|---|---|
-| Volta 2.3 Turbo | 164 hp | €850 | Bolts in |
-| Toyama 3.0 six | 219 hp | €2600 | Needs mounts |
+| Volta 2.3 Turbo | 165 hp | €850 | Bolts in |
+| Toyama 3.0 six | 220 hp | €2600 | Needs mounts |
 
-More in [[Engine swaps]].
+And every engine from the list above. More in [[Engine swaps]].
 
 ## Wheels and tires
 

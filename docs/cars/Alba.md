@@ -25,14 +25,32 @@ quarter_s: 19.27
 | Flawless 1/8 mile, stock | 12.89 s |
 | Flawless 1/4 mile, stock | 19.27 s |
 
+## Types
+
+All of them look the same from the outside. See [[Factory types]].
+
+| Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
+|---|---|---|---|---|---|---|---|
+| **1.9 JTX 101** | 1.9 JTD 101 | 101 hp | 200 Nm | Front | €1436 | 19.6 s | 4 in 100 |
+| **1.6** | 1.6 TS ECO | 105 hp | 140 Nm | Front | €1500 | 19.3 s | 26 in 100 |
+| **1.9 JTX 110** | 1.9 JTD 110 | 110 hp | 275 Nm | Front | €1580 | 18.8 s | 4 in 100 |
+| **1.9 JTX 116** | 1.9 JTD 116 | 116 hp | 275 Nm | Front | €1676 | 18.7 s | 8 in 100 |
+| **1.6 120** | 1.6 TS | 120 hp | 146 Nm | Front | €1740 | 18.8 s | 22 in 100 |
+| **1.9 JTX 120** | 1.9 JTD M-Jet 120 | 120 hp | 280 Nm | Front | €1740 | 18.6 s | 6 in 100 |
+| **1.9 JTX 140** | 1.9 JTD 16V 140 | 140 hp | 305 Nm | Front | €2140 | 18.0 s | 4 in 100 |
+| **1.9 JTX 150** | 1.9 JTD 16V 150 | 150 hp | 305 Nm | Front | €2364 | 17.9 s | 4 in 100 |
+| **2.0 Twin Flame** | 2.0 TS | 150 hp | 181 Nm | Front | €2076 | 17.8 s | 14 in 100 |
+| **1.9 JTX 170** | 1.9 JTD 16V 170 | 170 hp | 330 Nm | Front | €2892 | 17.6 s | 2 in 100 |
+| **GTX 3.2 V6** | 3.2 GTA V6 24V | 250 hp | 300 Nm | Front | €6268 | 16.7 s | 6 in 100 |
+
 ## Other engines
 
 | Engine | Power | Rebuilt | Fits |
 |---|---|---|---|
-| Alba 2.0 Twin Flame | 149 hp | €780 | Bolts in |
-| Alba 3.2 V6 | 249 hp | €3400 | Needs mounts |
+| Alba 2.0 Twin Flame | 150 hp | €780 | Bolts in |
+| Alba 3.2 V6 | 250 hp | €3400 | Needs mounts |
 
-More in [[Engine swaps]].
+And every engine from the list above. More in [[Engine swaps]].
 
 ## Wheels and tires
 
