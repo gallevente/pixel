@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 1429
+lines: 1432
 ---
 # game.gd
 
-`game/game.gd`, 1429 lines
+`game/game.gd`, 1432 lines
 
 Everything that happens outside a race: money, clock, skills, jobs, wear and saving. Loaded once as the global "Game". No graphics here, so it can be tested on its own.
 

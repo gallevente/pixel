@@ -826,7 +826,7 @@ Checked on 15 December 2026. **Installed:** Blender 5.3, Node, Godot 4.8 (in `to
 | Check the physics | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://race/test_physics.gd` |
 | Check jobs, wear and tuning | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --quit-after 3 --script res://test_garage.gd` |
 | Refresh the Obsidian notes in `docs` | `D:\5.3\python\bin\python.exe tools\build_vault.py`, with `--facts` for new times and pictures |
-| Look at the first day, without saving | `tools\godot\Godot_v4.8-stable_win64.exe --path game -- newgame` |
+| Play a second game with its own save, from the first day | `tools\godot\Godot_v4.8-stable_win64.exe --path game -- newgame` |
 | Check the first day | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_start.gd` |
 | Check the pause menu | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_pause.gd` |
 | Rebuild a model | `D:\blender.exe --background --factory-startup --python art\build_cars.py -- gulf` (or `build_kits.py`, `build_wheels.py`, `build_blocks.py`, `build_industrial.py`, `build_truck.py`, `build_home.py`, `build_warehouse.py`, `build_parts.py`). Trees, people, windows and signs are shared in `scenery.py` |

@@ -885,6 +885,24 @@ func _init() -> void:
 	var copy = JSON.parse_string(text)
 	game.data = copy
 	check(absf(time() - game.flawless(game.spec()).finish) < 0.001 and game.level("body") == 0, "a saved game loads and drives the same")
+	var dir := DirAccess.open("user://") # a file of its own, next to the real one
+	var mine_before := FileAccess.get_file_as_string("user://save.json")
+	game.slot = "selftest"
+	game.can_save = true
+	game.data.cash = 4321
+	game.save_game()
+	game.data.cash = 1234
+	game.save_game()
+	game.new_game()
+	game.load_game()
+	check(game.data.cash == 1234 and not game.data.choosing and dir.file_exists("selftest.bak"), "another slot saves and goes on where you left it")
+	dir.remove("selftest.json")
+	game.new_game()
+	game.load_game()
+	check(game.data.cash == 4321, "and has its own backup")
+	game.can_save = false
+	dir.remove("selftest.bak")
+	check(FileAccess.get_file_as_string("user://save.json") == mine_before and not dir.file_exists("selftest.json"), "the real save is not touched by it")
 	game.free()
 	print("FAILED: %d" % failed if failed else "ALL OK")
 	quit(1 if failed else 0)

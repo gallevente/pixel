@@ -17,7 +17,7 @@ In PowerShell.
 & D:\pixel\tools\godot\Godot_v4.8-stable_win64.exe --path D:\pixel\game -- chapter2
 ```
 
-**Look at the first day,** with the empty driveway and the choice of three cars. It never saves either.
+**A second game next to your own,** starting with the empty driveway and the choice of three cars. It saves in its own file and goes on where you left it. Choose START OVER in its menu for a fresh one.
 
 ```powershell
 & D:\pixel\tools\godot\Godot_v4.8-stable_win64.exe --path D:\pixel\game -- newgame

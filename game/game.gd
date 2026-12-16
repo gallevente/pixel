@@ -2,7 +2,6 @@ extends Node
 ## Everything that happens outside a race: money, clock, skills, jobs, wear and saving.
 ## Loaded once as the global "Game". No graphics here, so it can be tested on its own.
 
-const SAVE := "user://save.json"
 const VERSION := 1
 const SETTINGS := "user://settings.cfg"
 const DAY_START := 8.0
@@ -44,6 +43,7 @@ var specs := {} ## model -> CarSpec
 var base: CarSpec: ## the current car as it left the factory
 	get: return specs[data.model]
 var can_save := true ## tests switch this off
+var slot := "save" ## name of the save file. The newgame try-out has its own, so it never touches your real game
 var at_title := true ## the title screen shows once per start
 var settings := {volume = 80.0, full_screen = false}
 var hint_to := "" ## where tapping the hint goes: race, tune, car, makobook, ad or the id of a job
@@ -80,9 +80,9 @@ func _init() -> void:
 func _ready() -> void:
 	if "chapter2" in OS.get_cmdline_user_args():
 		_try_chapter_two()
-	elif "newgame" in OS.get_cmdline_user_args(): # the first day, without touching your own game
-		can_save = false
 	else:
+		if "newgame" in OS.get_cmdline_user_args(): # a second game next to your own. It goes on where you left it
+			slot = "newgame"
 		load_game()
 	var file := ConfigFile.new()
 	if file.load(SETTINGS) == OK:
@@ -187,9 +187,9 @@ func is_fresh() -> bool:
 
 ## A new game. The old one is kept as a copy, under a name that is never used twice.
 func start_over() -> void:
-	if can_save and FileAccess.file_exists(SAVE):
+	if can_save and FileAccess.file_exists(_path()):
 		save_game()
-		DirAccess.copy_absolute(SAVE, "user://save_day%d_%d.json" % [data.day, Time.get_unix_time_from_system()])
+		DirAccess.copy_absolute(_path(), "user://%s_day%d_%d.json" % [slot, data.day, Time.get_unix_time_from_system()])
 	new_game()
 	rival = 0
 	climbed = false
@@ -197,10 +197,13 @@ func start_over() -> void:
 
 # --- Saving -----------------------------------------------------------------
 
+func _path(ending := ".json") -> String:
+	return "user://" + slot + ending
+
 func save_game() -> void:
 	if not can_save:
 		return
-	var file := FileAccess.open(SAVE + ".new", FileAccess.WRITE)
+	var file := FileAccess.open(_path(".json.new"), FileAccess.WRITE)
 	if not file:
 		push_warning("Could not save: %s" % error_string(FileAccess.get_open_error()))
 		return
@@ -208,12 +211,12 @@ func save_game() -> void:
 	file.close()
 	# Keep the previous save, and only swap in a file that was written completely
 	var dir := DirAccess.open("user://")
-	if dir.file_exists("save.json"):
-		dir.rename("save.json", "save.bak")
-	dir.rename("save.json.new", "save.json")
+	if dir.file_exists(slot + ".json"):
+		dir.rename(slot + ".json", slot + ".bak")
+	dir.rename(slot + ".json.new", slot + ".json")
 
 func load_game() -> void:
-	for path in [SAVE, "user://save.bak"]:
+	for path in [_path(), _path(".bak")]:
 		if not FileAccess.file_exists(path):
 			continue
 		var loaded = JSON.parse_string(FileAccess.get_file_as_string(path))
@@ -230,7 +233,7 @@ func load_game() -> void:
 			return
 		push_warning("%s could not be read, trying the backup" % path)
 	var old := ConfigFile.new() # record from before there was a save file
-	if old.load("user://best.cfg") == OK:
+	if slot == "save" and old.load("user://best.cfg") == OK:
 		data.best = old.get_value("best", base.name, 0.0)
 
 # --- Cars -------------------------------------------------------------------

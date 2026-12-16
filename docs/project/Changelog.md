@@ -7,6 +7,7 @@ Newest first. Every line has a zip in `backups`, see [[Backups]].
 
 | Date | What | Backup |
 |---|---|---|
+| 16 December 2026 | The `newgame` try-out saves too, in its own file. See [[Save game]] | in Git |
 | 16 December 2026 | [[Making money]]: races against strangers, regular jobs, and Ferdi only teaches | `step5_making_money` |
 | 16 December 2026 | Fixed: people talked about a Corsetta, a blue door or road tires you didn't have. Lines now follow your car, see [[Story]] | in Git |
 | 16 December 2026 | You buy your first car yourself: [[Corsetta]], [[Swallow]] or [[Loganov]]. See [[First five minutes]] | `step5_first_car` |
