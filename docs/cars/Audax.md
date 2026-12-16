@@ -44,7 +44,7 @@ All of them look the same from the outside. See [[Factory types]].
 | **2.5 V6 TD 163** | 2.5 TDI 163 | 163 hp | 310 Nm | Front | €3391 | 18.1 s | 4 in 100 |
 | **2.4 V6** | 2.4 V6 | 170 hp | 230 Nm | Front | €3564 | 17.9 s | 4 in 100 |
 | **2.5 V6 TD 180 quattra** | 2.5 TDI 180 quattro | 180 hp | 370 Nm | All | €4264 | 17.1 s | 4 in 100 |
-| **1.8 Turbo 190 quattra** | 1.8 T 190 quattro | 190 hp | 240 Nm | All | €4584 | 17.0 s | 4 in 100 |
+| **1.8 Turbo 190 quattra** | 1.8 T 190 quattro | 190 hp | 240 Nm | All | €4584 | 16.9 s | 4 in 100 |
 | **3.0 V6 quattra** | 3.0 V6 quattro | 220 hp | 300 Nm | All | €5672 | 16.1 s | 2 in 100 |
 | **S 4.2 V8 quattra** | S4 4.2 V8 | 344 hp | 410 Nm | All | €11336 | 14.4 s | 2 in 100 |
 

@@ -1,4 +1,4 @@
-"""The seven starter cars, and the two that come with the Industrial zone.
+"""The seven starter cars, and the two that come with the Industrial zone. The thirteen in more_cars.py are built here too.
 Build all:  blender --background --factory-startup --python art/build_cars.py
 Build some: ... --python art/build_cars.py -- gulf civet
 
@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit
 from kit import Batch, mat
 from carkit import Car
+from more_cars import MORE
 
 
 def corsetta():
@@ -423,7 +424,7 @@ def volta():
     return c.done((1.80, 1.42), exhaust_x=-0.44)
 
 
-CARS = {f.__name__: f for f in (corsetta, swallow, gulf, civet, alba, bayern, audax, loganov, volta)}
+CARS = {f.__name__: f for f in (corsetta, swallow, gulf, civet, alba, bayern, audax, loganov, volta) + MORE}
 
 if __name__ == "__main__":
     wanted = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else list(CARS)

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Skado Oktavia 1.9 TD 90"
+drive = 0
+mass = 1320.0
+driven_load = 0.62
+cg_ratio = 0.21
+drag_area = 0.63
+torque = PackedVector2Array(700, 73.5, 1300, 151.2, 1900, 210, 4000, 158, 4900, 71.1)
+idle = 850.0
+limiter = 4800.0
+launch_rpm = 2500.0
+gears = PackedFloat32Array(3.70, 2.05, 1.36, 1.00, 0.78)
+final_drive = 3.37
+efficiency = 0.9
+clutch_torque = 356.0
+engine_inertia = 0.186
+wheel_inertia = 2.4
+wheel_radius = 0.31725
+tire_grip = 0.72
+cylinders = 4
+diesel = true

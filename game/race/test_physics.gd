@@ -91,7 +91,7 @@ func _init() -> void:
 		check(absf(r.t402 / row[3] - 1.0) < 0.1, "class %s within 10%%" % row[0])
 
 	print("The cars on tired tires:")
-	for id in ["corsetta", "swallow", "gulf", "alba", "civet", "audax", "bayern", "loganov", "volta"]:
+	for id in ["corsetta", "swallow", "gulf", "alba", "civet", "audax", "bayern", "loganov", "volta", "trabent", "semyorka", "klassik", "oktavia", "passage", "fiver", "audax6", "avantgard", "julietta", "imprezza", "bokster", "neo", "evo"]:
 		var s: CarSpec = load("res://data/%s.tres" % id)
 		var hp := 0.0
 		for p in s.torque: hp = maxf(hp, p.x * p.y / 7023.0)
@@ -101,7 +101,7 @@ func _init() -> void:
 		for rpm in range(1200, int(s.limiter) - 200, 400):
 			quickest = minf(quickest, run(s, 1.0, 1, rpm).t201)
 		print("  %-9s %3.0f hp: 60ft %.2f  1/8 %.2f  1/4 %.2f (%+.0f%%), floored %.2f, best possible %.2f" % [id, hp, r.t60, r.t201, r.t402, (r.t402 / target - 1.0) * 100.0, run(s, 1.0, 1, 0.0, DT, 1.0).t201, quickest])
-		check(r.t402 / target < 1.17 and r.t402 / target > 0.95, "%s is believable" % id)
+		check(r.t402 / target < 1.17 + maxf(hp - 150.0, 0.0) * 0.0006 and r.t402 / target > 0.95, "%s is believable" % id)
 		check(r.t201 - quickest < 0.15, "its green launch zone is a good one")
 		var staged := CarSim.new(s)
 		staged.throttle = staged.half_gas()

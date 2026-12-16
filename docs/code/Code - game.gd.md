@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 1483
+lines: 1507
 ---
 # game.gd
 
-`game/game.gd`, 1483 lines
+`game/game.gd`, 1507 lines
 
 Everything that happens outside a race: money, clock, skills, jobs, wear and saving. Loaded once as the global "Game". No graphics here, so it can be tested on its own.
 
@@ -60,7 +60,7 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | The Board | `fill()` | Puts the name of your car into a line of dialogue. |
 | The Board | `hint()` | One sentence on what to do next, so nobody has to guess. Also sets hint_to, the place to do it. |
 | The Board | `_idea()` | The cheapest thing that still helps. Looks at today's ads first, because used is cheaper. |
-| The Board | `_faster_car()` | The fastest car in today's ads that you can pay for and that is clearly quicker from the factory than yours, or {}. |
+| The Board | `_faster_car()` | The best car in today's ads that you can pay for and that is clearly better than yours, or {}. In The Blocks both count as they left the factory. Later it has to beat what you built, on the road of your next rival. |
 | The Board | `_find()` | Points at the best affordable ad for this job, or at the job itself when there is none. |
 | Skills | `learn()` | Returns how many levels were gained. |
 | Skills | `shift_at_ferdis()` | Ferdi doesn't pay. He teaches. |
@@ -71,6 +71,7 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | What fits what | `size_of()` | "195/55 R16" -> width in mm, side height in percent, rim in inches and the real outer radius in metres. |
 | What fits what | `spare_tires()` | Tires lying around that go on rims of this size, best first. |
 | What fits what | `misfit()` | Empty when this part goes on the current car, otherwise why it doesn't. |
+| What fits what | `rim()` | A design from the shop, or the wheels a car was born with. |
 | What fits what | `style()` | How much people turn their heads, from 0 to about 100. The crowd tips for it. |
 | What fits what | `my_hours()` | How long it takes you today. Rain on the driveway adds half, a lift takes a third off. |
 | What fits what | `needs_mounts()` | This engine only goes in with a kit of mounts: extra money, and half as long again. |

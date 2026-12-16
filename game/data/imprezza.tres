@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Subura Imprezza 2.0"
+drive = 2
+mass = 1355.0
+driven_load = 1
+cg_ratio = 0.2
+drag_area = 0.68
+torque = PackedVector2Array(700, 95.7, 2150, 160.1, 3600, 184, 5600, 156.8, 6300, 94.1)
+idle = 850.0
+limiter = 6200.0
+launch_rpm = 3128.0
+gears = PackedFloat32Array(3.55, 2.05, 1.38, 1.05, 0.85)
+final_drive = 3.88
+efficiency = 0.82
+clutch_torque = 314.4
+engine_inertia = 0.14
+wheel_inertia = 4.6
+wheel_radius = 0.31595
+tire_grip = 0.72
+cylinders = 4
+diesel = false

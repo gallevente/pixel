@@ -16,7 +16,7 @@ It is a button. Tapping it goes to the place it talks about:
 - the **ad of a faster car**, when yours is at its limit and you can pay for it. If nobody sells one today: the next upgrade
 - the Board, when you are short on money: [[Making money|race for some]], or find work on your phone
 
-When everything is fitted it names what is left, the biggest step first: a bigger engine, semi-slicks, or a faster car.
+When everything is fitted it names what is left, the biggest step first: worn parts, a bigger engine, semi-slicks, or a car from today's ads that would beat your next rival on their road.
 
 It was added because in 13 days of playing, not one ad had been opened. Text alone wasn't enough.
 

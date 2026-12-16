@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Bayern Fiver 520"
+drive = 1
+mass = 1485.0
+driven_load = 0.49
+cg_ratio = 0.19
+drag_area = 0.61
+torque = PackedVector2Array(700, 98.8, 2450, 165.3, 4200, 190, 5900, 178.6, 6600, 107.1)
+idle = 750.0
+limiter = 6500.0
+launch_rpm = 3080.0
+gears = PackedFloat32Array(3.55, 2.05, 1.38, 1.05, 0.85)
+final_drive = 3.85
+efficiency = 0.88
+clutch_torque = 324.0
+engine_inertia = 0.14
+wheel_inertia = 2.8
+wheel_radius = 0.32375
+tire_grip = 0.72
+cylinders = 6
+diesel = false

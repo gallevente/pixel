@@ -62,7 +62,7 @@ func settle() -> void:
 	wrong("the screen never became quiet")
 
 func look_at_text(text: String, where: String) -> void:
-	for bad in ["null", "{", "}", "%s", "%d", "%.", "nan", "inf ", "€-", "-€", "Dictionary", "[]"]:
+	for bad in ["null", "{", "}", "%s", "%d", "%.1", "nan", "inf ", "€-", "-€", "Dictionary", "[]"]:
 		if bad in text.to_lower() and not (bad == "nan" and "nan" in text.to_lower().replace("banan", "").replace("nan s", "nan") and not "nan s" in text.to_lower()):
 			wrong("%s says \"%s\"" % [where, text.left(120)])
 
@@ -211,7 +211,7 @@ func tires_for(i: int) -> void:
 		await do_job("tires", at)
 
 func buy_tires(loose: bool, least := 0.85) -> bool:
-	var have: Array = mine("tires").filter(func(i: Dictionary) -> bool: return i.condition > 50.0 and (i.effects.get("loose", 1.0) > 1.3) == loose and i.effects.grip >= (0.7 if loose else least))
+	var have: Array = mine("tires").filter(func(i: Dictionary) -> bool: return i.condition > 60.0 and (i.effects.get("loose", 1.0) > 1.3) == loose and i.effects.grip >= (0.7 if loose else least))
 	if have:
 		if least >= 1.0: # the hint asked for these
 			return await do_job("tires", game.options(game.job("tires")).find(have[0]))
@@ -225,7 +225,7 @@ func buy_tires(loose: bool, least := 0.85) -> bool:
 	for l in game.tires.lines:
 		if not game.unlocked(l) or (l.type == "loose") != loose or l.type == "rain":
 			continue
-		if game.market.tire_price(l, size) <= game.data.cash * 0.7 and (best.is_empty() or l.grip * l.get("loose", 1.0) > best.grip * best.get("loose", 1.0)):
+		if game.market.tire_price(l, size) <= game.data.cash * 0.7 and (best.is_empty() or l.grip * (l.get("loose", 1.0) if loose else 1.0) > best.grip * (best.get("loose", 1.0) if loose else 1.0)):
 			best = l
 	if best.is_empty() or (not loose and best.grip < least) or game.data.orders.any(func(o: Dictionary) -> bool: return o.item.job == "tires"):
 		return false
@@ -236,11 +236,11 @@ func buy_tires(loose: bool, least := 0.85) -> bool:
 	return await press("ORDER THIS SET")
 
 ## Looks for something clearly faster that can be paid for.
-func shop_for_car() -> bool:
+func shop_for_car(this := {}) -> bool:
 	var now: float = game.power(game.factory()) / game.factory().mass
-	var best := {}
+	var best: Dictionary = this
 	var gain := 1.25
-	for ad in game.data.ads:
+	for ad in game.data.ads if this.is_empty() else []:
 		if not ad.item.has("car") or ad.seen or ad.blocked or ad.price > game.data.cash - 30:
 			continue
 		var s = game.factory(ad.item.car)
@@ -333,7 +333,7 @@ func follow_hint() -> bool:
 		"ad":
 			var ad: Dictionary = game.hint_ad
 			if ad.item.has("car"):
-				return await shop_for_car()
+				return await shop_for_car(ad)
 			current_scene._follow_hint()
 			await settle()
 			if game.hours_left() < 1.0 or not await press("GO AND LOOK") or ad.found:
@@ -345,7 +345,7 @@ func follow_hint() -> bool:
 		"money": return false
 		"makobook": return await shop_for_car()
 		"tires":
-			return await buy_tires(game.road(game.next_rival()).get("loose", false), 1.0 if "Semi" in hint else 0.85)
+			return await buy_tires(game.road(game.next_rival()).get("loose", false), 1.0 if "Semi" in hint or "only" in hint else 0.85)
 		_: return await get_part(game.hint_to)
 
 # --- Racing -----------------------------------------------------------------

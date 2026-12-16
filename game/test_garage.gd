@@ -283,7 +283,7 @@ func _init() -> void:
 	for id in offered:
 		offered[id].sort()
 		print("  %-9s %3d ads, €%d to €%d, usually €%d" % [id, offered[id].size(), offered[id][0], offered[id][-1], offered[id][offered[id].size() / 2]])
-	check(offered.size() == 8 and car_ads > 300 and car_ads < 600, "all eight cars turn up (%d of 2000 ads)" % car_ads)
+	check(offered.size() == 13 and car_ads > 480 and car_ads < 720, "all thirteen cars of The Blocks turn up (%d of 2000 ads)" % car_ads)
 	var mine: float = time()
 	var car_ad: Dictionary = m.make_ad()
 	while not car_ad.item.has("car") or car_ad.item.car.model != "bayern" or car_ad.item.car.variant != "" or car_ad.item.fault != "": car_ad = m.make_ad()
@@ -601,11 +601,21 @@ func _init() -> void:
 	check(true, "every engine fits somewhere and makes its car clearly faster")
 
 	fresh()
-	check(not game.unlocked(game.job("swap")) and not game.unlocked(game.job("turbo")) and game.market_cars().size() == 8, "none of it shows up in The Blocks")
+	check(not game.unlocked(game.job("swap")) and not game.unlocked(game.job("turbo")) and game.market_cars().size() == 13, "none of it shows up in The Blocks")
 	var zone: int = game.districts[1].from
 	game.data.progress = zone
 	game.data.cash = 20000
-	check(game.market_cars().size() == 9 and "truck" not in game.market_cars(), "afterwards the Volta is for sale, and the truck is not")
+	check(game.market_cars().size() == 18 and "volta" in game.market_cars() and "truck" not in game.market_cars(), "afterwards the Volta and the big sedans are for sale, and the truck is not")
+	var steps := []
+	for p in range(zone, 21):
+		game.data.progress = p
+		steps.append(game.market_cars().size())
+	game.data.progress = zone
+	check(steps == [18, 18, 19, 19, 20, 21, 21, 22, 22, 22], "and there is always something new to save for: %s" % [steps])
+	var keep: Dictionary = game.data.duplicate(true)
+	game.data.merge(game.make_car("evo", "", 80.0), true)
+	check(game.has("wing") and game.data.parts.wing.condition > 0.0 and game.rival_state({model = "evo"}).parts.has("wing"), "an Evo comes with its wing")
+	game.data = keep
 	var types := {}
 	for i in 3000:
 		var ad: Dictionary = m.make_ad()
@@ -769,6 +779,15 @@ func _init() -> void:
 		elif build[1] == "opal20t":
 			check(gaps.all(func(g: float) -> bool: return g < 0.9), "a Corsetta with the big engine can beat nearly everybody")
 
+	print("Old wheels go back on:")
+	fresh()
+	game.data.parts.wheels = m.build({job = "wheels", style = "replica", inch = game.rim_inch()}, 80.0)
+	game.data.parts.erase("wheels")
+	game._take_off(game.job("wheels"))
+	var born: Dictionary = game.data.stash.pop_back()
+	game.data.parts.wheels = born
+	check(game.style() >= 0 and game.rim(born.style).name != "" and game.run_time(true, 0) > 0.0, "the wheels it was born with: %s" % born.name)
+
 	print("The hint never runs out of ideas:")
 	fresh()
 	game.data.merge(game.make_car("gulf", "", 90.0), true)
@@ -782,6 +801,19 @@ func _init() -> void:
 	game.data.parts.engine = m.build(game.options(game.job("swap"))[-1].make, 90.0).merged({fit = 90.0})
 	idea = game._idea()
 	check(game.hint_to == "makobook" and game.options(game.job("swap")).is_empty(), "the strongest engine too: %s" % idea)
+	game.data.parts.tires.condition = 45.0
+	idea = game._idea()
+	check(game.hint_to == "tires" and "45%" in idea, "worn parts first: %s" % idea)
+	game.data.parts.tires.condition = 90.0
+	var dear: Dictionary = {}
+	while not dear.get("item", {}).has("car"):
+		dear = m.make_ad()
+	dear.item = m.car_item(game.make_car("avantgard", "", 70.0, "merk63v"))
+	dear.merge({price = 15000, seen = false, found = false}, true)
+	game.data.ads = [dear]
+	idea = game._idea()
+	check(game.hint_to == "ad" and "Avantgard" in idea, "and it sees the one that is better: %s" % idea)
+	game.data.ads = []
 
 	fresh()
 	game.data.parts.belt.condition = 8.0

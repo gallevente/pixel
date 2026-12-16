@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Porsha Bokster 2.5"
+drive = 1
+mass = 1325.0
+driven_load = 0.53
+cg_ratio = 0.18
+drag_area = 0.6
+torque = PackedVector2Array(700, 127.4, 2600, 213.2, 4500, 245, 6000, 238.8, 6700, 143.3)
+idle = 750.0
+limiter = 6600.0
+launch_rpm = 2640.0
+gears = PackedFloat32Array(3.55, 2.05, 1.38, 1.05, 0.85)
+final_drive = 3.53
+efficiency = 0.88
+clutch_torque = 412.0
+engine_inertia = 0.16
+wheel_inertia = 2.8
+wheel_radius = 0.31595
+tire_grip = 0.72
+cylinders = 6
+diesel = false

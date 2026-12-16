@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Audax 6A 2.5 V6 TD 150"
+drive = 0
+mass = 1555.0
+driven_load = 0.61
+cg_ratio = 0.19
+drag_area = 0.64
+torque = PackedVector2Array(700, 108.5, 1100, 223.2, 1500, 310, 3200, 310, 4000, 263.4, 4900, 118.5)
+idle = 750.0
+limiter = 4800.0
+launch_rpm = 2600.0
+gears = PackedFloat32Array(3.70, 2.05, 1.36, 1.00, 0.78)
+final_drive = 2.84
+efficiency = 0.9
+clutch_torque = 516.0
+engine_inertia = 0.21
+wheel_inertia = 2.8
+wheel_radius = 0.31595
+tire_grip = 0.72
+cylinders = 6
+diesel = true

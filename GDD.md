@@ -62,6 +62,7 @@ You live in a grey European city with no money, no garage and the worst hatchbac
 | Power in chapter two | Engine swaps **and** turbos. Swaps stay realistic: a car only takes engines people really put in it |
 | Races in chapter two | The weather changes during the night, races differ in length as in CSR2, and roads differ in surface |
 | Vehicles in chapter two | Frau Diesel's truck and two new cars, the Volta 940 Kombi and the Dacha Loganov |
+| More and dearer cars | Thirteen more, with an Eastern European feel: from the Trabent and the Lado to the Bokster, the Neo and the Evo. They open up step by step, so there is always something to save for |
 | Money and skill | Ferdi teaches and does not pay. Money comes from racing, also off the ladder, and from regular jobs that take up time |
 | First car | The player buys it on Makobook, scripted: the Corsetta, the Swallow or the Loganov |
 | Story of chapter two | Ferdi's past, and a zone where somebody from The Blocks is not welcome |
@@ -196,10 +197,10 @@ Style rule: keep the overall look of the real car, leave off every badge and log
 | **Audax 4A 1.9 TD quattra** | Early 2000s sedan | All | 130 hp diesel, 1490 kg | 11.97 s | Best launch, heavy |
 | **Bayern 320 Coupe** | 90s coupe with two nostrils | Rear | 150 hp, 1340 kg | 12.31 s | Six cylinders. Punishes too much gas the hardest |
 
-**Every car comes in its factory types.** The real counterparts were sold with up to nineteen different engines, so the cars on Makobook are too: 98 types in total. A Romera can be a 105 hp 1.6, one of seven diesels, or the GTX with a 250 hp V6.
+**Every car comes in its factory types.** The real counterparts were sold with up to nineteen different engines, so the cars on Makobook are too: 233 types in total. A Romera can be a 105 hp 1.6, one of seven diesels, or the GTX with a 250 hp V6.
 
-- **Rare is rare.** How often each type turns up is an estimate of what you would see in a European parking lot, not a count. Over 30 days there is about a 50% chance of seeing anything with 200 hp or more.
-- **The price follows the engine,** but sellers have moods. A quarter of the time, one of those can be had for under €2,500. Finding it is the hunt from section 1.
+- **Rare is rare.** How often each type turns up is an estimate of what you would see in a European parking lot, not a count. Over 30 days in The Blocks there is about a 40% chance of seeing anything with 200 hp or more.
+- **The price follows the engine,** but sellers have moods. Nearly one time in five, one of those can be had for under €2,500. Finding it is the hunt from section 1.
 - **Drive differs too:** a plain Audax has front-wheel drive, the R version of the Gulf has four.
 - **Real figures.** Horsepower, torque and revs are those of the real engines (section 17). Types that differ by one or two horsepower are counted once. Only types sold with this body count, so no diesel Bayern Coupe.
 - All types look the same for now.
@@ -213,6 +214,29 @@ Style rule: keep the overall look of the real car, leave off every badge and log
 | **Brunhilde** | Cab-over truck without its trailer | Rear | About 1,300 hp, 5.3 t, like a real racing truck | Frau Diesel's. Not for sale |
 
 The Volta turns up on Makobook once the Industrial zone is open. The Loganov is there from the start, because it can be your first car.
+
+**Thirteen more, step by step**
+
+| Working name | Looks like | On Makobook | Drive | Base and strongest type | In good condition |
+|---|---|---|---|---|---|
+| **Trabent 601** | The East German one | From the start | Front | 26 hp, up to 40 | €600 |
+| **Lado Semyorka** | Boxy Soviet sedan with a chrome grille | From the start | Rear | 72 hp, up to the 140 hp rotary | €800 |
+| **Merkedis Klassik** | The sedan that never dies, late 80s | From the start | Rear | 94 hp diesel, up to a 326 hp V8 | €1,600 |
+| **Skado Oktavia** | Czech family car, opens like a hatchback | From the start | Front | 90 hp diesel, up to the 180 hp RS | €1,800 |
+| **Volkswerk Passage** | Every company car of 2002 | From the start | Front or all | 131 hp diesel, up to a 275 hp W8 | €2,100 |
+| **Audax 6A** | Big brother of the 4A, round roof | After Kevin | Front or all | 150 hp diesel, up to the 450 hp RS | €3,200 |
+| **Bayern Fiver** | Late 90s business sedan | After Kevin | Rear | 150 hp, up to a 400 hp V8 | €3,600 |
+| **Merkedis Avantgard** | Four oval eyes | After Kevin | Rear | 150 hp diesel, up to 514 hp | €5,200 |
+| **Alba Julietta** | Younger sister of the 174 | After Kevin | Front | 120 hp, up to 235 | €5,800 |
+| **Subura Imprezza** | Round eyes, hood scoop | After Pavel | All | 125 hp, up to the 280 hp STX | €5,500 |
+| **Porsha Bokster** | Mid-engined roadster, cloth roof | After Birgit | Rear | 204 hp, up to 260 | €9,500 |
+| **Bayern Neo** | Coupe from 2006 | After Tarek | Rear or all | 170 hp, up to a 420 hp V8 | €9,000 |
+| **Mitsubashi Lanser Evo** | Rally car with a number plate | After Zofia | All | 265 to 286 hp | €14,000 |
+
+- **When exactly** each one opens is the number behind `from` in `cars.json`: the place on the Board you have to reach.
+- Cars that open later turn up three times as often as the old ones, and three in ten ads are whole cars. Otherwise you would never see what you are saving for.
+- **What they are for:** around Viktor, and after him. An Evo, an M Coupe or a 335 with the usual bolt-on parts beats him. A cheap car with a big engine does it too.
+- The Evo comes with its wing. In the Bokster the new engine goes in from behind.
 
 **Later cars (ideas):** Pujo 205 Rallye, Audax Quattra coupe, Merkedis 190 Evo, Porsha 964 and the final boss car.
 
@@ -938,6 +962,21 @@ Looked up on 15 December 2026. **Read** means the page itself was opened. **Summ
 | Civet | Honda Civic sedan, sixth generation | Read: [Wikipedia](https://en.wikipedia.org/wiki/Honda_Civic_(sixth_generation)), [D engines](https://en.wikipedia.org/wiki/Honda_D_engine). The 1.5: summary from [auto-data](https://www.auto-data.net/en/honda-civic-vi-fastback-1.5-16v-vtec-e-114hp-12243). Torque of the two diesels and the Japanese 1.6 is from memory |
 | Audax | Audi A4 B6 sedan | Read: [Wikipedia](https://de.wikipedia.org/wiki/Audi_A4_B6) |
 | Bayern | BMW E36 coupe | Read: [Wikipedia](https://de.wikipedia.org/wiki/BMW_E36) |
+| Trabent | Trabant 601 | Read: [Wikipedia](https://de.wikipedia.org/wiki/Trabant_601). The 1.1: from memory |
+| Semyorka | Lada 2107 | Summary: [auto-data](https://www.auto-data.net/en/lada-21074-1.6-79hp-13248), [VAZBook](https://www.vazbook.ru/en/07). Sources differ by a few horsepower. Torque of the 1.3 and the rotary: from memory |
+| Klassik | Mercedes-Benz W124 | Read: [Wikipedia](https://de.wikipedia.org/wiki/Mercedes-Benz_Baureihe_124) |
+| Oktavia | Skoda Octavia I | Read: [Wikipedia](https://de.wikipedia.org/wiki/%C5%A0koda_Octavia_I) |
+| Passage | VW Passat B5 | Read: [Wikipedia](https://de.wikipedia.org/wiki/VW_Passat_B5). The W8: summary from [auto-data](https://www.auto-data.net/en/volkswagen-passat-b5.5-4.0-w8-32v-275hp-4motion-8928) |
+| Fiver | BMW E39 | Read: [Wikipedia](https://de.wikipedia.org/wiki/BMW_E39) |
+| Audax 6A | Audi A6 C5 | Read: [Wikipedia](https://de.wikipedia.org/wiki/Audi_A6_C5) |
+| Avantgard | Mercedes-Benz W211 | Read: [Wikipedia](https://de.wikipedia.org/wiki/Mercedes-Benz_Baureihe_211) |
+| Julietta | Alfa Romeo Giulietta, type 940 | Read: [Wikipedia](https://de.wikipedia.org/wiki/Alfa_Romeo_Giulietta_(Typ_940)). Torque with overboost |
+| Imprezza | Subaru Impreza, 2000 to 2007 | Summary: [Ultimate Specs](https://www.ultimatespecs.com/car-specs/Subaru/M396/Impreza-(GD)), [cars-data](https://cars-data.com/en/subaru/impreza/gd-2000-sedan/engines). The 1.5, the 2.0 R and the 2.5 STI: from memory |
+| Bokster | Porsche Boxster 986 | Read: [Wikipedia](https://de.wikipedia.org/wiki/Porsche_986) |
+| Neo | BMW E92 coupe | Read: [Wikipedia](https://de.wikipedia.org/wiki/BMW_E90) |
+| Evo | Mitsubishi Lancer Evolution VII to IX | Summary: [Wikipedia](https://www.wikipedia.org/wiki/LanEvo), [supercars.net](https://www.supercars.net/blog/all-brands/mitsubishi/mitsubishi-lancer-evo-guide/). Japanese and European cars differ, and the GT-A is from memory |
+
+**Swaps in the newer cars** (bigger engines in the Oktavia, the Lado, the Trabent, the Passage and the Fiver, and the 3.4 in the Bokster) are things people are known to do, from memory and not looked up.
 | Loganov | Dacia Logan, first generation | Read: [Wikipedia](https://de.wikipedia.org/wiki/Dacia_Logan), [torque](https://en.wikipedia.org/wiki/Dacia_Logan) |
 | Volta | Volvo 940 estate | Read: [Wikipedia](https://de.wikipedia.org/wiki/Volvo_940), [torque](https://en.wikipedia.org/wiki/Volvo_900_Series) |
 

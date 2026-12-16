@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Bayern Neo 320"
+drive = 1
+mass = 1490.0
+driven_load = 0.5
+cg_ratio = 0.19
+drag_area = 0.6
+torque = PackedVector2Array(700, 109.2, 2475, 182.7, 4250, 210, 6700, 178.2, 7200, 106.9)
+idle = 850.0
+limiter = 7100.0
+launch_rpm = 1800.0
+gears = PackedFloat32Array(3.75, 2.15, 1.48, 1.14, 0.94, 0.80)
+final_drive = 4.45
+efficiency = 0.88
+clutch_torque = 356.0
+engine_inertia = 0.14
+wheel_inertia = 2.8
+wheel_radius = 0.31595
+tire_grip = 0.72
+cylinders = 4
+diesel = false

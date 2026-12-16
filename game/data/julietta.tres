@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Alba Julietta 1.4 Turbo 120"
+drive = 0
+mass = 1360.0
+driven_load = 0.62
+cg_ratio = 0.21
+drag_area = 0.67
+torque = PackedVector2Array(700, 72.1, 1225, 148.3, 1750, 206, 5000, 168.6, 5700, 101.1)
+idle = 850.0
+limiter = 5600.0
+launch_rpm = 2050.0
+gears = PackedFloat32Array(3.75, 2.15, 1.48, 1.14, 0.94, 0.80)
+final_drive = 3.73
+efficiency = 0.9
+clutch_torque = 349.6
+engine_inertia = 0.116
+wheel_inertia = 2.5
+wheel_radius = 0.31595
+tire_grip = 0.72
+cylinders = 4
+diesel = false

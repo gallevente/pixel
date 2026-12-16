@@ -28,6 +28,34 @@
 			"torque": 285.0,
 			"torque_rpm": 1900.0
 		},
+		"audax6": {
+			"cylinders": 6,
+			"diesel": true,
+			"drive": "Front",
+			"eighth": 12.3416666666666,
+			"gears": 5,
+			"hp": 150,
+			"limiter": 4800.0,
+			"mass": 1480.0,
+			"name": "Audax 6A 2.5 V6 TD 150",
+			"quarter": 18.3166666666663,
+			"torque": 310.0,
+			"torque_rpm": 1500.0
+		},
+		"avantgard": {
+			"cylinders": 4,
+			"diesel": true,
+			"drive": "Rear",
+			"eighth": 12.4749999999999,
+			"gears": 6,
+			"hp": 150,
+			"limiter": 5000.0,
+			"mass": 1575.0,
+			"name": "Merkedis Avantgard 220 CDT",
+			"quarter": 18.5333333333329,
+			"torque": 340.0,
+			"torque_rpm": 2000.0
+		},
 		"bayern": {
 			"cylinders": 6,
 			"diesel": false,
@@ -41,6 +69,20 @@
 			"quarter": 18.2499999999996,
 			"torque": 190.0,
 			"torque_rpm": 4200.0
+		},
+		"bokster": {
+			"cylinders": 6,
+			"diesel": false,
+			"drive": "Rear",
+			"eighth": 11.55,
+			"gears": 5,
+			"hp": 204,
+			"limiter": 6600.0,
+			"mass": 1250.0,
+			"name": "Porsha Bokster 2.5",
+			"quarter": 16.8999999999997,
+			"torque": 245.0,
+			"torque_rpm": 4500.0
 		},
 		"civet": {
 			"cylinders": 4,
@@ -70,6 +112,34 @@
 			"torque": 93.0,
 			"torque_rpm": 3500.0
 		},
+		"evo": {
+			"cylinders": 4,
+			"diesel": false,
+			"drive": "All",
+			"eighth": 9.9833333333334,
+			"gears": 5,
+			"hp": 280,
+			"limiter": 6900.0,
+			"mass": 1410.0,
+			"name": "Mitsubashi Lanser Evo VII",
+			"quarter": 14.9749999999998,
+			"torque": 383.0,
+			"torque_rpm": 3500.0
+		},
+		"fiver": {
+			"cylinders": 6,
+			"diesel": false,
+			"drive": "Rear",
+			"eighth": 12.6666666666666,
+			"gears": 5,
+			"hp": 150,
+			"limiter": 6500.0,
+			"mass": 1410.0,
+			"name": "Bayern Fiver 520",
+			"quarter": 18.7499999999996,
+			"torque": 190.0,
+			"torque_rpm": 4200.0
+		},
 		"gulf": {
 			"cylinders": 4,
 			"diesel": true,
@@ -83,6 +153,48 @@
 			"quarter": 19.8916666666662,
 			"torque": 210.0,
 			"torque_rpm": 1900.0
+		},
+		"imprezza": {
+			"cylinders": 4,
+			"diesel": false,
+			"drive": "All",
+			"eighth": 12.1916666666666,
+			"gears": 5,
+			"hp": 125,
+			"limiter": 6200.0,
+			"mass": 1280.0,
+			"name": "Subura Imprezza 2.0",
+			"quarter": 18.5416666666663,
+			"torque": 184.0,
+			"torque_rpm": 3600.0
+		},
+		"julietta": {
+			"cylinders": 4,
+			"diesel": false,
+			"drive": "Front",
+			"eighth": 12.4416666666666,
+			"gears": 6,
+			"hp": 120,
+			"limiter": 5600.0,
+			"mass": 1285.0,
+			"name": "Alba Julietta 1.4 Turbo 120",
+			"quarter": 18.6916666666662,
+			"torque": 206.0,
+			"torque_rpm": 1750.0
+		},
+		"klassik": {
+			"cylinders": 5,
+			"diesel": true,
+			"drive": "Rear",
+			"eighth": 13.9083333333332,
+			"gears": 5,
+			"hp": 94,
+			"limiter": 5400.0,
+			"mass": 1350.0,
+			"name": "Merkedis Klassik 250 D",
+			"quarter": 20.8833333333328,
+			"torque": 158.0,
+			"torque_rpm": 2600.0
 		},
 		"loganov": {
 			"cylinders": 4,
@@ -98,6 +210,62 @@
 			"torque": 112.0,
 			"torque_rpm": 3000.0
 		},
+		"neo": {
+			"cylinders": 4,
+			"diesel": false,
+			"drive": "Rear",
+			"eighth": 11.9166666666666,
+			"gears": 6,
+			"hp": 170,
+			"limiter": 7100.0,
+			"mass": 1415.0,
+			"name": "Bayern Neo 320",
+			"quarter": 17.6916666666663,
+			"torque": 210.0,
+			"torque_rpm": 4250.0
+		},
+		"oktavia": {
+			"cylinders": 4,
+			"diesel": true,
+			"drive": "Front",
+			"eighth": 13.1499999999999,
+			"gears": 5,
+			"hp": 90,
+			"limiter": 4800.0,
+			"mass": 1245.0,
+			"name": "Skado Oktavia 1.9 TD 90",
+			"quarter": 19.8833333333328,
+			"torque": 210.0,
+			"torque_rpm": 1900.0
+		},
+		"passage": {
+			"cylinders": 4,
+			"diesel": true,
+			"drive": "Front",
+			"eighth": 12.4499999999999,
+			"gears": 6,
+			"hp": 131,
+			"limiter": 4800.0,
+			"mass": 1375.0,
+			"name": "Volkswerk Passage 1.9 TD 131",
+			"quarter": 18.5499999999996,
+			"torque": 310.0,
+			"torque_rpm": 1900.0
+		},
+		"semyorka": {
+			"cylinders": 4,
+			"diesel": false,
+			"drive": "Rear",
+			"eighth": 14.0249999999998,
+			"gears": 5,
+			"hp": 72,
+			"limiter": 6200.0,
+			"mass": 1030.0,
+			"name": "Lado Semyorka 1.5",
+			"quarter": 21.2499999999994,
+			"torque": 105.0,
+			"torque_rpm": 3400.0
+		},
 		"swallow": {
 			"cylinders": 4,
 			"diesel": false,
@@ -111,6 +279,20 @@
 			"quarter": 19.3333333333329,
 			"torque": 103.0,
 			"torque_rpm": 3500.0
+		},
+		"trabent": {
+			"cylinders": 2,
+			"diesel": false,
+			"drive": "Front",
+			"eighth": 15.8499999999997,
+			"gears": 4,
+			"hp": 26,
+			"limiter": 4800.0,
+			"mass": 615.0,
+			"name": "Trabent 601",
+			"quarter": 24.6333333333326,
+			"torque": 54.0,
+			"torque_rpm": 3000.0
 		},
 		"truck": {
 			"cylinders": 6,
@@ -142,11 +324,35 @@
 		}
 	},
 	"engines": {
+		"alba14a": {
+			"holds": 309.0,
+			"hp": 105,
+			"price": 420.0,
+			"torque": 206.0
+		},
+		"alba14m": {
+			"holds": 375.0,
+			"hp": 170,
+			"price": 1290.0,
+			"torque": 250.0
+		},
 		"alba16": {
 			"holds": 219.0,
 			"hp": 120,
 			"price": 570.0,
 			"torque": 146.0
+		},
+		"alba16d": {
+			"holds": 480.0,
+			"hp": 105,
+			"price": 420.0,
+			"torque": 320.0
+		},
+		"alba17t": {
+			"holds": 510.0,
+			"hp": 235,
+			"price": 2760.0,
+			"torque": 340.0
 		},
 		"alba19a": {
 			"holds": 300.0,
@@ -195,6 +401,18 @@
 			"hp": 150,
 			"price": 780.0,
 			"torque": 181.0
+		},
+		"alba20d": {
+			"holds": 525.0,
+			"hp": 140,
+			"price": 820.0,
+			"torque": 350.0
+		},
+		"alba20e": {
+			"holds": 525.0,
+			"hp": 170,
+			"price": 1290.0,
+			"torque": 350.0
 		},
 		"alba32": {
 			"holds": 400.0,
@@ -286,6 +504,12 @@
 			"price": 2900.0,
 			"torque": 350.0
 		},
+		"audax28": {
+			"holds": 420.0,
+			"hp": 193,
+			"price": 1740.0,
+			"torque": 280.0
+		},
 		"audax30": {
 			"holds": 450.0,
 			"hp": 220,
@@ -297,6 +521,24 @@
 			"hp": 344,
 			"price": 5900.0,
 			"torque": 410.0
+		},
+		"audax42a": {
+			"holds": 600.0,
+			"hp": 300,
+			"price": 4880.0,
+			"torque": 400.0
+		},
+		"audax42r": {
+			"holds": 840.0,
+			"hp": 450,
+			"price": 12610.0,
+			"torque": 560.0
+		},
+		"audax42s": {
+			"holds": 630.0,
+			"hp": 340,
+			"price": 6540.0,
+			"torque": 420.0
 		},
 		"bayern16": {
 			"holds": 225.0,
@@ -310,6 +552,30 @@
 			"price": 820.0,
 			"torque": 175.0
 		},
+		"bayern20de": {
+			"holds": 420.0,
+			"hp": 136,
+			"price": 770.0,
+			"torque": 280.0
+		},
+		"bayern20dn": {
+			"holds": 525.0,
+			"hp": 177,
+			"price": 1420.0,
+			"torque": 350.0
+		},
+		"bayern20n": {
+			"holds": 285.0,
+			"hp": 143,
+			"price": 860.0,
+			"torque": 190.0
+		},
+		"bayern22": {
+			"holds": 315.0,
+			"hp": 170,
+			"price": 1290.0,
+			"torque": 210.0
+		},
 		"bayern23": {
 			"holds": 367.5,
 			"hp": 170,
@@ -321,6 +587,30 @@
 			"hp": 192,
 			"price": 1720.0,
 			"torque": 245.0
+		},
+		"bayern25de": {
+			"holds": 525.0,
+			"hp": 163,
+			"price": 1170.0,
+			"torque": 350.0
+		},
+		"bayern25dn": {
+			"holds": 600.0,
+			"hp": 197,
+			"price": 1820.0,
+			"torque": 400.0
+		},
+		"bayern25n": {
+			"holds": 375.0,
+			"hp": 218,
+			"price": 2310.0,
+			"torque": 250.0
+		},
+		"bayern25tds": {
+			"holds": 420.0,
+			"hp": 143,
+			"price": 860.0,
+			"torque": 280.0
 		},
 		"bayern28": {
 			"holds": 450.0,
@@ -334,6 +624,54 @@
 			"price": 3300.0,
 			"torque": 305.0
 		},
+		"bayern30de": {
+			"holds": 615.0,
+			"hp": 193,
+			"price": 1740.0,
+			"torque": 410.0
+		},
+		"bayern30dn": {
+			"holds": 750.0,
+			"hp": 231,
+			"price": 2650.0,
+			"torque": 500.0
+		},
+		"bayern30e": {
+			"holds": 450.0,
+			"hp": 231,
+			"price": 2650.0,
+			"torque": 300.0
+		},
+		"bayern30n": {
+			"holds": 480.0,
+			"hp": 272,
+			"price": 3880.0,
+			"torque": 320.0
+		},
+		"bayern35dn": {
+			"holds": 870.0,
+			"hp": 286,
+			"price": 4370.0,
+			"torque": 580.0
+		},
+		"bayern35e": {
+			"holds": 517.5,
+			"hp": 245,
+			"price": 3040.0,
+			"torque": 345.0
+		},
+		"bayern35n": {
+			"holds": 600.0,
+			"hp": 306,
+			"price": 5110.0,
+			"torque": 400.0
+		},
+		"bayern44": {
+			"holds": 660.0,
+			"hp": 286,
+			"price": 4370.0,
+			"torque": 440.0
+		},
 		"bayernm30": {
 			"holds": 480.0,
 			"hp": 286,
@@ -345,6 +683,18 @@
 			"hp": 321,
 			"price": 5200.0,
 			"torque": 350.0
+		},
+		"bayernm40": {
+			"holds": 600.0,
+			"hp": 420,
+			"price": 10730.0,
+			"torque": 400.0
+		},
+		"bayernm50": {
+			"holds": 750.0,
+			"hp": 400,
+			"price": 9570.0,
+			"torque": 500.0
 		},
 		"bayernmgt": {
 			"holds": 484.5,
@@ -442,6 +792,222 @@
 			"price": 420.0,
 			"torque": 210.0
 		},
+		"lado13": {
+			"holds": 138.0,
+			"hp": 64,
+			"price": 130.0,
+			"torque": 92.0
+		},
+		"lado13r": {
+			"holds": 279.0,
+			"hp": 140,
+			"price": 1900.0,
+			"torque": 186.0
+		},
+		"lado16": {
+			"holds": 174.0,
+			"hp": 75,
+			"price": 190.0,
+			"torque": 116.0
+		},
+		"lado17": {
+			"holds": 192.0,
+			"hp": 80,
+			"price": 220.0,
+			"torque": 128.0
+		},
+		"merk18k": {
+			"holds": 360.0,
+			"hp": 163,
+			"price": 1170.0,
+			"torque": 240.0
+		},
+		"merk20c": {
+			"holds": 255.0,
+			"hp": 109,
+			"price": 460.0,
+			"torque": 170.0
+		},
+		"merk20cdt": {
+			"holds": 405.0,
+			"hp": 122,
+			"price": 590.0,
+			"torque": 270.0
+		},
+		"merk20d": {
+			"holds": 189.0,
+			"hp": 75,
+			"price": 190.0,
+			"torque": 126.0
+		},
+		"merk20e": {
+			"holds": 258.0,
+			"hp": 118,
+			"price": 550.0,
+			"torque": 172.0
+		},
+		"merk22e": {
+			"holds": 315.0,
+			"hp": 150,
+			"price": 960.0,
+			"torque": 210.0
+		},
+		"merk23e": {
+			"holds": 297.0,
+			"hp": 132,
+			"price": 710.0,
+			"torque": 198.0
+		},
+		"merk25dt": {
+			"holds": 346.5,
+			"hp": 126,
+			"price": 640.0,
+			"torque": 231.0
+		},
+		"merk26e": {
+			"holds": 330.0,
+			"hp": 160,
+			"price": 1120.0,
+			"torque": 220.0
+		},
+		"merk26v": {
+			"holds": 360.0,
+			"hp": 177,
+			"price": 1420.0,
+			"torque": 240.0
+		},
+		"merk27cdt": {
+			"holds": 600.0,
+			"hp": 177,
+			"price": 1420.0,
+			"torque": 400.0
+		},
+		"merk30cdt": {
+			"holds": 810.0,
+			"hp": 224,
+			"price": 2460.0,
+			"torque": 540.0
+		},
+		"merk30d": {
+			"holds": 277.5,
+			"hp": 109,
+			"price": 460.0,
+			"torque": 185.0
+		},
+		"merk30dt": {
+			"holds": 400.5,
+			"hp": 143,
+			"price": 860.0,
+			"torque": 267.0
+		},
+		"merk30e": {
+			"holds": 382.5,
+			"hp": 180,
+			"price": 1480.0,
+			"torque": 255.0
+		},
+		"merk30e24": {
+			"holds": 397.5,
+			"hp": 220,
+			"price": 2360.0,
+			"torque": 265.0
+		},
+		"merk30v": {
+			"holds": 450.0,
+			"hp": 231,
+			"price": 2650.0,
+			"torque": 300.0
+		},
+		"merk32cdt": {
+			"holds": 750.0,
+			"hp": 204,
+			"price": 1980.0,
+			"torque": 500.0
+		},
+		"merk32e": {
+			"holds": 465.0,
+			"hp": 220,
+			"price": 2360.0,
+			"torque": 310.0
+		},
+		"merk32v": {
+			"holds": 472.5,
+			"hp": 224,
+			"price": 2460.0,
+			"torque": 315.0
+		},
+		"merk35v": {
+			"holds": 525.0,
+			"hp": 272,
+			"price": 3880.0,
+			"torque": 350.0
+		},
+		"merk40cdt": {
+			"holds": 840.0,
+			"hp": 260,
+			"price": 3490.0,
+			"torque": 560.0
+		},
+		"merk42cdt": {
+			"holds": 1095.0,
+			"hp": 314,
+			"price": 5430.0,
+			"torque": 730.0
+		},
+		"merk42e": {
+			"holds": 600.0,
+			"hp": 279,
+			"price": 4120.0,
+			"torque": 400.0
+		},
+		"merk50e": {
+			"holds": 720.0,
+			"hp": 326,
+			"price": 5930.0,
+			"torque": 480.0
+		},
+		"merk50v": {
+			"holds": 690.0,
+			"hp": 306,
+			"price": 5110.0,
+			"torque": 460.0
+		},
+		"merk55k": {
+			"holds": 1050.0,
+			"hp": 476,
+			"price": 14380.0,
+			"torque": 700.0
+		},
+		"merk63v": {
+			"holds": 945.0,
+			"hp": 514,
+			"price": 17210.0,
+			"torque": 630.0
+		},
+		"mitsu7a": {
+			"holds": 514.5,
+			"hp": 272,
+			"price": 3880.0,
+			"torque": 343.0
+		},
+		"mitsu8": {
+			"holds": 532.5,
+			"hp": 265,
+			"price": 3650.0,
+			"torque": 355.0
+		},
+		"mitsu8m": {
+			"holds": 600.0,
+			"hp": 280,
+			"price": 4150.0,
+			"torque": 400.0
+		},
+		"mitsu9": {
+			"holds": 588.0,
+			"hp": 286,
+			"price": 4370.0,
+			"torque": 392.0
+		},
 		"opal10": {
 			"holds": 127.5,
 			"hp": 58,
@@ -508,11 +1074,89 @@
 			"price": 1650.0,
 			"torque": 250.0
 		},
+		"porsha27": {
+			"holds": 390.0,
+			"hp": 220,
+			"price": 2360.0,
+			"torque": 260.0
+		},
+		"porsha27b": {
+			"holds": 390.0,
+			"hp": 228,
+			"price": 2570.0,
+			"torque": 260.0
+		},
+		"porsha32": {
+			"holds": 457.5,
+			"hp": 252,
+			"price": 3250.0,
+			"torque": 305.0
+		},
+		"porsha32b": {
+			"holds": 465.0,
+			"hp": 260,
+			"price": 3490.0,
+			"torque": 310.0
+		},
+		"porsha34": {
+			"holds": 525.0,
+			"hp": 300,
+			"price": 4880.0,
+			"torque": 350.0
+		},
 		"renolt20": {
 			"holds": 290.0,
 			"hp": 172,
 			"price": 1450.0,
 			"torque": 200.0
+		},
+		"skado14": {
+			"holds": 180.0,
+			"hp": 60,
+			"price": 110.0,
+			"torque": 120.0
+		},
+		"subu15": {
+			"holds": 213.0,
+			"hp": 105,
+			"price": 420.0,
+			"torque": 142.0
+		},
+		"subu16": {
+			"holds": 214.5,
+			"hp": 95,
+			"price": 330.0,
+			"torque": 143.0
+		},
+		"subu20r": {
+			"holds": 279.0,
+			"hp": 160,
+			"price": 1120.0,
+			"torque": 186.0
+		},
+		"subu20s": {
+			"holds": 514.5,
+			"hp": 265,
+			"price": 3650.0,
+			"torque": 343.0
+		},
+		"subu20t": {
+			"holds": 438.0,
+			"hp": 218,
+			"price": 2310.0,
+			"torque": 292.0
+		},
+		"subu25s": {
+			"holds": 588.0,
+			"hp": 280,
+			"price": 4150.0,
+			"torque": 392.0
+		},
+		"subu25t": {
+			"holds": 480.0,
+			"hp": 230,
+			"price": 2620.0,
+			"torque": 320.0
 		},
 		"suzumi10": {
 			"holds": 114.0,
@@ -543,6 +1187,24 @@
 			"hp": 220,
 			"price": 2600.0,
 			"torque": 284.0
+		},
+		"trab23": {
+			"holds": 76.5,
+			"hp": 23,
+			"price": 10.0,
+			"torque": 51.0
+		},
+		"volk11": {
+			"holds": 111.0,
+			"hp": 40,
+			"price": 40.0,
+			"torque": 74.0
+		},
+		"volk13g": {
+			"holds": 225.0,
+			"hp": 113,
+			"price": 500.0,
+			"torque": 150.0
 		},
 		"volk14": {
 			"holds": 192.0,
@@ -651,6 +1313,12 @@
 			"hp": 241,
 			"price": 2920.0,
 			"torque": 320.0
+		},
+		"volk40w8": {
+			"holds": 555.0,
+			"hp": 275,
+			"price": 3980.0,
+			"torque": 370.0
 		},
 		"volta20": {
 			"holds": 237.0,
@@ -909,7 +1577,7 @@
 				"mass": 1247.8,
 				"name": "Alba Romera 174 1.9 JTX 101",
 				"price": 1436.0,
-				"quarter": 19.5916666666662,
+				"quarter": 19.5833333333329,
 				"torque": 200.0
 			},
 			"alba19b": {
@@ -918,7 +1586,7 @@
 				"mass": 1247.8,
 				"name": "Alba Romera 174 1.9 JTX 110",
 				"price": 1580.0,
-				"quarter": 18.8249999999996,
+				"quarter": 18.8416666666662,
 				"torque": 275.0
 			},
 			"alba19c": {
@@ -927,7 +1595,7 @@
 				"mass": 1247.8,
 				"name": "Alba Romera 174 1.9 JTX 116",
 				"price": 1676.0,
-				"quarter": 18.6749999999996,
+				"quarter": 18.6916666666662,
 				"torque": 275.0
 			},
 			"alba19d": {
@@ -936,7 +1604,7 @@
 				"mass": 1247.8,
 				"name": "Alba Romera 174 1.9 JTX 120",
 				"price": 1740.0,
-				"quarter": 18.5666666666663,
+				"quarter": 18.5749999999996,
 				"torque": 280.0
 			},
 			"alba19e": {
@@ -945,7 +1613,7 @@
 				"mass": 1247.8,
 				"name": "Alba Romera 174 1.9 JTX 140",
 				"price": 2140.0,
-				"quarter": 18.0499999999996,
+				"quarter": 18.0833333333329,
 				"torque": 305.0
 			},
 			"alba19f": {
@@ -954,7 +1622,7 @@
 				"mass": 1247.8,
 				"name": "Alba Romera 174 1.9 JTX 150",
 				"price": 2364.0,
-				"quarter": 17.9499999999996,
+				"quarter": 17.9916666666663,
 				"torque": 305.0
 			},
 			"alba19g": {
@@ -963,7 +1631,7 @@
 				"mass": 1247.8,
 				"name": "Alba Romera 174 1.9 JTX 170",
 				"price": 2892.0,
-				"quarter": 17.633333333333,
+				"quarter": 17.6416666666663,
 				"torque": 330.0
 			},
 			"alba20": {
@@ -1010,7 +1678,7 @@
 				"mass": 1374.6,
 				"name": "Audax 4A 1.8 Turbo 150",
 				"price": 3088.8,
-				"quarter": 18.0916666666663,
+				"quarter": 18.1249999999996,
 				"torque": 210.0
 			},
 			"audax18b": {
@@ -1019,7 +1687,7 @@
 				"mass": 1464.6,
 				"name": "Audax 4A 1.8 Turbo 163 quattra",
 				"price": 3768.0,
-				"quarter": 17.6916666666663,
+				"quarter": 17.658333333333,
 				"torque": 225.0
 			},
 			"audax18c": {
@@ -1028,7 +1696,7 @@
 				"mass": 1464.6,
 				"name": "Audax 4A 1.8 Turbo 190 quattra",
 				"price": 4584.0,
-				"quarter": 16.958333333333,
+				"quarter": 16.933333333333,
 				"torque": 240.0
 			},
 			"audax19a": {
@@ -1037,7 +1705,7 @@
 				"mass": 1402.8,
 				"name": "Audax 4A 1.9 TD 101",
 				"price": 2253.6,
-				"quarter": 19.7916666666662,
+				"quarter": 19.8083333333328,
 				"torque": 250.0
 			},
 			"audax19b": {
@@ -1046,7 +1714,7 @@
 				"mass": 1402.8,
 				"name": "Audax 4A 1.9 TD 115",
 				"price": 2455.2,
-				"quarter": 19.1749999999996,
+				"quarter": 19.1916666666662,
 				"torque": 285.0
 			},
 			"audax19c": {
@@ -1055,7 +1723,7 @@
 				"mass": 1402.8,
 				"name": "Audax 4A 1.9 TD 131",
 				"price": 2714.4,
-				"quarter": 18.6749999999996,
+				"quarter": 18.6916666666662,
 				"torque": 310.0
 			},
 			"audax20": {
@@ -1091,7 +1759,7 @@
 				"mass": 1438.0,
 				"name": "Audax 4A 2.5 V6 TD 155",
 				"price": 3204.0,
-				"quarter": 18.2249999999996,
+				"quarter": 18.2333333333329,
 				"torque": 310.0
 			},
 			"audax25b": {
@@ -1100,7 +1768,7 @@
 				"mass": 1438.0,
 				"name": "Audax 4A 2.5 V6 TD 163",
 				"price": 3391.2,
-				"quarter": 18.1249999999996,
+				"quarter": 18.1499999999996,
 				"torque": 310.0
 			},
 			"audax25c": {
@@ -1109,7 +1777,7 @@
 				"mass": 1528.0,
 				"name": "Audax 4A 2.5 V6 TD 180 quattra",
 				"price": 4264.0,
-				"quarter": 17.0999999999997,
+				"quarter": 17.0749999999997,
 				"torque": 370.0
 			},
 			"audax30": {
@@ -1129,6 +1797,298 @@
 				"price": 11336.0,
 				"quarter": 14.4499999999998,
 				"torque": 410.0
+			}
+		},
+		"audax6": {
+			"": {
+				"drive": "Front",
+				"hp": 150,
+				"mass": 1480.0,
+				"name": "Audax 6A 2.5 V6 TD 150",
+				"price": 3200.0,
+				"quarter": 18.3166666666663,
+				"torque": 310.0
+			},
+			"audax18a": {
+				"drive": "Front",
+				"hp": 150,
+				"mass": 1416.6,
+				"name": "Audax 6A 1.8 Turbo 150",
+				"price": 3200.0,
+				"quarter": 18.1416666666663,
+				"torque": 210.0
+			},
+			"audax19b": {
+				"drive": "Front",
+				"hp": 115,
+				"mass": 1444.8,
+				"name": "Audax 6A 1.9 TD 115",
+				"price": 2496.0,
+				"quarter": 19.2083333333329,
+				"torque": 285.0
+			},
+			"audax19c": {
+				"drive": "Front",
+				"hp": 131,
+				"mass": 1444.8,
+				"name": "Audax 6A 1.9 TD 131",
+				"price": 2784.0,
+				"quarter": 18.7166666666662,
+				"torque": 310.0
+			},
+			"audax20": {
+				"drive": "Front",
+				"hp": 130,
+				"mass": 1411.0,
+				"name": "Audax 6A 2.0",
+				"price": 2768.0,
+				"quarter": 18.7749999999996,
+				"torque": 195.0
+			},
+			"audax24": {
+				"drive": "Front",
+				"hp": 170,
+				"mass": 1439.8,
+				"name": "Audax 6A 2.4 V6",
+				"price": 3728.0,
+				"quarter": 17.8999999999996,
+				"torque": 230.0
+			},
+			"audax25b": {
+				"drive": "Front",
+				"hp": 163,
+				"mass": 1480.0,
+				"name": "Audax 6A 2.5 V6 TD 163",
+				"price": 3536.0,
+				"quarter": 18.1416666666663,
+				"torque": 310.0
+			},
+			"audax25c": {
+				"drive": "All",
+				"hp": 180,
+				"mass": 1570.0,
+				"name": "Audax 6A 2.5 V6 TD 180 quattra",
+				"price": 4435.2,
+				"quarter": 17.158333333333,
+				"torque": 370.0
+			},
+			"audax27": {
+				"drive": "All",
+				"hp": 250,
+				"mass": 1582.0,
+				"name": "Audax 6A 2.7 Biturbo quattra",
+				"price": 6934.4,
+				"quarter": 15.7333333333331,
+				"torque": 350.0
+			},
+			"audax28": {
+				"drive": "All",
+				"hp": 193,
+				"mass": 1542.6,
+				"name": "Audax 6A 2.8 V6 quattra",
+				"price": 4892.8,
+				"quarter": 16.9499999999997,
+				"torque": 280.0
+			},
+			"audax30": {
+				"drive": "All",
+				"hp": 220,
+				"mass": 1549.0,
+				"name": "Audax 6A 3.0 V6 quattra",
+				"price": 5984.0,
+				"quarter": 16.1916666666664,
+				"torque": 300.0
+			},
+			"audax42a": {
+				"drive": "All",
+				"hp": 300,
+				"mass": 1603.4,
+				"name": "Audax 6A 4.2 V8 quattra",
+				"price": 10419.2,
+				"quarter": 15.1749999999998,
+				"torque": 400.0
+			},
+			"audax42r": {
+				"drive": "All",
+				"hp": 450,
+				"mass": 1615.4,
+				"name": "Audax 6A RS Biturbo quattra",
+				"price": 24024.0,
+				"quarter": 13.7583333333332,
+				"torque": 560.0
+			},
+			"audax42s": {
+				"drive": "All",
+				"hp": 340,
+				"mass": 1603.4,
+				"name": "Audax 6A S 4.2 V8 quattra",
+				"price": 13340.8,
+				"quarter": 14.5833333333331,
+				"torque": 420.0
+			},
+			"volk18": {
+				"drive": "Front",
+				"hp": 125,
+				"mass": 1404.6,
+				"name": "Audax 6A 1.8",
+				"price": 2672.0,
+				"quarter": 19.0999999999996,
+				"torque": 170.0
+			},
+			"volk18t": {
+				"drive": "All",
+				"hp": 180,
+				"mass": 1522.0,
+				"name": "Audax 6A 1.8 Turbo 180 quattra",
+				"price": 3854.4,
+				"quarter": 17.383333333333,
+				"torque": 235.0
+			}
+		},
+		"avantgard": {
+			"": {
+				"drive": "Rear",
+				"hp": 150,
+				"mass": 1575.0,
+				"name": "Merkedis Avantgard 220 CDT",
+				"price": 5200.0,
+				"quarter": 18.5333333333329,
+				"torque": 340.0
+			},
+			"4wheels": {
+				"drive": "All",
+				"hp": 224,
+				"mass": 1676.4,
+				"name": "Merkedis Avantgard 320 4-Wheels",
+				"price": 8360.0,
+				"quarter": 16.6499999999997,
+				"torque": 315.0
+			},
+			"merk18k": {
+				"drive": "Rear",
+				"hp": 163,
+				"mass": 1537.6,
+				"name": "Merkedis Avantgard 200 Kompressor",
+				"price": 5536.0,
+				"quarter": 18.4166666666663,
+				"torque": 240.0
+			},
+			"merk20cdt": {
+				"drive": "Rear",
+				"hp": 122,
+				"mass": 1575.4,
+				"name": "Merkedis Avantgard 200 CDT",
+				"price": 4608.0,
+				"quarter": 19.2916666666662,
+				"torque": 270.0
+			},
+			"merk26v": {
+				"drive": "Rear",
+				"hp": 177,
+				"mass": 1567.2,
+				"name": "Merkedis Avantgard 240",
+				"price": 5936.0,
+				"quarter": 18.1833333333329,
+				"torque": 240.0
+			},
+			"merk27cdt": {
+				"drive": "Rear",
+				"hp": 177,
+				"mass": 1599.4,
+				"name": "Merkedis Avantgard 270 CDT",
+				"price": 5936.0,
+				"quarter": 18.0749999999996,
+				"torque": 400.0
+			},
+			"merk30cdt": {
+				"drive": "Rear",
+				"hp": 224,
+				"mass": 1617.0,
+				"name": "Merkedis Avantgard 320 CDT V6",
+				"price": 7600.0,
+				"quarter": 17.4749999999996,
+				"torque": 540.0
+			},
+			"merk30v": {
+				"drive": "Rear",
+				"hp": 231,
+				"mass": 1580.0,
+				"name": "Merkedis Avantgard 280",
+				"price": 7904.0,
+				"quarter": 17.258333333333,
+				"torque": 300.0
+			},
+			"merk32cdt": {
+				"drive": "Rear",
+				"hp": 204,
+				"mass": 1623.4,
+				"name": "Merkedis Avantgard 320 CDT",
+				"price": 6832.0,
+				"quarter": 17.708333333333,
+				"torque": 500.0
+			},
+			"merk32v": {
+				"drive": "Rear",
+				"hp": 224,
+				"mass": 1586.4,
+				"name": "Merkedis Avantgard 320",
+				"price": 7600.0,
+				"quarter": 17.3166666666663,
+				"torque": 315.0
+			},
+			"merk35v": {
+				"drive": "Rear",
+				"hp": 272,
+				"mass": 1596.0,
+				"name": "Merkedis Avantgard 350",
+				"price": 9872.0,
+				"quarter": 16.933333333333,
+				"torque": 350.0
+			},
+			"merk40cdt": {
+				"drive": "Rear",
+				"hp": 260,
+				"mass": 1665.0,
+				"name": "Merkedis Avantgard 400 CDT V8",
+				"price": 9248.0,
+				"quarter": 17.308333333333,
+				"torque": 560.0
+			},
+			"merk42cdt": {
+				"drive": "Rear",
+				"hp": 314,
+				"mass": 1671.4,
+				"name": "Merkedis Avantgard 420 CDT V8",
+				"price": 12352.0,
+				"quarter": 16.9249999999997,
+				"torque": 730.0
+			},
+			"merk50v": {
+				"drive": "Rear",
+				"hp": 306,
+				"mass": 1660.0,
+				"name": "Merkedis Avantgard 500",
+				"price": 11840.0,
+				"quarter": 16.883333333333,
+				"torque": 460.0
+			},
+			"merk55k": {
+				"drive": "Rear",
+				"hp": 476,
+				"mass": 1688.0,
+				"name": "Merkedis Avantgard 55 AMX Kompressor",
+				"price": 26672.0,
+				"quarter": 16.7499999999997,
+				"torque": 700.0
+			},
+			"merk63v": {
+				"drive": "Rear",
+				"hp": 514,
+				"mass": 1698.4,
+				"name": "Merkedis Avantgard 63 AMX",
+				"price": 31200.0,
+				"quarter": 16.7999999999997,
+				"torque": 630.0
 			}
 		},
 		"bayern": {
@@ -1214,6 +2174,53 @@
 				"torque": 323.0
 			}
 		},
+		"bokster": {
+			"": {
+				"drive": "Rear",
+				"hp": 204,
+				"mass": 1250.0,
+				"name": "Porsha Bokster 2.5",
+				"price": 9500.0,
+				"quarter": 16.8999999999997,
+				"torque": 245.0
+			},
+			"porsha27": {
+				"drive": "Rear",
+				"hp": 220,
+				"mass": 1256.4,
+				"name": "Porsha Bokster 2.7",
+				"price": 10108.0,
+				"quarter": 16.6166666666664,
+				"torque": 260.0
+			},
+			"porsha27b": {
+				"drive": "Rear",
+				"hp": 228,
+				"mass": 1256.4,
+				"name": "Porsha Bokster 2.7 228",
+				"price": 10444.0,
+				"quarter": 16.5999999999997,
+				"torque": 260.0
+			},
+			"porsha32": {
+				"drive": "Rear",
+				"hp": 252,
+				"mass": 1272.4,
+				"name": "Porsha Bokster S 3.2",
+				"price": 11532.0,
+				"quarter": 16.383333333333,
+				"torque": 305.0
+			},
+			"porsha32b": {
+				"drive": "Rear",
+				"hp": 260,
+				"mass": 1272.4,
+				"name": "Porsha Bokster S 3.2 260",
+				"price": 11916.0,
+				"quarter": 16.3166666666664,
+				"torque": 310.0
+			}
+		},
 		"civet": {
 			"": {
 				"drive": "Front",
@@ -1284,7 +2291,7 @@
 				"mass": 1136.0,
 				"name": "Hondo Civet 2.0 TD 86",
 				"price": 1784.0,
-				"quarter": 19.8833333333328,
+				"quarter": 19.9083333333328,
 				"torque": 170.0
 			},
 			"hondo20t": {
@@ -1293,7 +2300,7 @@
 				"mass": 1136.0,
 				"name": "Hondo Civet 2.0 TD 105",
 				"price": 2040.0,
-				"quarter": 19.0083333333329,
+				"quarter": 19.0333333333329,
 				"torque": 210.0
 			}
 		},
@@ -1349,7 +2356,7 @@
 				"mass": 943.6,
 				"name": "Opal Corsetta 1.3 CDT",
 				"price": 780.0,
-				"quarter": 19.7499999999995,
+				"quarter": 19.7999999999995,
 				"torque": 170.0
 			},
 			"opal14": {
@@ -1367,7 +2374,7 @@
 				"mass": 956.4,
 				"name": "Opal Corsetta 1.7 CDT",
 				"price": 1132.0,
-				"quarter": 18.4749999999996,
+				"quarter": 18.4916666666663,
 				"torque": 240.0
 			},
 			"opal17di": {
@@ -1376,7 +2383,7 @@
 				"mass": 956.4,
 				"name": "Opal Corsetta 1.7 DI",
 				"price": 748.0,
-				"quarter": 20.4166666666661,
+				"quarter": 20.4416666666661,
 				"torque": 130.0
 			},
 			"opal17dt": {
@@ -1385,7 +2392,7 @@
 				"mass": 956.4,
 				"name": "Opal Corsetta 1.7 DT",
 				"price": 828.0,
-				"quarter": 19.6999999999995,
+				"quarter": 19.7499999999995,
 				"torque": 165.0
 			},
 			"opal18": {
@@ -1396,6 +2403,172 @@
 				"price": 1516.0,
 				"quarter": 17.633333333333,
 				"torque": 165.0
+			}
+		},
+		"evo": {
+			"": {
+				"drive": "All",
+				"hp": 280,
+				"mass": 1410.0,
+				"name": "Mitsubashi Lanser Evo VII",
+				"price": 14000.0,
+				"quarter": 14.9749999999998,
+				"torque": 383.0
+			},
+			"mitsu7a": {
+				"drive": "All",
+				"hp": 272,
+				"mass": 1410.0,
+				"name": "Mitsubashi Lanser Evo VII GT-X",
+				"price": 13568.0,
+				"quarter": 15.2833333333331,
+				"torque": 343.0
+			},
+			"mitsu8": {
+				"drive": "All",
+				"hp": 265,
+				"mass": 1410.0,
+				"name": "Mitsubashi Lanser Evo VIII",
+				"price": 13200.0,
+				"quarter": 15.2833333333331,
+				"torque": 355.0
+			},
+			"mitsu8m": {
+				"drive": "All",
+				"hp": 280,
+				"mass": 1410.0,
+				"name": "Mitsubashi Lanser Evo VIII MR",
+				"price": 14000.0,
+				"quarter": 14.6999999999998,
+				"torque": 400.0
+			},
+			"mitsu9": {
+				"drive": "All",
+				"hp": 286,
+				"mass": 1410.0,
+				"name": "Mitsubashi Lanser Evo IX",
+				"price": 14352.0,
+				"quarter": 14.8583333333331,
+				"torque": 392.0
+			}
+		},
+		"fiver": {
+			"": {
+				"drive": "Rear",
+				"hp": 150,
+				"mass": 1410.0,
+				"name": "Bayern Fiver 520",
+				"price": 3600.0,
+				"quarter": 18.7499999999996,
+				"torque": 190.0
+			},
+			"bayern20de": {
+				"drive": "Rear",
+				"hp": 136,
+				"mass": 1431.0,
+				"name": "Bayern Fiver 520 D",
+				"price": 3296.0,
+				"quarter": 18.8499999999996,
+				"torque": 280.0
+			},
+			"bayern22": {
+				"drive": "Rear",
+				"hp": 170,
+				"mass": 1416.4,
+				"name": "Bayern Fiver 520 2.2",
+				"price": 4128.0,
+				"quarter": 18.1249999999996,
+				"torque": 210.0
+			},
+			"bayern23": {
+				"drive": "Rear",
+				"hp": 170,
+				"mass": 1426.0,
+				"name": "Bayern Fiver 523",
+				"price": 4128.0,
+				"quarter": 17.9916666666663,
+				"torque": 245.0
+			},
+			"bayern25": {
+				"drive": "Rear",
+				"hp": 192,
+				"mass": 1426.0,
+				"name": "Bayern Fiver 525",
+				"price": 4816.0,
+				"quarter": 17.658333333333,
+				"torque": 245.0
+			},
+			"bayern25de": {
+				"drive": "Rear",
+				"hp": 163,
+				"mass": 1463.0,
+				"name": "Bayern Fiver 525 D",
+				"price": 3936.0,
+				"quarter": 18.2249999999996,
+				"torque": 350.0
+			},
+			"bayern25tds": {
+				"drive": "Rear",
+				"hp": 143,
+				"mass": 1463.0,
+				"name": "Bayern Fiver 525 TDS",
+				"price": 3440.0,
+				"quarter": 18.7166666666662,
+				"torque": 280.0
+			},
+			"bayern28": {
+				"drive": "Rear",
+				"hp": 193,
+				"mass": 1430.0,
+				"name": "Bayern Fiver 528",
+				"price": 4144.0,
+				"quarter": 17.3916666666663,
+				"torque": 280.0
+			},
+			"bayern30de": {
+				"drive": "Rear",
+				"hp": 193,
+				"mass": 1479.0,
+				"name": "Bayern Fiver 530 D",
+				"price": 4848.0,
+				"quarter": 17.6916666666663,
+				"torque": 410.0
+			},
+			"bayern30e": {
+				"drive": "Rear",
+				"hp": 231,
+				"mass": 1442.0,
+				"name": "Bayern Fiver 530",
+				"price": 6304.0,
+				"quarter": 17.133333333333,
+				"torque": 300.0
+			},
+			"bayern35e": {
+				"drive": "Rear",
+				"hp": 245,
+				"mass": 1474.0,
+				"name": "Bayern Fiver 535 V8",
+				"price": 6928.0,
+				"quarter": 16.858333333333,
+				"torque": 345.0
+			},
+			"bayern44": {
+				"drive": "Rear",
+				"hp": 286,
+				"mass": 1502.8,
+				"name": "Bayern Fiver 540 V8",
+				"price": 9056.0,
+				"quarter": 16.8666666666663,
+				"torque": 440.0
+			},
+			"bayernm50": {
+				"drive": "Rear",
+				"hp": 400,
+				"mass": 1518.8,
+				"name": "Bayern Fiver M 4.9 V8",
+				"price": 17376.0,
+				"quarter": 16.833333333333,
+				"torque": 500.0
 			}
 		},
 		"gulf": {
@@ -1459,7 +2632,7 @@
 				"mass": 1229.6,
 				"name": "Volkswerk Gulf 1.8 Turbo 150",
 				"price": 2972.0,
-				"quarter": 17.758333333333,
+				"quarter": 17.783333333333,
 				"torque": 210.0
 			},
 			"volk18t": {
@@ -1486,7 +2659,7 @@
 				"mass": 1257.8,
 				"name": "Volkswerk Gulf 1.9 TD 101",
 				"price": 2044.0,
-				"quarter": 19.2666666666662,
+				"quarter": 19.2749999999995,
 				"torque": 240.0
 			},
 			"volk19b": {
@@ -1495,7 +2668,7 @@
 				"mass": 1257.8,
 				"name": "Volkswerk Gulf 1.9 TD 110",
 				"price": 2188.0,
-				"quarter": 19.0916666666662,
+				"quarter": 19.0999999999996,
 				"torque": 235.0
 			},
 			"volk19c": {
@@ -1504,7 +2677,7 @@
 				"mass": 1257.8,
 				"name": "Volkswerk Gulf 1.9 TD 115",
 				"price": 2268.0,
-				"quarter": 18.7583333333329,
+				"quarter": 18.7666666666662,
 				"torque": 285.0
 			},
 			"volk19d": {
@@ -1513,7 +2686,7 @@
 				"mass": 1257.8,
 				"name": "Volkswerk Gulf 1.9 TD 131",
 				"price": 2556.0,
-				"quarter": 18.3083333333329,
+				"quarter": 18.3499999999996,
 				"torque": 310.0
 			},
 			"volk19s": {
@@ -1522,7 +2695,7 @@
 				"mass": 1245.8,
 				"name": "Volkswerk Gulf 1.9 SD",
 				"price": 1676.0,
-				"quarter": 21.8166666666661,
+				"quarter": 21.8083333333327,
 				"torque": 133.0
 			},
 			"volk20": {
@@ -1571,6 +2744,291 @@
 				"torque": 320.0
 			}
 		},
+		"imprezza": {
+			"": {
+				"drive": "All",
+				"hp": 125,
+				"mass": 1280.0,
+				"name": "Subura Imprezza 2.0",
+				"price": 5500.0,
+				"quarter": 18.5416666666663,
+				"torque": 184.0
+			},
+			"subu15": {
+				"drive": "All",
+				"hp": 105,
+				"mass": 1264.0,
+				"name": "Subura Imprezza 1.5",
+				"price": 5164.0,
+				"quarter": 19.2666666666662,
+				"torque": 142.0
+			},
+			"subu16": {
+				"drive": "All",
+				"hp": 95,
+				"mass": 1267.2,
+				"name": "Subura Imprezza 1.6",
+				"price": 5020.0,
+				"quarter": 20.1833333333328,
+				"torque": 143.0
+			},
+			"subu20r": {
+				"drive": "All",
+				"hp": 160,
+				"mass": 1280.0,
+				"name": "Subura Imprezza 2.0 R",
+				"price": 6284.0,
+				"quarter": 17.533333333333,
+				"torque": 186.0
+			},
+			"subu20s": {
+				"drive": "All",
+				"hp": 265,
+				"mass": 1292.0,
+				"name": "Subura Imprezza WRX STX 2.0",
+				"price": 10332.0,
+				"quarter": 14.9583333333331,
+				"torque": 343.0
+			},
+			"subu20t": {
+				"drive": "All",
+				"hp": 218,
+				"mass": 1292.0,
+				"name": "Subura Imprezza WRX 2.0",
+				"price": 8188.0,
+				"quarter": 16.2249999999997,
+				"torque": 292.0
+			},
+			"subu25s": {
+				"drive": "All",
+				"hp": 280,
+				"mass": 1308.0,
+				"name": "Subura Imprezza WRX STX 2.5",
+				"price": 11132.0,
+				"quarter": 14.6083333333331,
+				"torque": 392.0
+			},
+			"subu25t": {
+				"drive": "All",
+				"hp": 230,
+				"mass": 1308.0,
+				"name": "Subura Imprezza WRX 2.5",
+				"price": 8684.0,
+				"quarter": 15.8999999999997,
+				"torque": 320.0
+			}
+		},
+		"julietta": {
+			"": {
+				"drive": "Front",
+				"hp": 120,
+				"mass": 1285.0,
+				"name": "Alba Julietta 1.4 Turbo 120",
+				"price": 5800.0,
+				"quarter": 18.6916666666662,
+				"torque": 206.0
+			},
+			"alba14a": {
+				"drive": "Front",
+				"hp": 105,
+				"mass": 1284.8,
+				"name": "Alba Julietta 1.4 Turbo 105",
+				"price": 5560.0,
+				"quarter": 19.1583333333329,
+				"torque": 206.0
+			},
+			"alba14m": {
+				"drive": "Front",
+				"hp": 170,
+				"mass": 1284.8,
+				"name": "Alba Julietta 1.4 MultiFlame 170",
+				"price": 6952.0,
+				"quarter": 17.633333333333,
+				"torque": 250.0
+			},
+			"alba16d": {
+				"drive": "Front",
+				"hp": 105,
+				"mass": 1316.2,
+				"name": "Alba Julietta 1.6 JTX 105",
+				"price": 5560.0,
+				"quarter": 18.9999999999996,
+				"torque": 320.0
+			},
+			"alba17t": {
+				"drive": "Front",
+				"hp": 235,
+				"mass": 1296.0,
+				"name": "Alba Julietta Quadri 1.75 Turbo",
+				"price": 9304.0,
+				"quarter": 17.033333333333,
+				"torque": 340.0
+			},
+			"alba20d": {
+				"drive": "Front",
+				"hp": 140,
+				"mass": 1329.0,
+				"name": "Alba Julietta 2.0 JTX 140",
+				"price": 6200.0,
+				"quarter": 18.2666666666663,
+				"torque": 350.0
+			},
+			"alba20e": {
+				"drive": "Front",
+				"hp": 170,
+				"mass": 1329.0,
+				"name": "Alba Julietta 2.0 JTX 170",
+				"price": 6952.0,
+				"quarter": 17.7749999999996,
+				"torque": 350.0
+			}
+		},
+		"klassik": {
+			"": {
+				"drive": "Rear",
+				"hp": 94,
+				"mass": 1350.0,
+				"name": "Merkedis Klassik 250 D",
+				"price": 1600.0,
+				"quarter": 20.8833333333328,
+				"torque": 158.0
+			},
+			"4wheels": {
+				"drive": "All",
+				"hp": 180,
+				"mass": 1439.0,
+				"name": "Merkedis Klassik 300 E 4-Wheels",
+				"price": 3801.6,
+				"quarter": 17.3749999999997,
+				"torque": 255.0
+			},
+			"merk20c": {
+				"drive": "Rear",
+				"hp": 109,
+				"mass": 1301.0,
+				"name": "Merkedis Klassik 200",
+				"price": 1824.0,
+				"quarter": 19.6666666666662,
+				"torque": 170.0
+			},
+			"merk20d": {
+				"drive": "Rear",
+				"hp": 75,
+				"mass": 1326.0,
+				"name": "Merkedis Klassik 200 D",
+				"price": 1392.0,
+				"quarter": 22.1833333333327,
+				"torque": 126.0
+			},
+			"merk20e": {
+				"drive": "Rear",
+				"hp": 118,
+				"mass": 1301.0,
+				"name": "Merkedis Klassik 200 E",
+				"price": 1968.0,
+				"quarter": 19.4916666666662,
+				"torque": 172.0
+			},
+			"merk22e": {
+				"drive": "Rear",
+				"hp": 150,
+				"mass": 1307.4,
+				"name": "Merkedis Klassik 220 E",
+				"price": 2624.0,
+				"quarter": 18.2999999999996,
+				"torque": 210.0
+			},
+			"merk23e": {
+				"drive": "Rear",
+				"hp": 132,
+				"mass": 1310.6,
+				"name": "Merkedis Klassik 230 E",
+				"price": 2224.0,
+				"quarter": 18.8916666666662,
+				"torque": 198.0
+			},
+			"merk25dt": {
+				"drive": "Rear",
+				"hp": 126,
+				"mass": 1362.0,
+				"name": "Merkedis Klassik 250 TD",
+				"price": 2112.0,
+				"quarter": 19.1749999999996,
+				"torque": 231.0
+			},
+			"merk26e": {
+				"drive": "Rear",
+				"hp": 160,
+				"mass": 1336.2,
+				"name": "Merkedis Klassik 260 E",
+				"price": 2880.0,
+				"quarter": 18.0666666666663,
+				"torque": 220.0
+			},
+			"merk30d": {
+				"drive": "Rear",
+				"hp": 109,
+				"mass": 1374.0,
+				"name": "Merkedis Klassik 300 D",
+				"price": 1824.0,
+				"quarter": 20.1166666666662,
+				"torque": 185.0
+			},
+			"merk30dt": {
+				"drive": "Rear",
+				"hp": 143,
+				"mass": 1386.0,
+				"name": "Merkedis Klassik 300 TD",
+				"price": 2464.0,
+				"quarter": 18.6916666666662,
+				"torque": 267.0
+			},
+			"merk30e": {
+				"drive": "Rear",
+				"hp": 180,
+				"mass": 1349.0,
+				"name": "Merkedis Klassik 300 E",
+				"price": 3456.0,
+				"quarter": 17.633333333333,
+				"torque": 255.0
+			},
+			"merk30e24": {
+				"drive": "Rear",
+				"hp": 220,
+				"mass": 1349.0,
+				"name": "Merkedis Klassik 300 E 24V",
+				"price": 4864.0,
+				"quarter": 17.183333333333,
+				"torque": 265.0
+			},
+			"merk32e": {
+				"drive": "Rear",
+				"hp": 220,
+				"mass": 1355.4,
+				"name": "Merkedis Klassik 320 E",
+				"price": 4864.0,
+				"quarter": 17.158333333333,
+				"torque": 310.0
+			},
+			"merk42e": {
+				"drive": "Rear",
+				"hp": 279,
+				"mass": 1403.4,
+				"name": "Merkedis Klassik 400 E",
+				"price": 7680.0,
+				"quarter": 16.7416666666664,
+				"torque": 400.0
+			},
+			"merk50e": {
+				"drive": "Rear",
+				"hp": 326,
+				"mass": 1429.0,
+				"name": "Merkedis Klassik 500 E",
+				"price": 10576.0,
+				"quarter": 16.7999999999997,
+				"torque": 480.0
+			}
+		},
 		"loganov": {
 			"": {
 				"drive": "Front",
@@ -1596,7 +3054,7 @@
 				"mass": 1030.0,
 				"name": "Dacha Loganov 1.5 dX 68",
 				"price": 1236.0,
-				"quarter": 20.6083333333328,
+				"quarter": 20.6166666666661,
 				"torque": 160.0
 			},
 			"dacha15b": {
@@ -1605,7 +3063,7 @@
 				"mass": 1030.0,
 				"name": "Dacha Loganov 1.5 dX 75",
 				"price": 1300.0,
-				"quarter": 20.2166666666662,
+				"quarter": 20.2249999999995,
 				"torque": 160.0
 			},
 			"dacha15c": {
@@ -1614,7 +3072,7 @@
 				"mass": 1030.0,
 				"name": "Dacha Loganov 1.5 dX 86",
 				"price": 1412.0,
-				"quarter": 19.4916666666662,
+				"quarter": 19.5166666666662,
 				"torque": 200.0
 			},
 			"dacha16": {
@@ -1633,6 +3091,428 @@
 				"name": "Dacha Loganov 1.6",
 				"price": 1428.0,
 				"quarter": 19.4833333333329,
+				"torque": 128.0
+			}
+		},
+		"neo": {
+			"": {
+				"drive": "Rear",
+				"hp": 170,
+				"mass": 1415.0,
+				"name": "Bayern Neo 320",
+				"price": 9000.0,
+				"quarter": 17.6916666666663,
+				"torque": 210.0
+			},
+			"bayern20dn": {
+				"drive": "Rear",
+				"hp": 177,
+				"mass": 1452.0,
+				"name": "Bayern Neo 320 D",
+				"price": 9208.0,
+				"quarter": 17.8416666666663,
+				"torque": 350.0
+			},
+			"bayern20n": {
+				"drive": "Rear",
+				"hp": 143,
+				"mass": 1415.0,
+				"name": "Bayern Neo 318",
+				"price": 8312.0,
+				"quarter": 18.5583333333329,
+				"torque": 190.0
+			},
+			"bayern25dn": {
+				"drive": "Rear",
+				"hp": 197,
+				"mass": 1500.0,
+				"name": "Bayern Neo 325 D",
+				"price": 9848.0,
+				"quarter": 17.608333333333,
+				"torque": 400.0
+			},
+			"bayern25n": {
+				"drive": "Rear",
+				"hp": 218,
+				"mass": 1447.0,
+				"name": "Bayern Neo 325",
+				"price": 10632.0,
+				"quarter": 17.2999999999997,
+				"torque": 250.0
+			},
+			"bayern30dn": {
+				"drive": "Rear",
+				"hp": 231,
+				"mass": 1500.0,
+				"name": "Bayern Neo 330 D",
+				"price": 11176.0,
+				"quarter": 17.2749999999997,
+				"torque": 500.0
+			},
+			"bayern30n": {
+				"drive": "Rear",
+				"hp": 272,
+				"mass": 1463.0,
+				"name": "Bayern Neo 330",
+				"price": 13144.0,
+				"quarter": 16.858333333333,
+				"torque": 320.0
+			},
+			"bayern35dn": {
+				"drive": "Rear",
+				"hp": 286,
+				"mass": 1500.0,
+				"name": "Bayern Neo 335 D",
+				"price": 13928.0,
+				"quarter": 17.1249999999997,
+				"torque": 580.0
+			},
+			"bayern35n": {
+				"drive": "Rear",
+				"hp": 306,
+				"mass": 1475.0,
+				"name": "Bayern Neo 335",
+				"price": 15112.0,
+				"quarter": 16.9249999999997,
+				"torque": 400.0
+			},
+			"bayernm40": {
+				"drive": "Rear",
+				"hp": 420,
+				"mass": 1511.0,
+				"name": "Bayern Neo M 4.0 V8",
+				"price": 24104.0,
+				"quarter": 16.533333333333,
+				"torque": 400.0
+			},
+			"xwheels": {
+				"drive": "All",
+				"hp": 306,
+				"mass": 1565.0,
+				"name": "Bayern Neo 335 X",
+				"price": 16623.2,
+				"quarter": 14.8083333333331,
+				"torque": 400.0
+			},
+			"xwheelsd": {
+				"drive": "All",
+				"hp": 231,
+				"mass": 1590.0,
+				"name": "Bayern Neo 330 D X",
+				"price": 12293.6,
+				"quarter": 15.9333333333331,
+				"torque": 500.0
+			}
+		},
+		"oktavia": {
+			"": {
+				"drive": "Front",
+				"hp": 90,
+				"mass": 1245.0,
+				"name": "Skado Oktavia 1.9 TD 90",
+				"price": 1800.0,
+				"quarter": 19.8833333333328,
+				"torque": 210.0
+			},
+			"4x4d": {
+				"drive": "All",
+				"hp": 101,
+				"mass": 1334.8,
+				"name": "Skado Oktavia 1.9 TD 4x4",
+				"price": 2138.4,
+				"quarter": 19.1916666666662,
+				"torque": 240.0
+			},
+			"4x4t": {
+				"drive": "All",
+				"hp": 150,
+				"mass": 1306.6,
+				"name": "Skado Oktavia 1.8 Turbo 4x4",
+				"price": 3159.2,
+				"quarter": 17.3249999999997,
+				"torque": 210.0
+			},
+			"skado14": {
+				"drive": "Front",
+				"hp": 60,
+				"mass": 1191.8,
+				"name": "Skado Oktavia 1.4",
+				"price": 1512.0,
+				"quarter": 22.1833333333327,
+				"torque": 120.0
+			},
+			"volk14": {
+				"drive": "Front",
+				"hp": 75,
+				"mass": 1191.8,
+				"name": "Skado Oktavia 1.4 16V",
+				"price": 1640.0,
+				"quarter": 20.8999999999995,
+				"torque": 128.0
+			},
+			"volk16": {
+				"drive": "Front",
+				"hp": 101,
+				"mass": 1198.2,
+				"name": "Skado Oktavia 1.6",
+				"price": 1944.0,
+				"quarter": 19.4499999999995,
+				"torque": 145.0
+			},
+			"volk18": {
+				"drive": "Front",
+				"hp": 125,
+				"mass": 1204.6,
+				"name": "Skado Oktavia 1.8",
+				"price": 2344.0,
+				"quarter": 18.4166666666663,
+				"torque": 170.0
+			},
+			"volk18a": {
+				"drive": "Front",
+				"hp": 150,
+				"mass": 1216.6,
+				"name": "Skado Oktavia 1.8 Turbo 150",
+				"price": 2872.0,
+				"quarter": 17.6916666666663,
+				"torque": 210.0
+			},
+			"volk18t": {
+				"drive": "Front",
+				"hp": 180,
+				"mass": 1232.0,
+				"name": "Skado Oktavia RS 1.8 Turbo",
+				"price": 3176.0,
+				"quarter": 17.2916666666663,
+				"torque": 235.0
+			},
+			"volk19a": {
+				"drive": "Front",
+				"hp": 101,
+				"mass": 1244.8,
+				"name": "Skado Oktavia 1.9 TD 101",
+				"price": 1944.0,
+				"quarter": 19.1833333333329,
+				"torque": 240.0
+			},
+			"volk19b": {
+				"drive": "Front",
+				"hp": 110,
+				"mass": 1244.8,
+				"name": "Skado Oktavia 1.9 TD 110",
+				"price": 2088.0,
+				"quarter": 19.0166666666662,
+				"torque": 235.0
+			},
+			"volk19d": {
+				"drive": "Front",
+				"hp": 131,
+				"mass": 1244.8,
+				"name": "Skado Oktavia 1.9 TD 131",
+				"price": 2456.0,
+				"quarter": 18.2583333333329,
+				"torque": 310.0
+			},
+			"volk19s": {
+				"drive": "Front",
+				"hp": 68,
+				"mass": 1232.8,
+				"name": "Skado Oktavia 1.9 SD",
+				"price": 1576.0,
+				"quarter": 21.7166666666661,
+				"torque": 133.0
+			},
+			"volk20": {
+				"drive": "Front",
+				"hp": 115,
+				"mass": 1211.0,
+				"name": "Skado Oktavia 2.0",
+				"price": 2168.0,
+				"quarter": 18.8583333333329,
+				"torque": 170.0
+			}
+		},
+		"passage": {
+			"": {
+				"drive": "Front",
+				"hp": 131,
+				"mass": 1375.0,
+				"name": "Volkswerk Passage 1.9 TD 131",
+				"price": 2100.0,
+				"quarter": 18.5499999999996,
+				"torque": 310.0
+			},
+			"audax20": {
+				"drive": "Front",
+				"hp": 130,
+				"mass": 1341.0,
+				"name": "Volkswerk Passage 2.0",
+				"price": 2084.0,
+				"quarter": 18.5666666666663,
+				"torque": 195.0
+			},
+			"audax25a": {
+				"drive": "Front",
+				"hp": 155,
+				"mass": 1410.0,
+				"name": "Volkswerk Passage 2.5 V6 TD 155",
+				"price": 2644.0,
+				"quarter": 18.1249999999996,
+				"torque": 310.0
+			},
+			"audax25b": {
+				"drive": "Front",
+				"hp": 163,
+				"mass": 1410.0,
+				"name": "Volkswerk Passage 2.5 V6 TD 163",
+				"price": 2852.0,
+				"quarter": 18.0333333333329,
+				"torque": 310.0
+			},
+			"audax25c": {
+				"drive": "All",
+				"hp": 180,
+				"mass": 1500.0,
+				"name": "Volkswerk Passage 2.5 V6 TD 180 4Moving",
+				"price": 3682.8,
+				"quarter": 16.908333333333,
+				"torque": 370.0
+			},
+			"audax28": {
+				"drive": "All",
+				"hp": 193,
+				"mass": 1472.6,
+				"name": "Volkswerk Passage 2.8 V6 4Moving",
+				"price": 4140.4,
+				"quarter": 16.6999999999997,
+				"torque": 280.0
+			},
+			"volk16": {
+				"drive": "Front",
+				"hp": 101,
+				"mass": 1328.2,
+				"name": "Volkswerk Passage 1.6",
+				"price": 1588.0,
+				"quarter": 20.0166666666662,
+				"torque": 145.0
+			},
+			"volk18": {
+				"drive": "Front",
+				"hp": 125,
+				"mass": 1334.6,
+				"name": "Volkswerk Passage 1.8",
+				"price": 1988.0,
+				"quarter": 18.8499999999996,
+				"torque": 170.0
+			},
+			"volk18a": {
+				"drive": "Front",
+				"hp": 150,
+				"mass": 1346.6,
+				"name": "Volkswerk Passage 1.8 Turbo",
+				"price": 2516.0,
+				"quarter": 17.9999999999996,
+				"torque": 210.0
+			},
+			"volk19a": {
+				"drive": "Front",
+				"hp": 101,
+				"mass": 1374.8,
+				"name": "Volkswerk Passage 1.9 TD 101",
+				"price": 1588.0,
+				"quarter": 19.5916666666662,
+				"torque": 240.0
+			},
+			"volk19b": {
+				"drive": "Front",
+				"hp": 110,
+				"mass": 1374.8,
+				"name": "Volkswerk Passage 1.9 TD 110",
+				"price": 1732.0,
+				"quarter": 19.4166666666662,
+				"torque": 235.0
+			},
+			"volk19c": {
+				"drive": "Front",
+				"hp": 115,
+				"mass": 1374.8,
+				"name": "Volkswerk Passage 1.9 TD 115",
+				"price": 1812.0,
+				"quarter": 19.0083333333329,
+				"torque": 285.0
+			},
+			"volk23": {
+				"drive": "Front",
+				"hp": 150,
+				"mass": 1358.6,
+				"name": "Volkswerk Passage 2.3 V5 150",
+				"price": 2516.0,
+				"quarter": 18.1499999999996,
+				"torque": 205.0
+			},
+			"volk23v": {
+				"drive": "Front",
+				"hp": 170,
+				"mass": 1358.6,
+				"name": "Volkswerk Passage 2.3 V5 170",
+				"price": 3044.0,
+				"quarter": 17.7666666666663,
+				"torque": 220.0
+			},
+			"volk40w8": {
+				"drive": "All",
+				"hp": 275,
+				"mass": 1527.0,
+				"name": "Volkswerk Passage W8 4Moving",
+				"price": 8082.8,
+				"quarter": 15.1916666666664,
+				"torque": 370.0
+			}
+		},
+		"semyorka": {
+			"": {
+				"drive": "Rear",
+				"hp": 72,
+				"mass": 1030.0,
+				"name": "Lado Semyorka 1.5",
+				"price": 800.0,
+				"quarter": 21.2499999999994,
+				"torque": 105.0
+			},
+			"lado13": {
+				"drive": "Rear",
+				"hp": 64,
+				"mass": 1023.6,
+				"name": "Lado Semyorka 1.3",
+				"price": 736.0,
+				"quarter": 22.0083333333327,
+				"torque": 92.0
+			},
+			"lado13r": {
+				"drive": "Rear",
+				"hp": 140,
+				"mass": 1007.6,
+				"name": "Lado Semyorka 1.3 Rotary",
+				"price": 3568.0,
+				"quarter": 18.0166666666663,
+				"torque": 186.0
+			},
+			"lado16": {
+				"drive": "Rear",
+				"hp": 75,
+				"mass": 1033.2,
+				"name": "Lado Semyorka 1.6",
+				"price": 832.0,
+				"quarter": 20.9166666666661,
+				"torque": 116.0
+			},
+			"lado17": {
+				"drive": "Rear",
+				"hp": 80,
+				"mass": 1036.4,
+				"name": "Lado Semyorka 1.7i",
+				"price": 880.0,
+				"quarter": 20.4416666666661,
 				"torque": 128.0
 			}
 		},
@@ -1683,6 +3563,35 @@
 				"torque": 108.0
 			}
 		},
+		"trabent": {
+			"": {
+				"drive": "Front",
+				"hp": 26,
+				"mass": 615.0,
+				"name": "Trabent 601",
+				"price": 600.0,
+				"quarter": 24.6333333333326,
+				"torque": 54.0
+			},
+			"trab23": {
+				"drive": "Front",
+				"hp": 23,
+				"mass": 633.2,
+				"name": "Trabent 601 oldtimer",
+				"price": 584.0,
+				"quarter": 25.6833333333325,
+				"torque": 51.0
+			},
+			"volk11": {
+				"drive": "Front",
+				"hp": 40,
+				"mass": 663.6,
+				"name": "Trabent 1.1",
+				"price": 632.0,
+				"quarter": 22.0666666666661,
+				"torque": 74.0
+			}
+		},
 		"volta": {
 			"": {
 				"drive": "Rear",
@@ -1708,7 +3617,7 @@
 				"mass": 1371.0,
 				"name": "Volta 940 Kombi 2.0 Turbo",
 				"price": 2516.0,
-				"quarter": 18.5083333333329,
+				"quarter": 18.5333333333329,
 				"torque": 230.0
 			},
 			"volta20v": {
@@ -1762,7 +3671,7 @@
 				"mass": 1412.8,
 				"name": "Volta 940 Kombi 2.4 D",
 				"price": 1220.0,
-				"quarter": 21.9083333333327,
+				"quarter": 21.9166666666661,
 				"torque": 145.0
 			},
 			"volta24i": {
@@ -1771,7 +3680,7 @@
 				"mass": 1424.8,
 				"name": "Volta 940 Kombi 2.4 TD 122",
 				"price": 1796.0,
-				"quarter": 19.4083333333329,
+				"quarter": 19.4333333333329,
 				"torque": 240.0
 			},
 			"volta24t": {

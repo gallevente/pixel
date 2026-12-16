@@ -8,7 +8,7 @@ gdd: "6"
 
 ![[makobook.png]]
 
-Nine ads at a time, about one in five is a whole car. New ones appear every night.
+Nine ads at a time, about three in ten are whole cars. New ones appear every night.
 
 ## Buying
 

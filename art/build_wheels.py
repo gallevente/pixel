@@ -101,7 +101,7 @@ def rim(name, style, parent=None):
             y, z = math.cos(t) * 0.44, math.sin(t) * 0.44
             b.cyl((0.40, y, z), (0.45, y, z), 0.035, 0.030, chrome, 6)
         b.cyl((0.38, 0, 0), (0.56, 0, 0), 0.28, 0.22, chrome, 12)
-    elif style in ("cap7", "cap8", "dial", "steel", "steel_black", "rusty"):
+    elif style in ("cap7", "cap8", "dial", "steel", "steel_black", "rusty", "moon", "holes"):
         disc(0.935, 0.45, body)
         if style in ("steel", "steel_black"):
             for k in range(8):
@@ -111,6 +111,19 @@ def rim(name, style, parent=None):
             for k in range(8):
                 hole(math.tau * k / 8, 0.60, 0.84, 0.06, 0.08, 0.47)
             b.cyl((0.44, 0, 0), (0.50, 0, 0), 0.34, 0.26, rust, 10)
+        elif style == "moon":                           # steel wheel with a chrome hubcap
+            ring(0.66, 0.90, 0.46, steel)
+            for k in range(12):
+                hole(math.tau * k / 12, 0.72, 0.84, 0.05, 0.06, 0.475)
+            b.cyl((0.44, 0, 0), (0.54, 0, 0), 0.62, 0.44, chrome, SIDES)
+            b.cyl((0.54, 0, 0), (0.57, 0, 0), 0.40, 0.20, chrome, 16)
+        elif style == "holes":                          # a flat disc with fifteen round holes
+            for k in range(15):
+                t = math.tau * k / 15
+                y, z = math.cos(t) * 0.76, math.sin(t) * 0.76
+                b.cyl((0.45, y, z), (0.47, y, z), 0.085, 0.085, dark, 8)
+            b.cyl((0.44, 0, 0), (0.50, 0, 0), 0.50, 0.40, silver, SIDES)
+            b.cyl((0.50, 0, 0), (0.52, 0, 0), 0.20, 0.16, chrome, 12)
         elif style == "dial":
             for k in range(10):
                 t = math.tau * k / 10
@@ -131,6 +144,9 @@ def rim(name, style, parent=None):
             for k in range(5):
                 for o in (-0.19, 0.19):
                     spoke(math.tau * k / 5 + 0.3 + o, 0.16, hub, 0.07, 0.95, 0.46, 0.06, silver)
+        elif style == "ten":                            # ten thin ones
+            for k in range(10):
+                spoke(math.tau * k / 10, 0.16, hub, 0.055, 0.95, 0.46, 0.050, silver)
         elif style == "replica":                        # five fat gold spokes
             for k in range(5):
                 spoke(math.tau * k / 5 + 0.3, 0.12, hub, 0.17, 0.95, 0.46, 0.13, gold)
@@ -156,7 +172,7 @@ def rim(name, style, parent=None):
     return b.build(name, parent)
 
 
-STYLES = ("cap7", "cap8", "dial", "steel", "rusty", "five", "twin", "steel_black", "replica", "original", "mesh", "truck")
+STYLES = ("cap7", "cap8", "dial", "steel", "rusty", "five", "twin", "steel_black", "replica", "original", "mesh", "truck", "moon", "holes", "ten")
 
 
 def assemble(name, style, size, radius, side, mount):

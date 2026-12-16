@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Volkswerk Passage 1.9 TD 131"
+drive = 0
+mass = 1450.0
+driven_load = 0.61
+cg_ratio = 0.2
+drag_area = 0.6
+torque = PackedVector2Array(700, 108.5, 1300, 223.2, 1900, 310, 4000, 230, 4900, 103.5)
+idle = 850.0
+limiter = 4800.0
+launch_rpm = 2600.0
+gears = PackedFloat32Array(3.75, 2.15, 1.48, 1.14, 0.94, 0.80)
+final_drive = 2.9
+efficiency = 0.9
+clutch_torque = 516.0
+engine_inertia = 0.186
+wheel_inertia = 2.6
+wheel_radius = 0.31725
+tire_grip = 0.72
+cylinders = 4
+diesel = true

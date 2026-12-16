@@ -245,7 +245,9 @@ func _show_hoist() -> Node3D:
 	_hoist.visible = w.get("id", "") == "swap" and not w.ferdi
 	if not _hoist.visible:
 		return null
-	_hoist.position = Vector3(_car._nose - 0.35, _car.position.y, 0.0)
+	var side := -1.0 if Game.cars[Game.data.model].get("mid", false) else 1.0 # where the engine sits
+	_hoist.position = Vector3(side * (_car._nose - 0.35), _car.position.y, 0.0)
+	_hoist.rotation.y = 0.0 if side > 0.0 else PI
 	var parts := PARTS.instantiate()
 	var engine: Node3D = parts.find_child(w.option.photo, true, false).duplicate()
 	parts.free()
@@ -708,7 +710,7 @@ func _page_car() -> void:
 	add_text(Game.car_name(), 30, ORANGE)
 	add_text(Game.car_line(), 20, GREY)
 	add_text("%d hp   •   %d kg with you in it%s" % [Game.power(s), s.mass, "   •   best %.2f s" % Game.data.best if Game.data.best else ""])
-	add_text("%s on %d inch %s" % [Game.data.parts.tires.name, Game.rim_inch(), "wheels" if not Game.has("wheels") else Game.tires.rims[Game.data.parts.wheels.style].name.to_lower()], 20, GREY)
+	add_text("%s on %d inch %s" % [Game.data.parts.tires.name, Game.rim_inch(), "wheels" if not Game.has("wheels") else Game.rim(Game.data.parts.wheels.style).name.to_lower()], 20, GREY)
 	var looks := Game.style()
 	add_text("Style %d: %s" % [looks, "nobody looks up" if looks < 10 else "a few heads turn" if looks < 30 else "people take pictures" if looks < 60 else "the whole block comes out"], 20, ORANGE if looks >= 30 else PAPER)
 	var r := Game.risk()
@@ -888,7 +890,7 @@ func _work() -> void:
 		_clock.text = "%02d:%02d" % [int(h), int(fmod(h, 1.0) * 60.0)]
 		if engine: # in over the nose, and down
 			var done := inverse_lerp(from, to, h) if to > from else 1.0
-			_hoist.position.x = _car._nose + lerpf(1.3, -0.35, smoothstep(0.1, 0.55, done))
+			_hoist.position.x = signf(_hoist.position.x) * (_car._nose + lerpf(1.3, -0.35, smoothstep(0.1, 0.55, done)))
 			engine.position.y = lerpf(1.15, 0.62, smoothstep(0.6, 0.95, done))
 		# The car rocks while you wrestle with it
 		_car.rotation.z = roundf(sin(Time.get_ticks_msec() / 110.0)) * (0.014 if _raised < 1.0 and not engine else 0.0), from, to, long)

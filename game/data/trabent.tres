@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Trabent 601"
+drive = 0
+mass = 690.0
+driven_load = 0.6
+cg_ratio = 0.25
+drag_area = 0.8
+torque = PackedVector2Array(700, 28.1, 1850, 47, 3000, 54, 4200, 43.5, 4900, 26.1)
+idle = 850.0
+limiter = 4800.0
+launch_rpm = 3800.0
+gears = PackedFloat32Array(3.70, 2.05, 1.36, 0.96)
+final_drive = 4.35
+efficiency = 0.88
+clutch_torque = 106.4
+engine_inertia = 0.084
+wheel_inertia = 1.7
+wheel_radius = 0.2811
+tire_grip = 0.72
+cylinders = 2
+diesel = false

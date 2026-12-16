@@ -10,7 +10,7 @@ class_name Market extends RefCounted
 
 const AD_COUNT := 9
 const NEW_PER_DAY := 4
-const CAR_SHARE := 0.22 ## how many ads are whole cars
+const CAR_SHARE := 0.30 ## how many ads are whole cars
 const CAR_FAULTS := ["engine", "belt", "clutch", "gearbox", "shafts"]
 const USED_WEIGHT := {"tires": 5, "wheels": 4, "clutch": 2, "shafts": 1, "gearbox": 1, "intake": 2, "exhaust": 2, "coilovers": 2, "wing": 1, "lip": 1, "skirts": 1, "diffuser": 1, "swap": 4, "turbo": 2}
 const KIT_NAMES := {"lip": "front lip", "skirts": "side skirts", "diffuser": "diffuser", "wing": "wing"}
@@ -169,7 +169,7 @@ func car_item(car: Dictionary) -> Dictionary:
 func _make_car_item(condition: float, faulty: bool) -> Dictionary:
 	var weights := {}
 	for id in game.market_cars():
-		weights[id] = game.cars[id].weight
+		weights[id] = game.cars[id].weight * (3.0 if game.cars[id].has("from") else 1.0) # what you unlocked should also turn up
 	var id := _weighted(weights)
 	var types := {}
 	for type in game.variants[id].types:

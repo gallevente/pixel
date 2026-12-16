@@ -86,8 +86,8 @@ def spread(poly, n):
 
 
 class Car:
-    def __init__(self, name, body, cabin, axles, radius, track, colour, lean=0.28, arch=0.06):
-        """body rows: (y, bottom, belt, half width, crown). cabin rows: (y, height, half width at the belt)."""
+    def __init__(self, name, body, cabin, axles, radius, track, colour, lean=0.28, arch=0.06, roof=None):
+        """body rows: (y, bottom, belt, half width, crown). cabin rows: (y, height, half width at the belt). roof: its colour, when it is made of cloth."""
         kit._mats.clear()
         self.name, self.axles, self.radius, self.track = name, axles, radius, track
         self.paint = mat("paint", colour, 0.5)
@@ -130,7 +130,7 @@ class Car:
             half = [(w, base), (w - lean * t * 0.42, base + t * 0.5), (w - lean * t * 0.86, base + t * 0.86),
                     (w - lean * t - 0.045 * k, base + t * 0.965), (w * 0.45, top + 0.012 * k), (0.0, top + 0.02 * k)]
             rings.append([(x, y, z) for x, z in half] + [(-x, y, z) for x, z in reversed(half[:-1])])
-        self.cabin = loft("cabin", rings, self.paint, self.root)
+        self.cabin = loft("cabin", rings, mat("cloth", roof, 1.0) if roof else self.paint, self.root)
 
         verts, polys = [], []
         for ob in (self.body, self.cabin):

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Mitsubashi Lanser Evo VII"
+drive = 2
+mass = 1485.0
+driven_load = 1
+cg_ratio = 0.2
+drag_area = 0.75
+torque = PackedVector2Array(700, 134, 2100, 275.8, 3500, 383, 6500, 302.5, 7000, 181.5)
+idle = 850.0
+limiter = 6900.0
+launch_rpm = 2600.0
+gears = PackedFloat32Array(3.55, 2.05, 1.38, 1.05, 0.85)
+final_drive = 3.44
+efficiency = 0.82
+clutch_torque = 632.8
+engine_inertia = 0.14
+wheel_inertia = 4.8
+wheel_radius = 0.32165
+tire_grip = 0.72
+cylinders = 4
+diesel = false

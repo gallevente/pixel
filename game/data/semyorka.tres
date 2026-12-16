@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Lado Semyorka 1.5"
+drive = 1
+mass = 1105.0
+driven_load = 0.46
+cg_ratio = 0.24
+drag_area = 0.92
+torque = PackedVector2Array(700, 54.6, 2050, 91.3, 3400, 105, 5600, 90.3, 6300, 54.2)
+idle = 850.0
+limiter = 6200.0
+launch_rpm = 3760.0
+gears = PackedFloat32Array(3.55, 2.05, 1.38, 1.05, 0.85)
+final_drive = 4.66
+efficiency = 0.87
+clutch_torque = 188.0
+engine_inertia = 0.12
+wheel_inertia = 2.0
+wheel_radius = 0.2876
+tire_grip = 0.72
+cylinders = 4
+diesel = false

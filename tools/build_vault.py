@@ -46,8 +46,11 @@ people = {k: v for d in districts for k, v in d["people"].items()}
 # The real cars the shapes were measured from. Only for our own reference, these names never appear in the game.
 MEASURED = {
     "corsetta": "Opel Corsa C, 3 doors, 3.82 m", "swallow": "Suzuki Swift, 3 doors, 3.75 m", "gulf": "VW Golf 4, 5 doors, 4.15 m",
-    "civet": "Honda Civic sedan (1996), 4.45 m", "alba": "Alfa Romeo 147, 3 doors, 4.22 m", "bayern": "BMW E36 coupe, 4.43 m", "audax": "Audi A4 B6 sedan, 4.55 m", "loganov": "Dacia Logan sedan (2004), 4.25 m", "volta": "Volvo 940 estate, 4.81 m"}
-NOTE = {c: c.capitalize() for c in cars}             # id -> name of its note
+    "civet": "Honda Civic sedan (1996), 4.45 m", "alba": "Alfa Romeo 147, 3 doors, 4.22 m", "bayern": "BMW E36 coupe, 4.43 m", "audax": "Audi A4 B6 sedan, 4.55 m", "loganov": "Dacia Logan sedan (2004), 4.25 m", "volta": "Volvo 940 estate, 4.81 m",
+    "trabent": "Trabant 601, 3.56 m", "semyorka": "Lada 2107, 4.15 m", "klassik": "Mercedes-Benz W124 sedan, 4.74 m", "oktavia": "Skoda Octavia Mk1 (1U), 4.51 m", "passage": "VW Passat B5.5 sedan, 4.70 m",
+    "fiver": "BMW E39 sedan, 4.78 m", "audax6": "Audi A6 C5 sedan, 4.80 m", "avantgard": "Mercedes-Benz W211 sedan, 4.82 m", "julietta": "Alfa Romeo Giulietta (940), 4.35 m", "imprezza": "Subaru Impreza WRX (GD, 2001), 4.41 m",
+    "bokster": "Porsche Boxster (986), 4.32 m", "neo": "BMW E92 coupe, 4.58 m", "evo": "Mitsubishi Lancer Evolution VIII, 4.49 m"}
+NOTE = {c: {"audax6": "Audax 6A"}.get(c, c.capitalize()) for c in cars}             # id -> name of its note
 NAME = {r["id"]: r["name"] for r in racers}
 car_link = lambda r: "[[%s]]" % NOTE[r["model"]] if r["model"] in cars else "Brunhilde, a truck"
 written = []
@@ -92,7 +95,20 @@ REAL = {
     "audax": {"": "1.9 TDI 130 quattro", "audax19a": "1.9 TDI 100", "audax19b": "1.9 TDI 115", "audax19c": "1.9 TDI 131", "audax16": "1.6", "audax20": "2.0", "audax20f": "2.0 FSI", "audax18a": "1.8 T 150", "audax18b": "1.8 T 163 quattro", "audax18c": "1.8 T 190 quattro", "audax24": "2.4 V6", "audax25a": "2.5 TDI 155", "audax25b": "2.5 TDI 163", "audax25c": "2.5 TDI 180 quattro", "audax30": "3.0 V6 quattro", "audax42": "S4 4.2 V8"},
     "bayern": {"": "320i", "bayern16": "316i", "bayern18": "318is", "bayern23": "323i", "bayern25": "325i", "bayern28": "328i", "bayernm30": "M3 3.0", "bayernm32": "M3 3.2", "bayernmgt": "M3 GT, 1995"},
     "loganov": {"": "1.4 MPI", "dacha12": "1.2 16V", "dacha16m": "1.6 MPI", "dacha15a": "1.5 dCi 68", "dacha15b": "1.5 dCi 75", "dacha15c": "1.5 dCi 86", "dacha16": "1.6 16V"},
-    "volta": {"": "2.3, B230F", "volta20": "2.0, B200F", "volta20v": "2.0 16V, B204E", "volta20t": "2.0 Turbo, B200FT", "volta23": "2.3, B230FB", "volta23l": "2.3 light pressure turbo, B230FK", "volta23v": "2.3 16V, B234F", "volta23t": "2.3 Turbo, B230FT", "volta24d": "2.4 diesel, D24", "volta24t": "2.4 turbodiesel, D24T", "volta24i": "2.4 turbodiesel with intercooler, D24TIC"}}
+    "volta": {"": "2.3, B230F", "volta20": "2.0, B200F", "volta20v": "2.0 16V, B204E", "volta20t": "2.0 Turbo, B200FT", "volta23": "2.3, B230FB", "volta23l": "2.3 light pressure turbo, B230FK", "volta23v": "2.3 16V, B234F", "volta23t": "2.3 Turbo, B230FT", "volta24d": "2.4 diesel, D24", "volta24t": "2.4 turbodiesel, D24T", "volta24i": "2.4 turbodiesel with intercooler, D24TIC"},
+    "trabent": {"": "601, 26 hp", "trab23": "601 from before 1969, 23 hp", "volk11": "1.1 with the VW Polo engine, 1989"},
+    "semyorka": {"": "2107, 1.5", "lado13": "21072, 1.3", "lado16": "21074, 1.6", "lado17": "21073, 1.7i", "lado13r": "21079, the rotary of the KGB"},
+    "klassik": {"": "250 D", "merk20d": "200 D", "merk25dt": "250 D Turbo", "merk30d": "300 D", "merk30dt": "300 D Turbo", "merk20c": "200, with a carburettor", "merk20e": "200 E", "merk23e": "230 E", "merk22e": "E 220", "merk26e": "260 E", "merk30e": "300 E", "4wheels": "300 E 4Matic", "merk30e24": "300 E-24", "merk32e": "E 320", "merk42e": "400 E", "merk50e": "500 E"},
+    "oktavia": {"": "1.9 TDI 90", "skado14": "1.4 8V", "volk14": "1.4 16V", "volk16": "1.6", "volk18": "1.8 20V", "volk20": "2.0", "volk18a": "1.8 T", "volk18t": "RS", "volk19s": "1.9 SDI", "volk19a": "1.9 TDI 100", "volk19b": "1.9 TDI 110", "volk19d": "1.9 TDI 130", "4x4d": "1.9 TDI 4x4", "4x4t": "1.8 T 4x4"},
+    "passage": {"": "1.9 TDI 130", "volk16": "1.6", "volk18": "1.8 20V", "audax20": "2.0 20V", "volk18a": "1.8 T", "volk23": "2.3 V5, 10 valves", "volk23v": "2.3 V5, 20 valves", "audax28": "2.8 V6 4Motion", "volk40w8": "W8 4Motion", "volk19a": "1.9 TDI 100", "volk19b": "1.9 TDI 110", "volk19c": "1.9 TDI 115", "audax25a": "2.5 TDI 155", "audax25b": "2.5 TDI 163", "audax25c": "2.5 TDI 180 4Motion"},
+    "fiver": {"": "520i, M52", "bayern22": "520i, M54", "bayern23": "523i", "bayern25": "525i", "bayern28": "528i", "bayern30e": "530i", "bayern35e": "535i", "bayern44": "540i", "bayernm50": "M5", "bayern20de": "520d", "bayern25tds": "525tds", "bayern25de": "525d", "bayern30de": "530d"},
+    "audax6": {"": "2.5 TDI 150", "audax19b": "1.9 TDI 115", "audax19c": "1.9 TDI 130", "volk18": "1.8 20V", "audax20": "2.0 20V", "audax18a": "1.8 T 150", "volk18t": "1.8 T 180 quattro", "audax24": "2.4 V6", "audax28": "2.8 V6 quattro", "audax30": "3.0 V6 quattro", "audax27": "2.7 T quattro", "audax42a": "4.2 V8 quattro", "audax42s": "S6", "audax42r": "RS6", "audax25b": "2.5 TDI 163", "audax25c": "2.5 TDI 180 quattro"},
+    "avantgard": {"": "E 220 CDI", "merk20cdt": "E 200 CDI", "merk27cdt": "E 270 CDI", "merk32cdt": "E 320 CDI, straight six", "merk30cdt": "E 320 CDI, V6", "merk40cdt": "E 400 CDI", "merk42cdt": "E 420 CDI", "merk18k": "E 200 Kompressor", "merk26v": "E 240", "merk30v": "E 280", "merk32v": "E 320", "4wheels": "E 320 4Matic", "merk35v": "E 350", "merk50v": "E 500", "merk55k": "E 55 AMG", "merk63v": "E 63 AMG"},
+    "julietta": {"": "1.4 TB 120", "alba14a": "1.4 TB 105", "alba14m": "1.4 MultiAir 170", "alba17t": "1750 TBi Quadrifoglio Verde", "alba16d": "1.6 JTDm", "alba20d": "2.0 JTDm 140", "alba20e": "2.0 JTDm 170"},
+    "imprezza": {"": "2.0", "subu15": "1.5", "subu16": "1.6 TS", "subu20r": "2.0 R", "subu20t": "WRX 2.0", "subu25t": "WRX 2.5", "subu20s": "WRX STI 2.0", "subu25s": "WRX STI 2.5"},
+    "bokster": {"": "2.5", "porsha27": "2.7, 1999", "porsha27b": "2.7, 2002", "porsha32": "S 3.2, 1999", "porsha32b": "S 3.2, 2002"},
+    "neo": {"": "320i", "bayern20n": "318i", "bayern25n": "325i", "bayern30n": "330i", "bayern35n": "335i", "xwheels": "335i xDrive", "bayernm40": "M3", "bayern20dn": "320d", "bayern25dn": "325d", "bayern30dn": "330d", "xwheelsd": "330d xDrive", "bayern35dn": "335d"},
+    "evo": {"": "Evolution VII", "mitsu7a": "Evolution VII GT-A", "mitsu8": "Evolution VIII", "mitsu8m": "Evolution VIII MR", "mitsu9": "Evolution IX"}}
 rare = lambda id, t: "never for sale" if not variants[id]["types"][t]["weight"] else "%.1g in 100" % (100 * variants[id]["types"][t]["weight"] / sum(v["weight"] for v in variants[id]["types"].values())) if variants[id]["types"][t]["weight"] < 5 else "%d in 100" % round(100 * variants[id]["types"][t]["weight"] / sum(v["weight"] for v in variants[id]["types"].values()))
 
 
@@ -154,9 +170,9 @@ More in [[Body kits]].
 note("cars/Cars", ["car"], f"""
 # Cars
 
-Eight from the start and the [[Volta]] once the Industrial zone opens, styled after cars you see in any European parking lot, with no badges and changed names. Side by side in [[Car line-up.canvas|Car line-up]], and why they look the way they do in [[Car shapes]].
+{sum(1 for c in cars.values() if not c.get('from'))} from the start and {sum(1 for c in cars.values() if c.get('from'))} that open up as you climb, styled after cars you see in any parking lot between Stuttgart and Vladivostok, with no badges and changed names. Side by side in [[Car line-up.canvas|Car line-up]], and why they look the way they do in [[Car shapes]].
 
-{table(["Car", "Price", "Drive", "Power", "Weight", "1/8 mile", "1/4 mile"], [["[[%s]]" % NOTE[c], "€%d" % cars[c]["price"], facts["cars"][c]["drive"], "%d hp" % facts["cars"][c]["hp"], "%d kg" % facts["cars"][c]["mass"], "%.2f s" % facts["cars"][c]["eighth"], "%.2f s" % facts["cars"][c]["quarter"]] for c in by_price])}
+{table(["Car", "On Makobook", "Price", "Drive", "Power", "Weight", "1/8 mile", "1/4 mile"], [["[[%s]]" % NOTE[c], "from the start" if not cars[c].get("from") else "after [[%s]]" % racers[cars[c]["from"] - 1]["name"], "€%d" % cars[c]["price"], facts["cars"][c]["drive"], "%d hp" % facts["cars"][c]["hp"], "%d kg" % facts["cars"][c]["mass"], "%.2f s" % facts["cars"][c]["eighth"], "%.2f s" % facts["cars"][c]["quarter"]] for c in by_price])}
 
 Prices are for a car in good condition. A used one on [[Makobook]] costs less and hides more. Times are flawless runs in a stock car on a dry road.
 
@@ -384,7 +400,8 @@ Every car was sold with several engines, and the ones on [[Makobook]] are no dif
 ![[types-makobook.png]]
 
 - The ad says which type it is, and the price follows. A strong type costs a lot more, but **sellers differ**: an old man with no idea, a student who needs the rent, or somebody who wants it gone. That is where the luck is.
-- In about 30 days of looking there is a **50% chance** of seeing a car with 200 hp or more, and **25%** that a healthy one can be had for under €2,500.
+- Cars that open up later turn up three times as often as the ones you know, so there is always something new to see.
+- In 30 days of looking in The Blocks there is a **40% chance** of seeing a car with 200 hp or more, and **18%** that a healthy one can be had for under €2,500.
 - A cheap fast car often has a reason to be cheap. See [[Hidden faults]].
 - A swapped engine does not make it a rare type, and a rare type without its own engine is worth no more than an ordinary one.
 - **Bodies look the same** for now. A GTX has no wide arches yet.
@@ -539,7 +556,7 @@ note("code/Code files", ["code"], f"""
 See [[Textures and light]].
 """, "the scripts in `game`")
 
-makes = {"build_industrial.py": "The Industrial zone, with its four roads", "build_truck.py": "Frau Diesel's truck", "build_cars.py": "The nine cars", "build_kits.py": "A body kit per car", "build_wheels.py": "Tires and rims", "build_parts.py": "Loose parts for shops and ads", "build_blocks.py": "The street of The Blocks", "build_home.py": "The driveway", "build_warehouse.py": "The warehouse and the lift", "build_people.py": "Portraits", "build_textures.py": "Surface textures", "build_sounds.py": "Short sounds and background noise", "build_font.py": "The pixel font"}
+makes = {"build_industrial.py": "The Industrial zone, with its four roads", "build_truck.py": "Frau Diesel's truck", "build_cars.py": "All cars you can own", "more_cars.py": "The thirteen newer ones, used by build_cars.py", "build_kits.py": "A body kit per car", "build_wheels.py": "Tires and rims", "build_parts.py": "Loose parts for shops and ads", "build_blocks.py": "The street of The Blocks", "build_home.py": "The driveway", "build_warehouse.py": "The warehouse and the lift", "build_people.py": "Portraits", "build_textures.py": "Surface textures", "build_sounds.py": "Short sounds and background noise", "build_font.py": "The pixel font"}
 arts = {f: read(ART, f) for f in sorted(os.listdir(ART)) if f.endswith(".py")}
 note("look/Build scripts", ["look", "code"], f"""
 # Build scripts

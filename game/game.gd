@@ -254,6 +254,8 @@ func make_car(id: String, color: String, condition := 50.0, variant := "") -> Di
 	if engine:
 		parts.engine.merge({name = engines[engine].name, engine = engine}, true)
 		tune.final = engines[engine].final
+	for slot in cars[id].get("comes_with", []): # a wing from the factory
+		parts[slot] = market.build({job = slot, model = id}, parts.engine.condition)
 	return {model = id, variant = variant, color = color, parts = parts, paint = {}, removed = [], tune = tune, working = {}, best = 0.0, best_quarter = 0.0, best_half = 0.0}
 
 ## Saves from before tire sizes and fitted body kits.
@@ -338,7 +340,7 @@ func _complete_engine(e: Dictionary) -> void:
 		e.curve.append_array([[top, hp * 7023.0 / top], [e.limiter + 100.0, hp * 7023.0 / top * (0.45 if diesel else 0.6)]])
 		e.merge({idle = 750 if e.cylinders > 4 else 850, kg = 60.0 + 32.0 * e.litres + (25.0 if diesel else 0.0) + (12.0 if turbo else 0.0) + 8.0 * (e.cylinders - 4),
 			inertia = 0.06 + 0.04 * e.litres + (0.05 if diesel else 0.0), clutch = nm * 1.6 + 20.0, strength = nm * 1.5, price = _engine_price(hp),
-			launch = clampf(e.nm[1] + 300.0, 2000.0, 2600.0) if turbo or diesel else clampf(4600.0 - nm * 8.0, 1800.0, 3800.0)})
+			launch = clampf(e.nm[1] + 700.0, 2600.0, 2800.0) if turbo or diesel else clampf(4600.0 - nm * 8.0, 1800.0, 3800.0)})
 		e.gears = [3.75, 2.15, 1.48, 1.14, 0.94, 0.80] if e.get("speeds", 5) == 6 else [3.70, 2.05, 1.36, 1.00, 0.78] if diesel else [3.55, 2.05, 1.38, 1.05, 0.85]
 		var fast := 0.93 * pow(hp * 1588.0, 1.0 / 3.0) # top speed in m/s, from power against wind. Top gear is made for it.
 		e.final = snappedf(top / 9.55 * 0.305 / (fast * e.gears[-1]), 0.01)
@@ -699,6 +701,10 @@ func _idea() -> String:
 	for slot in ["ecu", "coilovers", "final"]:
 		if not has(slot):
 			return _find(slot, "Next step: %s." % job(slot).name.to_lower())
+	for slot in ["tires", "engine", "turbo"]: # all of this gets slower as it wears
+		if has(slot) and data.parts[slot].condition < 50.0:
+			hint_to = {engine = "refresh"}.get(slot, slot)
+			return "Your %s: only %d%% left, and that costs time. %s" % [info.slots.get(slot, "Turbo").to_lower(), data.parts[slot].condition, "Refresh it." if slot == "engine" else "Get new ones." if slot == "tires" else "Get another one."]
 	var now := engine_power(data.parts.engine.get("engine", ""), data.model)
 	var bigger: Array = cars[data.model].swaps.keys().filter(func(id: String) -> bool: return engine_power(id, data.model) > now * 1.15)
 	if unlocked(job("swap")) and bigger:
@@ -707,18 +713,32 @@ func _idea() -> String:
 		return "What it needs now is a bigger engine, from €%d." % cheapest
 	if grip < 1.0:
 		return _find("tires", "Semi-slicks would help now.", 1.0)
+	hint_ad = _faster_car()
+	if hint_ad:
+		hint_to = "ad"
+		return "This car can't do more, but %s sells a %s for €%d." % [hint_ad.who, hint_ad.item.name, hint_ad.price]
 	hint_to = "makobook"
-	return "This car can't do more. Only a faster one helps now."
+	return "This car can't do more. Save up for a stronger one on makobook."
 
-## The fastest car in today's ads that you can pay for and that is clearly quicker from the factory than yours, or {}.
+## The best car in today's ads that you can pay for and that is clearly better than yours, or {}.
+## In The Blocks both count as they left the factory. Later it has to beat what you built, on the road of your next rival.
 func _faster_car() -> Dictionary:
 	var best := {}
-	var most := power(factory()) / factory().mass * 1.25
+	var later := unlocked(job("swap"))
+	var i := next_rival()
+	var tire: Dictionary = data.parts.tires.get("effects", {})
+	var mine := run_time(true, i) if later else 0.0
+	var most := 0.3 if later else power(factory()) / factory().mass * 1.25
 	for a in data.ads:
 		if a.item.has("car") and a.price <= data.cash and market.can_message(a) and not (a.found and a.item.fault):
 			var s := factory(a.item.car)
-			if power(s) / s.mass > most:
-				most = power(s) / s.mass
+			var score := power(s) / s.mass
+			if later: # seconds you would gain, with your tires and the usual bolt-on parts
+				_apply(s, {torque = 0.25, mass = -70.0, grip = spec().tire_grip})
+				s.clutch_torque = maxf(s.clutch_torque, peak_torque(s) * 1.4)
+				score = mine - flawless(on_road(s, i), distance(i), grip_on(road(i), tire, 0.0, "dry"), {}, 1.0 / 35.0).finish
+			if score > most:
+				most = score
 				best = a
 	return best
 
@@ -937,12 +957,16 @@ func misfit(item: Dictionary) -> String:
 				return "Made for the %s" % variants[item.model].title
 	return ""
 
+## A design from the shop, or the wheels a car was born with.
+func rim(design: String) -> Dictionary:
+	return tires.rims.get(design, {name = "Original wheels", style = 0})
+
 ## How much people turn their heads, from 0 to about 100. The crowd tips for it.
 func style(car: Dictionary = data) -> int:
 	var p: Dictionary = car.parts
 	var points := maxf(rim_inch(car) - size_of(cars[car.model].tire).inch, 0.0) * 6.0
 	if p.has("wheels"):
-		points += tires.rims[p.wheels.style].style
+		points += rim(p.wheels.style).style
 	for slot in ["lip", "skirts", "diffuser", "wing"]:
 		if p.has(slot):
 			points += 9.0 * p[slot].fit / 100.0
@@ -958,7 +982,7 @@ func style(car: Dictionary = data) -> int:
 
 func rival_state(who: Dictionary) -> Dictionary:
 	var parts := {engine = {engine = who.get("engine", "")}}
-	for look in who.get("looks", []) + who.get("kit", []):
+	for look in who.get("looks", []) + who.get("kit", []) + cars[who.model].get("comes_with", []):
 		parts[look] = {look = look, fit = 100.0}
 	if who.has("rims"):
 		parts.wheels = who.rims

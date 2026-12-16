@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Merkedis Klassik 250 D"
+drive = 1
+mass = 1425.0
+driven_load = 0.48
+cg_ratio = 0.2
+drag_area = 0.62
+torque = PackedVector2Array(700, 82.2, 1650, 137.5, 2600, 158, 4600, 143.5, 5500, 64.6)
+idle = 750.0
+limiter = 5400.0
+launch_rpm = 2600.0
+gears = PackedFloat32Array(3.70, 2.05, 1.36, 1.00, 0.78)
+final_drive = 3.82
+efficiency = 0.88
+clutch_torque = 272.8
+engine_inertia = 0.21
+wheel_inertia = 2.6
+wheel_radius = 0.31725
+tire_grip = 0.72
+cylinders = 5
+diesel = true

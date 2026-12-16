@@ -296,7 +296,138 @@ def volta(c):
     return k
 
 
-KITS = {f.__name__: f for f in (corsetta, swallow, gulf, civet, alba, bayern, audax, loganov, volta)}
+def trabent(c):
+    """As much aero as two strokes deserve."""
+    k = Kit(c)
+    k.lip(0.70, lambda f: 0.026 + 0.012 * mid(f), lambda f: 0.200, c.plastic)
+    k.skirts(lambda f: 0.016, lambda f: 0.190)
+    k.diffuser(0.68, lambda f: 0.020, lambda f: 0.205, fins=2, width=0.20)
+    k.wing(1.58, 0.52, 0.13, 0.20, 0.34, c.plastic, plates=0.09)
+    return k
+
+
+def semyorka(c):
+    """Seen on every second one at the edge of town. Matt black, always."""
+    k = Kit(c)
+    k.lip(0.78, lambda f: 0.036, lambda f: 0.170, c.plastic, splitter=0.030)
+    k.skirts(lambda f: 0.026, lambda f: 0.165)
+    k.diffuser(0.74, lambda f: 0.026, lambda f: 0.180, fins=3, width=0.24)
+    k.wing(1.86, 0.60, 0.12, 0.22, 0.42, c.plastic, plates=0.10)
+    return k
+
+
+def klassik(c):
+    """Deep, square and in the colour of the car, as a tuner from Affalterbach would do it."""
+    k = Kit(c)
+    k.lip(0.92, lambda f: 0.044, lambda f: 0.155, c.paint)
+    k.skirts(lambda f: 0.036, lambda f: 0.155, c.paint)
+    k.diffuser(0.94, lambda f: 0.034, lambda f: 0.165, fins=3, material=c.paint)
+    k.roof_spoiler(2.02, 0.20, 0.045, 0.70, c.paint, sweep=0.02)
+    return k
+
+
+def oktavia(c):
+    """The spoiler that tells taxis from the other kind."""
+    k = Kit(c)
+    k.lip(0.92, lambda f: 0.040 + 0.012 * mid(f), lambda f: 0.155, c.paint)
+    k.skirts(lambda f: 0.026, lambda f: 0.155, c.paint)
+    k.diffuser(0.88, lambda f: 0.032, lambda f: 0.165, fins=4)
+    k.wing(2.00, 0.66, 0.085, 0.20, 0.52, c.paint, plates=0.05, bow=-0.06)
+    return k
+
+
+def passage(c):
+    """Nobody at the office notices."""
+    k = Kit(c)
+    k.lip(0.94, lambda f: 0.034, lambda f: 0.160, c.paint)
+    k.skirts(lambda f: 0.024, lambda f: 0.160, c.paint)
+    k.diffuser(0.92, lambda f: 0.028, lambda f: 0.165, fins=5, width=0.28)
+    k.roof_spoiler(2.00, 0.20, 0.040, 0.66, c.paint, sweep=0.06)
+    return k
+
+
+def fiver(c):
+    """What the bodyguards order."""
+    k = Kit(c)
+    k.lip(0.94, lambda f: 0.036 + 0.020 * ends(f), lambda f: 0.150, c.paint, splitter=0.030)
+    k.skirts(lambda f: 0.034, lambda f: 0.150, c.paint)
+    k.diffuser(0.96, lambda f: 0.036, lambda f: 0.160, fins=5)
+    k.roof_spoiler(2.04, 0.19, 0.050, 0.70, c.paint, sweep=0.05)
+    return k
+
+
+def audax6(c):
+    """A little lower, a little wider, not a word about it."""
+    k = Kit(c)
+    k.lip(0.98, lambda f: 0.042 + 0.012 * mid(f), lambda f: 0.155, c.paint)
+    k.skirts(lambda f: 0.028, lambda f: 0.155, c.paint)
+    k.diffuser(1.00, lambda f: 0.032, lambda f: 0.160, fins=6, width=0.30)
+    k.roof_spoiler(2.06, 0.20, 0.050, 0.70, c.paint, sweep=0.07)
+    return k
+
+
+def avantgard(c):
+    """Three letters on the boot, and everything else to match."""
+    k = Kit(c)
+    k.lip(0.98, lambda f: 0.040 + 0.018 * ends(f), lambda f: 0.155, c.paint, splitter=0.025)
+    k.skirts(lambda f: 0.034 + 0.010 * f, lambda f: 0.150, c.paint)
+    k.diffuser(1.00, lambda f: 0.036, lambda f: 0.160, fins=4, width=0.30)
+    k.roof_spoiler(2.06, 0.18, 0.040, 0.70, c.paint, sweep=0.05)
+    return k
+
+
+def julietta(c):
+    """Opens round the shield, like the big sister's."""
+    k = Kit(c)
+    shield = lambda f: max(0.0, 1 - abs(f - 0.5) / 0.09)
+    k.lip(0.98, lambda f: 0.048 - 0.028 * shield(f) - 0.016 * ends(f), lambda f: 0.150 + 0.070 * shield(f), c.plastic)
+    k.skirts(lambda f: 0.022 + 0.026 * mid(f), lambda f: 0.160 - 0.012 * mid(f), c.paint)
+    k.diffuser(0.90, lambda f: 0.038, lambda f: 0.165, fins=5)
+    k.roof_spoiler(1.46, 0.24, 0.010, 0.58, c.paint, sweep=0.07)
+    return k
+
+
+def imprezza(c):
+    """Gravel would like a word with this lip."""
+    k = Kit(c)
+    k.lip(0.92, lambda f: 0.040 + 0.016 * ends(f), lambda f: 0.155, c.paint, splitter=0.030, canards=1)
+    k.skirts(lambda f: 0.030, lambda f: 0.155, c.paint)
+    k.diffuser(0.92, lambda f: 0.034, lambda f: 0.165, fins=4)
+    k.wing(1.92, 0.70, 0.22, 0.22, 0.52, c.paint, plates=0.12)
+    return k
+
+
+def bokster(c):
+    """Borrowed from the race taxi."""
+    k = Kit(c)
+    k.lip(0.92, lambda f: 0.034 + 0.016 * ends(f), lambda f: 0.140, c.plastic, splitter=0.030)
+    k.skirts(lambda f: 0.026 + 0.018 * f, lambda f: 0.145, c.paint)
+    k.diffuser(0.90, lambda f: 0.034, lambda f: 0.160, fins=5)
+    k.wing(1.74, 0.64, 0.20, 0.22, 0.40, c.paint, plates=0.08, bow=0.04)
+    return k
+
+
+def neo(c):
+    """Carbon, or something that looks like it from the next lane."""
+    k = Kit(c)
+    k.lip(0.94, lambda f: 0.034 + 0.026 * ends(f), lambda f: 0.145, c.plastic, splitter=0.040)
+    k.skirts(lambda f: 0.036, lambda f: 0.145, c.paint, fin=0.016)
+    k.diffuser(0.96, lambda f: 0.042, lambda f: 0.160, fins=6, width=0.30)
+    k.roof_spoiler(1.98, 0.18, 0.045, 0.68, c.plastic, sweep=0.06)
+    return k
+
+
+def evo(c):
+    """It came with a wing. This is the bigger one."""
+    k = Kit(c)
+    k.lip(0.94, lambda f: 0.040 + 0.018 * ends(f), lambda f: 0.140, c.plastic, splitter=0.040, canards=2)
+    k.skirts(lambda f: 0.030, lambda f: 0.145, c.paint, fin=0.016)
+    k.diffuser(0.96, lambda f: 0.040, lambda f: 0.160, fins=6, width=0.30)
+    k.wing(1.96, 0.74, 0.23, 0.24, 0.54, c.paint, plates=0.15)
+    return k
+
+
+KITS = {f.__name__: f for f in (corsetta, swallow, gulf, civet, alba, bayern, audax, loganov, volta, trabent, semyorka, klassik, oktavia, passage, fiver, audax6, avantgard, julietta, imprezza, bokster, neo, evo)}
 
 if __name__ == "__main__":
     wanted = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else list(KITS)
