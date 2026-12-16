@@ -59,6 +59,10 @@ You live in a grey European city with no money, no garage and the worst hatchbac
 | Money | Free to download, optional reward ads, one remove-ads purchase, cosmetic packs. No pay-to-win |
 | Online | Offline first. Leaderboards and ghost races in a later update |
 | First version | Small complete slice (section 14) |
+| Power in chapter two | Engine swaps **and** turbos. Swaps stay realistic: a car only takes engines people really put in it |
+| Races in chapter two | The weather changes during the night, races differ in length as in CSR2, and roads differ in surface |
+| Vehicles in chapter two | Frau Diesel's truck and two new cars, the Volta 940 Kombi and the Dacha Loganov |
+| Story of chapter two | Ferdi's past, and a zone where somebody from The Blocks is not welcome |
 
 **Assumed, please confirm:**
 
@@ -133,6 +137,19 @@ The time slip is the main teaching tool. It turns "I lost" into "I lost 0.4 s to
 
 The forecast is shown before the player commits, so a tire or pressure change is a real choice.
 
+**From chapter two on, the numbers come from two things at once:** what the road is made of, and how wet it is.
+
+| Road | Dry | Soaked | Feels like |
+|---|---|---|---|
+| Asphalt | 1.00 | 0.62 | What you know |
+| Concrete slabs | 0.94 | 0.68 | A little less grip, but water runs off |
+| Cobblestones | 0.84 | 0.46 | Rough and slow. Like soap when wet |
+| Gravel | 0.60 | 0.56 | Wheels always spin. Rain hardly matters |
+
+**The night moves on.** Race night starts at 20:00 and every race takes 20 minutes. The weather can turn in the meantime: rain starts, gets heavier or stops, and a wet road needs about an hour to dry. The Board says what is coming and when, and *Wait 20 minutes* lets the player choose the moment. When it turns in the middle of a race, the road gets slippery under both cars at the same time.
+
+**Tires to match:** rain tires keep most of their grip in the wet, and gravel tires bite on loose ground. Both are worse than sport tires on a dry road. Semi-slicks are useless in the rain.
+
 ### Driving model
 
 A simple real simulation along one axis. It is the same for player and AI, so the AI never cheats.
@@ -177,7 +194,17 @@ Style rule: keep the overall look of the real car, leave off every badge and log
 | **Audax 4A 1.9 TD quattra** | Early 2000s sedan | All | 130 hp diesel, 1490 kg | 11.97 s | Best launch, heavy |
 | **Bayern 320 Coupe** | 90s coupe with two nostrils | Rear | 150 hp, 1340 kg | 12.31 s | Six cylinders. Punishes too much gas the hardest |
 
-**Later cars (ideas):** Dacha Loganov, Volta 940 Kombi, Pujo 205 Rallye, Audax Quattra coupe, Merkedis 190 Evo, Porsha 964 and the final boss car.
+**New in chapter two**
+
+| Working name | Looks like | Drive | Power and weight | Character |
+|---|---|---|---|---|
+| **Dacha Loganov 1.4** | Plain Romanian sedan, 2004 | Front | 75 hp, 980 kg | The cheapest big car there is. Nothing to break |
+| **Volta 940 Kombi** | Swedish brick of a wagon, early 90s | Rear | 116 hp, 1400 kg | Carries a fridge. Takes a lot of boost |
+| **Brunhilde** | Cab-over truck without its trailer | Rear | About 1,000 hp, 7.2 t | Frau Diesel's. Not for sale |
+
+They turn up on Makobook once the Industrial zone is open.
+
+**Later cars (ideas):** Pujo 205 Rallye, Audax Quattra coupe, Merkedis 190 Evo, Porsha 964 and the final boss car.
 
 **Legal note:** names and shapes this close to real cars need a professional check before release, because car makers can protect designs as well as names. The same goes for the tire, rim and kit names. Lang Lang is also the name of a famous pianist. Changing a grille or headlight in `art/build_cars.py` is quick if that turns out to be necessary.
 
@@ -384,11 +411,35 @@ Each part has **performance effect, weight, strength (power it can take), condit
 
 ### Engine swaps
 
-- Every engine has a size: **S, M, L or XL**. Every car has an engine bay size.
-- **Same size:** direct fit, with mounts and wiring.
-- **One size bigger:** needs a welder and custom mounts.
-- **Two sizes bigger:** needs cutting, gives up parts of the interior, and looks ridiculous on purpose.
-- The gearbox and driveshafts have to handle the new torque, or they become the weakest link.
+Arrives in chapter two, when bolt-on parts stop being enough.
+
+- **Realistic only.** Every car has a short list of engines that people really fit in it: a stronger one from its own family, or a swap that is known to work. Everything else doesn't fit, and the game says so. No V12 in a hatchback.
+- **Bolts in:** the engine came in this car or its sister from the factory. Engines 4.
+- **Needs mounts:** it fits with a kit of mounts and a wiring loom, €240 extra and half as long again.
+- **Sold complete.** An engine comes with its own gearbox and clutch, the way people really sell them. So a swap also gives you other gear ratios.
+- **You need an engine hoist:** €25 a day or €200 to keep. The warehouse has one standing in the corner.
+- **Where from:** used on Makobook with the usual hidden faults, or rebuilt through Ferdi's cousin at the full price, so nobody has to wait for luck.
+- The old engine is yours to sell or to put back.
+
+| Car | Bolts in | Needs mounts |
+|---|---|---|
+| Corsetta | Opal 1.8 16V, 125 hp | Opal 2.0 Turbo, 190 hp |
+| Swallow | Suzumi 1.3 GTy, 101 hp | Suzumi 1.6 16V, 107 hp |
+| Alba | Alba 2.0 Twin Flame, 150 hp | Alba 3.2 V6, 250 hp |
+| Gulf | Volkswerk 1.9 TD Sport, 150 hp diesel. Volkswerk 1.8 Turbo, 180 hp | Volkswerk 2.8 VR, 204 hp |
+| Civet | Hondo 1.6 VTi, 160 hp | Hondo 2.0 Type K, 200 hp |
+| Audax | Volkswerk 1.8 Turbo, 180 hp | Audax 2.7 Biturbo, 250 hp |
+| Bayern | Bayern 2.8 six, 193 hp. Bayern 3.0 M six, 240 hp | |
+| Volta | Volta 2.3 Turbo, 165 hp | Toyama 3.0 six, 220 hp |
+| Loganov | Dacha 1.6 16V, 105 hp | Renolt 2.0 Sport, 172 hp |
+
+### Turbos
+
+- **Needs an ECU tune first**, and Engines 5. Small kit up to 0.8 bar, big kit up to 1.5 bar.
+- **The boost slider** sets how much of it you use. The small one wakes up early, the big one waits until the revs are high.
+- **Every engine can only take so much torque.** Past that, it wears faster and can blow. So can the gearbox and the driveshafts. The risk meter says which part goes first.
+- A car that already has a turbo gains less from a kit, because it replaces the old one.
+- The clutch has to hold the torque too, otherwise it slips and the extra power is lost. A racing clutch holds 220 Nm more than standard.
 
 ### Weight saving
 
@@ -537,8 +588,8 @@ You climb **the Board**, a ranking of 50 street racers sprayed on a wall under t
 | # | District | Class | New here | Boss (proposal) |
 |---|---|---|---|---|
 | 1 | **The Blocks**, apartment parking lots (playable) | E | 1/8 and 1/4 mile, cold and damp roads | **Kevin**, 19, whose car is mostly subwoofer |
-| 2 | **Industrial zone** | D | Wet races, bigger engine swaps | **Frau Diesel**, a trucker who rolls coal |
-| 3 | **The Harbour** | C | Pink slips, 1/2 mile | **The Importer**, whose parts arrive "without paperwork" |
+| 2 | **Industrial zone** | D | Engine swaps, turbos, 1/2 mile, four kinds of road, weather that turns | **Frau Diesel**, a trucker who rolls coal |
+| 3 | **The Harbour** | C | Pink slips | **The Importer**, whose parts arrive "without paperwork" |
 | 4 | **The Ring Road** | B | Roll racing | **Dr. Novak**, a surgeon with too much money |
 | 5 | **The Old Airfield** | A | Prepped strip, all race types | **The GOAT**, number 1 for eleven years |
 
@@ -563,6 +614,36 @@ You climb **the Board**, a ranking of 50 street racers sprayed on a wall under t
 - **Hints:** one line under the clock always says who is next, how much time you are missing and the cheapest thing that helps.
 - **Weather:** tonight's and tomorrow's road are on the Board. Dry 60%, cold 20% (12% less grip), rain 20% (23% less grip). Waiting for a better night is a valid tactic.
 - Scenes play once and can be skipped.
+
+### Chapter two: the Industrial zone, racer by racer
+
+Factories, container yards and railway tracks on the other side of the ring road. The people here work nights, and race in their breaks.
+
+**It opens** the morning after Kevin. The Board simply goes on, from 39 to 30. The Blocks stays open for rematches.
+
+| Number | Racer | Who | Car | Race | First win |
+|---|---|---|---|---|---|
+| 39 | Jana | Crane operator | Loganov 1.6 16V | 1/4, concrete | €800 |
+| 38 | Pavel | Night watchman | Volta 2.3 Turbo | 1/8, gravel | €950 |
+| 37 | Miro | Runs the scrapyard | Swallow with a small turbo | 1/8, cobbles | €1,100 |
+| 36 | Birgit | Plans the trucks | Audax with the 1.8 Turbo | 1/2, asphalt | €1,300 |
+| 35 | Tarek | Welder | Gulf 1.9 TD Sport | 1/4, concrete | €1,500 |
+| 34 | Olli and Ulli | Twins. Nobody knows who is driving | Civet 1.6 VTi | 1/4, cobbles | €1,750 |
+| 33 | Zofia | Paint shop | Alba 3.2 V6 | 1/2, asphalt | €2,000 |
+| 32 | Henk | Trucker from the harbour | Volta with a Toyama six | 1/4, gravel | €2,300 |
+| 31 | Viktor | Foreman, thirty years on the Board | Bayern 3.0 M six | 1/2, concrete | €2,700 |
+| **30** | **Frau Diesel** | Owns eleven trucks | Her truck, "Brunhilde" | 1/2, asphalt | €5,000 and her air horn |
+
+**Story: not welcome, until you are**
+
+1. **Arrival.** Mia brings you, and leaves quickly. Your name goes on the wall in chalk: "Paint is for people who stay."
+2. **After 2 wins.** Somebody wrote *GO HOME* in the dust on your car. Ferdi: with bolt-on parts you won't get far here. He shows you the hoist.
+3. **After 4.** Viktor looks under your hood and goes quiet. Only one man ties his wires like that.
+4. **After 7.** There is a photo in the canteen: a young Ferdi, a trophy, and somebody cut out of the picture with scissors.
+5. **After 9.** Viktor: "Ask him about the airfield." Ferdi changes the subject, badly.
+6. **After Frau Diesel.** She sprays your name on the wall herself, in truck paint. Ferdi says one sentence about the man who was cut out, and no more. The rest is for the Airfield.
+
+Ferdi's whole story stays secret here. Chapter two only shows that there is one.
 
 **Main characters**
 
@@ -800,6 +881,19 @@ Looked up on 15 December 2026. **Read** means the page itself was opened. **Summ
 | Hoist in the driveway | Renting is a common tip, plywood protects the paving, and one person was reported to the authorities | Hoist rental, cracked driveway, angry letters | Summary: several forum posts |
 | Welding car panels | Thin sheet is easy to burn through. Beginners should start on thicker scrap | Practice parts, chewing gum welds | Summary: [MIG Welding Forum](https://www.mig-welding.co.uk/learning-mig.htm) |
 | Spray can paint | Possible at home, but not show quality. Orange peel and runs are typical | Ugly at first, limited without a booth | Summary: [Hagerty](https://www.hagerty.com/media/?p=5088) |
+
+**Engine swaps,** looked up on 16 December 2026. All of these are summaries of search results, mostly forum posts. The horsepower figures of the other engines are the usual factory numbers, from memory and not looked up.
+
+| Car | What people report | Source |
+|---|---|---|
+| Civet | The 1.6 VTi type makes 160 hp and is the easy, well-known swap. The 2.0 K type needs its own mounts and other front parts | [Honda-Tech](https://honda-tech.com/articles/k-swapping-an-ek-hatch-step-by-step), [Exoracing](https://exoracing.co.uk/blog/the-ultimate-kswap-installation-guide) |
+| Bayern | The 2.5 and 2.8 sixes are the practical swaps, about 190 hp. The M car's 3.0 makes about 240 hp, but nothing found confirms that it bolts straight in | [BMWBlog](https://www.bmwblog.com/2025/02/03/best-bmw-engine-swaps-classic-cars), [Garagistic](https://www.garagistic.com/pages/e30-dohc-swap-basics-m50-m52-m52-and-s50) |
+| Audax | The 2.7 biturbo is a documented swap, and needs its own ECU and wiring | [Audizine guide](https://audizine.com/forum/showthread.php/486284-The-Official-B6-2-7T-DIY-Swap-Guide) |
+| Volta | The factory turbo engine makes 165 hp and is the standard choice. Somebody built a 940 with a Japanese 3.0 six and over 700 hp | [carxplorer](https://carxplorer.com/which-volvo-maine-redblock-can-i-use-in-a-car/), [TopGear NL](https://topgear.nl/autonieuws/volvo-940-met-supra-motor/) |
+| Loganov | A hillclimb car exists with the 2.0 Sport engine. The 1.6 16V came from the factory | [Engine Swap Depot](https://engineswapdepot.com/?p=88041), [ClioSport](https://cliosport.net/threads/the-blue-sleeper-dacia-renault-logan.769419/) |
+| Swallow | Opinions differ on the 1.6. People had to move a mount and change the oil pickup | [Grassroots Motorsports](https://grassrootsmotorsports.com/forum/grm/i-have-a-geo-metro-question/45344/page1), [BigJimny](https://bigjimny.com/forum/6-jimny-chat/64492-g16b-1999-baleno-engine-in-a-1999-jimny?start=0) |
+| Alba | The V6 was built into this car by the factory, with 250 hp. Retrofitting one is a huge job, mostly because of the wiring | [Wikipedia](https://www.wikipedia.com/wiki/Alfa_147), [Alfa Club Victoria](https://www.alfaclubvic.org.au/forum/index.php?msg=100874) |
+| Corsetta, Gulf | Conversion mounts are sold for the 2.0 turbo in the Corsetta. Nothing solid was found for the Gulf, so its list is an estimate | [Z22SE forum](https://z22se.co.uk/threads/corsa-c-z22se-fitting-guide.28952/page-2) |
 
 **Borrowed from Project Zomboid** (all from summaries of player guides, since its wiki blocks automated reading):
 
