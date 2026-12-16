@@ -41,6 +41,15 @@ func finish(id: String, option := 0, ferdi := false) -> Dictionary:
 		game.sleep()
 	return {}
 
+## Every car a player can own, also the ones that come later.
+func cars() -> Array:
+	return game.cars.keys().filter(func(id: String) -> bool: return not game.cars[id].get("npc", false))
+
+## Another car with every part in this condition, straight into your hands.
+func take(id: String, condition := 90.0) -> void:
+	for k in game.CAR_KEYS: game.data[k] = game.make_car(id, "")[k]
+	for slot in game.data.parts: game.data.parts[slot].condition = condition
+
 func time() -> float:
 	return game.flawless(game.spec()).finish
 
@@ -108,11 +117,11 @@ func _init() -> void:
 	check(auto < stock - 1.0, "the whole build is more than a second faster")
 
 	var previous := INF
-	for i in game.info.rivals.size():
+	for i in game.districts[1].from:
 		game.rival = i
 		var t: float = game.flawless(game.rival_spec()).finish
 		print("  %-10s %.2f s at their best" % [game.info.rivals[i].name, t])
-		if not game.info.rivals[i].get("quarter", false):
+		if game.mile(i) == "1/8":
 			check(t < previous, "rivals get faster")
 			previous = t
 		if i < 4: check(auto < t, "a full Corsetta build can beat this one")
@@ -122,7 +131,7 @@ func _init() -> void:
 
 	print("Best setting per slider (should not sit at the end of the range):")
 	for s in game.info.sliders:
-		if s.id == "launch": continue
+		if s.id in ["launch", "boost"]: continue
 		var tune: Dictionary = game.data.tune.duplicate()
 		var best := [INF, 0.0]
 		var line := ""
@@ -289,7 +298,7 @@ func _init() -> void:
 	check(game.cars_owned() == 1 and not m.room_for_car(), "a car for sale still takes up space")
 	for i in 20: game.sleep()
 	check(game.data.cash > rich and m.room_for_car(), "until somebody buys it (+€%d)" % (game.data.cash - rich))
-	for id in game.cars:
+	for id in cars():
 		for k in game.CAR_KEYS: game.data[k] = game.make_car(id, "")[k]
 		var before_tune := time()
 		game.data.cash = 9999
@@ -304,7 +313,7 @@ func _init() -> void:
 	game.data.cash = 99999
 	var wheels: Node = load("res://models/wheels.glb").instantiate()
 	var missing := []
-	for id in game.cars:
+	for id in cars():
 		for s in game.cars[id].sizes + [game.cars[id].tire]:
 			var d: Dictionary = game.size_of(s)
 			if not wheels.find_child("tire_%d_%d_%d" % [d.w, d.a, d.inch]): missing.append(s)
@@ -407,7 +416,7 @@ func _init() -> void:
 	check(game.climbed and game.my_rank() == 50 and first == 90, "beating Dominik makes you number 50")
 	check(game.after_race(dummy, true, 14.0) == 45 and not game.climbed and game.data.progress == 1, "a rematch pays half and moves nobody")
 	check(game.after_race(dummy, false, 14.0) > 0 and game.data.progress == 1, "losing costs no place")
-	game.rival = game.info.rivals.size() - 1
+	game.rival = game.districts[1].from - 1
 	game.data.progress = game.rival
 	check(game.distance() == game.QUARTER and game.after_race(dummy, true, 17.0) >= 1500, "Kevin races a quarter mile and pays €1500")
 	check(game.my_rank() == 40 and game.data.stash.any(func(i: Dictionary) -> bool: return i.name.contains("subwoofer")) and game.data.best_quarter == 17.0, "and you get number 40 and the subwoofer")
@@ -415,7 +424,7 @@ func _init() -> void:
 	print("Weather and places:")
 	fresh()
 	var dry: float = game.flawless(game.spec(), game.EIGHTH, 1.0).finish
-	var wet: float = game.flawless(game.spec(), game.EIGHTH, game.district.weather.damp.grip).finish
+	var wet: float = game.flawless(game.spec(), game.EIGHTH, game.grip_on(game.info.roads.asphalt, {}, game.district.weather.damp.wet, "damp")).finish
 	check(wet > dry + 0.1, "rain is slower (%.2f against %.2f)" % [wet, dry])
 	var paint: Dictionary = game.job("paint_hood")
 	var dry_hours: float = game.my_hours(paint)
@@ -435,6 +444,187 @@ func _init() -> void:
 		game.sleep()
 		kinds[game.data.weather[0]] = kinds.get(game.data.weather[0], 0) + 1
 	check(kinds.size() == 3 and kinds.dry > kinds.damp, "the weather changes: %s" % [kinds])
+
+	print("Chapter two, engines:")
+	fresh()
+	for id in game.engines:
+		var e: Dictionary = game.engines[id]
+		var hp := 0.0
+		for p in e.curve: hp = maxf(hp, p[0] * p[1] / 7023.0)
+		var users: Array = cars().filter(func(c: String) -> bool: return id in game.cars[c].swaps)
+		if users.is_empty() or e.curve[-1][0] < e.limiter or e.strength < 1.2 * e.curve.reduce(func(b: float, p: Array) -> float: return maxf(b, p[1]), 0.0):
+			check(false, "%s: nobody uses it, the curve stops early or it is too weak" % id)
+	for id in cars():
+		take(id)
+		var stock_hp: int = game.power(game.spec())
+		var stock_time: float = game.flawless(game.spec(), game.QUARTER).finish
+		var line := "  %-9s %3d hp %.2f" % [id, stock_hp, stock_time]
+		for engine in game.cars[id].swaps:
+			take(id)
+			game.data.parts.engine = m.build({job = "swap", engine = engine}, 90.0)
+			var t: float = game.flawless(game.spec(), game.QUARTER).finish
+			line += "   %s %d hp %.2f" % [engine, game.power(game.spec()), t]
+			if t > stock_time - 0.4: check(false, "%s in a %s is hardly faster" % [engine, id])
+		print(line)
+	check(true, "every engine fits somewhere and makes its car clearly faster")
+
+	fresh()
+	check(not game.unlocked(game.job("swap")) and not game.unlocked(game.job("turbo")) and game.market_cars().size() == 7, "none of it shows up in The Blocks")
+	var zone: int = game.districts[1].from
+	game.data.progress = zone
+	game.data.cash = 20000
+	check(game.market_cars().size() == 9 and "truck" not in game.market_cars(), "afterwards two new cars are for sale, and the truck is not")
+	var types := {}
+	for i in 3000:
+		var ad: Dictionary = m.make_ad()
+		types[ad.item.get("job", "car")] = types.get(ad.item.get("job", "car"), 0) + 1
+	check(types.get("swap", 0) > 150 and types.get("turbo", 0) > 60, "engines and turbos turn up on makobook (%d and %d of 3000 ads)" % [types.get("swap", 0), types.get("turbo", 0)])
+	var swap: Dictionary = game.job("swap")
+	var v6: Dictionary = m.build({job = "swap", engine = "alba32"})
+	check(game.misfit(v6).begins_with("Nobody"), "an Alba V6 does not go in a Corsetta: %s" % game.misfit(v6))
+	game.data.stash.append(v6)
+	check(game.options(swap).all(func(o: Dictionary) -> bool: return o.get("engine", o.get("make", {}).get("engine", "")) in game.cars.corsetta.swaps), "and is not offered either")
+	check(game.blocked(swap).begins_with("Needs Engines"), "a beginner can't swap an engine")
+	game.data.skills.engines.level = 5
+	check(game.blocked(swap) == "Needs: Engine hoist", "without a hoist it doesn't happen")
+	var money: int = game.data.cash
+	game.rent_tool("hoist")
+	check(game.blocked(swap) == "" and game.data.cash == money - 25, "you can rent one for a day")
+	var bolt: Dictionary = m.build({job = "swap", engine = "opal18"}, 70.0)
+	var mounts: Dictionary = m.build({job = "swap", engine = "opal20t"}, 70.0)
+	check(game.extra_cost(bolt) == 0 and game.extra_cost(mounts) == 240 and game.my_hours(swap, mounts) == game.my_hours(swap, bolt) * 1.5, "an engine that needs mounts costs more and takes longer")
+	game.data.stash = [bolt]
+	var slow: float = time()
+	var old_engine: String = game.data.parts.engine.name
+	var paid: int = game.data.cash
+	check(game.start(swap, bolt), "the swap starts")
+	var rest := {}
+	while not rest:
+		rest = game.work()
+		if not rest: game.sleep()
+	check(game.data.cash < paid, "a job of two days pays the rent twice (€%d)" % (paid - game.data.cash))
+	check(game.engine_of().name == "Opal 1.8 16V" and time() < slow - 1.0, "with another engine it is a different car (%.2f to %.2f)" % [slow, time()])
+	check(game.data.parts.gearbox.name.contains("Opal 1.8") and game.spec().gears.size() == 5 and absf(game.data.tune.final - 3.74) < 0.001, "the gearbox came along")
+	var back: Dictionary = game.data.stash.filter(func(i: Dictionary) -> bool: return i.name == old_engine)[0]
+	check(game.misfit(back) == "" and m.value(back) > 0.0 and back.has("photo"), "the old engine is yours, worth about €%d" % m.value(back))
+	take("gulf")
+	check(game.misfit(back).begins_with("Came out of"), "and only fits the car it came from")
+	take("corsetta", 60.0)
+	game.data.stash = [back]
+	game.data.rented.hoist = game.data.day
+	game.start(swap, back)
+	while not game.work(): game.sleep()
+	check(game.engine_of().is_empty() and absf(time() - slow) < 0.6, "you can put it back")
+
+	print("Chapter two, turbos:")
+	take("civet")
+	game.data.cash = 20000
+	game.data.skills.engines.level = 6
+	var turbo: Dictionary = game.job("turbo")
+	check(game.blocked(turbo).begins_with("Needs this first"), "first the ECU, then the turbo")
+	game.data.parts.ecu = m.build({job = "ecu", product = 0})
+	game.auto_tune()
+	var blown := {}
+	var plain_time: float = time()
+	var plain_hp: int = game.power(game.spec())
+	for kit in 2:
+		game.data.parts.turbo = m.build({job = "turbo", product = kit})
+		game.data.tune.boost = game.data.parts.turbo.effects.boost
+		blown[kit] = [game.power(game.spec()), game.risk()]
+	check(blown[0][0] > plain_hp * 1.2 and blown[1][0] > blown[0][0], "a turbo gives power: %d, small kit %d, big kit %d hp" % [plain_hp, blown[0][0], blown[1][0]])
+	check(blown[1][1].word == "Stupid" and blown[1][1].weakest == "engine", "full boost on a stock engine is stupid")
+	game.auto_tune()
+	check(game.data.tune.boost > 0.2 and game.risk().word == "Safe" and time() < plain_time - 0.2, "auto-tune finds a safe %.1f bar (%.2f to %.2f)" % [game.data.tune.boost, plain_time, time()])
+	var wear := []
+	for boost in [0.3, 1.5]:
+		game.data.parts.engine.condition = 90.0
+		game.data.tune.boost = boost
+		game.rival = 0
+		game.after_race(CarSim.new(game.spec()), false, 0.0)
+		wear.append(90.0 - game.data.parts.engine.condition)
+	check(wear[1] > wear[0] * 2.0, "too much boost eats the engine (%.1f%% instead of %.1f%% per race)" % [wear[1], wear[0]])
+	take("corsetta")
+	game.data.parts.engine = m.build({job = "swap", engine = "opal20t"}, 90.0)
+	check(game.risk().weakest == "shafts" and game.risk().word != "Safe", "the 2.0 Turbo is too much for Corsetta driveshafts")
+	game.data.parts.shafts = m.build({job = "shafts", product = 1})
+	check(game.risk().word == "Safe", "forged ones hold it")
+
+	print("Chapter two, roads and weather:")
+	fresh()
+	game.data.progress = zone
+	var dry_grip := {}
+	for r in game.info.roads:
+		var road: Dictionary = game.info.roads[r]
+		var row := []
+		for l in ["bad_sport", "pir_semi", "bad_rain", "moc_loose"]:
+			var tire: Dictionary = m.build({job = "tires", line = l, size = "165/65 R14"}).effects
+			row.append([tire.grip * game.grip_on(road, tire, 0.0, "dry"), tire.grip * game.grip_on(road, tire, 1.0, "storm")])
+		dry_grip[r] = row
+		print("  %-9s sport %.2f / %.2f   semi %.2f / %.2f   rain %.2f / %.2f   gravel %.2f / %.2f   (dry / soaked)" % [r, row[0][0], row[0][1], row[1][0], row[1][1], row[2][0], row[2][1], row[3][0], row[3][1]])
+	check(dry_grip.asphalt[1][0] > dry_grip.asphalt[0][0] and dry_grip.asphalt[0][0] > dry_grip.asphalt[2][0], "dry road: semi-slicks, then sport, then rain tires")
+	check(dry_grip.asphalt[2][1] > dry_grip.asphalt[0][1] * 1.15 and dry_grip.asphalt[1][1] < dry_grip.asphalt[0][1], "soaked road: the other way round")
+	check(dry_grip.gravel[3][0] > dry_grip.gravel[0][0] * 1.2, "gravel tires for gravel")
+	game.data.weather = ["dry", "dry"]
+	game.data.turns = [[{at = 50.0, to = "storm"}, {at = 110.0, to = "dry"}], []]
+	check(game.sky(40.0) == "dry" and game.sky(50.0) == "storm" and game.sky(200.0) == "dry", "the sky turns when the forecast says so")
+	check(game.wetness(50.0) == 0.0 and game.wetness(60.0) == 1.0 and game.wetness(110.0) == 1.0 and absf(game.wetness(140.0) - 0.5) < 0.01 and game.wetness(175.0) == 0.0, "it gets wet fast and dries slowly")
+	check(game.forecast() == "Dry. Then heavy rain from 20:50, dry from 21:50", "the Board says: %s" % game.forecast())
+	game.wait()
+	check(game.data.minute == 20.0 and game.data.hour == 20.0 and game.night_time() == "20:20", "waiting takes 20 minutes")
+	var turned := 0
+	for i in 200:
+		game.sleep()
+		for turn in game.data.turns[0]:
+			if fmod(turn.at, 20.0) != 10.0: check(false, "a change between two races: %s" % turn.at)
+		turned += int(not game.data.turns[0].is_empty())
+	check(turned > 100 and turned < 190, "on %d of 200 nights the weather turns" % turned)
+	var calm: Dictionary = game.flawless(game.spec(), game.QUARTER)
+	var caught: Dictionary = game.flawless(game.spec(), game.QUARTER, 1.0, {at = 100.0, grip = 0.3})
+	check(caught.finish >= calm.finish, "rain on the way never makes you faster")
+
+	print("Chapter two, the Board:")
+	fresh()
+	game.data.progress = zone - 1
+	game.rival = zone - 1
+	game.after_race(CarSim.new(game.spec()), true, 17.0)
+	check(game.next_rival() == zone - 1 and not game.can_challenge(zone) and game.hint().contains("tomorrow"), "after Kevin: %s" % game.hint())
+	check(game.story().size() > 0 and game.story().is_empty(), "his last scene plays, and the next one waits")
+	game.sleep()
+	check(game.can_challenge(zone) and game.rival == zone and game.rank_of(zone) == 39, "the next morning you can race Jana, number 39")
+	check(game.story()[0][0] == "mia", "and Mia shows you round")
+	check(game.can_challenge(3), "The Blocks stays open")
+	var total := 0
+	var last := 0
+	for i in range(zone, game.info.rivals.size()):
+		game.rival = i
+		if game.info.rivals[i].prize <= last: check(false, "prizes go up")
+		last = game.info.rivals[i].prize
+		total += last
+		game.data.progress = i
+		game.after_race(CarSim.new(game.spec()), true, 20.0)
+	check(game.my_rank() == 30 and game.data.stash.any(func(i: Dictionary) -> bool: return i.name.contains("air horn")), "number 30, and the horn. First wins pay €%d together" % total)
+	check(game.hint().begins_with("Industrial zone is yours"), "then: %s" % game.hint())
+	check(game.data.best > 0.0 and game.data.best_quarter > 0.0 and game.data.best_half > 0.0, "every distance has its own record")
+	for k in game.districts[1].story:
+		if int(k) <= zone or int(k) > game.info.rivals.size(): check(false, "story %s never plays" % k)
+
+	print("Chapter two, who can win:")
+	for build in [["bayern", ""], ["swallow", "suzumi13"], ["bayern", "bayern28"], ["corsetta", "opal20t"]]:
+		var gaps := []
+		for i in range(zone, game.info.rivals.size()):
+			take(build[0])
+			game.data.removed = ["seats", "spare", "carpet"]
+			if build[1]: game.data.parts.engine = m.build({job = "swap", engine = build[1]}, 80.0)
+			for pair in [["clutch", 2], ["shafts", 1], ["intake", 0], ["exhaust", 0], ["ecu", 0], ["coilovers", 0]]:
+				game.data.parts[pair[0]] = m.build({job = pair[0], product = pair[1]}, 90.0)
+			game.data.parts.tires = m.build({job = "tires", line = "moc_loose" if game.road(i).get("loose", false) else "bad_sport", size = game.cars[build[0]].tire}, 80.0)
+			game.auto_tune()
+			gaps.append(game.run_time(true, i) - game.run_time(false, i))
+		print("  %-9s %-9s %s" % [build[0], build[1], " ".join(gaps.map(func(g: float) -> String: return "%+.2f" % g))])
+		if not build[1]:
+			check(gaps[0] < 0.35 and gaps[-1] > 2.0, "bolt-on parts get you in, but not far")
+		elif build[1] == "opal20t":
+			check(gaps.all(func(g: float) -> bool: return g < 0.9), "a Corsetta with the big engine can beat nearly everybody")
 
 	print("Is flipping parts a money machine?")
 	var profit := 0

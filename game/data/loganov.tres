@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Dacha Loganov 1.4"
+drive = 0
+mass = 1055.0
+driven_load = 0.61
+cg_ratio = 0.22
+drag_area = 0.72
+torque = PackedVector2Array(700, 60, 1500, 92, 3000, 112, 4000, 108, 5500, 96, 6000, 78, 6400, 50)
+idle = 800.0
+limiter = 6300.0
+launch_rpm = 3400.0
+gears = PackedFloat32Array(3.73, 2.05, 1.39, 1.03, 0.76)
+final_drive = 4.21
+efficiency = 0.9
+clutch_torque = 220.0
+engine_inertia = 0.12
+wheel_inertia = 2.2
+wheel_radius = 0.31075
+tire_grip = 0.72
+cylinders = 4
+diesel = false

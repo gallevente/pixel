@@ -90,8 +90,8 @@ func _init() -> void:
 		print("  %s: %.1f s at %.0f km/h (target %.1f)" % [row[0], r.t402, r.trap, row[3]])
 		check(absf(r.t402 / row[3] - 1.0) < 0.1, "class %s within 10%%" % row[0])
 
-	print("The seven cars on tired tires:")
-	for id in ["corsetta", "swallow", "gulf", "alba", "civet", "audax", "bayern"]:
+	print("The cars on tired tires:")
+	for id in ["corsetta", "swallow", "gulf", "alba", "civet", "audax", "bayern", "loganov", "volta"]:
 		var s: CarSpec = load("res://data/%s.tres" % id)
 		var hp := 0.0
 		for p in s.torque: hp = maxf(hp, p.x * p.y / 7023.0)

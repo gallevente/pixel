@@ -12,7 +12,7 @@ const AD_COUNT := 9
 const NEW_PER_DAY := 4
 const CAR_SHARE := 0.22 ## how many ads are whole cars
 const CAR_FAULTS := ["engine", "belt", "clutch", "gearbox", "shafts"]
-const USED_WEIGHT := {"tires": 5, "wheels": 4, "clutch": 2, "shafts": 1, "gearbox": 1, "intake": 2, "exhaust": 2, "coilovers": 2, "wing": 1, "lip": 1, "skirts": 1, "diffuser": 1}
+const USED_WEIGHT := {"tires": 5, "wheels": 4, "clutch": 2, "shafts": 1, "gearbox": 1, "intake": 2, "exhaust": 2, "coilovers": 2, "wing": 1, "lip": 1, "skirts": 1, "diffuser": 1, "swap": 4, "turbo": 2}
 const KIT_NAMES := {"lip": "front lip", "skirts": "side skirts", "diffuser": "diffuser", "wing": "wing"}
 
 var info: Dictionary
@@ -34,7 +34,7 @@ func make_item(job_id: String, product := 0, condition := 100.0, fault := "") ->
 		effects = real.get("effects", {}), look = real.get("look", ""), photo = real.photo, new_price = products[product].price,
 	}
 
-## Makes a part from a short description: {job, line, size}, {job, style, inch}, {job, model} or {job, product}.
+## Makes a part from a short description: {job, line, size}, {job, style, inch}, {job, model}, {job, engine} or {job, product}.
 func build(make: Dictionary, condition := 100.0, fault := "") -> Dictionary:
 	if make.has("product"):
 		return make_item(make.job, int(make.product), condition, fault)
@@ -43,7 +43,10 @@ func build(make: Dictionary, condition := 100.0, fault := "") -> Dictionary:
 		"tires":
 			var l := line(make.line)
 			item = {name = "%s %s %s" % [l.brand, l.name, make.size], line = make.line, size = make.size, photo = "tire:" + make.size, new_price = tire_price(l, make.size),
-				effects = {grip = l.grip, wear = l.wear, slide = l.slide, rolling = l.rolling}}
+				effects = {grip = l.grip, wear = l.wear, slide = l.slide, rolling = l.rolling, wet = l.get("wet", 1.0), loose = l.get("loose", 1.0)}}
+		"swap":
+			var e: Dictionary = game.engines[make.engine]
+			item = {name = e.name, engine = make.engine, photo = e.photo, new_price = int(e.price)}
 		"wheels": # fakes are sold under the real name
 			var real: String = "replica" if fault == "fake" else make.style
 			var rim: Dictionary = game.tires.rims[real]
@@ -161,7 +164,7 @@ func car_item(car: Dictionary) -> Dictionary:
 
 func _make_car_item(condition: float, faulty: bool) -> Dictionary:
 	var weights := {}
-	for id in game.cars:
+	for id in game.market_cars():
 		weights[id] = game.cars[id].weight
 	var id := _weighted(weights)
 	var car: Dictionary = game.make_car(id, _pick(game.cars[id].colors), condition)
@@ -180,18 +183,20 @@ func _make_car_item(condition: float, faulty: bool) -> Dictionary:
 ## A used part somebody might sell. Two out of three are for a car you own.
 func _random_part(job_id: String, condition: float, faulty: bool, gold: bool) -> Dictionary:
 	var mine: Array = [game.data.model] + game.data.garage.map(func(c: Dictionary) -> String: return c.model)
-	var id: String = _pick(mine) if game.rng.randf() < 0.67 else _pick(game.cars.keys())
+	var id: String = _pick(mine) if game.rng.randf() < 0.67 else _pick(game.market_cars())
 	match job_id:
 		"tires":
-			var lines: Array = game.tires.lines.map(func(l: Dictionary) -> String: return l.id)
+			var lines: Array = game.tires.lines.filter(game.unlocked).map(func(l: Dictionary) -> String: return l.id)
 			return build({job = "tires", line = _pick(["pir_semi", "toy_semi", "moc_sport"]) if gold else _pick(lines), size = _pick(game.cars[id].sizes)}, condition, job_id if faulty else "")
 		"wheels":
 			var kind: String = "mesh" if gold else _weighted({"steel": 2, "replica": 4, "original": 4, "mesh": 1})
 			var all: Array = game.inches(id).filter(func(i: int) -> bool: return i <= game.tires.rims[kind].max)
 			return build({job = "wheels", style = kind, inch = _pick(all)}, condition, "" if not faulty else "fake" if kind == "original" else job_id)
+		"swap":
+			return build({job = "swap", engine = _pick(game.cars[id].swaps.keys())}, condition, job_id if faulty else "")
 	if game.job(job_id).get("kit", false):
 		return build({job = job_id, model = id}, condition, job_id if faulty else "")
-	var products: Array = game.job(job_id).products
+	var products: Array = game.job(job_id).products.filter(game.unlocked)
 	return make_item(job_id, products.size() - 1 if gold else game.rng.randi() % products.size(), condition, job_id if faulty else "")
 
 func make_ad() -> Dictionary:
@@ -201,7 +206,11 @@ func make_ad() -> Dictionary:
 		kinds[k] = info.sellers[k].weight
 	var kind := _weighted(kinds)
 	var s: Dictionary = info.sellers[kind]
-	var job_id := _weighted(USED_WEIGHT)
+	var parts := USED_WEIGHT.duplicate()
+	for id in USED_WEIGHT:
+		if not game.unlocked(game.job(id)):
+			parts.erase(id)
+	var job_id := _weighted(parts)
 	var gold: bool = game.rng.randf() < 0.03 # one ad in thirty: the seller has no idea
 	var condition: float = clampf(game.rng.randfn(45.0, 17.0), 8.0, 88.0)
 	var faulty := false

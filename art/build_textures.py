@@ -142,6 +142,31 @@ def leaves():
     return out
 
 
+def cobbles():
+    """Worn setts in rows, each one rounded and a little different."""
+    height, width = 32, 32  # 512 pixels are 5 metres: big stones, because small ones blur together
+    row = Y // height
+    x = (X + (row % 2) * 16) % N
+    tone = rng.uniform(-1, 1, (N // height, N // width))[row, x // width]
+    dx, dy = (x % width) / width * 2 - 1, (Y % height) / height * 2 - 1
+    edge = np.maximum(np.abs(dx), np.abs(dy)) ** 4 + 0.35 * (dx * dy) ** 2
+    out = 0.86 + 0.10 * tone + 0.05 * cloud(5) + 0.06 * cloud(90) - 0.10 * dy
+    return np.where(edge > 0.50, 0.30 + 0.05 * cloud(4), out - 0.16 * edge)
+
+
+def gravel():
+    """Thousands of small stones, the later ones lying on top."""
+    out = np.full((N, N), 0.58) + 0.06 * cloud(50)
+    for _ in range(9000):
+        x, y, r = rng.integers(N), rng.integers(N), rng.integers(2, 6)
+        tone = rng.uniform(0.56, 1.0)
+        yy, xx = np.mgrid[-r:r + 1, -r:r + 1]
+        inside = np.hypot(xx, yy * rng.uniform(1.0, 1.5)) <= r
+        light = tone - 0.16 * (yy > r * 0.3)
+        out[(y + yy[inside]) % N, (x + xx[inside]) % N] = light[inside]
+    return out
+
+
 def png(path, grey):
     grey = np.clip(grey * 255, 0, 255).astype(np.uint8)
     raw = b"".join(b"\0" + row.tobytes() for row in grey)
@@ -151,7 +176,7 @@ def png(path, grey):
 
 
 os.makedirs(OUT, exist_ok=True)
-for make in (asphalt, concrete, paving, plaster, brick, roof, grass, wood, ribs, leaves):
+for make in (asphalt, concrete, paving, plaster, brick, roof, grass, wood, ribs, leaves, cobbles, gravel):
     name = make.__name__
     picture = make()
     seam = np.abs(picture[:, 0] - picture[:, -1]).mean() / (np.abs(np.diff(picture, axis=1)).mean() + 1e-6)

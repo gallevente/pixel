@@ -75,6 +75,8 @@
 		"lip": {"name": "it's cracked and glued together", "clue": "Has seen one parking curb, maybe two."},
 		"skirts": {"name": "one side is cracked and glued together", "clue": "One side is a bit more special than the other."},
 		"diffuser": {"name": "half the fins are glued back on", "clue": "All fins present, most of them original."},
+		"swap": {"name": "one cylinder has almost no compression", "clue": "Idles with a lot of character."},
+		"turbo": {"name": "the shaft wobbles and it eats oil", "clue": "Blue smoke is included in the price."},
 		"engine": {"name": "the head gasket is on its way out", "clue": "Only drinks a little water."},
 		"belt": {"name": "the timing belt has never been changed", "clue": "Everything on it is still original!"}
 	},
@@ -89,7 +91,9 @@
 		"exhaust": "Rusty exhausts, where to poke them",
 		"coilovers": "Leaking coilovers, photo guide",
 		"wing": "Post your worst glued wings here",
-		"lip": "Curb victims support group"
+		"lip": "Curb victims support group",
+		"swap": "Compression test: what the numbers mean",
+		"turbo": "Wiggle the shaft: the turbo thread"
 	},
 	"dead_threads": [
 		["SOLVED: strange noise at 60 km/h", "Photos no longer available. Last post: \"fixed it, thanks\""],

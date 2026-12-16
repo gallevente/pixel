@@ -88,7 +88,20 @@ def rim(name, style, parent=None):
 
     ring(0.92, 1.03, 0.495, body)                       # lip
     b.cyl((-0.48, 0, 0), (0.49, 0, 0), 0.99, 0.95, body, SIDES, caps=False)
-    if style in ("cap7", "cap8", "dial", "steel", "steel_black", "rusty"):
+    if style == "truck":                                # flat disc, ten holes, a hub you could sit on
+        disc(0.93, 0.30, body)
+        ring(0.62, 0.92, 0.34, body)
+        for k in range(10):
+            t = math.tau * k / 10
+            y, z = math.cos(t) * 0.74, math.sin(t) * 0.74
+            b.cyl((0.335, y, z), (0.352, y, z), 0.095, 0.095, dark, 8)
+        b.cyl((0.30, 0, 0), (0.40, 0, 0), 0.56, 0.52, steel, 16)
+        for k in range(10):
+            t = math.tau * (k + 0.5) / 10
+            y, z = math.cos(t) * 0.44, math.sin(t) * 0.44
+            b.cyl((0.40, y, z), (0.45, y, z), 0.035, 0.030, chrome, 6)
+        b.cyl((0.38, 0, 0), (0.56, 0, 0), 0.28, 0.22, chrome, 12)
+    elif style in ("cap7", "cap8", "dial", "steel", "steel_black", "rusty"):
         disc(0.935, 0.45, body)
         if style in ("steel", "steel_black"):
             for k in range(8):
@@ -143,7 +156,7 @@ def rim(name, style, parent=None):
     return b.build(name, parent)
 
 
-STYLES = ("cap7", "cap8", "dial", "steel", "rusty", "five", "twin", "steel_black", "replica", "original", "mesh")
+STYLES = ("cap7", "cap8", "dial", "steel", "rusty", "five", "twin", "steel_black", "replica", "original", "mesh", "truck")
 
 
 def assemble(name, style, size, radius, side, mount):

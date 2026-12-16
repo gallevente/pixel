@@ -134,4 +134,103 @@ for s in (-1, 1):
     b.cyl((s * 0.21, -0.222, 0.27), (s * 0.21, -0.235, 0.27), 0.165, 0.160, dark, 16)
     b.cyl((s * 0.21, -0.230, 0.27), (s * 0.21, -0.250, 0.27), 0.070, 0.050, purple, 12)
 b.build("subwoofer")
+
+# --- Engines, complete with gearbox. The front is -X, so the long side faces the camera.
+paint_red = mat("cover_red", (176, 52, 44), 0.6)
+cover = mat("cover_black", (40, 42, 48), 0.7)
+hose = mat("hose", (52, 84, 150), 0.8)
+block = mat("block", (120, 122, 128), 0.7, 0.3)
+snail = mat("turbo_housing", (150, 112, 84), 0.7, 0.4)
+
+
+def turbocharger(b, x, y, z, k=1.0):
+    """The snail: a cold half, a hot half and the shaft between them."""
+    b.cyl((x - 0.085 * k, y, z), (x - 0.025 * k, y, z), 0.090 * k, 0.100 * k, alloy, 12)
+    b.cyl((x + 0.025 * k, y, z), (x + 0.085 * k, y, z), 0.095 * k, 0.085 * k, snail, 12)
+    b.cyl((x - 0.03 * k, y, z), (x + 0.03 * k, y, z), 0.045 * k, 0.045 * k, steel, 8)
+    b.cyl((x - 0.13 * k, y, z), (x - 0.08 * k, y, z), 0.055 * k, 0.050 * k, alloy, 10)
+    b.cyl((x - 0.132 * k, y, z), (x - 0.128 * k, y, z), 0.042 * k, 0.042 * k, dark, 10)
+    b.cyl((x - 0.055 * k, y, z + 0.06 * k), (x - 0.055 * k, y - 0.11 * k, z + 0.10 * k), 0.036 * k, 0.036 * k, alloy, 8)
+    b.cyl((x + 0.055 * k, y, z + 0.05 * k), (x + 0.055 * k, y + 0.11 * k, z + 0.05 * k), 0.040 * k, 0.040 * k, snail, 8)
+
+
+def engine(name, cylinders, top, vee=False, turbo=False):
+    b = Batch()
+    n = cylinders // 2 if vee else cylinders
+    long = 0.11 * n + 0.10
+    b.box((0, 0, 0.0), (long, 0.24, 0.26), block)
+    b.box((0, 0, -0.18), (long * 0.9, 0.22, 0.12), steel, 1.1)                      # sump hangs below
+    for i in range(n + 1):
+        b.box((-long / 2 + 0.05 + i * 0.11, -0.122, 0.0), (0.015, 0.01, 0.22), steel)
+    for s in ((-1, 1) if vee else (0,)):
+        y = s * 0.115
+        b.box((0, y, 0.19), (long * 0.98, 0.17 if vee else 0.22, 0.14), alloy)        # head
+        b.box((0, y, 0.285), (long * 0.94, 0.13 if vee else 0.18, 0.06), top, 0.85)   # valve cover
+        for i in range(n):
+            b.cyl((-long / 2 + 0.10 + i * 0.11, y, 0.31), (-long / 2 + 0.10 + i * 0.11, y, 0.335), 0.018, 0.016, dark, 6)
+            b.cyl((-long / 2 + 0.10 + i * 0.11, y + (0.11 if s >= 0 else -0.11), 0.19), (-long / 2 + 0.10 + i * 0.11, y + (0.19 if s >= 0 else -0.19), 0.06), 0.022, 0.022, rust, 6)
+    if vee:                                                                          # six chrome pipes in the valley
+        for i in range(n):
+            for s in (-1, 1):
+                x = -long / 2 + 0.10 + i * 0.11 + s * 0.02
+                b.cyl((x, s * 0.07, 0.33), (x, 0, 0.40), 0.020, 0.020, chrome, 6)
+        b.box((0, 0, 0.415), (long * 0.8, 0.09, 0.06), chrome)
+    else:
+        b.box((0, -0.20, 0.20), (long * 0.85, 0.09, 0.09), alloy)                     # intake manifold
+        for i in range(n):
+            b.cyl((-long / 2 + 0.10 + i * 0.11, -0.11, 0.19), (-long / 2 + 0.10 + i * 0.11, -0.18, 0.20), 0.026, 0.026, alloy, 7)
+    x = -long / 2 - 0.03                                                             # pulleys and belt at the front
+    for y, z, r in ((0, -0.08, 0.075), (-0.10, 0.10, 0.045), (0.10, 0.08, 0.050), (0, 0.21, 0.065)):
+        b.cyl((x - 0.02, y, z), (x + 0.03, y, z), r, r, dark, 12)
+        b.cyl((x - 0.025, y, z), (x - 0.02, y, z), r * 0.5, r * 0.5, steel, 8)
+    x = long / 2                                                                     # bell housing and gearbox
+    b.cyl((x, 0, -0.02), (x + 0.11, 0, -0.02), 0.20, 0.15, alloy, 12)
+    b.box((x + 0.24, 0, -0.04), (0.28, 0.20, 0.20), alloy, 0.85)
+    for i in range(3):
+        b.box((x + 0.16 + i * 0.07, 0, -0.04), (0.015, 0.22, 0.22), steel)
+    b.cyl((x + 0.37, 0, -0.04), (x + 0.45, 0, -0.04), 0.045, 0.035, steel, 8)
+    if turbo:
+        turbocharger(b, -0.04, -0.25, 0.02, 1.05)
+        b.cyl((-0.10, -0.34, 0.10), (-long / 2 - 0.02, -0.28, 0.20), 0.036, 0.036, hose, 8)
+    for i in range(3):                                                               # wires that go nowhere yet
+        b.cyl((0.02 + i * 0.07, -0.13, 0.14 + i * 0.02), (0.10 + i * 0.07, -0.16, -0.12), 0.008, 0.008, (dark, foam, hose)[i], 4)
+    b.build(name)
+
+
+engine("engine_4", 4, paint_red)
+engine("engine_4t", 4, cover, turbo=True)
+engine("engine_6", 6, cover)
+engine("engine_v6", 6, paint_red, vee=True)
+
+b = Batch()
+turbocharger(b, 0, 0, 0, 2.2)
+b.cyl((0.12, 0.23, 0.11), (0.12, 0.34, 0.02), 0.085, 0.075, rust, 8)
+b.build("turbo")
+
+b = Batch()  # two trumpets and a compressor
+for y, l in ((-0.09, 0.62), (0.09, 0.50)):
+    b.cyl((-0.26, y, 0.10), (-0.26 + l * 0.75, y, 0.10), 0.018, 0.032, chrome, 10)
+    b.cyl((-0.26 + l * 0.75, y, 0.10), (-0.26 + l, y, 0.10), 0.032, 0.095, chrome, 14)
+    b.cyl((-0.262 + l, y, 0.10), (-0.258 + l, y, 0.10), 0.080, 0.080, dark, 14)
+    b.box((-0.02, y, 0.04), (0.04, 0.05, 0.10), dark)
+b.box((0.0, 0, -0.02), (0.60, 0.30, 0.03), dark)
+b.cyl((-0.34, -0.06, 0.06), (-0.34, 0.10, 0.06), 0.06, 0.06, paint_red, 10)
+b.build("horn")
+
+b = Batch()  # engine hoist. Its hook hangs over x = y = 0, 1.75 m up; the legs point to -X
+yellow = mat("hoist", (214, 152, 40), 0.7)
+for s in (-1, 1):
+    b.box((0.35, s * 0.42, 0.14), (1.75, 0.08, 0.09), yellow)
+    for x in (-0.48, 1.18):
+        b.cyl((x, s * 0.42 - 0.03, 0.06), (x, s * 0.42 + 0.03, 0.06), 0.06, 0.06, dark, 10)
+b.box((1.10, 0, 0.14), (0.10, 0.90, 0.09), yellow)
+b.box((1.10, 0, 0.98), (0.10, 0.10, 1.62), yellow)
+b.cyl((1.10, 0, 1.76), (-0.06, 0, 1.98), 0.055, 0.045, yellow, 4)
+b.cyl((1.06, 0, 0.62), (0.52, 0, 1.82), 0.050, 0.050, dark, 8)
+b.cyl((0.80, 0, 1.20), (0.52, 0, 1.82), 0.028, 0.028, chrome, 8)
+for s in (-1, 1):
+    b.cyl((1.14, s * 0.40, 0.18), (1.12, s * 0.05, 1.00), 0.022, 0.022, yellow, 4)
+b.cyl((0, 0, 1.96), (0, 0, 1.75), 0.010, 0.010, steel, 4)
+b.cyl((0, 0, 1.78), (0, 0, 1.70), 0.030, 0.012, steel, 6)
+b.build("hoist")
 kit.save("parts")

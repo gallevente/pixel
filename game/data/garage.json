@@ -11,7 +11,8 @@
 		"spring": {"name": "Spring compressor", "price": 25},
 		"torque": {"name": "Torque wrench", "price": 40},
 		"laptop": {"name": "Laptop and cable", "price": 120},
-		"press": {"name": "Workshop press", "price": 900}, "lift": {"name": "Butterfly two-post lift", "price": 900}
+		"press": {"name": "Workshop press", "price": 900}, "lift": {"name": "Butterfly two-post lift", "price": 900},
+		"hoist": {"name": "Engine hoist", "price": 200, "rent": 25}
 	},
 	"slots": {
 		"tires": "Tires",
@@ -29,9 +30,9 @@
 
 		{"id": "oil", "group": "Service", "name": "Oil and spark plugs", "skill": "engines", "level": 0, "hours": 1, "kind": "part", "slot": "oil", "simple": true, "text": "Old oil makes the engine wear twice as fast.", "fresh": true, "products": [{"name": "Supermarket oil", "price": 15, "photo": "oil"}]},
 		{"id": "belt", "group": "Service", "name": "Timing belt", "skill": "engines", "level": 3, "hours": 8, "kind": "part", "slot": "belt", "tool": "torque", "video": "partly", "text": "If it snaps, it takes the engine with it.", "fresh": true, "products": [{"name": "Belt kit", "price": 45, "photo": "belt"}]},
-		{"id": "clutch", "group": "Service", "name": "Clutch", "skill": "mechanics", "level": 4, "hours": 16, "kind": "part", "slot": "clutch", "tool": "stands", "video": "partly", "lift": true, "text": "The gearbox has to come out. Cancel your weekend.", "products": [{"name": "Standard clutch", "price": 120, "photo": "clutch"}, {"name": "Sport clutch", "price": 230, "photo": "clutch", "effects": {"clutch": 90}}]},
+		{"id": "clutch", "group": "Service", "name": "Clutch", "skill": "mechanics", "level": 4, "hours": 16, "kind": "part", "slot": "clutch", "tool": "stands", "video": "partly", "lift": true, "text": "The gearbox has to come out. Cancel your weekend.", "products": [{"name": "Standard clutch", "price": 120, "photo": "clutch"}, {"name": "Sport clutch", "price": 230, "photo": "clutch", "effects": {"clutch": 90}}, {"name": "Racing clutch", "price": 460, "photo": "clutch", "from": 11, "effects": {"clutch": 220}}]},
 
-		{"id": "shafts", "group": "Service", "name": "Driveshafts", "skill": "mechanics", "level": 2, "hours": 5, "kind": "part", "slot": "shafts", "tool": "stands", "video": "yes", "lift": true, "text": "Greasy, heavy, and they only click when you turn.", "products": [{"name": "Driveshafts", "price": 95, "photo": "shaft"}]},
+		{"id": "shafts", "group": "Service", "name": "Driveshafts", "skill": "mechanics", "level": 2, "hours": 5, "kind": "part", "slot": "shafts", "tool": "stands", "video": "yes", "lift": true, "text": "Greasy, heavy, and they only click when you turn.", "products": [{"name": "Driveshafts", "price": 95, "photo": "shaft"}, {"name": "Forged driveshafts", "price": 380, "photo": "shaft", "from": 11, "effects": {"hold": 1.8}}]},
 		{"id": "gearbox", "group": "Service", "name": "Replacement gearbox", "skill": "mechanics", "level": 5, "hours": 16, "kind": "part", "slot": "gearbox", "tool": "stands", "video": "partly", "lift": true, "text": "From a car that died of something else.", "products": [{"name": "Gearbox", "price": 260, "photo": "gearbox"}]},
 		{"id": "refresh", "group": "Service", "name": "Refresh the engine", "skill": "engines", "level": 4, "hours": 20, "kind": "repair", "slot": "engine", "tool": "torque", "video": "partly", "price": 90, "text": "Head off, new gaskets and rings. Each refresh restores a little less."},
 
@@ -41,6 +42,9 @@
 		{"id": "intake", "group": "Power", "name": "Sport intake", "skill": "engines", "level": 1, "hours": 2, "kind": "part", "slot": "intake", "video": "yes", "text": "A few bolts, a few clamps and a lot of noise.", "products": [{"name": "Sport intake", "price": 80, "photo": "intake", "effects": {"torque": 0.05}}]},
 		{"id": "exhaust", "group": "Power", "name": "Bolt-on exhaust", "skill": "mechanics", "level": 1, "hours": 3, "kind": "part", "slot": "exhaust", "tool": "stands", "video": "yes", "lift": true, "text": "The rusty bolts are the hard part. Wakes the whole block.", "products": [{"name": "Sport exhaust", "price": 140, "photo": "exhaust", "look": "exhaust", "effects": {"top": 0.08, "mass": -5}}]},
 		{"id": "ecu", "group": "Power", "name": "ECU tune", "skill": "electronics", "level": 3, "hours": 5, "kind": "part", "slot": "ecu", "tool": "laptop", "video": "partly", "text": "Unlocks ignition and launch control.", "fresh": true, "products": [{"name": "Unlocked ECU", "price": 90, "photo": "ecu", "effects": {"torque": 0.03}}]},
+
+		{"id": "swap", "group": "Power", "name": "Engine swap", "short": "engines", "skill": "engines", "level": 4, "hours": 24, "kind": "part", "slot": "engine", "tool": "hoist", "video": "partly", "from": 11, "text": "Out with the old heart, in with a bigger one. It comes with its own gearbox."},
+		{"id": "turbo", "group": "Power", "name": "Turbo kit", "short": "turbos", "skill": "engines", "level": 5, "hours": 16, "kind": "part", "slot": "turbo", "tool": "stands", "video": "partly", "lift": true, "from": 11, "requires": "ecu", "text": "Free power, they said. Unlocks the boost slider.", "products": [{"name": "Small turbo kit", "price": 690, "photo": "turbo", "effects": {"boost": 0.8, "wakes": 0.28, "awake": 0.45, "mass": 12}}, {"name": "Big turbo kit", "price": 1250, "photo": "turbo", "effects": {"boost": 1.5, "wakes": 0.42, "awake": 0.66, "mass": 18}}]},
 
 		{"id": "coilovers", "group": "Handling", "name": "Coilovers", "skill": "mechanics", "level": 3, "hours": 10, "kind": "part", "slot": "coilovers", "tool": "spring", "video": "partly", "lift": true, "text": "Lower car, less weight leaving the front wheels. Unlocks ride height.", "products": [{"name": "Coilovers", "price": 290, "photo": "coilover", "effects": {"transfer": -0.10}}]},
 		{"id": "final", "group": "Handling", "name": "Adjustable final drive", "skill": "mechanics", "level": 6, "hours": 20, "kind": "part", "slot": "final", "tool": "press", "video": "none", "lift": true, "text": "Deep gearbox surgery. Unlocks the final drive slider.", "fresh": true, "products": [{"name": "Gear set", "price": 180, "photo": "gearset"}]},
@@ -56,11 +60,18 @@
 		{"id": "practice_body", "group": "Practice", "name": "Paint a scrap door", "skill": "body", "level": 0, "hours": 3, "kind": "practice", "price": 5, "text": "Ruin this one instead of your own."},
 		{"id": "practice_engine", "group": "Practice", "name": "Take apart a dead engine", "skill": "engines", "level": 0, "hours": 4, "kind": "practice", "price": 10, "text": "It was broken before. Now it is broken and educational."}
 	],
+	"roads": {
+		"asphalt": {"name": "Asphalt", "grip": 1.0, "soaked": 0.62},
+		"concrete": {"name": "Concrete slabs", "grip": 0.94, "soaked": 0.68, "rolling": 0.001, "text": "A little less grip. Rain runs off quickly."},
+		"cobbles": {"name": "Cobblestones", "grip": 0.84, "soaked": 0.46, "rolling": 0.005, "text": "Rough and slow. Like soap when it's wet."},
+		"gravel": {"name": "Gravel", "grip": 0.60, "soaked": 0.56, "rolling": 0.010, "slide": 0.18, "loose": true, "text": "The wheels always spin. Gravel tires bite, rain hardly matters."}
+	},
 	"paints": {"Red": "c43430", "White": "dcd8cc", "Black": "26262c", "Blue": "3a64a8", "Green": "3f7a52", "Orange": "e07a28"},
 	"sliders": [
 		{"id": "pressure", "name": "Tire pressure", "unit": "bar", "min": 0.8, "max": 3.0, "step": 0.1, "stock": 2.2, "text": "Softer grips better off the line, but rolls heavier. Too soft is bad for both."},
 		{"id": "launch", "name": "Launch control", "unit": "rpm", "min": 1500, "max": 6000, "step": 100, "stock": 6000, "needs": "ecu", "text": "Holds these revs while you floor the gas at the lights."},
 		{"id": "ignition", "name": "Ignition timing", "unit": "°", "min": -10, "max": 10, "step": 1, "stock": 0, "needs": "ecu", "text": "More gives power until about +6. Past that it knocks and eats the engine."},
+		{"id": "boost", "name": "Boost", "unit": "bar", "min": 0.0, "max": 1.5, "step": 0.1, "stock": 0.5, "needs": "turbo", "text": "More air, more power. Watch what the engine, gearbox and driveshafts can take."},
 		{"id": "height", "name": "Ride height", "unit": "mm", "min": -80, "max": 20, "step": 5, "stock": 0, "needs": "coilovers", "text": "Lower keeps weight on the front wheels at launch. Too low and it hits the bump stops."},
 		{"id": "final", "name": "Final drive", "unit": "", "min": 3.0, "max": 6.5, "step": 0.1, "stock": 4.2, "needs": "final", "text": "Higher pulls harder but runs out of revs sooner."}
 	]

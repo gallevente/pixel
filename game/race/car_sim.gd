@@ -9,6 +9,7 @@ const PEAK_SLIP := 0.12
 
 var spec: CarSpec
 var surface := 1.0 ## 1.0 = dry asphalt
+var turn := {} ## {at, grip}: from this many metres on, the road goes to this grip. Rain, mostly.
 
 var throttle := 0.0
 var gear := 0 ## 0 = staged with the clutch in
@@ -74,6 +75,8 @@ func shift_up() -> void:
 	gear += 1
 
 func step(dt: float) -> void:
+	if turn and x > turn.at:
+		surface = move_toward(surface, turn.grip, dt * 0.08)
 	for i in SUBSTEPS:
 		_substep(dt / SUBSTEPS)
 	if gear > 0:

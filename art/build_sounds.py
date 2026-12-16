@@ -128,8 +128,38 @@ SHORT = {
 }
 LOOPS = {"birds": birds, "night": night, "rain": rain, "tubes": tubes}
 
+
+def flutter():
+    """Air that wanted to go into the engine and finds the door closed."""
+    t = time(0.42)
+    return noise(0.42, 900, 5200) * np.exp(-t * 7) * (0.45 + 0.55 * np.clip(np.sin(2 * np.pi * (30 * t - 14 * t * t)), 0, 1)) * 0.6
+
+
+def factory():
+    """The night shift: a hum, a press that never stops, and something being dropped far away."""
+    t = time(8)
+    out = noise(8, 40, 200) * 0.16 + 0.035 * np.sin(2 * np.pi * 50 * t) + 0.018 * np.sin(2 * np.pi * 100 * t)
+    for i in range(8):
+        put(out, i * 1.0 + 0.1, hit(0.35, 60, 420, 14) * 0.20)
+        put(out, i * 1.0 + 0.55, hit(0.30, 500, 1800, 26) * 0.045)
+    for at, f in ((2.3, 740), (6.7, 610)):
+        put(out, at, tones((f, 0, 0.9, 0.035), (f * 2.76, 0, 0.5, 0.02)))
+    return out
+
+
+def horn():
+    """Two trumpets, not quite in tune."""
+    t = time(1.5)
+    tone = sum(np.sign(np.sin(2 * np.pi * f * t)) * 0.16 + np.sin(2 * np.pi * f * 2 * t) * 0.10 for f in (233.0, 277.6, 349.0))
+    return tone * np.clip(t / 0.04, 0, 1) * np.clip((1.5 - t) / 0.25, 0, 1)
+
+
+SHORT.update(flutter=flutter, horn=horn)  # added later: at the end, so the older sounds come out the same as before
+LOOPS.update(factory=factory)
+
 os.makedirs(OUT, exist_ok=True)
-for name, make in {**SHORT, **LOOPS}.items():
+OLD = [n for n in {**SHORT, **LOOPS} if n not in ("flutter", "horn", "factory")]
+for name, make in sorted({**SHORT, **LOOPS}.items(), key=lambda s: s[0] not in OLD):
     sound = make()
     peak = np.abs(sound).max()
     if name in ("cheer", "bang"):

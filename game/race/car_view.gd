@@ -25,6 +25,9 @@ var _bass := false ## the whole car jumps to the beat
 ## state: the car from the save game: {parts, paint, tune}. Volume 0 = parked, no sound or lights.
 func _init(id: String, colors := {}, volume := 1.0, state := {}) -> void:
 	var spec: CarSpec = Game.specs[id]
+	var other := Game.engine_of(state) # what was swapped in decides what you hear
+	var cylinders: int = other.get("cylinders", spec.cylinders)
+	var diesel: bool = other.get("diesel", false) if other else spec.diesel
 	rotation.y = PI / 2.0 # the model faces +Z, the road runs along +X
 	var scene := Game.model(id).instantiate()
 	var root := scene.find_child("body").get_parent()
@@ -55,18 +58,22 @@ func _init(id: String, colors := {}, volume := 1.0, state := {}) -> void:
 
 	for side in 2:
 		_smoke.append(_make_smoke())
-	var voice := "%d %s" % [spec.cylinders, spec.diesel]
+	var voice := "%d %s" % [cylinders, diesel]
 	if not _voices.has(voice):
-		_voices[voice] = Sounds.engine(spec.cylinders, spec.diesel)
+		_voices[voice] = Sounds.engine(cylinders, diesel)
 	if not _voices.has("squeal"):
 		_voices.squeal = Sounds.squeal()
-	if spec.diesel:
+	if diesel:
 		_soot = _make_smoke()
 		_soot.color = Color(0.02, 0.02, 0.03, 0.95)
 		_soot.amount = 45
 		_soot.lifetime = 1.3
 		_soot.gravity.y = 1.6
 		_soot.scale_amount_max = 2.2
+		if spec.mass > 3000.0: # rolling coal is her hobby
+			_soot.amount = 110
+			_soot.lifetime = 1.8
+			_soot.scale_amount_max = 4.5
 	for p in [_engine, _squeal]:
 		p.volume_db = -80.0
 		add_child(p)
@@ -185,6 +192,13 @@ func _ready() -> void:
 		_engine.play()
 		_squeal.play()
 
+## On loose ground the tires throw up dust instead of smoke.
+func dusty() -> void:
+	for s in _smoke:
+		s.color = Color(0.62, 0.55, 0.44, 0.6)
+		s.amount = 40
+		s.lifetime = 1.3
+
 func _make_smoke() -> CPUParticles3D:
 	var p := CPUParticles3D.new()
 	var quad := QuadMesh.new()
@@ -256,7 +270,7 @@ func _process(dt: float) -> void:
 		if not _soot.is_inside_tree():
 			get_parent().add_child(_soot)
 		_soot.global_position = _chassis.find_child("mount_exhaust", true, false).global_position
-		_soot.emitting = sim.throttle > 0.55 and not sim.shifting()
+		_soot.emitting = (sim.throttle > 0.55 and not sim.shifting()) or (sim.spec.mass > 3000.0 and sim.v > 0.5)
 
 	var gain: float = _engine.get_meta("gain")
 	_engine.pitch_scale = maxf(sim.rpm() / Sounds.ENGINE_RPM, 0.3)

@@ -172,6 +172,11 @@ func _page_ad() -> void:
 	if whole_car:
 		var spec: CarSpec = Game.specs[ad.item.car.model]
 		note = "%d hp, %d kg. %s" % [Game.power(spec), spec.mass - 75.0, Game.cars[ad.item.car.model].line]
+	elif ad.item.get("engine", ""):
+		var fits: Array = Game.market_cars().filter(func(id: String) -> bool: return ad.item.engine in Game.cars[id].swaps)
+		var e: Dictionary = Game.engines[ad.item.engine]
+		var hp: float = e.curve.reduce(func(best: float, p: Array) -> float: return maxf(best, p[0] * p[1] / 7023.0), 0.0)
+		note = "%d hp. Rebuilt: €%d\n%s" % [roundi(hp), ad.item.new_price, "Fits your %s" % Game.base.name if Game.data.model in fits else "Goes into: " + ", ".join(fits.map(func(id: String) -> String: return Game.specs[id].name.get_slice(" ", 1)))]
 	else:
 		note = "New at Tunershop: €%d" % ad.item.new_price
 		var why := Game.misfit(ad.item)
@@ -265,8 +270,12 @@ func _page_tunershop() -> void:
 			g.open_job_for.bind({job = slot, make = piece.make}))
 	g.add_text("EVERYTHING ELSE", 20, g.ORANGE)
 	for j in Game.info.jobs:
+		if not Game.unlocked(j):
+			continue
 		for i in j.get("products", []).size():
 			var p: Dictionary = j.products[i]
+			if not Game.unlocked(p):
+				continue
 			_row(booth.photo({photo = p.photo, condition = 100.0, uid = p.name.hash() % 1000}, "stock", Vector2(96, 72)), p.name, "100%, arrives tomorrow at 08:00", "€%d" % p.price,
 				g.open_job_for.bind({job = j.id, make = {job = j.id, product = i}}))
 
@@ -309,13 +318,13 @@ func _page_tires() -> void:
 	g.add_text("%s: %s" % [_size, ", ".join(notes) if notes else "just as the factory liked it"], 20, g.PAPER)
 	if s.inch != Game.rim_inch():
 		g.add_text("You need %d inch wheels for these." % s.inch, 20, g.RED.lightened(0.25))
-	_choices(Game.tires.types.keys(), _type, func(t: String) -> String: return Game.tires.types[t], func(t: String) -> void: _type = t)
+	_choices(Game.tires.types.keys().filter(func(t: String) -> bool: return Game.tires.lines.any(func(l: Dictionary) -> bool: return l.type == t and Game.unlocked(l))), _type, func(t: String) -> String: return Game.tires.types[t], func(t: String) -> void: _type = t)
 	for l in Game.tires.lines:
 		if l.type != _type:
 			continue
 		var price := _market.tire_price(l, _size)
 		_row(booth.photo({photo = "tire:" + _size, condition = 100.0, uid = 7}, "stock", Vector2(96, 72)), "%s %s" % [l.brand, l.name],
-			"Grip %d   Life %d   Forgiving %d" % [_score(l.grip, 0.70, 1.10), _score(1.0 / l.wear, 0.35, 1.85), _score(l.slide, -0.10, 0.10)], "€%d" % price, func() -> void:
+			"Grip %d   Life %d   Forgiving %d" % [_score(l.grip, 0.70, 1.10), _score(1.0 / l.wear, 0.35, 1.85), _score(l.slide, -0.10, 0.10)] if not Game.unlocked(Game.districts[1]) else "Dry %d   Wet %d   Gravel %d" % [_score(l.grip, 0.70, 1.10), _score(l.grip * l.get("wet", 1.0), 0.70, 1.28), _score(l.grip * l.get("loose", 1.0), 0.70, 1.28)], "€%d" % price, func() -> void:
 				_chosen = {} if _chosen.get("line", "") == l.id else {job = "tires", line = l.id, size = _size}
 				g.refresh())
 		if _chosen.get("line", "") == l.id:
@@ -379,6 +388,8 @@ func _page_forum() -> void:
 	_header("ShitboxForum", FORUM, "Use the search function!")
 	g.add_text("Read a thread once and you can spot that problem on every visit.", 20, g.GREY)
 	for id in _market.info.threads:
+		if not Game.unlocked(Game.job(id)):
+			continue
 		var known: bool = id in Game.data.threads
 		g.add_button("%s%s%s" % ["✓  " if known else "", _market.info.threads[id], "" if known else "   1 h"], func() -> void:
 			_market.read_thread(id)

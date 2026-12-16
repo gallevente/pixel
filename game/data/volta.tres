@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Volta 940 Kombi"
+drive = 1
+mass = 1475.0
+driven_load = 0.47
+cg_ratio = 0.2
+drag_area = 0.74
+torque = PackedVector2Array(700, 95, 1500, 150, 2750, 185, 3800, 178, 4800, 163, 5400, 151, 5900, 120, 6200, 80)
+idle = 800.0
+limiter = 6100.0
+launch_rpm = 2300.0
+gears = PackedFloat32Array(4.03, 2.16, 1.37, 1.0, 0.82)
+final_drive = 3.73
+efficiency = 0.88
+clutch_torque = 340.0
+engine_inertia = 0.17
+wheel_inertia = 2.6
+wheel_radius = 0.31075
+tire_grip = 0.72
+cylinders = 4
+diesel = false

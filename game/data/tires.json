@@ -2,12 +2,13 @@
 	"sizes": [
 		"145/70 R13", "155/70 R13", "165/65 R13", "175/60 R13",
 		"155/65 R14", "165/65 R14", "175/60 R14", "185/55 R14", "185/60 R14",
-		"165/55 R15", "175/55 R15", "185/55 R15", "195/50 R15", "195/60 R15", "205/55 R15", "205/60 R15",
+		"165/55 R15", "175/55 R15", "185/55 R15", "195/50 R15", "185/65 R15", "195/60 R15", "205/55 R15", "205/60 R15",
 		"185/45 R16", "195/45 R16", "195/55 R16", "205/50 R16", "205/55 R16", "225/50 R16",
 		"195/40 R17", "205/40 R17", "205/45 R17", "215/45 R17", "225/45 R17",
-		"215/35 R18", "225/35 R18", "225/40 R18"
+		"215/35 R18", "225/35 R18", "225/40 R18",
+		"315/80 R22"
 	],
-	"types": {"season": "ALL-SEASON", "sport": "SPORT", "semi": "SEMI-SLICK"},
+	"types": {"season": "ALL-SEASON", "sport": "SPORT", "semi": "SEMI-SLICK", "rain": "RAIN", "loose": "GRAVEL"},
 	"brands": {
 		"Lang Lang": "Very cheap, very loud, very far away when you need grip.",
 		"Dunloop": "Your dad's tires. Nothing special, nothing wrong.",
@@ -20,17 +21,21 @@
 		"Pirello": "Grips like glue, wears like chewing gum, costs like jewellery."
 	},
 	"lines": [
-		{"id": "lang_season", "brand": "Lang Lang", "name": "Green Hope", "type": "season", "price": 48, "grip": 0.75, "wear": 1.15, "slide": -0.04, "rolling": 1.05},
-		{"id": "dun_season", "brand": "Dunloop", "name": "Allround", "type": "season", "price": 80, "grip": 0.80, "wear": 1.0, "slide": 0.0, "rolling": 1.0},
-		{"id": "con_season", "brand": "Contigental", "name": "EcoKontakt", "type": "season", "price": 105, "grip": 0.81, "wear": 0.85, "slide": 0.01, "rolling": 0.80},
-		{"id": "moc_season", "brand": "Mochalen", "name": "Eternity", "type": "season", "price": 130, "grip": 0.84, "wear": 0.55, "slide": 0.02, "rolling": 0.92},
-		{"id": "lang_sport", "brand": "Lang Lang", "name": "Racing Dragon", "type": "sport", "price": 82, "grip": 0.86, "wear": 1.6, "slide": -0.08, "rolling": 1.10},
+		{"id": "lang_season", "wet": 0.97, "loose": 1.03, "brand": "Lang Lang", "name": "Green Hope", "type": "season", "price": 48, "grip": 0.75, "wear": 1.15, "slide": -0.04, "rolling": 1.05},
+		{"id": "dun_season", "wet": 1.03, "loose": 1.05, "brand": "Dunloop", "name": "Allround", "type": "season", "price": 80, "grip": 0.80, "wear": 1.0, "slide": 0.0, "rolling": 1.0},
+		{"id": "con_season", "wet": 1.08, "loose": 1.05, "brand": "Contigental", "name": "EcoKontakt", "type": "season", "price": 105, "grip": 0.81, "wear": 0.85, "slide": 0.01, "rolling": 0.80},
+		{"id": "moc_season", "wet": 1.10, "loose": 1.05, "brand": "Mochalen", "name": "Eternity", "type": "season", "price": 130, "grip": 0.84, "wear": 0.55, "slide": 0.02, "rolling": 0.92},
+		{"id": "lang_sport", "wet": 0.90, "loose": 0.94, "brand": "Lang Lang", "name": "Racing Dragon", "type": "sport", "price": 82, "grip": 0.86, "wear": 1.6, "slide": -0.08, "rolling": 1.10},
 		{"id": "han_sport", "brand": "Hankoff", "name": "Ventoux", "type": "sport", "price": 125, "grip": 0.90, "wear": 1.1, "slide": 0.0, "rolling": 1.0},
 		{"id": "vke_sport", "brand": "Vkedesteion", "name": "Ultraks", "type": "sport", "price": 152, "grip": 0.90, "wear": 1.1, "slide": 0.07, "rolling": 0.97},
 		{"id": "bad_sport", "brand": "Badyear", "name": "Beagle F1", "type": "sport", "price": 165, "grip": 0.99, "wear": 1.35, "slide": -0.01, "rolling": 1.0},
 		{"id": "moc_sport", "brand": "Mochalen", "name": "Pilote", "type": "sport", "price": 205, "grip": 0.98, "wear": 0.85, "slide": 0.03, "rolling": 0.98},
-		{"id": "toy_semi", "brand": "Toya", "name": "Proxy R777", "type": "semi", "price": 245, "grip": 1.03, "wear": 1.8, "slide": 0.03, "rolling": 1.08},
-		{"id": "pir_semi", "brand": "Pirello", "name": "P Nero Trackday", "type": "semi", "price": 310, "grip": 1.09, "wear": 2.5, "slide": -0.02, "rolling": 1.12}
+		{"id": "toy_semi", "wet": 0.80, "loose": 0.82, "brand": "Toya", "name": "Proxy R777", "type": "semi", "price": 245, "grip": 1.03, "wear": 1.8, "slide": 0.03, "rolling": 1.08},
+		{"id": "pir_semi", "wet": 0.76, "loose": 0.80, "brand": "Pirello", "name": "P Nero Trackday", "type": "semi", "price": 310, "grip": 1.09, "wear": 2.5, "slide": -0.02, "rolling": 1.12},
+		{"id": "con_rain", "from": 11, "wet": 1.34, "loose": 1.05, "brand": "Contigental", "name": "RainKontakt", "type": "rain", "price": 190, "grip": 0.86, "wear": 1.5, "slide": 0.04, "rolling": 1.05},
+		{"id": "bad_rain", "from": 11, "wet": 1.42, "loose": 1.0, "brand": "Badyear", "name": "Aqua Beagle", "type": "rain", "price": 260, "grip": 0.88, "wear": 2.1, "slide": 0.05, "rolling": 1.08},
+		{"id": "dun_loose", "from": 11, "wet": 1.05, "loose": 1.42, "brand": "Dunloop", "name": "Farmboy", "type": "loose", "price": 150, "grip": 0.76, "wear": 1.2, "slide": 0.08, "rolling": 1.25},
+		{"id": "moc_loose", "from": 11, "wet": 1.08, "loose": 1.60, "brand": "Mochalen", "name": "Rallye", "type": "loose", "price": 270, "grip": 0.80, "wear": 1.0, "slide": 0.08, "rolling": 1.20}
 	],
 	"rims": {
 		"steel": {"name": "Steel wheels", "price": 55, "mass": 4, "inertia": 0.04, "style": 0, "max": 16, "text": "Black, heavy, honest."},

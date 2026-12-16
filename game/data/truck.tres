@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Brunhilde"
+drive = 1
+mass = 5375.0
+driven_load = 0.5
+cg_ratio = 0.26
+drag_area = 3.0
+torque = PackedVector2Array(500, 1800, 900, 3900, 1300, 5300, 1700, 5300, 2000, 4300, 2300, 3600, 2500, 2700, 2650, 1200)
+idle = 550.0
+limiter = 2600.0
+launch_rpm = 1500.0
+gears = PackedFloat32Array(3.6, 2.4, 1.65, 1.17, 0.86)
+final_drive = 2.75
+efficiency = 0.88
+clutch_torque = 11000.0
+engine_inertia = 3.2
+wheel_inertia = 50.0
+wheel_radius = 0.5314
+tire_grip = 1.0
+rolling = 0.009
+cylinders = 6
+diesel = true

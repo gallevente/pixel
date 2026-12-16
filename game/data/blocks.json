@@ -2,9 +2,9 @@
 	"name": "The Blocks",
 	"first_rank": 50,
 	"weather": {
-		"dry": {"name": "Dry", "grip": 1.0, "chance": 6, "text": "Dry road"},
-		"cold": {"name": "Cold", "grip": 0.88, "chance": 2, "text": "Cold asphalt, less grip"},
-		"damp": {"name": "Rain", "grip": 0.77, "chance": 2, "text": "Damp road, a lot less grip"}
+		"dry": {"name": "Dry", "wet": 0.0, "grip": 1.0, "chance": 6, "text": "Dry road"},
+		"cold": {"name": "Cold", "wet": 0.0, "grip": 0.88, "chance": 2, "text": "Cold asphalt, less grip"},
+		"damp": {"name": "Rain", "wet": 0.6, "grip": 1.0, "chance": 2, "text": "Damp road, a lot less grip"}
 	},
 	"people": {
 		"mia": {"name": "Mia", "skin": "e0b090", "hair": "5a2c2c", "cut": "bun", "top": "d8a030", "extra": ["headphones"]},
@@ -42,7 +42,7 @@
 			"before": [["giulia", "Quick, before it changes its mind."], ["giulia", "If a warning light comes on, that's normal. If it goes off, we run."]],
 			"beaten": [["giulia", "She did her best. She always does her best. She's just Italian."]],
 			"wins": [["giulia", "You see? Passion. And also it didn't rain."]]},
-		{"id": "ondra", "name": "Ondra", "model": "civet", "car": "Hondo Civet 1.6, borrowed from his sister", "skill": 0.7, "prize": 350, "quarter": true, "paint": "2c4468", "effects": {"grip": 0.76},
+		{"id": "ondra", "name": "Ondra", "model": "civet", "car": "Hondo Civet 1.6, borrowed from his sister", "skill": 0.7, "prize": 350, "mile": "1/4", "paint": "2c4468", "effects": {"grip": 0.76},
 			"before": [["ondra", "Quarter mile tonight. This one needs the room to wake up."], ["ondra", "Please don't tell my sister."]],
 			"beaten": [["ondra", "Okay. It's fine. It's fine. How do I explain the tires?"]],
 			"wins": [["ondra", "Did you hear that? Seven thousand! She has no idea what she owns."]]},
@@ -54,7 +54,7 @@
 			"before": [["nadia", "I tune engines for a living. Yours is crying, by the way."], ["nadia", "Bottom cylinder? No, don't answer. It's worse."]],
 			"beaten": [["nadia", "Show me that ignition map. No? Good. I'd have said no too."]],
 			"wins": [["nadia", "Come to the shop on Monday. Somebody has to help that car."]]},
-		{"id": "lars", "name": "Lars", "model": "swallow", "car": "Suzumi Swallow with no interior, no heating and no mercy", "skill": 0.8, "prize": 600, "quarter": true, "paint": "dcd8cc", "rims": {"style": "mesh", "inch": 15}, "kit": ["lip", "wing"], "looks": ["exhaust"], "effects": {"grip": 1.00, "mass": -110, "torque": 0.16, "top": 0.12},
+		{"id": "lars", "name": "Lars", "model": "swallow", "car": "Suzumi Swallow with no interior, no heating and no mercy", "skill": 0.8, "prize": 600, "mile": "1/4", "paint": "dcd8cc", "rims": {"style": "mesh", "inch": 15}, "kit": ["lip", "wing"], "looks": ["exhaust"], "effects": {"grip": 1.00, "mass": -110, "torque": 0.16, "top": 0.12},
 			"before": [["lars", "Seats, heater, radio, dashboard, half the doors. All gone."], ["lars", "My girlfriend too. But that was separate."]],
 			"beaten": [["lars", "There is nothing left to remove. I'll have to lose weight myself."]],
 			"wins": [["lars", "Six hundred and ninety kilos. I weigh the dust."]]},
@@ -63,7 +63,7 @@
 			"beaten": [["toni", "Twenty years I keep this spot. Twenty years."], ["toni", "Go. Beat the kid. His bass wakes up my mother."]],
 			"wins": [["toni", "Rear-wheel drive, my friend. It punishes the greedy. Come back humble."]]}
 	],
-	"boss": {"id": "kevin", "name": "Kevin", "model": "gulf", "car": "Volkswerk Gulf \"Bassline\". Mostly subwoofer, the rest is turbo", "skill": 0.85, "prize": 1500, "quarter": true, "paint": "5a2c98", "rims": {"style": "replica", "inch": 18}, "kit": ["lip", "skirts", "diffuser", "wing"], "looks": ["exhaust"], "show": {"glow": "9a4cff", "bass": true}, "effects": {"grip": 1.12, "mass": 20, "torque": 0.58, "top": 0.24},
+	"boss": {"id": "kevin", "name": "Kevin", "model": "gulf", "car": "Volkswerk Gulf \"Bassline\". Mostly subwoofer, the rest is turbo", "skill": 0.85, "prize": 1500, "mile": "1/4", "paint": "5a2c98", "rims": {"style": "replica", "inch": 18}, "kit": ["lip", "skirts", "diffuser", "wing"], "looks": ["exhaust"], "show": {"glow": "9a4cff", "bass": true}, "trophy": {"name": "Kevin's subwoofer", "value": 300, "photo": "subwoofer"}, "effects": {"grip": 1.12, "mass": 20, "torque": 0.58, "top": 0.24},
 		"before": [["kevin", "WHAT? I can't hear you! Let me turn it down!"], ["kevin", "...No. I don't want to."], ["kevin", "Nineteen years old, number forty on the Board. You know how many followers that is?"], ["mia", "Quarter mile. Clean start. Loser turns the music off."], ["kevin", "WHAT?"]],
 		"beaten": [["kevin", "..."], ["mia", "Listen. Do you hear that?"], ["mia", "Silence. The whole block can sleep again."], ["kevin", "Take the subwoofer. I can't look at it any more."], ["kevin", "But tell me one thing. How did you launch like that?"]],
 		"wins": [["kevin", "DROP! THE! BASS!"], ["mia", "You can try again whenever you like. Please do. I live here."]]},

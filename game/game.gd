@@ -9,16 +9,23 @@ const DAY_START := 8.0
 const DAY_END := 20.0
 const FERDI_RATE := 20 ## euro per hour
 ## The car you are working on lives directly in `data`, the others wait in data.garage with the same keys
-const CAR_KEYS := ["model", "color", "parts", "paint", "removed", "tune", "working", "best", "best_quarter"]
+const CAR_KEYS := ["model", "color", "parts", "paint", "removed", "tune", "working", "best", "best_quarter", "best_half"]
 const EIGHTH := 201.168
 const QUARTER := 402.336
+const HALF := 804.672
+const MILES := {"1/8": EIGHTH, "1/4": QUARTER, "1/2": HALF}
+const RECORDS := {"1/8": "best", "1/4": "best_quarter", "1/2": "best_half"}
+const DISTRICTS := ["blocks", "industrial"] ## files in data/, in the order you climb through them
+const RACE_MINUTES := 20.0 ## how much of the night one race takes
+const NIGHT := 360.0 ## minutes from 20:00 until the sky stops changing
+const MOUNT_KIT := 240 ## euro, for engines that don't bolt straight in
 const PLACES := {
 	"driveway": {"name": "Driveway", "cars": 2, "price": 0},
 	"warehouse": {"name": "Warehouse", "cars": 4, "price": 2000},
 }
 const VIDEO_REACH := {"none": 0, "partly": 1, "yes": 2} ## levels you can be short after watching
 ## Wear per race in percent, from GDD section 8
-const WEAR := {"tires": 2.0, "oil": 3.0, "clutch": 1.0, "belt": 0.5, "shafts": 0.5, "gearbox": 0.4, "engine": 0.4}
+const WEAR := {"tires": 2.0, "oil": 3.0, "clutch": 1.0, "belt": 0.5, "shafts": 0.5, "gearbox": 0.4, "engine": 0.4, "turbo": 0.5}
 
 var info: Dictionary ## data/garage.json
 var data: Dictionary ## the save game
@@ -26,7 +33,9 @@ var rival := 0 ## chosen opponent for tonight
 var rng := RandomNumberGenerator.new()
 var cars: Dictionary ## data/cars.json
 var tires: Dictionary ## data/tires.json
-var district: Dictionary ## data/blocks.json: racers, boss, people, story and weather
+var engines: Dictionary ## data/engines.json: what you can swap in
+var districts := [] ## data/blocks.json and so on: racers, boss, people, story and weather
+var district := {people = {}, weather = {}, story = {}} ## the same for all districts together
 var crowd := 0 ## what the crowd added to the last prize
 var climbed := false ## the last race took somebody's place on the Board
 var specs := {} ## model -> CarSpec
@@ -44,15 +53,26 @@ func _init() -> void:
 	info = JSON.parse_string(FileAccess.get_file_as_string("res://data/garage.json"))
 	cars = JSON.parse_string(FileAccess.get_file_as_string("res://data/cars.json"))
 	tires = JSON.parse_string(FileAccess.get_file_as_string("res://data/tires.json"))
-	district = JSON.parse_string(FileAccess.get_file_as_string("res://data/blocks.json"))
-	info.rivals = district.racers + [district.boss]
+	engines = JSON.parse_string(FileAccess.get_file_as_string("res://data/engines.json"))
+	info.rivals = []
+	for id in DISTRICTS: # one long Board: the next district goes on where the last one stopped
+		var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/%s.json" % id))
+		d.merge({id = id, from = info.rivals.size()})
+		d.boss.boss = true
+		districts.append(d)
+		info.rivals.append_array(d.racers + [d.boss])
+		for key in district:
+			district[key].merge(d.get(key, {}))
 	for id in cars:
 		specs[id] = load("res://data/%s.tres" % id)
 	market = Market.new(self)
 	new_game()
 
 func _ready() -> void:
-	load_game()
+	if "chapter2" in OS.get_cmdline_user_args():
+		_try_chapter_two()
+	else:
+		load_game()
 	var file := ConfigFile.new()
 	if file.load(SETTINGS) == OK:
 		for key in settings:
@@ -97,6 +117,8 @@ func new_game() -> void:
 		garage = [], place = "driveway",
 		ads_day = 0, # last day you looked at makobook
 		progress = 0, heard = [], weather = ["dry", "dry"], # beaten so far, scenes seen, today and tomorrow
+		boss_day = 0, minute = 0.0, turns = [[], []], # last boss beaten, minutes since 20:00, when the weather changes
+		rented = {}, # tool -> the day you have it
 		stash = [], ads = [], orders = [], selling = [], threads = [], news = [], next_uid = 0,
 	}
 	var car := make_car("corsetta", "")
@@ -113,6 +135,22 @@ func new_game() -> void:
 	for s in info.skills:
 		data.skills[s] = {level = 0, xp = 0.0}
 	market.fill()
+
+## For trying things out: starts the morning after Kevin, with a decent car. Never saves, so your own game is safe.
+func _try_chapter_two() -> void:
+	can_save = false
+	at_title = false
+	data.merge(make_car("bayern", "1e3a30", 75.0), true)
+	for make in [{job = "intake", product = 0}, {job = "exhaust", product = 0}, {job = "ecu", product = 0}, {job = "coilovers", product = 0}, {job = "tires", line = "han_sport", size = tire_size()}]:
+		data.parts[make.job] = market.build(make, 80.0)
+	for skill in data.skills:
+		data.skills[skill].level = 4
+	data.merge({day = 16, cash = 3500, place = "warehouse", races = 60, wins = 30, progress = int(districts[1].from), boss_day = 15, removed = ["seats", "spare", "carpet"], ads = []}, true)
+	data.heard = ["story 11"]
+	data.turns = [_turns("dry"), _turns("dry")]
+	market.fill()
+	auto_tune()
+	rival = next_rival()
 
 ## Nothing has happened in this game yet.
 func is_fresh() -> bool:
@@ -155,7 +193,7 @@ func load_game() -> void:
 			if data.place == "garage": # what the warehouse used to be
 				data.place = "warehouse"
 			for car in [data] + data.garage:
-				car.merge({best_quarter = 0.0})
+				car.merge({best_quarter = 0.0, best_half = 0.0})
 			_for_each_car(_modernize)
 			rival = next_rival()
 			market.modernize()
@@ -177,11 +215,14 @@ func make_car(id: String, color: String, condition := 50.0) -> Dictionary:
 	for s in info.sliders:
 		tune[s.id] = s.stock
 	tune.final = specs[id].final_drive
-	return {model = id, color = color, parts = parts, paint = {}, removed = [], tune = tune, working = {}, best = 0.0, best_quarter = 0.0}
+	return {model = id, color = color, parts = parts, paint = {}, removed = [], tune = tune, working = {}, best = 0.0, best_quarter = 0.0, best_half = 0.0}
 
 ## Saves from before tire sizes and fitted body kits.
 func _modernize() -> void:
 	var p: Dictionary = data.parts
+	for s in info.sliders:
+		if not data.tune.has(s.id):
+			data.tune[s.id] = s.stock
 	if not p.tires.has("size"):
 		p.tires.size = cars[data.model].tire
 	if p.has("wheels") and not p.wheels.has("style"):
@@ -196,6 +237,14 @@ func colors(hex: String) -> Dictionary:
 		return {}
 	var c := Color(hex)
 	return {paint = c, door_paint = c, gap = c.darkened(0.65)}
+
+## Cars you can own and buy at this point. Frau Diesel's truck is not one of them.
+func market_cars() -> Array:
+	return cars.keys().filter(func(id: String) -> bool: return not cars[id].get("npc", false) and unlocked(cars[id]))
+
+## Jobs, parts, tires, cars and weather with a "from" wait until you are that far up the Board.
+func unlocked(what: Dictionary) -> bool:
+	return data.progress >= what.get("from", 0)
 
 func car_limit() -> int:
 	return PLACES[data.place].cars
@@ -240,7 +289,16 @@ func sleep() -> void:
 	data.hour = DAY_START
 	data.learned_today = []
 	data.weather = [data.weather[1], _tomorrow()]
+	data.turns = [data.turns[1], _turns(data.weather[1])]
+	data.minute = 0.0
+	if data.boss_day == data.day - 1: # a new district opened overnight
+		rival = next_rival()
 	_for_each_car(func() -> void:
+		var tool: String = job(data.working.id).get("tool", "") if data.working and not data.working.ferdi else ""
+		if tool in data.rented: # the job isn't done, so the hoist stays another day
+			data.rented[tool] = data.day
+			data.cash = maxi(data.cash - int(info.tools[tool].rent), 0)
+			data.news.append("Another day with the %s: €%d." % [info.tools[tool].name.to_lower(), info.tools[tool].rent])
 		if data.working.get("ferdi", false) and data.day >= data.working.ready_day:
 			_complete()
 			data.news.append("Ferdi is done. The %s is back home." % base.name))
@@ -252,35 +310,135 @@ func sleep() -> void:
 func _tomorrow() -> String:
 	var all := {}
 	for k in district.weather:
-		all[k] = district.weather[k].chance
+		if unlocked(district.weather[k]):
+			all[k] = district.weather[k].chance
 	return market._weighted(all)
 
-## Grip of tonight's road.
-func surface() -> float:
-	return district.weather[data.weather[0]].grip
+## In The Blocks a night stays as it starts. Later the sky changes its mind: [{at = minute, to = kind}, ...]
+func _turns(kind: String) -> Array:
+	var out := []
+	if not unlocked(districts[1]):
+		return out
+	var at := rng.randi_range(0, 4) * RACE_MINUTES + 10.0 # in the middle of a race, never between two
+	var chance := 0.75
+	while at < 260.0 and rng.randf() < chance:
+		kind = market._pick({"dry": ["damp", "damp", "storm"], "cold": ["dry", "damp"], "damp": ["dry", "storm"], "storm": ["damp", "dry"]}[kind])
+		out.append({at = at, to = kind})
+		at += rng.randi_range(2, 6) * RACE_MINUTES
+		chance = 0.55
+	return out
+
+## What the sky does at this minute of race night.
+func sky(minute: float = data.minute) -> String:
+	var kind: String = data.weather[0]
+	for turn in data.turns[0]:
+		if turn.at <= minute:
+			kind = turn.to
+	return kind
+
+## How wet the road is, from 0 to 1. Rain soaks it in ten minutes, drying takes about an hour.
+func wetness(minute: float = data.minute) -> float:
+	var wet: float = district.weather[data.weather[0]].wet
+	var goal := wet
+	var now := 0.0
+	for turn in data.turns[0] + [{at = INF, to = "dry"}]:
+		var until := minf(turn.at, minute)
+		wet = move_toward(wet, goal, (until - now) / (10.0 if goal > wet else 60.0))
+		now = until
+		if turn.at >= minute:
+			break
+		goal = district.weather[turn.to].wet
+	return wet
+
+func night_time(minute: float = data.minute) -> String:
+	return "%02d:%02d" % [(20 + int(minute) / 60) % 24, int(minute) % 60]
+
+## "Dry. Rain from 21:20, dry from 23:00"
+func forecast() -> String:
+	var out: String = district.weather[sky()].name
+	if not raining() and wetness() > 0.1:
+		out += ", but the road is still wet"
+	var later: Array = data.turns[0].filter(func(turn: Dictionary) -> bool: return turn.at > data.minute).map(func(turn: Dictionary) -> String:
+		return "%s from %s" % [district.weather[turn.to].name.to_lower(), night_time(turn.at)])
+	return out + (". Then " + ", ".join(later) if later else "")
+
+func raining(kind: String = sky()) -> bool:
+	return district.weather[kind].wet > 0.0
+
+## Lets a race go by. The weather may be better after that.
+func wait() -> void:
+	data.hour = maxf(data.hour, DAY_END)
+	data.minute = minf(data.minute + RACE_MINUTES, NIGHT)
+	save_game()
 
 ## Rain only bothers you when you work outside.
 func wet_work() -> bool:
-	return data.place == "driveway" and data.weather[0] == "damp"
+	return data.place == "driveway" and raining(data.weather[0])
+
+# --- Roads ------------------------------------------------------------------
+
+func road(i := rival) -> Dictionary:
+	return info.roads[info.rivals[i].get("road", "asphalt")]
+
+## Share of its best grip a tire has on this road. tire: its effects, with wet and loose.
+func grip_on(on: Dictionary, tire: Dictionary, wet: float, kind: String) -> float:
+	return lerpf(on.grip, on.soaked, wet) * district.weather[kind].grip * lerpf(1.0, tire.get("wet", 1.0), wet) * (tire.get("loose", 1.0) if on.get("loose", false) else 1.0)
+
+## Grip against rival i at this minute of the night, for you or for them.
+func grip_tonight(mine := true, i := rival, minute: float = data.minute) -> float:
+	var tire: Dictionary = data.parts.tires.get("effects", {}) if mine else info.rivals[i].get("tire", {})
+	return grip_on(road(i), tire, wetness(minute), sky(minute))
+
+## The car as it drives on the road of rival i. Grip comes separately, because the weather changes it.
+func on_road(s: CarSpec, i := rival) -> CarSpec:
+	s.rolling += road(i).get("rolling", 0.0)
+	s.slide_grip = minf(s.slide_grip + road(i).get("slide", 0.0), 0.85)
+	return s
+
+## A flawless run of you or of rival i, on the road you race them on. Dry, or as it is now.
+func run_time(mine: bool, i := rival, now := false) -> float:
+	var old := rival
+	rival = i
+	var s := on_road(spec() if mine else rival_spec(), i)
+	var tire: Dictionary = data.parts.tires.get("effects", {}) if mine else info.rivals[i].get("tire", {})
+	var grip := grip_tonight(mine, i) if now else grip_on(road(i), tire, 0.0, "dry")
+	rival = old
+	return flawless(s, distance(i), grip).finish
 
 # --- The Board --------------------------------------------------------------
 
+func district_of(i: int) -> Dictionary:
+	var out: Dictionary = districts[0]
+	for d in districts:
+		if i >= d.from:
+			out = d
+	return out
+
+## A district opens the morning after you beat the boss before it.
+func is_open(d: Dictionary) -> bool:
+	return unlocked(d) and (d.from == 0 or data.day > data.boss_day)
+
 ## The one to beat now. Once everybody is beaten it stays on the boss.
 func next_rival() -> int:
-	return mini(int(data.progress), info.rivals.size() - 1)
+	var i := mini(int(data.progress), info.rivals.size() - 1)
+	return i if is_open(district_of(i)) else i - 1
 
 func rank_of(i: int) -> int:
-	return int(district.first_rank) - i
+	return int(districts[0].first_rank) - i
 
 ## Your own place, or 0 while you are not on the Board yet.
 func my_rank() -> int:
 	return rank_of(int(data.progress) - 1) if data.progress > 0 else 0
 
 func can_challenge(i: int) -> bool:
-	return i <= int(data.progress)
+	return i <= int(data.progress) and is_open(district_of(i))
+
+## "1/8", "1/4" or "1/2"
+func mile(i := rival) -> String:
+	return info.rivals[i].get("mile", "1/8")
 
 func distance(i := rival) -> float:
-	return QUARTER if info.rivals[i].get("quarter", false) else EIGHTH
+	return MILES[mile(i)]
 
 ## Full prize for taking somebody's place, half for beating them again.
 func prize(i := rival) -> int:
@@ -295,27 +453,32 @@ func tell(key: String, lines: Array) -> Array:
 	return lines
 
 func story() -> Array:
-	return tell("story %d" % data.progress, district.story.get(str(int(data.progress)), []))
+	var lines := tell("story %d" % data.progress, district.story.get(str(int(data.progress)), []))
+	var here := district_of(next_rival())
+	return lines if lines else tell("intro " + here.id, here.get("intro", []))
 
 ## One sentence on what to do next, so nobody has to guess. Also sets hint_to, the place to do it.
 func hint() -> String:
 	hint_to = "race"
 	if data.progress >= info.rivals.size():
-		return "The Blocks is yours. Race anyone you like."
+		return "%s is yours. Race anyone you like." % districts[-1].name
 	var i := next_rival()
+	if i < data.progress:
+		hint_to = "sleep"
+		return "%s is yours. Get some sleep. The %s opens tomorrow." % [district_of(i).name, districts[districts.find(district_of(i)) + 1].name]
 	var foe: Dictionary = info.rivals[i]
 	var target := "Next: %s, number %d." % [foe.name, rank_of(i)]
 	if can_race():
 		hint_to = "car" if data.working.is_empty() else "jobs"
 		return "%s %s." % [target, can_race()]
-	var old := rival
-	rival = i
-	var gap: float = flawless(spec(), distance(i)).finish - flawless(rival_spec(), distance(i)).finish
+	var gap := run_time(true, i) - run_time(false, i)
 	var tonight := gap
-	if surface() < 1.0:
-		tonight = flawless(spec(), distance(i), surface()).finish - flawless(rival_spec(), distance(i), surface()).finish
-	rival = old
+	if wetness() > 0.0 or sky() != "dry":
+		tonight = run_time(true, i, true) - run_time(false, i, true)
 	if gap < 0.12 and tonight > 0.2:
+		if data.progress >= districts[1].from:
+			hint_to = "tires"
+			return target + " Your car can do it, but not on a road this wet. Wait for it to dry, or fit rain tires."
 		return target + " Your car can do it, but not on a road like tonight's. Wait for a better one."
 	if gap < 0.12:
 		return target + " Your car can do it."
@@ -327,7 +490,13 @@ func _idea() -> String:
 		if not is_done(job(id)):
 			hint_to = id
 			return "Take out weight, it's free."
+	if road(next_rival()).get("loose", false) and data.parts.tires.get("effects", {}).get("loose", 1.0) < 1.3:
+		hint_to = "tires"
+		return "This one runs on gravel, and gravel tires would help a lot."
 	var grip: float = data.parts.tires.get("effects", {}).get("grip", 0.8)
+	if grip < 0.80 and data.parts.tires.get("effects", {}).has("wet") and data.progress >= districts[1].from: # gravel tires on a proper road
+		hint_to = "tires"
+		return "Sport tires would help on this road."
 	if grip < 0.85 or data.parts.tires.condition < 35.0:
 		return _find("tires", "Better tires would help a lot.", grip + 0.03)
 	if data.tune.pressure > 1.9:
@@ -336,7 +505,15 @@ func _idea() -> String:
 	for slot in ["intake", "exhaust"]:
 		if not has(slot):
 			return _find(slot, "Get a sport %s." % slot)
-	if data.garage.is_empty():
+	if unlocked(job("swap")):
+		if not engine_of():
+			hint_to = "swap"
+			return "Bolt-on parts won't do it here. You need another engine."
+		if not has("turbo"):
+			if not has("ecu"):
+				return _find("ecu", "An ECU tune, and after that a turbo.")
+			return _find("turbo", "Time for a turbo.")
+	elif data.garage.is_empty():
 		hint_to = "makobook"
 		return "This car is nearly at its limit. Look for a faster one on makobook."
 	for slot in ["ecu", "coilovers", "final"]:
@@ -396,6 +573,10 @@ func job(id: String) -> Dictionary:
 func options(j: Dictionary) -> Array:
 	if j.kind == "paint":
 		return info.paints.keys().map(func(c: String) -> Dictionary: return {name = c, price = j.get("price", 12), color = info.paints[c]})
+	if j.id == "swap": # only what people really fit in this car
+		var fits: Dictionary = cars[data.model].swaps
+		return data.stash.filter(func(i: Dictionary) -> bool: return i.get("job", "") == "swap" and misfit(i) == "") \
+			+ fits.keys().map(func(id: String) -> Dictionary: return _new({job = "swap", engine = id}))
 	if j.kind == "part": # what you own first, then new ones that Ferdi can order
 		var mine: Array = data.stash.filter(func(i: Dictionary) -> bool: return i.get("job", "") == j.id)
 		# what fits this car comes first
@@ -403,7 +584,8 @@ func options(j: Dictionary) -> Array:
 		if j.get("kit", false):
 			out.append(_new({job = j.id, model = data.model}))
 		for i in j.get("products", []).size():
-			out.append(_new({job = j.id, product = i}))
+			if unlocked(j.products[i]):
+				out.append(_new({job = j.id, product = i}))
 		return out # tires and wheels have their own shop pages
 	return [{name = j.name, price = j.get("price", 0)}]
 
@@ -445,6 +627,11 @@ func spare_tires(inch: int) -> Array:
 ## Empty when this part goes on the current car, otherwise why it doesn't.
 func misfit(item: Dictionary) -> String:
 	match item.get("job", ""):
+		"swap":
+			if item.engine == "" and item.model != data.model:
+				return "Came out of a %s, and only fits there" % specs[item.model].name
+			if item.engine and item.engine not in cars[data.model].swaps:
+				return "Nobody has ever made this fit in a %s" % specs[data.model].name.get_slice(" ", 1)
 		"tires":
 			if item.size not in cars[data.model].sizes:
 				return "%s doesn't fit this car" % item.size
@@ -471,6 +658,8 @@ func style(car: Dictionary = data) -> int:
 			points += 9.0 * p[slot].fit / 100.0
 	if p.has("exhaust"):
 		points += 3.0
+	if p.has("turbo"):
+		points += 3.0
 	if p.has("coilovers"):
 		points += clampf(-car.tune.height / 8.0, 0.0, 8.0)
 	for panel in car.paint:
@@ -478,7 +667,7 @@ func style(car: Dictionary = data) -> int:
 	return maxi(roundi(points), 0)
 
 func rival_state(foe: Dictionary) -> Dictionary:
-	var parts := {}
+	var parts := {engine = {engine = foe.get("engine", "")}}
 	for look in foe.get("looks", []) + foe.get("kit", []):
 		parts[look] = {look = look, fit = 100.0}
 	if foe.has("rims"):
@@ -489,17 +678,28 @@ func rival_state(foe: Dictionary) -> Dictionary:
 	return {model = foe.model, parts = parts, show = foe.get("show", {})}
 
 ## How long it takes you today. Rain on the driveway adds half, a lift takes a third off.
-func my_hours(j: Dictionary) -> float:
-	var hours := hours_at(j, level(j.skill)) * (1.5 if wet_work() else 1.0)
+func my_hours(j: Dictionary, option := {}) -> float:
+	var hours := hours_at(j, level(j.skill)) * (1.5 if wet_work() else 1.0) * (1.5 if needs_mounts(option) else 1.0)
 	return maxf(snappedf(hours * 2.0 / 3.0, 0.5), 0.5) if j.get("lift", false) and has_lift() else hours
 
 func has_lift() -> bool:
 	return "lift" in data.tools and data.place == "warehouse"
 
-## The tool you still have to buy for this job, or "". A lift does what jack stands do.
+## This engine only goes in with a kit of mounts: extra money, and half as long again.
+func needs_mounts(option: Dictionary) -> bool:
+	var id: String = option.get("engine", option.get("make", {}).get("engine", ""))
+	return id != "" and cars[data.model].swaps.get(id, "bolt") == "mounts"
+
+## What a job costs on top of the part.
+func extra_cost(option: Dictionary) -> int:
+	return MOUNT_KIT if needs_mounts(option) else 0
+
+## The tool you still have to buy for this job, or "". A lift does what jack stands do, and a hoist stands in the warehouse.
 func missing_tool(j: Dictionary) -> String:
 	var id: String = j.get("tool", "")
-	return "" if id == "" or id in data.tools or (id == "stands" and has_lift()) else id
+	if id == "" or id in data.tools or data.rented.get(id, 0) == data.day:
+		return ""
+	return "" if (id == "stands" and has_lift()) or (id == "hoist" and data.place == "warehouse") else id
 
 func hours_at(j: Dictionary, skill_level: int) -> float:
 	return maxf(snappedf(j.hours * (1.0 - 0.06 * skill_level), 0.5), 0.5)
@@ -532,6 +732,8 @@ func blocked(j: Dictionary) -> String:
 		return "Needs %s %d" % [info.skills[j.skill], j.level]
 	if short > 0 and j.id not in data.studied:
 		return "Watch a video first"
+	if j.has("requires") and not has(j.requires):
+		return "Needs this first: %s" % job(j.requires).name
 	if missing_tool(j):
 		return "Needs: " + info.tools[j.tool].name
 	if hours_left() <= 0.0:
@@ -551,12 +753,21 @@ func buy_tool(id: String) -> bool:
 	save_game()
 	return true
 
-func labour(j: Dictionary) -> int:
-	return int(hours_at(j, 10) * FERDI_RATE)
+## For one day. A job that takes longer pays again every morning.
+func rent_tool(id: String) -> bool:
+	if data.cash < info.tools[id].rent:
+		return false
+	data.cash -= int(info.tools[id].rent)
+	data.rented[id] = data.day
+	save_game()
+	return true
+
+func labour(j: Dictionary, option := {}) -> int:
+	return int(hours_at(j, 10) * FERDI_RATE * (1.5 if needs_mounts(option) else 1.0))
 
 func start(j: Dictionary, option: Dictionary, ferdi := false) -> bool:
-	var price: int = int(option.get("price", 0)) + (labour(j) if ferdi else 0)
-	if data.cash < price or is_done(j) or not data.working.is_empty() or (not ferdi and blocked(j)):
+	var price: int = int(option.get("price", 0)) + extra_cost(option) + (labour(j, option) if ferdi else 0)
+	if data.cash < price or is_done(j) or not data.working.is_empty() or (not ferdi and blocked(j)) or (j.has("requires") and not has(j.requires)):
 		return false
 	var with_tires := {}
 	if option.get("order", false):
@@ -571,7 +782,7 @@ func start(j: Dictionary, option: Dictionary, ferdi := false) -> bool:
 			with_tires = spare_tires(int(option.inch))[0]
 			data.stash.erase(with_tires)
 	data.cash -= price
-	var hours := hours_at(j, 10) if ferdi else my_hours(j)
+	var hours := hours_at(j, 10) * (1.5 if needs_mounts(option) else 1.0) if ferdi else my_hours(j, option)
 	data.working = {id = j.id, option = option, hours = hours, left = hours, ferdi = ferdi, tires = with_tires}
 	if ferdi:
 		data.working.ready_day = data.day + (1 if hours <= 12.0 else 2)
@@ -624,6 +835,11 @@ func _complete() -> Dictionary:
 			if not j.get("fresh", false): # the old one is yours to sell or keep
 				_take_off(j)
 			data.parts[j.slot] = part
+			if j.id == "swap": # it comes with its own gearbox
+				var e := engine_of()
+				data.parts.gearbox = part.get("gearbox", {name = "Gearbox of the " + part.name, condition = part.condition, fit = fit})
+				part.erase("gearbox")
+				data.tune.final = e.get("final", base.final_drive)
 			if w.get("tires", {}):
 				_take_off(job("tires"))
 				data.parts.tires = w.tires
@@ -649,10 +865,14 @@ func _take_off(j: Dictionary) -> void:
 		return
 	data.next_uid += 1
 	old.merge({uid = data.next_uid, job = j.id, product = -1, fault = "", unknown = false})
+	if j.id == "swap": # the engine it was built with, or the one you put in before
+		old.merge({engine = "", model = data.model, new_price = int(cars[data.model].price * 0.2), photo = "engine_6" if base.cylinders > 4 else "engine_4t" if base.diesel else "engine_4"})
+		old.gearbox = data.parts.gearbox
 	if j.id == "tires":
 		old.merge({new_price = 60, photo = "tire:" + old.size})
 	elif j.has("products"):
 		old.merge({photo = j.products[0].photo})
+		old.erase("gearbox")
 	data.stash.append(old)
 
 # --- The car ----------------------------------------------------------------
@@ -681,9 +901,56 @@ func _apply(spec: CarSpec, effects: Dictionary, share := 1.0) -> void:
 		p.y *= 1.0 + effects.get("torque", 0.0) * share + effects.get("top", 0.0) * share * clampf((p.x - 3000.0) / 2500.0, 0.0, 1.0)
 		spec.torque[i] = p
 
+# --- Engines ----------------------------------------------------------------
+
+## The engine that was swapped in, or {} while it is the one from the factory.
+func engine_of(car: Dictionary = data) -> Dictionary:
+	return engines.get(car.get("parts", {}).get("engine", {}).get("engine", ""), {})
+
+## Torque curve, gears, clutch and weight of another engine.
+func _put_engine(s: CarSpec, e: Dictionary, id: String) -> void:
+	if not e:
+		return
+	s.torque = PackedVector2Array(e.curve.map(func(p: Array) -> Vector2: return Vector2(p[0], p[1])))
+	s.idle = e.idle
+	s.limiter = e.limiter
+	s.launch_rpm = e.launch
+	s.engine_inertia = e.inertia
+	s.clutch_torque = e.clutch
+	s.gears = PackedFloat32Array(e.gears)
+	s.final_drive = e.final
+	s.cylinders = int(e.cylinders)
+	s.diesel = e.get("diesel", false)
+	s.mass += e.kg - cars[id].engine_kg
+
+## kit: the effects of a turbo kit. Small ones wake up early, big ones need revs.
+func _boost(s: CarSpec, kit: Dictionary, bar: float, had_turbo: bool) -> void:
+	for i in s.torque.size():
+		var p := s.torque[i]
+		p.y *= 1.0 + (0.30 if had_turbo else 0.45) * bar * smoothstep(kit.wakes, kit.awake, p.x / s.limiter)
+		s.torque[i] = p
+
+func peak_torque(s: CarSpec) -> float:
+	var best := 0.0
+	for p in s.torque:
+		best = maxf(best, p.y)
+	return best
+
+## Newton metres this part can take for a long time.
+func strength(slot: String) -> float:
+	var stock: float = cars[data.model].get("strength", 1.0)
+	if slot == "shafts": # they stay in the car, whatever you bolt in front of them
+		return stock * 1.25 * data.parts.shafts.get("effects", {}).get("hold", 1.0)
+	return engine_of().get("strength", stock)
+
+## How far you are over that, as a share. 0 is fine.
+func overload(slot: String, torque: float) -> float:
+	return maxf(torque / strength(slot) - 1.0, 0.0) if slot in ["engine", "gearbox", "shafts"] else 0.0
+
 ## Your car as it is now, ready for the physics. Pass a tune to try one out.
 func spec(tune: Dictionary = data.tune) -> CarSpec:
 	var s := _stock()
+	_put_engine(s, engine_of(), data.model)
 	for id in data.removed:
 		_apply(s, job(id).effects)
 	for slot in data.parts:
@@ -693,6 +960,9 @@ func spec(tune: Dictionary = data.tune) -> CarSpec:
 		_apply(s, part.get("effects", {}), share)
 	s.tire_grip *= (1.0 - worn(data.parts.tires.condition)) * (0.9 if data.parts.tires.get("fault", "") else 1.0)
 	s.clutch_torque *= (1.0 - worn(data.parts.clutch.condition)) * (0.8 if data.parts.clutch.get("fault", "") else 1.0)
+	if has("turbo"):
+		var kit: Dictionary = data.parts.turbo.effects
+		_boost(s, kit, minf(tune.get("boost", 0.0), kit.boost) * (1.0 - worn(data.parts.turbo.condition)) * (0.5 if data.parts.turbo.get("fault", "") else 1.0), engine_of().get("turbo", base.diesel))
 	var engine := (1.0 - worn(data.parts.engine.condition)) * (0.88 if data.parts.engine.get("fault", "") else 1.0)
 	if has("ecu"):
 		engine *= 1.0 + 0.006 * minf(tune.ignition, 6.0) - 0.012 * maxf(tune.ignition - 6.0, 0.0)
@@ -730,8 +1000,14 @@ func _on_the_road(s: CarSpec) -> void:
 	s.wheel_inertia *= maxf(1.0 + bigger * 0.07 + rim.get("inertia", 0.0), 0.7)
 
 func rival_spec() -> CarSpec:
-	var s := _stock(specs[info.rivals[rival].model])
-	_apply(s, info.rivals[rival].get("effects", {}))
+	var foe: Dictionary = info.rivals[rival]
+	var s := _stock(specs[foe.model])
+	var e: Dictionary = engines.get(foe.get("engine", ""), {})
+	_put_engine(s, e, foe.model)
+	_apply(s, foe.get("effects", {}))
+	if foe.has("boost"): # bars, from a big or a small kit
+		_boost(s, job("turbo").products[1 if foe.boost > 0.8 else 0].effects, foe.boost, e.get("turbo", s.diesel))
+		s.clutch_torque = maxf(s.clutch_torque, peak_torque(s) * 1.6) # and a clutch that holds it
 	return s
 
 func has(slot: String) -> bool:
@@ -748,6 +1024,7 @@ func power(s: CarSpec) -> int:
 ## Chance that each part lets go in the next race. as_player leaves out faults you haven't found yet.
 func risks(as_player := false) -> Dictionary:
 	var out := {}
+	var torque := peak_torque(spec())
 	for slot in info.slots:
 		if slot == "oil": # old oil hurts the engine instead of failing itself
 			continue
@@ -759,6 +1036,7 @@ func risks(as_player := false) -> Dictionary:
 			p = 0.4 * (30.0 - part.condition) / 30.0
 		if slot == "engine" and has("ecu"):
 			p += maxf(data.tune.ignition - 6.0, 0.0) * 0.04
+		p += overload(slot, torque) * 0.4
 		if part.get("fault", "") and not (as_player and part.get("unknown", false)):
 			p += 0.04
 		out[slot] = minf(p, 1.0)
@@ -818,12 +1096,14 @@ func after_race(sim: CarSim, won: bool, run_time: float, failure := {}) -> int:
 	climbed = won and rival == int(data.progress)
 	if climbed:
 		data.progress += 1
-		if rival == info.rivals.size() - 1: # the boss pays in bass
+		if info.rivals[rival].get("boss", false): # they pay with what they love most
+			data.boss_day = data.day
 			data.next_uid += 1
-			data.stash.append({uid = data.next_uid, name = "Kevin's subwoofer", value = 300, photo = "subwoofer", condition = 100.0})
+			data.stash.append(info.rivals[rival].trophy.merged({uid = data.next_uid, condition = 100.0}))
 	data.races += 1
+	data.minute = minf(data.minute + RACE_MINUTES, NIGHT)
 	data.wins += int(won)
-	var record := "best" if distance() == EIGHTH else "best_quarter"
+	var record: String = RECORDS[mile()]
 	if run_time > 0.0 and (data[record] == 0.0 or run_time < data[record]):
 		data[record] = run_time
 	var harsh := {
@@ -833,11 +1113,14 @@ func after_race(sim: CarSim, won: bool, run_time: float, failure := {}) -> int:
 		gearbox = 1.0 + sim.shift_loss * 4.0,
 		shafts = 1.0 + maxf(sim.spec.tire_grip - 0.9, 0.0) * 5.0,
 	}
+	var torque := peak_torque(sim.spec)
 	for slot in WEAR:
+		if not has(slot):
+			continue
 		var part: Dictionary = data.parts[slot]
 		var fit := lerpf(2.0, 1.0, minf(part.fit / 90.0, 1.0))
 		var own: float = part.get("effects", {}).get("wear", 1.0) * (2.0 if part.get("fault", "") else 1.0)
-		part.condition = maxf(part.condition - WEAR[slot] * harsh.get(slot, 1.0) * fit * own, 1.0)
+		part.condition = maxf(part.condition - WEAR[slot] * harsh.get(slot, 1.0) * fit * own * (1.0 + overload(slot, torque) * 5.0), 1.0)
 	for slot in data.parts: # driving it tells you more than any ad
 		var part: Dictionary = data.parts[slot]
 		if part.get("unknown", false) and rng.randf() < 0.5:
@@ -856,8 +1139,10 @@ func after_race(sim: CarSim, won: bool, run_time: float, failure := {}) -> int:
 # --- Predictions ------------------------------------------------------------
 
 ## A flawless run with this car: {launch, finish, spin, limiter}. Times are without reaction.
-func flawless(s: CarSpec, length := EIGHTH, grip := 1.0) -> Dictionary:
+## turn: {at, grip} when the road changes on the way, see CarSim.
+func flawless(s: CarSpec, length := EIGHTH, grip := 1.0, turn := {}) -> Dictionary:
 	var sim := CarSim.new(s, grip)
+	sim.turn = turn
 	var ai := AiDriver.new(sim, 1.0, RandomNumberGenerator.new())
 	var out := {}
 	var dt := 1.0 / 120.0
@@ -876,5 +1161,15 @@ func flawless(s: CarSpec, length := EIGHTH, grip := 1.0) -> Dictionary:
 
 ## A safe, good tune. Not the best one: that is left for the player to find.
 func auto_tune() -> void:
-	data.tune.merge({pressure = 1.5, launch = int(base.launch_rpm), ignition = 3, height = -35, final = snappedf(base.final_drive * 1.1, 0.1)}, true)
+	var e := engine_of()
+	data.tune.merge({pressure = 1.5, launch = int(e.get("launch", base.launch_rpm)), ignition = 3, height = -35, final = snappedf(e.get("final", base.final_drive) * 1.1, 0.1), boost = 0.0}, true)
+	if has("turbo"): # as much as everything behind it can take
+		data.tune.boost = data.parts.turbo.effects.boost
+		while data.tune.boost > 0.05 and _too_much():
+			data.tune.boost = snappedf(data.tune.boost - 0.1, 0.1)
 	save_game()
+
+func _too_much() -> bool:
+	var s := spec()
+	var torque := peak_torque(s)
+	return torque > s.clutch_torque or ["engine", "gearbox", "shafts"].any(func(slot: String) -> bool: return overload(slot, torque) > 0.0)

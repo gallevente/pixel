@@ -200,7 +200,7 @@ Style rule: keep the overall look of the real car, leave off every badge and log
 |---|---|---|---|---|
 | **Dacha Loganov 1.4** | Plain Romanian sedan, 2004 | Front | 75 hp, 980 kg | The cheapest big car there is. Nothing to break |
 | **Volta 940 Kombi** | Swedish brick of a wagon, early 90s | Rear | 116 hp, 1400 kg | Carries a fridge. Takes a lot of boost |
-| **Brunhilde** | Cab-over truck without its trailer | Rear | About 1,000 hp, 7.2 t | Frau Diesel's. Not for sale |
+| **Brunhilde** | Cab-over truck without its trailer | Rear | About 1,300 hp, 5.3 t, like a real racing truck | Frau Diesel's. Not for sale |
 
 They turn up on Makobook once the Industrial zone is open.
 

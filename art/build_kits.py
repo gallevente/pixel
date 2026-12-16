@@ -276,7 +276,27 @@ def audax(c):
     return k
 
 
-KITS = {f.__name__: f for f in (corsetta, swallow, gulf, civet, alba, bayern, audax)}
+def loganov(c):
+    """Straight from a cup car, minus the sponsors."""
+    k = Kit(c)
+    k.lip(0.88, lambda f: 0.032 + 0.018 * mid(f), lambda f: 0.165, c.plastic)
+    k.skirts(lambda f: 0.022, lambda f: 0.165)
+    k.diffuser(0.84, lambda f: 0.028, lambda f: 0.175, fins=3)
+    k.wing(1.88, 0.64, 0.15, 0.22, 0.44, c.plastic, plates=0.09)
+    return k
+
+
+def volta(c):
+    """As square as the car itself."""
+    k = Kit(c)
+    k.lip(0.92, lambda f: 0.046, lambda f: 0.155, c.plastic, splitter=0.028)
+    k.skirts(lambda f: 0.032, lambda f: 0.155)
+    k.diffuser(0.90, lambda f: 0.036, lambda f: 0.165, fins=4)
+    k.roof_spoiler(1.80, 0.26, 0.004, 0.66, c.paint, sweep=0.01)
+    return k
+
+
+KITS = {f.__name__: f for f in (corsetta, swallow, gulf, civet, alba, bayern, audax, loganov, volta)}
 
 if __name__ == "__main__":
     wanted = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else list(KITS)

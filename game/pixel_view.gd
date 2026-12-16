@@ -15,6 +15,8 @@ const SURFACES := {
 	wood = [2.6, ["wood*", "bark"]],
 	ribs = [2.4, ["gdoor_*"]],
 	leaves = [3.2, ["leaf*", "hedge*"]],
+	cobbles = [5.2, ["cobble*"]],
+	gravel = [5.0, ["gravel*"]],
 }
 
 var world := Node3D.new()
@@ -103,12 +105,15 @@ static func dress(root: Node) -> void:
 					m.uv1_triplanar_sharpness = 8.0
 					m.uv1_scale = Vector3.ONE / SURFACES[surface][0]
 
-## Turns the ground below this node into wet ground that mirrors its surroundings. Call it after mood().
-func wet(root: Node) -> void:
+## Turns the ground below this node into wet ground that mirrors its surroundings, or dry again. Call it after mood().
+func wet(root: Node, on := true) -> void:
 	for part: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
 		for i in part.mesh.get_surface_count():
 			var dry := part.mesh.surface_get_material(i) as StandardMaterial3D
-			if not dry or not ["asphalt*", "slab*", "sidewalk"].any(func(pattern: String) -> bool: return dry.resource_name.match(pattern)):
+			if not dry or not ["asphalt*", "slab*", "sidewalk", "cobble*", "gravel*"].any(func(pattern: String) -> bool: return dry.resource_name.match(pattern)):
+				continue
+			if not on:
+				part.set_surface_override_material(i, null)
 				continue
 			var m := ShaderMaterial.new()
 			m.shader = preload("res://race/wet.gdshader")
@@ -145,9 +150,11 @@ func hum(sound: String) -> void:
 	_hum.play()
 
 ## Rain in front of the camera, wherever it goes.
-func rain(on: bool) -> void:
+func rain(on: bool, heavy := false) -> void:
 	if _rain:
 		_rain.visible = on
+		if _rain.amount != (900 if heavy else 420):
+			_rain.amount = 900 if heavy else 420
 	if _rain or not on:
 		return
 	_rain = CPUParticles3D.new()
@@ -159,7 +166,7 @@ func rain(on: bool) -> void:
 	look.albedo_color = Color(0.75, 0.82, 0.95, 0.45)
 	drop.material = look
 	_rain.mesh = drop
-	_rain.amount = 420
+	_rain.amount = 900 if heavy else 420
 	_rain.lifetime = 0.55
 	_rain.preprocess = 1.0
 	_rain.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX

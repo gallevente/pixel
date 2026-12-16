@@ -1,4 +1,4 @@
-"""Portraits of everyone in the story, built from the descriptions in game/data/blocks.json.
+"""Portraits of everyone in the story, built from the descriptions in game/data/blocks.json and industrial.json.
 Run: blender --background --factory-startup --python art/build_people.py
 Faces look towards -Y. The chin is at z = 0."""
 import json
@@ -10,7 +10,9 @@ import bpy
 import kit
 from kit import Batch, empty, loft, mat
 
-PEOPLE = json.load(open(os.path.join(kit.ROOT, "game", "data", "blocks.json"), encoding="utf-8"))["people"]
+PEOPLE = {}
+for district in ("blocks", "industrial"):
+    PEOPLE.update(json.load(open(os.path.join(kit.ROOT, "game", "data", district + ".json"), encoding="utf-8"))["people"])
 N = 12
 
 
@@ -85,6 +87,13 @@ def person(name, p):
         loft("beanie", shell(1.13, 0.165, 0.020, 0.006), top, root)
         b.cyl((0, 0.008, 0.160), (0, 0.008, 0.196), 0.108 * w, 0.108 * w, trim, 12)
         loft("hair_back", [oval(0.05, 0.078 * w, 0.050, 0.052), oval(0.16, 0.090 * w, 0.070, 0.036)], hair, root)
+    elif cut == "helmet":  # hard hat, in the colour of nobody's shirt
+        hat = mat("hard_hat", (236, 186, 52), 0.6)
+        loft("cap", shell(1.20, 0.165, 0.012, 0.004), hat, root)
+        b.cyl((0, -0.004, 0.170), (0, -0.004, 0.180), 0.122 * w, 0.122 * w, hat, 12)
+        b.box((0, -0.118, 0.172), (0.120 * w, 0.070, 0.010), hat)
+        b.box((0, 0.004, 0.262), (0.022, 0.150, 0.022), hat)
+        loft("hair_back", [oval(0.05, 0.080 * w, 0.050, 0.052), oval(0.17, 0.092 * w, 0.070, 0.036)], hair, root)
     elif cut == "bald":
         loft("hair_back", [oval(0.075, 0.094 * w, 0.070, 0.030), oval(0.140, 0.096 * w, 0.074, 0.028)], hair, root)
 

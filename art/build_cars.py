@@ -1,4 +1,4 @@
-"""The seven starter cars.
+"""The seven starter cars, and the two that come with the Industrial zone.
 Build all:  blender --background --factory-startup --python art/build_cars.py
 Build some: ... --python art/build_cars.py -- gulf civet
 
@@ -9,7 +9,7 @@ import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit
-from kit import mat
+from kit import Batch, mat
 from carkit import Car
 
 
@@ -323,7 +323,107 @@ def audax():
     return c.done((2.02, 1.06), exhaust_x=-0.48)
 
 
-CARS = {f.__name__: f for f in (corsetta, swallow, gulf, civet, alba, bayern, audax)}
+def loganov():
+    """Dacha Loganov 1.4: high, plain and honest. Black bumpers, because paint costs money. 4.25 m."""
+    c = Car("loganov",
+            [(-2.1235, 0.28, 0.58, 0.60, 0.02), (-2.07, 0.24, 0.68, 0.72, 0.04), (-1.94, 0.215, 0.78, 0.795, 0.055), (-1.65, 0.20, 0.875, 0.845, 0.06),
+             (-1.27, 0.20, 0.945, 0.865, 0.06), (-0.85, 0.20, 1.00, 0.87, 0.045), (0.0, 0.20, 1.02, 0.87, 0.035), (0.90, 0.20, 1.05, 0.87, 0.03),
+             (1.36, 0.21, 1.07, 0.866, 0.03), (1.70, 0.225, 1.085, 0.852, 0.03), (1.96, 0.24, 1.08, 0.832, 0.025), (2.03, 0.245, 1.04, 0.82, 0.02),
+             (2.055, 0.25, 0.80, 0.812, 0.01), (2.07, 0.25, 0.66, 0.808, 0.01), (2.112, 0.26, 0.63, 0.79, 0.01), (2.1235, 0.262, 0.56, 0.76, 0.01)],
+            [(-0.92, 1.00, 0.74), (-0.58, 1.21, 0.785), (-0.26, 1.41, 0.805), (0.0, 1.49, 0.81), (0.35, 1.525, 0.81), (0.75, 1.505, 0.805),
+             (1.05, 1.44, 0.796), (1.30, 1.32, 0.784), (1.50, 1.21, 0.772), (1.64, 1.13, 0.763), (1.70, 1.10, 0.758)],
+            (-1.27, 1.36), 0.311, 0.765, (220, 216, 204), lean=0.24)
+    for part, view in (("door_r", "right"), ("door_l", "left")):
+        c.panel(part, view, [(-0.66, 0.975), (0.22, 0.995)], [(-0.62, 0.27), (0.22, 0.27)])
+    for part, view in (("rdoor_r", "right"), ("rdoor_l", "left")):
+        c.panel(part, view, [(0.28, 0.995), (1.08, 1.015)], [(0.28, 0.27), (0.90, 0.27), (1.00, 0.68)], cols=12)
+    c.panel("hood", "top", [(-0.64, -0.94), (0, -0.98), (0.64, -0.94)], [(-0.46, -1.88), (0, -1.96), (0.46, -1.88)])
+    c.window([(-0.50, 1.09), (-0.24, 1.27), (0.02, 1.395), (0.19, 1.425)], [(-0.46, 1.055), (0.19, 1.075)], shine=(-0.06, 1.075, 1.37))
+    c.window([(0.31, 1.43), (0.62, 1.425), (0.88, 1.37), (1.10, 1.19)], [(0.31, 1.08), (0.86, 1.095), (1.08, 1.115)], shine=(0.46, 1.09, 1.39))
+    c.screens((1.085, 1.44, 0.63, 0.54), (1.135, 1.44, 0.615, 0.52))
+    c.bumper("bumper_f", "front", 0.24, 0.40)
+    c.bumper("bumper_r", "rear", 0.26, 0.46)
+    c.rect("front", -c.reach("front"), c.reach("front"), 0.395, 0.585, c.plastic, out=0.036, rows=3, cols=25)    # the black belt runs all the way round
+    c.rect("rear", -c.reach("rear"), c.reach("rear"), 0.455, 0.640, c.plastic, out=0.034, rows=3, cols=25)
+    c.patch("front", [(-0.42, 0.745), (0, 0.765), (0.42, 0.745)], [(-0.24, 0.585), (0.24, 0.585)], c.dark, out=0.018, rows=3, cols=9)
+    c.patch("front", [(-0.43, 0.765), (0, 0.785), (0.43, 0.765)], [(-0.42, 0.745), (0, 0.765), (0.42, 0.745)], c.chrome, out=0.024, rows=1, cols=9)
+    for z in (0.625, 0.665, 0.705):
+        c.rect("front", -0.22 - (z - 0.60), 0.22 + (z - 0.60), z, z + 0.012, c.steel, out=0.024, rows=1, cols=9)
+    c.both("front", [(0.46, 0.740), (0.66, 0.800), (0.92, 0.815)], [(0.36, 0.600), (0.64, 0.600), (0.90, 0.640)], c.lens, out=0.018, cols=10)
+    c.disc("front", 0.62, 0.695, 0.058, c.lamp, out=0.024)
+    c.disc("front", 0.80, 0.720, 0.044, c.amber, out=0.024)
+    c.rect("front", -0.44, 0.44, 0.275, 0.350, c.dark, out=0.030, rows=2, cols=9)
+    c.arch_trim(0.030, c.paint)
+    c.rect("side", -0.64, 0.98, 0.555, 0.600, c.plastic, mirror=True, out=0.032, rows=1, cols=12)
+    # upright lamps that get wider at the top: red, then orange, white at the bottom
+    c.both("rear", [(0.64, 1.040), (0.98, 1.030)], [(0.56, 0.665), (0.96, 0.665)], c.tail, out=0.016, rows=6, cols=8)
+    c.both("rear", [(0.64, 0.925), (0.97, 0.925)], [(0.615, 0.830), (0.97, 0.830)], c.amber, out=0.021, rows=2, cols=6)
+    c.both("rear", [(0.60, 0.775), (0.96, 0.775)], [(0.575, 0.690), (0.96, 0.690)], c.lens, out=0.021, rows=2, cols=6)
+    c.gate(0.50, 0.54, 0.675, 1.05, deck=(1.80, 2.00, 0.66))
+    c.rect("rear", -0.05, 0.05, 0.86, 0.90, c.dark, out=0.016, rows=1, cols=3)           # lock
+    c.plates((0, 0.49), (0, 0.38), out=0.046)
+    c.handles([(0.10, 0.88), (0.94, 0.90)], c.dark)
+    c.mirrors(-0.50, 1.09, c.plastic)
+    c.antenna(-0.02, 0.30)
+    c.pipes([-0.48])
+    c.wheels("cap8", "185/65 R15")
+    return c.done((1.92, 1.12), exhaust_x=-0.48)
+
+
+def volta():
+    """Volta 940 Kombi: drawn with a ruler. Fits a fridge, usually has one in it. 4.81 m."""
+    c = Car("volta",
+            [(-2.405, 0.30, 0.60, 0.74, 0.005), (-2.375, 0.26, 0.755, 0.82, 0.01), (-2.32, 0.24, 0.815, 0.848, 0.015), (-2.12, 0.22, 0.85, 0.862, 0.025),
+             (-1.80, 0.20, 0.88, 0.87, 0.035), (-1.485, 0.19, 0.905, 0.873, 0.035), (-0.94, 0.19, 0.955, 0.875, 0.03), (0.0, 0.19, 0.965, 0.875, 0.02),
+             (1.00, 0.19, 0.97, 0.875, 0.015), (1.70, 0.22, 0.97, 0.872, 0.01), (2.08, 0.25, 0.965, 0.862, 0.01), (2.22, 0.26, 0.955, 0.852, 0.01),
+             (2.275, 0.265, 0.90, 0.845, 0.01), (2.295, 0.262, 0.66, 0.84, 0.01), (2.39, 0.26, 0.62, 0.82, 0.01), (2.405, 0.262, 0.56, 0.79, 0.01)],
+            [(-0.98, 0.965, 0.76), (-0.66, 1.18, 0.80), (-0.40, 1.355, 0.815), (-0.22, 1.405, 0.82), (0.30, 1.428, 0.82), (1.20, 1.430, 0.818),
+             (1.78, 1.418, 0.812), (1.95, 1.375, 0.806), (2.06, 1.225, 0.80), (2.16, 1.070, 0.792), (2.22, 0.975, 0.786)],
+            (-1.485, 1.285), 0.311, 0.765, (60, 88, 120), lean=0.17)
+    for part, view in (("door_r", "right"), ("door_l", "left")):
+        c.panel(part, view, [(-0.80, 0.925), (0.09, 0.935)], [(-0.80, 0.26), (0.09, 0.26)])
+    for part, view in (("rdoor_r", "right"), ("rdoor_l", "left")):
+        c.panel(part, view, [(0.15, 0.935), (0.99, 0.94)], [(0.15, 0.26), (0.76, 0.26), (0.90, 0.62)], cols=12)
+    c.panel("hood", "top", [(-0.68, -0.98), (0, -1.02), (0.68, -0.98)], [(-0.64, -2.22), (0, -2.26), (0.64, -2.22)])
+    c.window([(-0.60, 1.10), (-0.40, 1.245), (-0.24, 1.335), (0.06, 1.352)], [(-0.64, 1.005), (0.06, 1.01)], shine=(-0.22, 1.02, 1.32))
+    c.window([(0.18, 1.354), (0.50, 1.357), (0.96, 1.357)], [(0.18, 1.01), (0.96, 1.015)], shine=(0.48, 1.02, 1.335))
+    c.window([(1.08, 1.357), (1.50, 1.353), (1.82, 1.345)], [(1.08, 1.015), (1.95, 1.02)], shine=(1.36, 1.03, 1.33))
+    c.screens((1.035, 1.35, 0.66, 0.60), (1.015, 1.355, 0.70, 0.65))
+    c.bumper("bumper_f", "front", 0.24, 0.50, material=c.plastic)
+    c.bumper("bumper_r", "rear", 0.26, 0.60, material=c.plastic)
+    for view, z0, z1 in (("front", 0.42, 0.50), ("rear", 0.52, 0.60)):  # a shelf you can sit on
+        c.rect(view, -c.reach(view), c.reach(view), z0, z1, c.plastic, out=0.052, rows=2, cols=25)
+    c.patch("front", [(-0.30, 0.785), (0.30, 0.785)], [(-0.27, 0.545), (0.27, 0.545)], c.chrome, out=0.018, rows=3, cols=7)
+    c.patch("front", [(-0.280, 0.768), (0.280, 0.768)], [(-0.255, 0.560), (0.255, 0.560)], c.dark, out=0.024, rows=3, cols=7)
+    for i in range(9):
+        x = -0.23 + i * 0.0575
+        c.rect("front", x - 0.007, x + 0.007, 0.566, 0.762, c.steel, out=0.029, rows=2, cols=2)
+    c.rect("front", 0.33, 0.70, 0.560, 0.770, c.lens, mirror=True, out=0.018, rows=2, cols=7)
+    c.rect("front", 0.36, 0.52, 0.590, 0.740, c.lamp, mirror=True, out=0.024, rows=2, cols=4)
+    c.both("front", [(0.715, 0.768), (0.98, 0.760)], [(0.715, 0.560), (0.98, 0.575)], c.amber, out=0.018, rows=2, cols=6)
+    c.rect("side", -1.02, 0.80, 0.470, 0.520, c.plastic, mirror=True, out=0.032, rows=1, cols=14)
+    c.rect("side", -1.02, 0.80, 0.505, 0.517, c.chrome, mirror=True, out=0.036, rows=1, cols=14)
+    # tall lamps in the corners, from the bumper almost to the glass
+    c.both("rear", [(0.72, 0.945), (1.02, 0.945)], [(0.72, 0.625), (1.02, 0.625)], c.tail, out=0.016, rows=6, cols=7)
+    c.both("rear", [(0.73, 0.845), (1.015, 0.845)], [(0.73, 0.765), (1.015, 0.765)], c.amber, out=0.021, rows=2, cols=6)
+    c.both("rear", [(0.73, 0.755), (1.015, 0.755)], [(0.73, 0.705), (1.015, 0.705)], c.lens, out=0.021, rows=1, cols=6)
+    c.gate(0.68, 0.68, 0.645, 0.97)
+    c.rect("rear", -0.34, 0.34, 0.845, 0.880, c.dark, out=0.018, rows=1, cols=7)         # handle strip above the plate
+    c.plates((0, 0.40), (0, 0.765), out=0.030)
+    c.handles([(0.00, 0.835), (0.88, 0.84)], c.dark)
+    c.mirrors(-0.62, 1.04, c.plastic)
+    rails = Batch()
+    for s in (-1, 1):
+        rails.cyl((s * 0.60, 0.00, 1.475), (s * 0.60, 1.70, 1.480), 0.016, 0.016, c.dark, 6)
+        for y in (0.04, 0.85, 1.66):
+            rails.box((s * 0.60, y, 1.445), (0.045, 0.09, 0.06), c.dark, 0.7)
+    rails.build("rails", c.root)
+    c.pipes([-0.44])
+    c.wheels("five", "185/65 R15")
+    return c.done((1.80, 1.42), exhaust_x=-0.44)
+
+
+CARS = {f.__name__: f for f in (corsetta, swallow, gulf, civet, alba, bayern, audax, loganov, volta)}
 
 if __name__ == "__main__":
     wanted = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else list(CARS)

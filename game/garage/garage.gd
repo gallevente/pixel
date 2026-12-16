@@ -21,6 +21,7 @@ var _others: Array[CarView] = [] ## the rest of your cars, parked behind
 var _bulbs: Array[OmniLight3D] = [] ## warehouse lamps
 var _piles := {} ## removed part -> what lies on the lawn
 var _stands: Array[Node3D] = []
+var _hoist: Node3D ## rolls in front of the car for an engine swap, with the engine on its hook
 var _lift: Array[Node3D] = [] ## the two-post lift: [posts, arms]. Empty on the driveway.
 var _raised := 0.0 ## how high the car is now
 var _goal := 0.0
@@ -121,6 +122,9 @@ func _build_world() -> void:
 		n.rotation.y = pile[2]
 		_view.world.add_child(n)
 		_piles[pile[0]] = n
+	_hoist = parts.find_child("hoist", true, false).duplicate()
+	_hoist.hide()
+	_view.world.add_child(_hoist)
 	parts.free()
 	var porch := OmniLight3D.new()
 	porch.position = Vector3(-2.4, 3.0, -7.6) if inside else Vector3(0.5, 2.6, -4.4)
@@ -130,13 +134,17 @@ func _build_world() -> void:
 	_view.world.add_child(porch)
 	_view.sun.rotation_degrees = Vector3(-52, 25, 0) if inside else Vector3(-48, 32, 0) # through the skylights, onto the car
 
+## Race night has its own clock and its own weather.
+func _sky_now() -> String:
+	return Game.sky() if Game.data.hour >= Game.DAY_END else Game.data.weather[0]
+
 func _light() -> void:
 	var h: float = Game.data.hour
 	var dusk := smoothstep(17.0, 20.0, h)
 	var early := 1.0 - smoothstep(8.0, 11.0, h)
 	var inside: bool = Game.data.place == "warehouse"
 	var wet := Game.wet_work()
-	var raining: bool = Game.data.weather[0] == "damp"
+	var raining := Game.raining(_sky_now())
 	for part: MeshInstance3D in _view.world.find_children("ground*", "MeshInstance3D", true, false): # dry again tomorrow
 		for i in part.get_surface_override_material_count():
 			part.set_surface_override_material(i, null)
@@ -221,6 +229,26 @@ func _rebuild_car() -> void:
 		var pile: String = Game.job(id).yields.name # on the lawn until you sell it
 		_piles[id].visible = Game.data.stash.any(func(i: Dictionary) -> bool: return i.name == pile)
 	_set_lift(Game.job(Game.data.working.id).get("lift", false) if not Game.data.working.is_empty() else false)
+	_show_hoist()
+
+## The hoist stands at the nose while an engine is being swapped. Returns the engine that hangs on it.
+func _show_hoist() -> Node3D:
+	for c in _hoist.get_children():
+		if c.has_meta("load"):
+			c.free()
+	var w: Dictionary = Game.data.working
+	_hoist.visible = w.get("id", "") == "swap" and not w.ferdi
+	if not _hoist.visible:
+		return null
+	_hoist.position = Vector3(_car._nose - 0.35, _car.position.y, 0.0)
+	var parts := PARTS.instantiate()
+	var engine: Node3D = parts.find_child(w.option.photo, true, false).duplicate()
+	parts.free()
+	engine.set_meta("load", true)
+	engine.position = Vector3(-0.05, 1.15, 0)
+	engine.rotation.y = PI # its front looks the same way as the car
+	_hoist.add_child(engine)
+	return engine
 
 ## Puts the car up: on the lift if you have one, otherwise on four stands.
 func _set_lift(up: bool) -> void:
@@ -386,7 +414,7 @@ func refresh(car := false) -> void:
 		_hint.reset_size()
 	_light()
 	var d: Dictionary = Game.data
-	_status.text = "Day %d   %s   €%d%s" % [d.day, Game.clock_text(), d.cash, "" if d.weather[0] == "dry" else "   " + Game.district.weather[d.weather[0]].name]
+	_status.text = "Day %d   %s   €%d%s" % [d.day, Game.night_time() if d.hour >= Game.DAY_END else Game.clock_text(), d.cash, "" if _sky_now() == "dry" else "   " + Game.district.weather[_sky_now()].name]
 	for b: Button in _buttons.get_children() + [_hint]:
 		b.disabled = _busy
 	if _cash_shown >= 0.0 and _cash_shown != d.cash:
@@ -411,6 +439,7 @@ func _follow_hint() -> void:
 		"car": open_tab(2)
 		"race": open_tab(4)
 		"makobook": _phone.go("makobook")
+		"sleep": _sleep()
 		"ad":
 			_phone.ad = Game.hint_ad
 			_phone.go("ad")
@@ -474,6 +503,8 @@ func _page_jobs() -> void:
 		return _page_job()
 	var group := ""
 	for j in Game.info.jobs:
+		if not Game.unlocked(j):
+			continue
 		if j.group != group:
 			group = j.group
 			add_text(group.to_upper(), 20, ORANGE)
@@ -496,20 +527,21 @@ func _page_job() -> void:
 	add_text(j.name, 30, ORANGE)
 	add_text(j.text, 20, GREY)
 	var have := Game.level(j.skill)
-	var hours := Game.my_hours(j)
+	var options := Game.options(j)
+	_option = clampi(_option, 0, maxi(options.size() - 1, 0))
+	var picked: Dictionary = options[_option] if options else {}
+	var hours := Game.my_hours(j, picked)
 	add_text("%s %d (you are %d)   •   %s of work" % [Game.info.skills[j.skill], j.level, have, _hours(hours)])
 	if Game.wet_work():
 		add_text("It's raining: takes half as long again, and looks worse.", 20, RED.lightened(0.25))
 	if j.has("slot") and Game.has(j.slot) and Game.info.slots.has(j.slot):
 		add_text("Now: %s, %d%%" % [Game.data.parts[j.slot].name, Game.data.parts[j.slot].condition], 20, GREY)
 
-	var options := Game.options(j)
 	if options.is_empty(): # tires and wheels come from their own shop page
 		add_text("You have none lying around.", 20)
 		add_button("NEW AT TUNERSHOP", _phone.go.bind(j.shop))
 		add_button("LOOK FOR A USED SET", _phone.go.bind("makobook"))
 		return
-	_option = mini(_option, options.size() - 1)
 	if options.size() > 1:
 		for i in options.size():
 			var o: Dictionary = options[i]
@@ -525,6 +557,12 @@ func _page_job() -> void:
 			b.set_pressed_no_signal(i == _option)
 	var option: Dictionary = options[_option]
 	var price := int(option.get("price", 0))
+	var extra := Game.extra_cost(option)
+	if j.id == "swap":
+		_describe_engine(option, extra)
+	elif j.id == "turbo":
+		var kit: Dictionary = j.products[int(option.get("product", option.get("make", {}).get("product", 0)))].effects
+		add_text("Up to %.1f bar. %s" % [kit.boost, "Wakes up early." if kit.wakes < 0.35 else "Nothing happens at low revs. Then everything does."], 20, GREEN)
 	var to_order: bool = option.get("order", false)
 	if j.kind == "part" and options.size() == 1:
 		add_text(("New: %s, €%d" % [option.name, price]) if to_order else "Yours: %s" % option.name)
@@ -541,6 +579,10 @@ func _page_job() -> void:
 		add_text("On the lift: a third faster.", 20, GREEN)
 	if Game.missing_tool(j):
 		var tool: Dictionary = Game.info.tools[j.tool]
+		if tool.has("rent"):
+			add_button("RENT %s   €%d a day" % [tool.name.to_upper(), tool.rent], func() -> void:
+				Game.rent_tool(j.tool)
+				refresh(), Game.data.cash >= tool.rent)
 		add_button("BUY %s   €%d" % [tool.name.to_upper(), tool.price], func() -> void:
 			Game.buy_tool(j.tool)
 			refresh(), Game.data.cash >= tool.price)
@@ -549,24 +591,41 @@ func _page_job() -> void:
 			Game.study(j)
 			refresh(), Game.hours_left() >= 1.0)
 	var mine := "DO IT YOURSELF   %s" % _hours(hours)
-	if price:
-		mine += "   €%d" % price
+	if price + extra:
+		mine += "   €%d" % (price + extra)
 	if to_order:
 		var coming: bool = Game.data.orders.any(func(o: Dictionary) -> bool: return o.item.name == option.name)
-		add_button("ON ITS WAY, HERE TOMORROW" if coming else "ORDER AT TUNERSHOP   €%d" % price, func() -> void:
+		add_button("ON ITS WAY, HERE TOMORROW" if coming else "%s   €%d" % ["ORDER IT REBUILT" if j.id == "swap" else "ORDER AT TUNERSHOP", price], func() -> void:
 			Game.market.order(option.make)
 			refresh(), not coming and Game.data.cash >= price)
 		if not j.get("fresh", false):
 			add_button("LOOK FOR A USED ONE", _phone.go.bind("makobook"))
 	else:
-		add_button(mine, _start.bind(j, option, false), why == "" and Game.data.cash >= price and not _busy)
+		add_button(mine, _start.bind(j, option, false), why == "" and Game.data.cash >= price + extra and not _busy)
 	if why:
 		add_text(why, 20, RED.lightened(0.25))
-	elif Game.data.cash < price:
+	elif Game.data.cash < price + extra:
 		add_text("Not enough money", 20, RED.lightened(0.25))
 	if j.kind != "practice":
-		var total := price + Game.labour(j)
-		add_button("%s   €%d" % ["FERDI ORDERS AND FITS IT" if to_order else "LET FERDI DO IT", total], _start.bind(j, option, true), Game.data.cash >= total and not _busy and not Game.is_done(j) and not (option.has("uid") and Game.misfit(option)))
+		var total := price + extra + Game.labour(j, option)
+		add_button("%s   €%d" % ["FERDI ORDERS AND FITS IT" if to_order else "LET FERDI DO IT", total], _start.bind(j, option, true), Game.data.cash >= total and not _busy and not Game.is_done(j) and (not j.has("requires") or Game.has(j.requires)) and not (option.has("uid") and Game.misfit(option)))
+
+## What this engine would do for the car, before you pay for it.
+func _describe_engine(option: Dictionary, extra: int) -> void:
+	var id: String = option.get("engine", option.get("make", {}).get("engine", ""))
+	var now := Game.spec()
+	var fitted: Dictionary = Game.data.parts.engine
+	Game.data.parts.engine = {engine = id, condition = option.get("condition", 100.0), fit = 75.0, fault = ""}
+	var after := Game.spec()
+	var weak: Array = ["shafts"].filter(func(slot: String) -> bool: return Game.overload(slot, Game.peak_torque(after)) > 0.0)
+	Game.data.parts.engine = fitted
+	if id:
+		add_text(Game.engines[id].text, 20, GREY)
+	add_text("%d hp, now %d.   %d Nm, now %d.   %+d kg" % [Game.power(after), Game.power(now), Game.peak_torque(after), Game.peak_torque(now), after.mass - now.mass], 20, GREEN if Game.power(after) > Game.power(now) else ORANGE)
+	if extra:
+		add_text("Doesn't bolt straight in: a kit of mounts and wires is €%d extra, and it takes half as long again." % extra, 20, ORANGE)
+	if weak:
+		add_text("Too much torque for your driveshafts. Get forged ones, or they won't last.", 20, RED.lightened(0.25))
 
 func _page_tune() -> void:
 	if Game.car_away():
@@ -575,9 +634,11 @@ func _page_tune() -> void:
 	var result := add_text("", 20, GREEN)
 	var show_time := func() -> void:
 		result.text = "A flawless 1/8 mile: %.2f s" % Game.flawless(Game.spec()).finish
+		if Game.rival >= Game.districts[1].from:
+			result.text += "\nTonight against %s, %s mile on %s: %.2f s" % [Game.info.rivals[Game.rival].name, Game.mile(), Game.road().name.to_lower(), Game.run_time(true, Game.rival, true)]
 	show_time.call()
-	if Game.surface() < 1.0:
-		add_text("Tonight: %s. Softer tires help." % Game.district.weather[Game.data.weather[0]].text.to_lower(), 20, ORANGE)
+	if Game.sky() != "dry":
+		add_text("Tonight: %s. Softer tires help." % Game.district.weather[Game.sky()].text.to_lower(), 20, ORANGE)
 	var risk := add_text("", 20)
 	var show_risk := func() -> void:
 		var r := Game.risk()
@@ -585,6 +646,8 @@ func _page_tune() -> void:
 		risk.add_theme_color_override("font_color", {Safe = GREEN, Spicy = ORANGE, Stupid = RED.lightened(0.2)}[r.word])
 	show_risk.call()
 	for s in Game.info.sliders:
+		if s.id == "boost" and not Game.unlocked(Game.job("turbo")):
+			continue
 		var open: bool = not s.has("needs") or Game.has(s.needs)
 		var digits := 0 if s.step >= 1.0 else 1
 		var title := add_text("", 20, PAPER if open else GREY)
@@ -600,7 +663,7 @@ func _page_tune() -> void:
 		label.call(Game.data.tune[s.id])
 		var slider := HSlider.new()
 		slider.min_value = s.min
-		slider.max_value = s.max
+		slider.max_value = Game.data.parts.turbo.effects.boost if s.id == "boost" else s.max
 		slider.step = s.step
 		slider.value = Game.data.tune[s.id]
 		slider.custom_minimum_size.y = 44
@@ -637,9 +700,11 @@ func _page_car() -> void:
 			_look_under = not _look_under
 			_set_lift(false)
 			refresh(), not _busy)
-	for slot in Game.info.slots:
+	if Game.engine_of():
+		add_text("Engine: %s" % Game.data.parts.engine.name, 20, ORANGE)
+	for slot in Game.info.slots.keys() + (["turbo"] if Game.has("turbo") else []):
 		var c: float = Game.data.parts[slot].condition
-		add_bar(Game.info.slots[slot], c / 100.0, GREEN if c >= 60.0 else ORANGE if c >= 30.0 else RED, ("about %d%%" % snappedi(int(c), 10)) if Game.data.parts[slot].get("unknown", false) else "%d%%" % roundi(c))
+		add_bar(Game.info.slots.get(slot, "Turbo"), c / 100.0, GREEN if c >= 60.0 else ORANGE if c >= 30.0 else RED, ("about %d%%" % snappedi(int(c), 10)) if Game.data.parts[slot].get("unknown", false) else "%d%%" % roundi(c))
 	var broken := false
 	for slot in Game.info.slots:
 		broken = broken or (slot != "oil" and Game.data.parts[slot].condition <= 0.0)
@@ -691,22 +756,35 @@ func _page_skills() -> void:
 func _page_race() -> void:
 	var d: Dictionary = Game.data
 	var names: Dictionary = Game.district.weather
+	var zone: bool = Game.unlocked(Game.districts[1])
 	var foe: Dictionary = Game.info.rivals[Game.rival]
 	var climbing: bool = Game.rival == int(d.progress)
-	add_text("THE BOARD   %s" % Game.district.name, 30, ORANGE)
-	add_text("%s   •   Tonight: %s   •   Tomorrow: %s" % ["You are number %d" % Game.my_rank() if Game.my_rank() else "You are not on it yet", names[d.weather[0]].name.to_lower(), names[d.weather[1]].name.to_lower()], 20, GREY)
+	add_text("THE BOARD   %s" % Game.district_of(Game.rival).name, 30, ORANGE)
+	var place := "You are number %d" % Game.my_rank() if Game.my_rank() else "You are not on it yet"
+	if zone: # out here the sky changes its mind
+		add_text("%s   •   Tomorrow: %s" % [place, names[d.weather[1]].name.to_lower()], 20, GREY)
+		add_text("%s   %s." % [Game.night_time(), Game.forecast()], 20, PAPER if Game.wetness() < 0.1 else ORANGE)
+	else:
+		add_text("%s   •   Tonight: %s   •   Tomorrow: %s" % [place, names[d.weather[0]].name.to_lower(), names[d.weather[1]].name.to_lower()], 20, GREY)
 	var why := Game.can_race()
 	var r := Game.risk()
 	if why:
 		add_text(why + ".", 20, RED.lightened(0.2))
 	else:
 		add_text("You drive the %s. Risk: %s, weakest: %s" % [Game.base.name, r.word.to_lower(), Game.info.slots[r.weakest].to_lower()], 20, {Safe = GREEN, Spicy = ORANGE, Stupid = RED.lightened(0.2)}[r.word])
-	add_button("RACE %s   %s mile   €%d%s" % [foe.name.to_upper(), "1/4" if foe.get("quarter", false) else "1/8", Game.prize(), "   (skips to 20:00)" if Game.hours_left() > 0.0 else ""], _go_racing, not why and not _busy)
+	if Game.road().has("text"):
+		add_text("%s. %s" % [Game.road().name, Game.road().text], 20, GREY)
+	add_button("RACE %s   %s mile   €%d%s" % [foe.name.to_upper(), Game.mile(), Game.prize(), "   (skips to 20:00)" if Game.hours_left() > 0.0 else ""], _go_racing, not why and not _busy)
+	if zone and d.minute < Game.NIGHT:
+		add_button("WAIT 20 MINUTES%s" % ("   (skips to 20:20)" if Game.hours_left() > 0.0 else ""), func() -> void:
+			Game.wait()
+			refresh(true), not _busy)
 	if climbing:
 		_board_row(Game.rival, "YOUR NEXT RIVAL")
 	var above := range(int(d.progress) + (1 if climbing else 0), Game.info.rivals.size())
 	for i in above:
-		_board_row(i, "STILL TO COME" if i == above[0] else "")
+		var first: bool = i == above[0] or Game.districts.any(func(z: Dictionary) -> bool: return z.from == i)
+		_board_row(i, "" if not first else "STILL TO COME" if Game.district_of(i) == Game.district_of(Game.next_rival()) else "%s, AFTER %s" % [Game.district_of(i).name.to_upper(), Game.info.rivals[i - 1].name.to_upper()])
 	for i in range(int(d.progress) - 1, -1, -1):
 		_board_row(i, "BEATEN, HALF PRIZE FOR A REMATCH" if i == int(d.progress) - 1 else "")
 
@@ -716,13 +794,13 @@ func _board_row(i: int, heading: String) -> void:
 	if heading:
 		add_text(heading, 20, ORANGE)
 	var mark := "✓ " if i < int(Game.data.progress) else ""
-	_phone._row(_phone.booth.photo({photo = "face:" + foe.id, condition = 100.0}, "stock", Vector2(96, 72)), "%s#%d  %s%s" % [mark, Game.rank_of(i), foe.name, "  BOSS" if i == Game.info.rivals.size() - 1 else ""], foe.car, "€%d" % Game.prize(i), func() -> void:
+	_phone._row(_phone.booth.photo({photo = "face:" + foe.id, condition = 100.0}, "stock", Vector2(96, 72)), "%s#%d  %s%s" % [mark, Game.rank_of(i), foe.name, "  BOSS" if foe.get("boss", false) else ""], ("%s mile, %s. " % [Game.mile(i), Game.road(i).name.to_lower()] if i >= Game.districts[1].from else "") + foe.car, "€%d" % Game.prize(i), func() -> void:
 		if open:
 			Game.rival = i
 			to_top()
 			refresh()
 		else:
-			say(foe.name, ["Beat %s first." % Game.info.rivals[Game.next_rival()].name]), ORANGE if open else GREY)
+			say(foe.name, ["Beat %s first." % Game.info.rivals[Game.next_rival()].name if i > Game.data.progress or Game.next_rival() == Game.data.progress else "Tomorrow. Get some sleep first."]), ORANGE if open else GREY)
 
 func _go_racing() -> void:
 	var foe: Dictionary = Game.info.rivals[Game.rival]
@@ -735,6 +813,7 @@ func _go_racing() -> void:
 func _sleep() -> void:
 	Game.sleep()
 	refresh(true)
+	await _talk.play(Game.story()) # the first morning in a new district
 	_show_news()
 
 func _start(j: Dictionary, option: Dictionary, ferdi: bool) -> void:
@@ -760,10 +839,16 @@ func _work() -> void:
 	_clock.show()
 	var noise := Game.play("ratchet")
 	_tween = create_tween()
+	var engine := _show_hoist()
+	var long := 5.0 if engine else 2.4 # an engine swap should feel special
 	_tween.tween_method(func(h: float) -> void:
 		_clock.text = "%02d:%02d" % [int(h), int(fmod(h, 1.0) * 60.0)]
+		if engine: # in over the nose, and down
+			var done := inverse_lerp(from, to, h) if to > from else 1.0
+			_hoist.position.x = _car._nose + lerpf(1.3, -0.35, smoothstep(0.1, 0.55, done))
+			engine.position.y = lerpf(1.15, 0.62, smoothstep(0.6, 0.95, done))
 		# The car rocks while you wrestle with it
-		_car.rotation.z = roundf(sin(Time.get_ticks_msec() / 110.0)) * (0.014 if _raised < 1.0 else 0.0), from, to, 2.4)
+		_car.rotation.z = roundf(sin(Time.get_ticks_msec() / 110.0)) * (0.014 if _raised < 1.0 and not engine else 0.0), from, to, long)
 	await _tween.finished
 	if is_instance_valid(noise):
 		noise.stop()
