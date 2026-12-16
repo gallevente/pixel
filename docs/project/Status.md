@@ -3,7 +3,7 @@ tags: [project]
 ---
 # Status
 
-**16 December 2026.** The first two districts are playable: The Blocks and the Industrial zone. To see the second one straight away: [[How to run it]].
+**17 December 2026.** The first two districts are playable: The Blocks and the Industrial zone. To see the second one straight away: [[How to run it]]. The third one, the Harbour, is designed but not built: [[GDD#Chapter three the Harbour, racer by racer]].
 
 | Step of the roadmap | |
 |---|---|

@@ -21,7 +21,8 @@ tags: [project]
 - [ ] Training for Electronics, see [[Skills]]
 - [ ] Loading an old copy after starting over, see [[Save game]]
 - [ ] Interiors
-- [ ] Three more districts, roll racing, pink slips, junkyard, barn finds
+- [ ] The Harbour, in five steps: races for cars and reputation, ten cars, the place and its racers, containers and carbon, the bot test. See [[GDD#14. Roadmap]]
+- [ ] Two more districts, roll racing, junkyard, barn finds
 
 ## Never checked
 

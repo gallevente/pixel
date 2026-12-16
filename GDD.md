@@ -1,7 +1,7 @@
 # Game Design Document
 
 Working title: **Project Pixel** (placeholder)
-Version 3, 16 December 2026. New in this version: chapter two, the Industrial zone (sections 4, 5, 8, 11 and 17)
+Version 4, 17 December 2026. New in this version: the design of chapter three, the Harbour (sections 2, 4, 5, 6, 8, 11, 12 and 14). Not built yet
 
 **How to read this:** section 2 holds the decisions you made. Everything else is a proposal built on them, so change anything you don't like. All numbers are starting values to be tuned by playing. Open questions are in section 16.
 
@@ -48,7 +48,7 @@ You live in a grey European city with no money, no garage and the worst hatchbac
 | Where parts come from | Used from Makobook, new from Tunershop, plus junkyards and barn finds |
 | Used parts | Usually well worn already, with hidden faults and haggling. The only "scam chaos" element: sellers who leave you on seen |
 | Garage work | Choose in a menu, then watch an animation. Every job takes in-game time |
-| Restarting a race | Free, as often as you like. Only a part that just broke can't be undone |
+| Restarting a race | Free, as often as you like. Only a part that just broke can't be undone. The exception is a race for cars: one try |
 | Your place | Start in the driveway, then a closed warehouse with a two-post lift as an upgrade, later your own shop |
 | What limits a job | Tools and skill. No engine swap without an engine hoist |
 | Skills | Learn by doing, like Project Zomboid. Levels unlock jobs and make you faster and better. Early work looks horrible, later work looks perfect |
@@ -66,6 +66,12 @@ You live in a grey European city with no money, no garage and the worst hatchbac
 | Money and skill | Ferdi teaches and does not pay. Money comes from racing, also off the ladder, and from regular jobs that take up time |
 | First car | The player buys it on Makobook, scripted: the Corsetta, the Swallow or the Loganov |
 | Story of chapter two | Ferdi's past, and a zone where somebody from The Blocks is not welcome |
+| Races in chapter three | Every racer in the Harbour can be raced for money or for cars, your choice. The boss only races for cars, and Dominik's car can only be won that way |
+| Losing a race for cars | No restart. You hand over the car, or you refuse and lose street reputation |
+| Street reputation | Opens and closes doors: races for cars, containers, better sellers and rare cars. The Board itself always stays open |
+| New in chapter three | Nitrous, sealed containers, carbon parts and a race gearbox. The equipped workshop is not part of it, so four cars stay the limit |
+| Cars of chapter three | Toyota Corolla AE86 and E110, Mitsubishi GTO, Nissan Silvia S14, 350Z, 370Z and Skyline R34, Toyota Supra A80, Mazda RX-7 FD, Mercedes 190E W201, all under changed names |
+| Dominik's car | You can give it back or keep it. Keeping it costs reputation and a friend, until you return it |
 
 **Assumed, please confirm:**
 
@@ -123,9 +129,20 @@ The time slip is the main teaching tool. It turns "I lost" into "I lost 0.4 s to
 | 1/4 mile | Standing start, 402 m | Balanced build. The standard race |
 | 1/2 mile | Standing start, 805 m | Power and gearing |
 | Roll race | Both cars start at 60 or 100 km/h, go on the third horn | Power, aero, right starting gear |
-| Pink slips | Any of the above, for the cars | Nerves. Story events and rare offers only |
+| Race for cars | Any of the above, for the cars themselves. From the Harbour on | Nerves |
 
-**Pink slip safety:** you can never bet your only car. The game shows both cars' estimated strength first and asks twice.
+### Racing for cars
+
+From the Harbour on. Pink slips, as the Americans say. Here it is simply keys on a crate.
+
+1. **You bet the car you race in.** The game shows what both cars are worth and who is probably quicker, and asks twice.
+2. **One try.** No restart. A red light, a breakdown, leaving the race or closing the game all count as lost.
+3. **You win:** the car is yours, with the parts that are on it. Take it home, or sell it on the quay for half of what it is worth, because everybody knows whose it was. With a full garage, selling is the only choice.
+4. **You lose,** and choose:
+   - **Hand over the keys.** The car is gone, with everything on it. People respect that, so your reputation goes up a little. The racer drives your car from now on, and you can win it back.
+   - **Refuse.** You keep the car and lose a lot of reputation. That racer never races you for cars again. Only Kostas and the Importer do.
+
+**Safety:** you can never bet your only car. Every racer bets a car once, so nobody can be milked. A race for cars counts for the Board as well, but pays no money.
 
 ### Surface and weather
 
@@ -238,7 +255,28 @@ The Volta turns up on Makobook once the Industrial zone is open. The Loganov is 
 - **What they are for:** around Viktor, and after him. An Evo, an M Coupe or a 335 with the usual bolt-on parts beats him. A cheap car with a big engine does it too.
 - The Evo comes with its wing. In the Bokster the new engine goes in from behind.
 
-**Later cars (ideas):** Pujo 205 Rallye, Audax Quattra coupe, Merkedis 190 Evo, Porsha 964 and the final boss car.
+**New in chapter three: ten cars off the ship** (designed, not built)
+
+| Working name | Looks like | Real counterpart | On Makobook | Drive | Base and strongest type | In good condition |
+|---|---|---|---|---|---|---|
+| **Toyama Karolla** | Round-eyed hatch that outlives its owners | Corolla E110 | From the start | Front | 86 hp, up to the Japanese 165 hp twin cam | €1,100 |
+| **Merkedis Junior** | The small one with the big doors, late 80s | 190E W201 | From the start | Rear | 72 hp diesel, up to the 235 hp 2.5-16 with the huge wing | €1,500 |
+| **Toyama Hachi** | Light 80s coupe, pop-up or fixed lights | Corolla AE86 | After Frau Diesel | Rear | 83 hp, up to 130 hp | €8,500 |
+| **Nizzan Sylvie** | Low 90s coupe | Silvia S14 | After Frau Diesel | Rear | 160 hp, up to the 220 hp turbo | €8,000 |
+| **Mitsubashi GT-Zero** | Wide, heavy and full of gadgets | GTO | After Kasia | Front or all | 225 hp, up to about 320 hp with two turbos | €7,500 |
+| **Nizzan 350 Zett** | Short, round and muscular | 350Z | After Yusuf | Rear | 280 hp, up to 313 hp | €9,500 |
+| **Mazdo RZ-7** | A drop of water with a rotary in it | RX-7 FD | After Kostas | Rear | 239 hp, up to 280 hp | €19,000 |
+| **Nizzan 370 Zett** | The same idea with sharper teeth | 370Z | After Linh | Rear | 328 hp, up to about 350 hp | €15,000 |
+| **Nizzan Skyliner** | Square coupe with four round tail lights | Skyline R34 | After Balti | Rear or all | 155 hp, up to the GT-R with 280 hp on paper | €14,000, a GT-R far more |
+| **Toyama Suprema** | Long nose, round back, enormous wing | Supra A80 | After Noor | Rear | 220 hp, up to 330 hp with two turbos | €18,000 |
+
+- **The power figures are from memory.** Like the others, every car gets its full list of factory types, checked against a source when it is built (section 17).
+- Each car opens just before you meet the racer who drives one, so you see what it can do and what it costs at the same time.
+- The Karolla and the Junior belong on every street from the first day, so they also turn up in The Blocks. The bot has to play chapter one again after that (section 14).
+- **The rotary** gets its own engine sound, and wears twice as fast as other engines.
+- The Toyama 3.0 six that is already sold for the Volta is the engine of the Suprema. It bolts in there, and needs mounts in the Sylvie.
+
+**Later cars (ideas):** Pujo 205 Rallye, Audax Quattra coupe, Porsha 964 and the final boss car.
 
 **Legal note:** names and shapes this close to real cars need a professional check before release, because car makers can protect designs as well as names. The same goes for the tire, rim and kit names. Lang Lang is also the name of a famous pianist. Changing a grille or headlight in `art/build_cars.py` is quick if that turns out to be necessary.
 
@@ -256,6 +294,7 @@ Each source has its own app on the in-game phone or a place on the map.
 | **Junkyard** | 5 to 25% | 5 to 50% | Whatever cars are there | You remove it yourself, no returns |
 | **Barn find** | Very low for what it is | Incomplete and rusty | One rare car at a time | Needs a tip and a full restoration |
 | **AliBargain** (Chinese replicas, new) | 25 to 40% | 100%, lower quality | Wheels, aero, some turbos | Heavier and weaker when pushed |
+| **Sealed containers** (Harbour) | Whatever you bid | Anything | Three every third day | You only see what is inside after you paid |
 
 Most used parts sit between 30 and 60% condition, so they are cheap now and need replacing sooner. Anything above 75% on Makobook is a lucky find.
 
@@ -297,6 +336,28 @@ Most used parts sit between 30 and 60% condition, so they are cheap now and need
 Every ad with a hidden fault contains at least one honest clue, such as a photo of blue smoke or the phrase "small leak, easy fix". Careful players can spot trouble without any tool.
 
 **Selling.** The player can list their own parts and cars, and gets "Is this still available?" messages from people who then leave *them* on seen.
+
+### Sealed containers
+
+From the Harbour on. Containers nobody picked up are auctioned on the quay, every third day, three at a time. Going there takes 2 hours.
+
+1. **Read the paper.** Each container has a customs form: weight, country, port, and one sentence somebody typed in a hurry. "Garden tools, 1,400 kg" is a lot of garden tools.
+2. **Bid against three regulars.** Watching them is half the game, because each has a habit:
+   - **The scrap dealer** only looks at the weight.
+   - **The collector** hardly ever bids. When he does, he knows something.
+   - **The flipper** bids on everything and gives up early.
+3. **Open it.** Doors, dust, a lamp, and then you know.
+
+| Inside | How often | What |
+|---|---|---|
+| Junk | 4 in 10 | Worth a fraction of what you paid. Often funny |
+| Parts | 4 in 10 | Tires, rims, seats, a turbo, a race gearbox |
+| An engine | 3 in 20 | Complete, with the usual risk of hidden faults |
+| A whole car | 1 in 20 | Any car of the Harbour, dusty, sometimes with a fault |
+
+- **The clues are always true.** Who reads them and stops in time makes money in the long run, who bids blind loses some. The bot checks that.
+- Once Dominik is your friend again, he works on the quay and gives you a second clue.
+- **Only for in-game money, for ever.** Selling sealed boxes for real money would be gambling, and this game doesn't do that.
 
 ---
 
@@ -372,6 +433,10 @@ Each missing level adds a 20% chance of damaging the part, and makes the result 
 | Head gasket | Engines 4 | Torque wrench, shop to skim the head | Driveway | Partly | 15 | 8 |
 | **Engine swap, direct fit** | Engines 4 | **Engine hoist** | Driveway | Partly | 18 | 9.5 |
 | Turbo kit | Engines 5 | Jack stands, then an ECU tune | Driveway | Partly | 11 | 6.5 |
+| Plastic windows | Body 3 | Basic set | Driveway | Yes | 5 | 2.5 |
+| Carbon hood, boot lid or doors | Body 4 | Basic set | Driveway | Partly | 3 | 1.5 |
+| Nitrous kit | Engines 4 | Torque wrench, then an ECU tune | Driveway | Partly | 8 | 4.5 |
+| Race gearbox | Mechanics 6 | Workshop press | Driveway | No | 16 | 10 |
 | Gearbox or differential rebuild | Mechanics 6 | Press, bearing puller | Warehouse | No | 13 | 8 |
 | Professional paint | Body 6 | Paint booth, spray gun | Industrial unit | No | 19 | 12 |
 | Engine swap with cutting | Fabrication 6, Engines 5 | Hoist, welder, grinder | Workshop | No | 38.5 | 24 |
@@ -474,6 +539,33 @@ Arrives in chapter two, when bolt-on parts stop being enough.
 - **Every engine can only take so much torque.** Past that, it wears faster and can blow. So can the gearbox and the driveshafts. The risk meter says which part goes first.
 - A car that already has a turbo gains less from a kit, because it replaces the old one.
 - The clutch has to hold the torque too, otherwise it slips and the extra power is lost. A racing clutch holds 220 Nm more than standard.
+
+### Nitrous
+
+Arrives in the Harbour. A bottle in the boot and a button under your thumb.
+
+- **You choose when.** Hold the NITRO button and the bottle empties. The small one lasts about 4 seconds, the big one about 7, so it never lasts the whole race.
+- **The shot slider** sets how hard it pushes: 25 to 100 hp with the small kit, up to 200 hp with the big one.
+- **Too early is wasted.** In the first gears the wheels spin anyway. The physics already shows it: 75 hp more gain 0.8 seconds over a quarter mile in a car with grip to spare, and nothing at all in a 600 hp car with rear-wheel drive.
+- **Below 3,000 rpm it bangs.** That hurts the engine at once.
+- It adds torque like a turbo does, so the risk meter counts it and names the part that goes first.
+- **Rivals have it too,** from Dino on. You can tell: they let off a white hiss at the start line.
+- Kits cost €700 and €1,400. A refill is €35 and belongs to the normal service.
+
+### Race gearbox and carbon
+
+The expensive way to get faster, when the cheap way is used up.
+
+| Part | Costs | What it does | Downside |
+|---|---|---|---|
+| **Race gearbox** | €3,400 | Shifts take half the time, holds 80% more torque, every gear gets its own slider | Whines like a tram. You will love it |
+| **Carbon hood** | €650 | −11 kg, black weave you can see | The price |
+| **Carbon boot lid** | €450 | −8 kg | The price |
+| **Carbon doors** | €950 a pair | −26 kg | No window handles, no armrest, no mercy |
+| **Plastic windows** | €380 | −15 kg | Scratched after a week, and it looks like it |
+| **Bucket seat** | €220 | −13 kg | Nobody over forty gets out alone |
+
+Carbon stays black unless you paint it, and gives style either way. A bad fit leaves gaps, like every panel.
 
 ### Weight saving
 
@@ -609,7 +701,7 @@ Rims and tires must match. New rims in another size need a set of tires in that 
 | Resale | Holds its value | Nearly nothing |
 | Looks | Same | Same. Only car guys notice, and they will say so |
 
-**Later:** style could also earn **respect**, which opens better Makobook contacts and barn find tips.
+**Later:** style could also earn a little reputation (section 11).
 
 ---
 
@@ -623,7 +715,7 @@ You climb **the Board**, a ranking of 50 street racers sprayed on a wall under t
 |---|---|---|---|---|
 | 1 | **The Blocks**, apartment parking lots (playable) | E | 1/8 and 1/4 mile, cold and damp roads | **Kevin**, 19, whose car is mostly subwoofer |
 | 2 | **Industrial zone** | D | Engine swaps, turbos, 1/2 mile, four kinds of road, weather that turns | **Frau Diesel**, a trucker who rolls coal |
-| 3 | **The Harbour** | C | Pink slips | **The Importer**, whose parts arrive "without paperwork" |
+| 3 | **The Harbour** (designed) | C | Races for cars, reputation, nitrous, containers, carbon | **The Importer**, whose cars arrive "without paperwork" |
 | 4 | **The Ring Road** | B | Roll racing | **Dr. Novak**, a surgeon with too much money |
 | 5 | **The Old Airfield** | A | Prepped strip, all race types | **The GOAT**, number 1 for eleven years |
 
@@ -680,16 +772,76 @@ Factories, container yards and railway tracks on the other side of the ring road
 
 Ferdi's whole story stays secret here. Chapter two only shows that there is one.
 
+### Chapter three: the Harbour, racer by racer
+
+Container stacks, cranes, a ferry that is always late, and black water right next to the road. Everything here came from somewhere else, and nobody asks how. They don't look at you, they look at your car and work out the price.
+
+**It opens** the morning after Frau Diesel. The Board goes on from 29 to 20.
+
+| Number | Racer | Who | Car | Race | Flawless, dry | First win |
+|---|---|---|---|---|---|---|
+| 29 | Ines | Customs officer, off duty. She didn't see anything | Karolla, the Japanese twin cam with a turbo | 1/4, asphalt | 14.3 s | €3,200 |
+| 28 | Captain Piet | Drives the ferry. That is why it is late | Hachi, nothing left inside | 1/8, cobbles | 10.4 s | €3,600 |
+| 27 | Kasia | Tattoos sailors | Sylvie turbo, the paint is her own work | 1/4, concrete | 14.0 s | €4,000 |
+| 26 | Yusuf | Fish market, awake since three | GT-Zero with two turbos, smells of work | 1/2, asphalt | 21.4 s | €4,500 |
+| 25 | Dino | Sells watches that are almost original | 350 Zett, nitrous, wrong badges | 1/4, asphalt | 13.6 s | €5,000 |
+| 24 | Kostas | Collects other people's keys on his belt | Junior 2.5-16. It was Dominik's father's | 1/8, concrete | 9.1 s | €5,600 |
+| 23 | Linh | Scans the containers, knows what is in all of them | RZ-7, nitrous | 1/2, concrete | 20.6 s | €6,300 |
+| 22 | Balti | Ship's cook. Leaves on Thursday, every Thursday | 370 Zett, nitrous | 1/4, asphalt | 13.1 s | €7,000 |
+| 21 | Noor | Does the Importer's papers | Skyliner GT-R | 1/4, cobbles | 13.3 s | €8,000 |
+| **20** | **The Importer** | Nobody knows his name. It isn't on any form | Suprema with two turbos, nitrous and no number plate | 1/2, concrete | 19.6 s | His car |
+
+- **The times are targets.** Frau Diesel's truck does the half mile in 22.2 s, so the Harbour starts about there and ends 2.5 seconds quicker.
+- **What it takes at the end:** about 400 hp with all-wheel drive, or 500 with rear-wheel drive, plus nitrous and a light car. Not one certain car.
+- **The Importer races anybody,** whatever their reputation: "I don't care what they say about you. I care what you drive." You only need a second car at home, and any Trabent will do.
+- Races for money can be restarted as always. So can every race in the first two districts.
+
+### Street reputation
+
+A number from 0 to 100, shown on the Board as a word. It starts at 50 when the Harbour opens.
+
+| What you do | Reputation |
+|---|---|
+| Win on the Board / against a stranger / a rematch | +3 / +2 / +1 |
+| Win a race for cars | +8 |
+| Lose a race for cars and hand over the keys | +5 |
+| Lose it and **refuse** | −35 |
+| Give Dominik his father's car / keep it | +20 / −30 |
+| Lose a race for money | Nothing. Losing is no shame here |
+
+| Reputation | They call you | Doors |
+|---|---|---|
+| 70 to 100 | **Solid** | Rare types turn up twice as often on Makobook, sellers ask 10% less and answer more |
+| 40 to 69 | **Known** | Everything normal |
+| 25 to 39 | **Careful with that one** | Nobody races you for cars. Sellers ignore you more often |
+| 0 to 24 | **Rat** | The same, sellers ask 10% more, and no bidding on containers |
+
+**Never stuck:** the Board, races for money, jobs, Ferdi and the shops never close. Somebody who refuses once falls from 50 to 15, and needs 25 points to be Known again: about twelve wins, or three good nights.
+
+**Story: what is it worth?**
+
+1. **Arrival.** Nobody greets you. Somebody walks round your car and says a price. Mia explains the crate: two keys on it, and only one person takes them home.
+2. **After 2 wins.** The first containers. Ferdi gives advice over the phone, but he won't come. "Not to the harbour. Not since."
+3. **After 4.** Dominik turns up in his father's Junior, washed, with his father's gloves. He wants to belong somewhere. The next morning he comes on foot.
+4. **After Dino.** If you race him for cars and win, he won't hand over the keys. Everybody sees it. The next day nobody stands next to him any more, and his name on the wall has a line through it. Now you know what refusing looks like from the other side.
+5. **Kostas** has the Junior. Race him for money to climb, or for the car. He stays there until you do, and he is the one racer who forgives a refusal: as soon as you are Known again, he puts the Junior back on the crate. So the car is never out of reach.
+6. **The Junior is yours,** and Dominik is standing at the end of the quay. **Give it back,** and you have a friend for the rest of the game. **Keep it,** and he nods and walks home. You can still return it later, as long as you own it. If you sell it, he finds out on Makobook.
+7. **After 8.** Linh shows you a delivery note. Every month, one crate for the old airfield. The signature is the same as the one on Ferdi's trophy in the canteen photo.
+8. **After Noor.** Ferdi comes to the harbour after all, in his work jacket. The Importer takes off his hat. They know each other.
+9. **After the Importer.** He puts the keys on the crate without a word, with papers, the first real ones of his life. "A man who doesn't pay is nobody. Ferdi paid. That night he walked home." The car that number one drives was Ferdi's.
+
+Why they raced for it, and what happened that night, stays secret until the Airfield.
+
 **Main characters**
 
 - **You:** silent, named by the player.
 - **Uncle Ferdi:** mechanic and mentor, with a past on the Board.
 - **Mia:** runs the races, knows everyone and hands out the events.
-- **Dominik:** your rival from the first race. Starts out insufferable, slowly becomes a friend.
+- **Dominik:** your rival from the first race. Starts out insufferable, slowly becomes a friend. Whether he stays one is decided in the Harbour.
 
 **Serious moments** (proposal, one in each of the last three districts so they carry weight)
 
-1. **Harbour:** Dominik loses his father's car in a pink slip race. You can win it back for him or keep it.
+1. **Harbour:** Dominik loses his father's car in a race for cars. You can win it back for him or keep it. Written out above.
 2. **Ring Road:** a friend crashes badly in the rain. Racing stops for a while, and the city blames the scene.
 3. **Airfield:** you learn that Ferdi was number 2, and why he stopped the night the GOAT took first place.
 
@@ -699,7 +851,7 @@ Dialogue is short: a few chat bubbles before and after a race, always skippable.
 
 ## 12. Economy
 
-**Currencies:** cash (€) and respect. No premium currency.
+**Currencies:** cash (€), and from the Harbour on street reputation, which can't be bought (section 11). No premium currency.
 
 | Item | Starting value |
 |---|---|
@@ -716,6 +868,9 @@ Dialogue is short: a few chat bubbles before and after a race, always skippable.
 | Regular jobs, two a day | About €8 an hour, €60 a day together |
 | Upkeep | 10 to 20% of race income |
 | Payout growth per class | About ×3 |
+| The Harbour | €3,200 to €8,000 a win, €47,200 together, plus the Importer's car |
+| A car won in a race | Yours, or half its value on the spot |
+| Container | Usually €300 to €3,000, worth slightly more than that on average if you read the paper |
 
 **Goals:** something affordable every 2 to 3 races, and a big purchase (car, garage or engine) every 15 to 35 races.
 
@@ -876,7 +1031,7 @@ Models are built by scripts in `art/`. Rebuilding overwrites the `.blend` file, 
 
 Each step ends in something playable. Don't start the next one until its test is passed.
 
-**Status, 16 December 2026:** step 1 is approved. Steps 2 and 3 are playable: driveway, jobs, skills, wear, tuning, Makobook, Tunershop, ShitboxForum, seven cars with their own body kits, tires in real sizes from nine brands. Step 4 is playable and polished once: the Board with ten racers and Kevin, story scenes, weather, the warehouse with its lift, a title screen with settings, coached first races, hints that lead somewhere, our own pixel font, sky, rain and sounds, a pause menu, and a detailed street, driveway and warehouse. Step 5 has started: the Industrial zone is playable with ten racers and Frau Diesel, realistic engine swaps, turbos, four kinds of road, weather that turns during the night, half mile races and two new cars. **Still open in step 4:** wraps, real sound recordings, and the real test, strangers finishing the district without help. Not in yet: nasty surprises during jobs, saved tune presets, burnout, nitro and expert mode. The phone port waits for step 6.
+**Status, 17 December 2026:** the Harbour is designed (sections 4, 5, 6, 8 and 11), and not built. Step 1 is approved. Steps 2 and 3 are playable: driveway, jobs, skills, wear, tuning, Makobook, Tunershop, ShitboxForum, seven cars with their own body kits, tires in real sizes from nine brands. Step 4 is playable and polished once: the Board with ten racers and Kevin, story scenes, weather, the warehouse with its lift, a title screen with settings, coached first races, hints that lead somewhere, our own pixel font, sky, rain and sounds, a pause menu, and a detailed street, driveway and warehouse. Step 5 has started: the Industrial zone is playable with ten racers and Frau Diesel, realistic engine swaps, turbos, four kinds of road, weather that turns during the night, half mile races and two new cars. **Still open in step 4:** wraps, real sound recordings, and the real test, strangers finishing the district without help. Not in yet: nasty surprises during jobs, saved tune presets, burnout, nitro and expert mode. The phone port waits for step 6.
 
 | Step | Build | Done when |
 |---|---|---|
@@ -888,6 +1043,16 @@ Each step ends in something playable. Don't start the next one until its test is
 | **5. Full game** | Other districts, expert mode, junkyard, barn finds, pink slips, roll racing, livery editor, more cars | Story playable from start to finish |
 | **6. Port and release** | Phone builds, checks of thumb controls, text size and speed, then ads and purchases, store pages, Android launch, and iOS through a cloud Mac | Live in both stores |
 | **7. Online** | Leaderboards and ghost races | Added as an update |
+
+**Building the Harbour,** in this order. Every step is playable and gets its own commit and backup.
+
+| Step | Build | Done when |
+|---|---|---|
+| **3a** | Races for cars, reputation, nitrous. Tried out with the racers that exist already | Losing a car hurts, refusing hurts differently, and nobody gets stuck |
+| **3b** | The ten cars, with body kits and all factory types | Every car passes the clipping check and has a checked engine list |
+| **3c** | The Harbour itself: quay, ships, water, ten faces, the racers and the story | You can play from Ines to the Importer |
+| **3d** | Containers, carbon, plastic windows, race gearbox | Reading the paper pays off, bidding blind doesn't |
+| **3e** | The bot plays all three chapters, then fixes and notes | It finishes every time, and chapters one and two are as hard as before |
 
 **First version contains:** 7 cars, 2 places (driveway and warehouse), about 40 parts, the Mechanics, Engines and Body skills up to level 5 (Ferdi does the rest), 1 direct-fit engine swap, 10 racers, 1 boss, and dry, cold and damp roads.
 
@@ -902,6 +1067,9 @@ Each step ends in something playable. Don't start the next one until its test is
 | **Too much content.** Cars × parts × liveries grows quickly | Shared wheels and engines, strict Blender rules, no more cars than the first seven until the game is proven fun |
 | **Racing gets boring.** Driving in a straight line has limited variety | Step 1 is only about feel. Weather, race types and rival styles add variety |
 | **Tuning scares people off** | Auto-tune, plain explanations, and a time slip that suggests what to change |
+| **Losing a car feels unfair** | It is always your own choice, both cars are compared first, the last car is safe, refusing is allowed, and a lost car can be won back |
+| **Won cars flood the player with money** | Every racer bets once, and a won car sells for half. The bot measures it |
+| **Containers look like loot boxes** to stores and parents | Never for real money, clues are always true, and it is an auction with a price you choose |
 | **Wear and job time feel like chores** | Upkeep is capped, service is one button, animations can be skipped, and nothing ever waits in real time |
 | **Cars too close to real ones.** They copy the overall styling on purpose | No badges, changed names, and a legal check before release. Shapes can still be changed quickly |
 | **Phone surprises late,** because the game is finished on the PC first | Touch controls, big buttons and few triangles from day one. Step 6 starts with a phone test, before any store work |
