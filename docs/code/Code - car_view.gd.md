@@ -1,16 +1,16 @@
 ---
 tags: [code]
-lines: 265
+lines: 279
 ---
 # car_view.gd
 
-`game/race/car_view.gd`, 265 lines
+`game/race/car_view.gd`, 279 lines
 
 Shows a CarSim: model, wheels, body movement, smoke and sound.
 
 **Uses:** [[Code - car_sim.gd]] · [[Code - car_spec.gd]] · [[Code - game.gd]] · [[Code - sounds.gd]]
 
-**Used by:** [[Code - garage.gd]] · [[Code - photo_booth.gd]] · [[Code - race.gd]]
+**Used by:** [[Code - garage.gd]] · [[Code - photo_booth.gd]] · [[Code - race.gd]] · [[Code - street.gd]]
 
 
 
@@ -22,6 +22,7 @@ Shows a CarSim: model, wheels, body movement, smoke and sound.
 |  | `_fit_wheels()` | Puts the right tires on the right rims at their real size. The outside stays flush with the bodywork, so wider tires grow inwards and never stick out of the arches. |
 |  | `_show_off()` | Underglow and a sound system: {glow: color, bass: true}. |
 |  | `_fit_parts()` | Body kit and exhaust. Every kit is made for its car and shares the car's origin. |
+|  | `dusty()` | On loose ground the tires throw up dust instead of smoke. |
 
 Back to [[Architecture]] or [[Code files]].
 

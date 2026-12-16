@@ -1,7 +1,7 @@
 # Game Design Document
 
 Working title: **Project Pixel** (placeholder)
-Version 2, 15 December 2026. New in this version: part wear, skills, job time and learning (sections 3, 7, 8 and 17)
+Version 3, 16 December 2026. New in this version: chapter two, the Industrial zone (sections 4, 5, 8, 11 and 17)
 
 **How to read this:** section 2 holds the decisions you made. Everything else is a proposal built on them, so change anything you don't like. All numbers are starting values to be tuned by playing. Open questions are in section 16.
 
@@ -789,23 +789,25 @@ pixel/
 
 ### What this PC still needs
 
-Checked on 15 December 2026. **Installed:** Blender 5.3, Node, Godot 4.8 (in `tools/godot`). **Not found:** Android SDK, a current JDK (only Java 8 is present) and Git.
+Checked on 15 December 2026. **Installed:** Blender 5.3, Node, Godot 4.8 (in `tools/godot`). **Not found:** Android SDK and a current JDK (only Java 8 is present). Git was added on 16 December 2026.
 
 ### Working on it
 
 | To do this | Run this in `D:\pixel` |
 |---|---|
 | Play | `tools\godot\Godot_v4.8-stable_win64.exe --path game` |
+| Look at chapter two straight away, without saving | `tools\godot\Godot_v4.8-stable_win64.exe --path game -- chapter2` |
 | Check the physics | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://race/test_physics.gd` |
 | Check jobs, wear and tuning | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --quit-after 3 --script res://test_garage.gd` |
 | Refresh the Obsidian notes in `docs` | `D:\5.3\python\bin\python.exe tools\build_vault.py`, with `--facts` for new times and pictures |
 | Check the pause menu | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_pause.gd` |
-| Rebuild a model | `D:\blender.exe --background --factory-startup --python art\build_cars.py -- gulf` (or `build_kits.py`, `build_wheels.py`, `build_blocks.py`, `build_home.py`, `build_warehouse.py`, `build_parts.py`). Trees, people, windows and signs are shared in `scenery.py` |
+| Rebuild a model | `D:\blender.exe --background --factory-startup --python art\build_cars.py -- gulf` (or `build_kits.py`, `build_wheels.py`, `build_blocks.py`, `build_industrial.py`, `build_truck.py`, `build_home.py`, `build_warehouse.py`, `build_parts.py`). Trees, people, windows and signs are shared in `scenery.py` |
 | Change tire sizes, brands or rims | Edit `game\data\tires.json`. New sizes also need `build_wheels.py` |
 | Change car prices, colors or how often they are for sale | Edit `game\data\cars.json` |
 | Change how a car drives | Edit its file in `game\data`, such as `bayern.tres`, then run the physics check |
 | Change jobs, parts, prices, rivals or sliders | Edit `game\data\garage.json`, then run the check above |
-| Change racers, the boss, dialogue, story or weather | Edit `game\data\blocks.json`. New faces also need `build_people.py` |
+| Change which engine fits where, and how strong it is | Edit `swaps` in `game\data\cars.json` and `game\data\engines.json` |
+| Change racers, the boss, dialogue, story or weather | Edit `game\data\blocks.json` or `industrial.json`. New faces also need `build_people.py` |
 | Change how a surface looks | Edit `art\build_textures.py` and run it like a model script |
 | Redraw a letter of the font, or add one | Edit `art\build_font.py`, then run it like a model script |
 | Change a short sound | Edit `art\build_sounds.py` and run it the same way, or replace the WAV in `game\sounds` |
@@ -819,7 +821,7 @@ Models are built by scripts in `art/`. Rebuilding overwrites the `.blend` file, 
 
 Each step ends in something playable. Don't start the next one until its test is passed.
 
-**Status, 16 December 2026:** step 1 is approved. Steps 2 and 3 are playable: driveway, jobs, skills, wear, tuning, Makobook, Tunershop, ShitboxForum, seven cars with their own body kits, tires in real sizes from nine brands. Step 4 is playable and polished once: the Board with ten racers and Kevin, story scenes, weather, the warehouse with its lift, a title screen with settings, coached first races, hints that lead somewhere, our own pixel font, sky, rain and sounds, a pause menu, and a detailed street, driveway and warehouse. **Still open in step 4:** wraps, real sound recordings, and the real test, strangers finishing the district without help. Not in yet: nasty surprises during jobs, saved tune presets, burnout, nitro and expert mode. The phone port waits for step 6.
+**Status, 16 December 2026:** step 1 is approved. Steps 2 and 3 are playable: driveway, jobs, skills, wear, tuning, Makobook, Tunershop, ShitboxForum, seven cars with their own body kits, tires in real sizes from nine brands. Step 4 is playable and polished once: the Board with ten racers and Kevin, story scenes, weather, the warehouse with its lift, a title screen with settings, coached first races, hints that lead somewhere, our own pixel font, sky, rain and sounds, a pause menu, and a detailed street, driveway and warehouse. Step 5 has started: the Industrial zone is playable with ten racers and Frau Diesel, realistic engine swaps, turbos, four kinds of road, weather that turns during the night, half mile races and two new cars. **Still open in step 4:** wraps, real sound recordings, and the real test, strangers finishing the district without help. Not in yet: nasty surprises during jobs, saved tune presets, burnout, nitro and expert mode. The phone port waits for step 6.
 
 | Step | Build | Done when |
 |---|---|---|

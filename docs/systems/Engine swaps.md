@@ -1,0 +1,44 @@
+---
+tags: [system, garage]
+gdd: "8"
+---
+# Engine swaps
+
+Out with the old heart, in with a bigger one. From the Industrial zone on, bolt-on parts stop being enough.
+
+![[swap.png]]
+
+| Engine | Power | Torque | Holds | Rebuilt | Goes into |
+|---|---|---|---|---|---|
+| **Opal 1.8 16V**<br>*From the fast one your neighbour's son had. Drops straight in.* | 125 hp | 165 Nm | 230 Nm | €620 | [[Corsetta]] |
+| **Opal 2.0 Turbo**<br>*Was never meant for a car this small. That is the whole idea.* | 189 hp | 250 Nm | 380 Nm | €1650 | [[Corsetta]] (mounts) |
+| **Suzumi 1.3 GTy**<br>*Two camshafts and no patience.* | 101 hp | 113 Nm | 190 Nm | €540 | [[Swallow]] |
+| **Suzumi 1.6 16V**<br>*Out of a small off-roader. One mount has to move, the oil pickup too.* | 106 hp | 142 Nm | 210 Nm | €480 | [[Swallow]] (mounts) |
+| **Alba 2.0 Twin Flame**<br>*Eight spark plugs for four cylinders. Change all of them.* | 149 hp | 181 Nm | 250 Nm | €780 | [[Alba]] |
+| **Alba 3.2 V6**<br>*Six chrome pipes. People open the hood just to look at it.* | 249 hp | 300 Nm | 400 Nm | €3400 | [[Alba]] (mounts) |
+| **Volkswerk 1.9 TD Sport**<br>*The same smoke, twice the torque.* | 149 hp, diesel | 320 Nm | 470 Nm | €950 | [[Gulf]] |
+| **Volkswerk 1.8 Turbo**<br>*In half the cars from one factory. That makes parts cheap.* | 180 hp | 235 Nm | 370 Nm | €1150 | [[Gulf]], [[Audax]] |
+| **Volkswerk 2.8 VR**<br>*Six cylinders folded into the space of four. Sounds like a lion with a cold.* | 203 hp | 270 Nm | 420 Nm | €1500 | [[Gulf]] (mounts) |
+| **Hondo 1.6 VTi**<br>*Sleeps until 6000. Then it screams for another two thousand.* | 160 hp | 148 Nm | 230 Nm | €1250 | [[Civet]] |
+| **Hondo 2.0 Type K**<br>*Sits the wrong way round, so nothing lines up. Worth it.* | 200 hp | 193 Nm | 330 Nm | €2300 | [[Civet]] (mounts) |
+| **Audax 2.7 Biturbo**<br>*Two turbos, and no room for your hands. Bring small friends.* | 250 hp | 350 Nm | 520 Nm | €2900 | [[Audax]] (mounts) |
+| **Bayern 2.8 six**<br>*What your car should have had in the first place.* | 193 hp | 280 Nm | 450 Nm | €1300 | [[Bayern]] |
+| **Bayern 3.0 M six**<br>*One letter on the valve cover. Doubles the insurance.* | 240 hp | 305 Nm | 460 Nm | €3300 | [[Bayern]] |
+| **Volta 2.3 Turbo**<br>*Painted red, built like a church.* | 164 hp | 264 Nm | 420 Nm | €850 | [[Volta]] |
+| **Toyama 3.0 six**<br>*Nobody has ever broken one. Many have tried.* | 219 hp | 284 Nm | 700 Nm | €2600 | [[Volta]] (mounts) |
+| **Dacha 1.6 16V**<br>*The luxury version had this one. And a radio.* | 104 hp | 148 Nm | 210 Nm | €420 | [[Loganov]] |
+| **Renolt 2.0 Sport**<br>*Somebody climbed mountains with this. In this car.* | 171 hp | 200 Nm | 290 Nm | €1450 | [[Loganov]] (mounts) |
+
+- **Only realistic swaps.** A car takes the engines people really fit in it, and no others. Where that comes from: [[GDD#17. Real-life examples behind the jobs]].
+- **Mounts:** these don't bolt straight in. A kit costs €240, and the job takes half as long again.
+- An engine comes with its **own gearbox**. The old engine is yours to sell or to put back.
+- **Used** on [[Makobook]], with the usual [[Hidden faults]], or **rebuilt** at the full price.
+- You need Engines 4 and a hoist, or [[Uncle Ferdi]]. See [[Jobs]] and [[Tools]].
+- **Holds** is the torque the engine and gearbox can take. A turbo can push past it, see [[Turbos]].
+
+Design: [[GDD#Engine swaps]]
+
+> [!info]- Made from `engines.json` and `cars.json`
+> Refreshed by `tools/build_vault.py`. Write below **My notes**, that part is kept.
+
+## My notes

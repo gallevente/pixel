@@ -11,6 +11,12 @@ In PowerShell.
 & D:\pixel\tools\godot\Godot_v4.8-stable_win64.exe --path D:\pixel\game
 ```
 
+**Look at chapter two straight away.** Starts the morning after Kevin with a decent Bayern and €3,500. It never saves, so your own game is safe.
+
+```powershell
+& D:\pixel\tools\godot\Godot_v4.8-stable_win64.exe --path D:\pixel\game -- chapter2
+```
+
 **Check physics, garage and pause menu**
 
 ```powershell

@@ -8,14 +8,16 @@ Every model, texture, sound and letter is made by a script in `art`. Run it, and
 | Script | Makes | About |
 |---|---|---|
 | `build_blocks.py` | The street of The Blocks | The Blocks: street, apartment buildings and props for district 1. |
-| `build_cars.py` | The seven cars | The seven starter cars. |
+| `build_cars.py` | The nine cars | The seven starter cars, and the two that come with the Industrial zone. |
 | `build_font.py` | The pixel font | Draws the game's own pixel font and writes game/font/pixel.ttf. |
 | `build_home.py` | The driveway | Where you start: your parents' driveway. |
+| `build_industrial.py` | The Industrial zone, with its four roads | The Industrial zone: four kinds of road, a railway track, factories and props for district 2. |
 | `build_kits.py` | A body kit per car | A fitted body kit for each car: lip, side skirts, diffuser and spoiler. |
 | `build_parts.py` | Loose parts for shops and ads | The loose parts you can fit, pull out or see in shops and ads. |
-| `build_people.py` | Portraits | Portraits of everyone in the story, built from the descriptions in game/data/blocks.json. |
+| `build_people.py` | Portraits | Portraits of everyone in the story, built from the descriptions in game/data/blocks.json and industrial.json. |
 | `build_sounds.py` | Short sounds and background noise | Makes every short sound and background noise, and writes them to game/sounds. |
 | `build_textures.py` | Surface textures | Surface textures for walls, roads, grass and so on, written to game/textures. |
+| `build_truck.py` | Frau Diesel's truck | Brunhilde, Frau Diesel's truck: a cab-over tractor without its trailer. 5.9 m long, 2.5 m wide. |
 | `build_warehouse.py` | The warehouse and the lift | The rented warehouse, closed on all sides, and the two-post lift you can buy for it. |
 | `build_wheels.py` | Tires and rims | Every tire size in game/data/tires.json at its true size, and every rim design. |
 

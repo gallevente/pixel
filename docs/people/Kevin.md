@@ -9,12 +9,12 @@ flawless_s: 16.93
 
 ![[face-kevin.png]]
 
-**Number 40 and boss of The Blocks** on [[The Board]]. Volkswerk Gulf "Bassline". Mostly subwoofer, the rest is turbo.
+**Number 40 and boss of The Blocks** on [[The Board]], The Blocks. Volkswerk Gulf "Bassline". Mostly subwoofer, the rest is turbo.
 
 |  |  |
 |---|---|
 | Car | [[Gulf]] |
-| Race | 1/4 mile |
+| Race | 1/4 mile on asphalt |
 | First win | €1500 and Kevin's subwoofer |
 | Rematch | €750 |
 | Power and weight | 148 hp, 1270 kg |
@@ -44,7 +44,7 @@ Changed on the car: +20 kg, +58% torque, +24% at high revs, tires with grip 1.12
 > **Kevin:** DROP! THE! BASS!
 > **Mia:** You can try again whenever you like. Please do. I live here.
 
-Before: [[Toni]]. After this, The Blocks is yours. See [[Story]].
+Before: [[Toni]]. Next: [[Jana]]. After this, The Blocks is yours. See [[Story]].
 
 > [!info]- Made from `blocks.json`
 > Refreshed by `tools/build_vault.py`. Write below **My notes**, that part is kept.

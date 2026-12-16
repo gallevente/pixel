@@ -3,7 +3,7 @@ tags: [project]
 ---
 # Status
 
-**16 December 2026.** The first district is playable from the title screen to the boss.
+**16 December 2026.** The first two districts are playable: The Blocks and the Industrial zone. To see the second one straight away: [[How to run it]].
 
 | Step of the roadmap | |
 |---|---|
@@ -12,7 +12,7 @@ tags: [project]
 | 2. Garage | Playable |
 | 3. Parts hunt | Playable |
 | **4. First version** | **Playable, polished once. Open: wraps, real sounds, and strangers finishing it without help** |
-| 5. Full game | Not started |
+| **5. Full game** | **Started: the Industrial zone is in. Open: Harbour, Ring Road, Airfield, expert mode, junkyard, barn finds, pink slips, roll racing, livery editor** |
 | 6. Port and release | Not started |
 | 7. Online | Not started |
 

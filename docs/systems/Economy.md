@@ -6,7 +6,7 @@ gdd: "12"
 
 | Money in | |
 |---|---|
-| Taking somebody's place | €90 ([[Dominik]]) to €1,500 ([[Kevin]]) |
+| Taking somebody's place | €90 ([[Dominik]]) to €1,500 ([[Kevin]]), and €800 ([[Jana]]) to €5,000 ([[Frau Diesel]]) in the Industrial zone |
 | Rematch | Half |
 | Losing | €10 plus 8% of the prize |
 | The crowd | Up to 30% extra for a good looking car, see [[Style and crowd]] |
@@ -20,10 +20,14 @@ gdd: "12"
 | [[Tools]] | €25 to €900 |
 | [[Warehouse]] | €2,000 |
 | [[Cars]] | €700 to €3,400 in good condition |
+| [[Engine swaps]] | €420 to €3,400 rebuilt, a third to half of that used |
+| [[Turbos]] | €690 or €1,250 |
 
 ## Pace
 
 You start with €300. Six simulated players all finished The Blocks in **49 to 63 races**, on **day 14 to 17**, usually ending in a [[Civet]] or a [[Bayern]]. Racing stays worth more than flipping parts full time. That is one of the [[Tests]].
+
+The Industrial zone has only been checked race by race, not as a whole climb: bolt-on parts win against the first three, an engine gets you to about the middle, and a turbo to the end.
 
 You can never get stuck: Ferdi patches a broken car for free, and losing still pays something.
 

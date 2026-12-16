@@ -32,7 +32,7 @@ func _run() -> void:
 		var foe: Dictionary = game.info.rivals[i]
 		facts.racers[foe.id] = {
 			rank = game.rank_of(i), hp = game.power(game.rival_spec()), mass = game.rival_spec().mass - 75.0,
-			time = game.flawless(game.rival_spec(), game.distance(i)).finish, length = "1/4" if foe.get("quarter", false) else "1/8",
+			time = game.run_time(false, i), length = game.mile(i), road = game.road(i).name,
 		}
 	var file := FileAccess.open(out + "/facts.json", FileAccess.WRITE)
 	file.store_string(JSON.stringify(facts, "\t"))
@@ -49,6 +49,8 @@ func _run() -> void:
 		if c is Control:
 			c.hide()
 	for id in game.cars:
+		if game.cars[id].get("npc", false):
+			continue
 		var strip := Image.create(400 * 3, 230, false, Image.FORMAT_RGB8)
 		for i in 3:
 			var car: Dictionary = game.make_car(id, game.cars[id].colors[0], 70.0)

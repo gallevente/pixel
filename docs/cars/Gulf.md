@@ -25,6 +25,16 @@ quarter_s: 19.89
 | Flawless 1/8 mile, stock | 13.15 s |
 | Flawless 1/4 mile, stock | 19.89 s |
 
+## Other engines
+
+| Engine | Power | Rebuilt | Fits |
+|---|---|---|---|
+| Volkswerk 1.9 TD Sport | 149 hp | €950 | Bolts in |
+| Volkswerk 1.8 Turbo | 180 hp | €1150 | Bolts in |
+| Volkswerk 2.8 VR | 203 hp | €1500 | Needs mounts |
+
+More in [[Engine swaps]].
+
 ## Wheels and tires
 
 Comes on **195/60 R15**. These sizes fit: 195/60 R15, 205/55 R15, 205/60 R15, 195/55 R16, 205/50 R16, 205/55 R16, 225/50 R16, 205/40 R17, 205/45 R17, 215/45 R17, 225/45 R17, 215/35 R18, 225/35 R18, 225/40 R18. See [[Tires]] and [[Wheels]].
@@ -44,6 +54,7 @@ More in [[Body kits]].
 
 - [[Rudi]], number 49: Volkswerk Gulf, 380,000 km, still on the first clutch
 - [[Kevin]], number 40: Volkswerk Gulf "Bassline". Mostly subwoofer, the rest is turbo
+- [[Tarek]], number 35: Volkswerk Gulf 1.9 TD Sport. The welds are nicer than the car
 
 ## Behind the scenes
 

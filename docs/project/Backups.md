@@ -10,4 +10,8 @@ Zips in `D:\pixel\backups`, one after every finished step. Each holds the design
 > [!warning] All on one drive
 > The backups are on the same disk as the project. If that disk dies, both are gone. A copy somewhere else now and then is worth it.
 
-There is no version control yet. Git would keep every small step instead of only the big ones.
+Since 16 December 2026 there is also **Git**, which keeps every small step. The history is in `D:\pixel\.git`, only on this PC. To see it:
+
+```powershell
+git -C D:\pixel log --oneline
+```

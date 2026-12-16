@@ -25,6 +25,15 @@ quarter_s: 21.03
 | Flawless 1/8 mile, stock | 13.96 s |
 | Flawless 1/4 mile, stock | 21.03 s |
 
+## Other engines
+
+| Engine | Power | Rebuilt | Fits |
+|---|---|---|---|
+| Opal 1.8 16V | 125 hp | €620 | Bolts in |
+| Opal 2.0 Turbo | 189 hp | €1650 | Needs mounts |
+
+More in [[Engine swaps]].
+
 ## Wheels and tires
 
 Comes on **165/65 R14**. These sizes fit: 155/70 R13, 165/65 R13, 155/65 R14, 165/65 R14, 175/60 R14, 185/55 R14, 185/60 R14, 165/55 R15, 175/55 R15, 185/55 R15, 195/50 R15, 185/45 R16, 195/45 R16, 195/40 R17, 205/40 R17. See [[Tires]] and [[Wheels]].

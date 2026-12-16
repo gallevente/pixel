@@ -9,12 +9,12 @@ flawless_s: 12.96
 
 ![[face-petra.png]]
 
-**Number 48** on [[The Board]]. Suzumi Swallow 1.3, stock and screaming.
+**Number 48** on [[The Board]], The Blocks. Suzumi Swallow 1.3, stock and screaming.
 
 |  |  |
 |---|---|
 | Car | [[Swallow]] |
-| Race | 1/8 mile |
+| Race | 1/8 mile on asphalt |
 | First win | €170 |
 | Rematch | €85 |
 | Power and weight | 68 hp, 800 kg |

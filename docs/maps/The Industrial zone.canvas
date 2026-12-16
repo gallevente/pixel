@@ -1,0 +1,383 @@
+{
+	"nodes": [
+		{
+			"id": "18d5fdcdd3c2cb3c",
+			"type": "text",
+			"text": "# The Industrial zone\nFrom number 39 to number 30. Rules: [[The Board]]. Scenes: [[Story]]",
+			"x": 0,
+			"y": -420,
+			"width": 620,
+			"height": 120,
+			"color": "6"
+		},
+		{
+			"id": "ac9ad02987ca41d8",
+			"type": "text",
+			"text": "## Arrival\n[[Mia]] shows you round and leaves quickly. Your name goes on the wall in chalk.\n*\"Paint is for people who stay.\"*",
+			"x": -560,
+			"y": 0,
+			"width": 400,
+			"height": 190,
+			"color": "4"
+		},
+		{
+			"id": "6faf542c3ca73a50",
+			"type": "file",
+			"file": "docs/images/face-jana.png",
+			"x": 0,
+			"y": 0,
+			"width": 200,
+			"height": 150
+		},
+		{
+			"id": "1d993de6f276ae6d",
+			"type": "text",
+			"text": "## 39  [[Jana]]\n[[Loganov]], 143 hp\n1/4 mile, concrete slabs, 16.66 s\n**€800**",
+			"x": 210,
+			"y": 0,
+			"width": 300,
+			"height": 190,
+			"color": "2"
+		},
+		{
+			"id": "f8b8b9a68e1f255c",
+			"type": "file",
+			"file": "docs/images/face-pavel.png",
+			"x": 660,
+			"y": 0,
+			"width": 200,
+			"height": 150
+		},
+		{
+			"id": "837ba461d6b9b8d9",
+			"type": "text",
+			"text": "## 38  [[Pavel]]\n[[Volta]], 194 hp\n1/8 mile, gravel, 11.27 s\n**€950**",
+			"x": 870,
+			"y": 0,
+			"width": 300,
+			"height": 190
+		},
+		{
+			"id": "0103a36996a12201",
+			"type": "text",
+			"text": "**After 2**\nGO HOME, in the dust on your car. [[Uncle Ferdi]] explains [[Engine swaps]].",
+			"x": 840,
+			"y": 250,
+			"width": 360,
+			"height": 140,
+			"color": "6"
+		},
+		{
+			"id": "fda44d77964ad0b8",
+			"type": "file",
+			"file": "docs/images/face-miro.png",
+			"x": 1320,
+			"y": 0,
+			"width": 200,
+			"height": 150
+		},
+		{
+			"id": "8f9224bd589b4485",
+			"type": "text",
+			"text": "## 37  [[Miro]]\n[[Swallow]], 133 hp\n1/8 mile, cobblestones, 11.44 s\n**€1100**",
+			"x": 1530,
+			"y": 0,
+			"width": 300,
+			"height": 190
+		},
+		{
+			"id": "35d8bbe135459932",
+			"type": "file",
+			"file": "docs/images/face-birgit.png",
+			"x": 1980,
+			"y": 0,
+			"width": 200,
+			"height": 150
+		},
+		{
+			"id": "30a32fefa8cf4800",
+			"type": "text",
+			"text": "## 36  [[Birgit]]\n[[Audax]], 221 hp\n1/2 mile, asphalt, 24.24 s\n**€1300**",
+			"x": 2190,
+			"y": 0,
+			"width": 300,
+			"height": 190,
+			"color": "3"
+		},
+		{
+			"id": "e860065c1282bfd4",
+			"type": "text",
+			"text": "**After 4**\n[[Viktor]] looked under your hood and went white.",
+			"x": 2550,
+			"y": 25,
+			"width": 360,
+			"height": 140,
+			"color": "6"
+		},
+		{
+			"id": "945522195afc8e90",
+			"type": "file",
+			"file": "docs/images/face-tarek.png",
+			"x": 1980,
+			"y": 500,
+			"width": 200,
+			"height": 150
+		},
+		{
+			"id": "ef963fde025a1315",
+			"type": "text",
+			"text": "## 35  [[Tarek]]\n[[Gulf]], 202 hp\n1/4 mile, concrete slabs, 15.78 s\n**€1500**",
+			"x": 2190,
+			"y": 500,
+			"width": 300,
+			"height": 190,
+			"color": "2"
+		},
+		{
+			"id": "6c44ddfd2c5d7718",
+			"type": "file",
+			"file": "docs/images/face-olli.png",
+			"x": 1320,
+			"y": 500,
+			"width": 200,
+			"height": 150
+		},
+		{
+			"id": "1e72b437e28ce325",
+			"type": "text",
+			"text": "## 34  [[Olli and Ulli]]\n[[Civet]], 212 hp\n1/4 mile, cobblestones, 15.97 s\n**€1750**",
+			"x": 1530,
+			"y": 500,
+			"width": 300,
+			"height": 190,
+			"color": "2"
+		},
+		{
+			"id": "9cf546f540f7a590",
+			"type": "file",
+			"file": "docs/images/face-zofia.png",
+			"x": 660,
+			"y": 500,
+			"width": 200,
+			"height": 150
+		},
+		{
+			"id": "e7365b3218513815",
+			"type": "text",
+			"text": "## 33  [[Zofia]]\n[[Alba]], 250 hp\n1/2 mile, asphalt, 22.82 s\n**€2000**",
+			"x": 870,
+			"y": 500,
+			"width": 300,
+			"height": 190,
+			"color": "3"
+		},
+		{
+			"id": "716957e6bd2bf21e",
+			"type": "text",
+			"text": "**After 7**\nA photo in the canteen: Ferdi, a trophy, and somebody cut out with scissors.",
+			"x": 840,
+			"y": 750,
+			"width": 360,
+			"height": 140,
+			"color": "6"
+		},
+		{
+			"id": "227add65da85da87",
+			"type": "file",
+			"file": "docs/images/face-henk.png",
+			"x": 0,
+			"y": 500,
+			"width": 200,
+			"height": 150
+		},
+		{
+			"id": "504cb4af14544eba",
+			"type": "text",
+			"text": "## 32  [[Henk]]\n[[Volta]], 301 hp\n1/4 mile, gravel, 15.17 s\n**€2300**",
+			"x": 210,
+			"y": 500,
+			"width": 300,
+			"height": 190,
+			"color": "2"
+		},
+		{
+			"id": "21d7fce3eec6a40b",
+			"type": "file",
+			"file": "docs/images/face-viktor.png",
+			"x": 0,
+			"y": 1000,
+			"width": 200,
+			"height": 150
+		},
+		{
+			"id": "24ac68ed734c7539",
+			"type": "text",
+			"text": "## 31  [[Viktor]]\n[[Bayern]], 256 hp\n1/2 mile, concrete slabs, 22.58 s\n**€2700**",
+			"x": 210,
+			"y": 1000,
+			"width": 300,
+			"height": 190,
+			"color": "3"
+		},
+		{
+			"id": "96d17ae1a4d3b979",
+			"type": "text",
+			"text": "**After 9**\nThe airfield? Ferdi hears a kettle. He has no kettle.",
+			"x": 180,
+			"y": 1250,
+			"width": 360,
+			"height": 140,
+			"color": "6"
+		},
+		{
+			"id": "8ab9eb2c9615426d",
+			"type": "file",
+			"file": "docs/images/face-diesel.png",
+			"x": 660,
+			"y": 1000,
+			"width": 200,
+			"height": 150
+		},
+		{
+			"id": "8fc27f220b9f935f",
+			"type": "text",
+			"text": "## 30  [[Frau Diesel]]  BOSS\nBrunhilde, a truck, 1347 hp\n1/2 mile, asphalt, 22.17 s\n**€5000** and her air horn",
+			"x": 870,
+			"y": 1000,
+			"width": 300,
+			"height": 190,
+			"color": "1"
+		},
+		{
+			"id": "e1fc1e208ec3d0b1",
+			"type": "text",
+			"text": "**After Frau Diesel**\nYour name, in truck paint. And one sentence from Ferdi.",
+			"x": 840,
+			"y": 1250,
+			"width": 360,
+			"height": 140,
+			"color": "6"
+		},
+		{
+			"id": "f9ec56fe69383c06",
+			"type": "text",
+			"text": "Orange: quarter mile\nYellow: half mile\nRed: boss\nPurple: a story scene",
+			"x": 700,
+			"y": -420,
+			"width": 280,
+			"height": 140
+		}
+	],
+	"edges": [
+		{
+			"id": "874edf79addf187c",
+			"fromNode": "ac9ad02987ca41d8",
+			"fromSide": "right",
+			"toNode": "6faf542c3ca73a50",
+			"toSide": "left"
+		},
+		{
+			"id": "918eae8701f2e8d0",
+			"fromNode": "837ba461d6b9b8d9",
+			"fromSide": "bottom",
+			"toNode": "0103a36996a12201",
+			"toSide": "top",
+			"color": "6"
+		},
+		{
+			"id": "e4a2f4aecfd39ad9",
+			"fromNode": "1d993de6f276ae6d",
+			"fromSide": "right",
+			"toNode": "f8b8b9a68e1f255c",
+			"toSide": "left"
+		},
+		{
+			"id": "43e87f2575d8981b",
+			"fromNode": "837ba461d6b9b8d9",
+			"fromSide": "right",
+			"toNode": "fda44d77964ad0b8",
+			"toSide": "left"
+		},
+		{
+			"id": "2be64fb789a7095c",
+			"fromNode": "30a32fefa8cf4800",
+			"fromSide": "right",
+			"toNode": "e860065c1282bfd4",
+			"toSide": "left",
+			"color": "6"
+		},
+		{
+			"id": "bfcebc9d904322a4",
+			"fromNode": "8f9224bd589b4485",
+			"fromSide": "right",
+			"toNode": "35d8bbe135459932",
+			"toSide": "left"
+		},
+		{
+			"id": "4d152ec57218b3be",
+			"fromNode": "30a32fefa8cf4800",
+			"fromSide": "bottom",
+			"toNode": "ef963fde025a1315",
+			"toSide": "top"
+		},
+		{
+			"id": "582d8b32ef97da26",
+			"fromNode": "945522195afc8e90",
+			"fromSide": "left",
+			"toNode": "1e72b437e28ce325",
+			"toSide": "right"
+		},
+		{
+			"id": "770f2c2223554f10",
+			"fromNode": "e7365b3218513815",
+			"fromSide": "bottom",
+			"toNode": "716957e6bd2bf21e",
+			"toSide": "top",
+			"color": "6"
+		},
+		{
+			"id": "57b6c17b42693f89",
+			"fromNode": "6c44ddfd2c5d7718",
+			"fromSide": "left",
+			"toNode": "e7365b3218513815",
+			"toSide": "right"
+		},
+		{
+			"id": "5ed21648d2044abc",
+			"fromNode": "9cf546f540f7a590",
+			"fromSide": "left",
+			"toNode": "504cb4af14544eba",
+			"toSide": "right"
+		},
+		{
+			"id": "f2e8fc170ac1ab0b",
+			"fromNode": "24ac68ed734c7539",
+			"fromSide": "bottom",
+			"toNode": "96d17ae1a4d3b979",
+			"toSide": "top",
+			"color": "6"
+		},
+		{
+			"id": "024c5b6d37f96472",
+			"fromNode": "504cb4af14544eba",
+			"fromSide": "bottom",
+			"toNode": "24ac68ed734c7539",
+			"toSide": "top"
+		},
+		{
+			"id": "f6cc45288259bb2e",
+			"fromNode": "8fc27f220b9f935f",
+			"fromSide": "bottom",
+			"toNode": "e1fc1e208ec3d0b1",
+			"toSide": "top",
+			"color": "6"
+		},
+		{
+			"id": "8857ed9e011ba358",
+			"fromNode": "24ac68ed734c7539",
+			"fromSide": "right",
+			"toNode": "8ab9eb2c9615426d",
+			"toSide": "left"
+		}
+	]
+}

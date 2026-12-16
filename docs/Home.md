@@ -8,6 +8,10 @@ A 2.5D drag racing and car building game with a pixel look. You start with a tir
 
 ![[street-start.png]]
 
+Chapter two: the Industrial zone.
+
+![[zone-truck.png]]
+
 ## Maps
 
 | Map | What it shows |
@@ -15,14 +19,15 @@ A 2.5D drag racing and car building game with a pixel look. You start with a tir
 | [[Game map.canvas\|Game map]] | Every system and how they feed each other |
 | [[Player loop.canvas\|Player loop]] | One day in the game, from morning news to race night |
 | [[The Blocks.canvas\|The Blocks]] | The climb from number 50 to the boss, with the story |
-| [[Car line-up.canvas\|Car line-up]] | All seven cars next to each other |
+| [[The Industrial zone.canvas\|The Industrial zone]] | Chapter two: from number 39 to Frau Diesel |
+| [[Car line-up.canvas\|Car line-up]] | The seven starter cars next to each other |
 | [[Code map.canvas\|Code map]] | Which script uses which |
 | [[Build pipeline.canvas\|Build pipeline]] | From Blender script to game |
 
 ## The game
 
-- **Racing:** [[Drag race]] · [[Controls]] · [[Driving physics]] · [[Weather]] · [[Time slip]] · [[Pause menu]]
-- **Building:** [[Jobs]] · [[Skills]] · [[Tools]] · [[Tuning]] · [[Wear and risk]] · [[Places]] · [[Warehouse]] · [[Two-post lift]]
+- **Racing:** [[Drag race]] · [[Controls]] · [[Driving physics]] · [[Weather]] · [[Roads]] · [[Time slip]] · [[Pause menu]]
+- **Building:** [[Jobs]] · [[Skills]] · [[Tools]] · [[Engine swaps]] · [[Turbos]] · [[Tuning]] · [[Wear and risk]] · [[Places]] · [[Warehouse]] · [[Two-post lift]]
 - **Trading:** [[Makobook]] · [[Sellers]] · [[Hidden faults]] · [[Tunershop]] · [[ShitboxForum]]
 - **Looks:** [[Paint jobs]] · [[Body kits]] · [[Wheels]] · [[Tires]] · [[Style and crowd]]
 - **Getting ahead:** [[Core loop]] · [[Economy]] · [[The Board]] · [[Story]] · [[First five minutes]] · [[Hints]]

@@ -9,12 +9,12 @@ flawless_s: 17.08
 
 ![[face-lars.png]]
 
-**Number 42** on [[The Board]]. Suzumi Swallow with no interior, no heating and no mercy.
+**Number 42** on [[The Board]], The Blocks. Suzumi Swallow with no interior, no heating and no mercy.
 
 |  |  |
 |---|---|
 | Car | [[Swallow]] |
-| Race | 1/4 mile |
+| Race | 1/4 mile on asphalt |
 | First win | €600 |
 | Rematch | €300 |
 | Power and weight | 88 hp, 690 kg |

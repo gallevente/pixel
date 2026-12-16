@@ -9,12 +9,12 @@ flawless_s: 13.52
 
 ![[face-rudi.png]]
 
-**Number 49** on [[The Board]]. Volkswerk Gulf, 380,000 km, still on the first clutch.
+**Number 49** on [[The Board]], The Blocks. Volkswerk Gulf, 380,000 km, still on the first clutch.
 
 |  |  |
 |---|---|
 | Car | [[Gulf]] |
-| Race | 1/8 mile |
+| Race | 1/8 mile on asphalt |
 | First win | €130 |
 | Rematch | €65 |
 | Power and weight | 84 hp, 1320 kg |

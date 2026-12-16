@@ -9,12 +9,12 @@ flawless_s: 11.6
 
 ![[face-nadia.png]]
 
-**Number 43** on [[The Board]]. Hondo Civet, stripped and tuned.
+**Number 43** on [[The Board]], The Blocks. Hondo Civet, stripped and tuned.
 
 |  |  |
 |---|---|
 | Car | [[Civet]] |
-| Race | 1/8 mile |
+| Race | 1/8 mile on asphalt |
 | First win | €500 |
 | Rematch | €250 |
 | Power and weight | 124 hp, 1005 kg |

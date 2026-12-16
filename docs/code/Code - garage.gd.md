@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 793
+lines: 878
 ---
 # garage.gd
 
-`game/garage/garage.gd`, 793 lines
+`game/garage/garage.gd`, 878 lines
 
 The driveway: your car on the left, what you can do with it on the right. Drag on the car to look around. All rules live in game.gd; this only shows them.
 
@@ -18,10 +18,13 @@ Nothing else uses it.
 
 | Part | Function | What it does |
 |---|---|---|
+| World | `_sky_now()` | Race night has its own clock and its own weather. |
 | World | `_input()` | A tap skips the job scene, Escape opens the menu. |
+| World | `_show_hoist()` | The hoist stands at the nose while an engine is being swapped. Returns the engine that hangs on it. |
 | World | `_set_lift()` | Puts the car up: on the lift if you have one, otherwise on four stands. |
 | Pages | `_follow_hint()` | Goes to the place the hint talks about. |
 | Pages | `open_job_for()` | Opens the job that fits this part, with the part already picked. Works for parts you own and new ones. |
+| Pages | `_describe_engine()` | What this engine would do for the car, before you pay for it. |
 | Doing things | `_work()` | Plays a short scene while the clock runs, then shows how it went. |
 
 Back to [[Architecture]] or [[Code files]].

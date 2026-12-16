@@ -25,6 +25,15 @@ quarter_s: 18.42
 | Flawless 1/8 mile, stock | 12.39 s |
 | Flawless 1/4 mile, stock | 18.42 s |
 
+## Other engines
+
+| Engine | Power | Rebuilt | Fits |
+|---|---|---|---|
+| Hondo 1.6 VTi | 160 hp | €1250 | Bolts in |
+| Hondo 2.0 Type K | 200 hp | €2300 | Needs mounts |
+
+More in [[Engine swaps]].
+
 ## Wheels and tires
 
 Comes on **185/60 R14**. These sizes fit: 175/60 R14, 185/55 R14, 185/60 R14, 175/55 R15, 185/55 R15, 195/50 R15, 185/45 R16, 195/45 R16, 195/40 R17, 205/40 R17. See [[Tires]] and [[Wheels]].
@@ -44,6 +53,7 @@ More in [[Body kits]].
 
 - [[Ondra]], number 45: Hondo Civet 1.6, borrowed from his sister
 - [[Nadia]], number 43: Hondo Civet, stripped and tuned
+- [[Olli and Ulli]], number 34: Hondo Civet 1.6 VTi. Two owners, one licence
 
 ## Behind the scenes
 

@@ -9,12 +9,12 @@ flawless_s: 11.94
 
 ![[face-uwe.png]]
 
-**Number 44** on [[The Board]]. Audax 4A quattra. Never smiles.
+**Number 44** on [[The Board]], The Blocks. Audax 4A quattra. Never smiles.
 
 |  |  |
 |---|---|
 | Car | [[Audax]] |
-| Race | 1/8 mile |
+| Race | 1/8 mile on asphalt |
 | First win | €420 |
 | Rematch | €210 |
 | Power and weight | 130 hp, 1490 kg |

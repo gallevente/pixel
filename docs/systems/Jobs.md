@@ -4,7 +4,7 @@ gdd: "7"
 ---
 # Jobs
 
-26 things you can do to a car. Every job needs a skill level, hours of daylight and sometimes a tool. You do it yourself, or [[Uncle Ferdi]] does it for money.
+28 things you can do to a car. Every job needs a skill level, hours of daylight and sometimes a tool. You do it yourself, or [[Uncle Ferdi]] does it for money.
 
 ![[jobs.png]]
 
@@ -26,8 +26,8 @@ gdd: "7"
 |---|---|---|---|---|---|---|
 | **Oil and spark plugs**<br>*Old oil makes the engine wear twice as fast.* | Engines 0 | 1 h | - | - | Supermarket oil €15 | - |
 | **Timing belt**<br>*If it snaps, it takes the engine with it.* | Engines 3 | 8 h | Torque wrench | Partly | Belt kit €45 | - |
-| **Clutch**<br>*The gearbox has to come out. Cancel your weekend.* | Mechanics 4 | 16 h ⬆ | Jack stands | Partly | Standard clutch €120 / Sport clutch €230 | holds +90 Nm |
-| **Driveshafts**<br>*Greasy, heavy, and they only click when you turn.* | Mechanics 2 | 5 h ⬆ | Jack stands | Yes | Driveshafts €95 | - |
+| **Clutch**<br>*The gearbox has to come out. Cancel your weekend.* | Mechanics 4 | 16 h ⬆ | Jack stands | Partly | Standard clutch €120 / Sport clutch €230 / Racing clutch €460 | holds +220 Nm |
+| **Driveshafts**<br>*Greasy, heavy, and they only click when you turn.* | Mechanics 2 | 5 h ⬆ | Jack stands | Yes | Driveshafts €95 / Forged driveshafts €380 | takes +80% torque |
 | **Replacement gearbox**<br>*From a car that died of something else.* | Mechanics 5 | 16 h ⬆ | Jack stands | Partly | Gearbox €260 | - |
 | **Refresh the engine**<br>*Head off, new gaskets and rings. Each refresh restores a little less.* | Engines 4 | 20 h | Torque wrench | Partly | €90 | - |
 
@@ -45,6 +45,8 @@ gdd: "7"
 | **Sport intake**<br>*A few bolts, a few clamps and a lot of noise.* | Engines 1 | 2 h | - | Yes | Sport intake €80 | +5% torque |
 | **Bolt-on exhaust**<br>*The rusty bolts are the hard part. Wakes the whole block.* | Mechanics 1 | 3 h ⬆ | Jack stands | Yes | Sport exhaust €140 | +8% at high revs, -5 kg |
 | **ECU tune**<br>*Unlocks ignition and launch control.* | Electronics 3 | 5 h | Laptop and cable | Partly | Unlocked ECU €90 | +3% torque |
+| **Engine swap**<br>*Out with the old heart, in with a bigger one. It comes with its own gearbox.* | Engines 4 | 24 h | Engine hoist | Partly | see [[Engine swaps]] | - |
+| **Turbo kit**<br>*Free power, they said. Unlocks the boost slider.* | Engines 5 | 16 h ⬆ | Jack stands | Partly | Small turbo kit €690 / Big turbo kit €1250 | up to 1.5 bar, +18 kg |
 
 ## Handling
 

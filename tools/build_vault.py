@@ -32,18 +32,24 @@ if "--facts" in sys.argv:
                     "--script", os.path.join(ROOT, "tools", "vault_facts.gd"), "--", PICTURES], env=env, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     shutil.rmtree(env["APPDATA"], ignore_errors=True)
 
-garage, cars, tires, shop, blocks = (json.loads(read(DATA, n + ".json")) for n in ("garage", "cars", "tires", "makobook", "blocks"))
+garage, cars, tires, shop, engines = (json.loads(read(DATA, n + ".json")) for n in ("garage", "cars", "tires", "makobook", "engines"))
+districts = [json.loads(read(DATA, n + ".json")) for n in ("blocks", "industrial")]
+cars = {c: i for c, i in cars.items() if not i.get("npc")}  # her truck is not for sale
 facts = json.loads(read(PICTURES, "facts.json"))
-racers = blocks["racers"] + [blocks["boss"]]
-people = blocks["people"]
-FIRST = blocks["first_rank"]
+climbs = [d["racers"] + [d["boss"]] for d in districts]
+racers = sum(climbs, [])
+home = {r["id"]: d["name"] for d, c in zip(districts, climbs) for r in c}
+bosses = [d["boss"]["id"] for d in districts]
+people = {k: v for d in districts for k, v in d["people"].items()}
 
 # The real cars the shapes were measured from. Only for our own reference, these names never appear in the game.
 MEASURED = {
     "corsetta": "Opel Corsa C, 3 doors, 3.82 m", "swallow": "Suzuki Swift, 3 doors, 3.75 m", "gulf": "VW Golf 4, 5 doors, 4.15 m",
-    "civet": "Honda Civic sedan (1996), 4.45 m", "alba": "Alfa Romeo 147, 3 doors, 4.22 m", "bayern": "BMW E36 coupe, 4.43 m", "audax": "Audi A4 B6 sedan, 4.55 m"}
+    "civet": "Honda Civic sedan (1996), 4.45 m", "alba": "Alfa Romeo 147, 3 doors, 4.22 m", "bayern": "BMW E36 coupe, 4.43 m", "audax": "Audi A4 B6 sedan, 4.55 m", "loganov": "Dacia Logan sedan (2004), 4.25 m", "volta": "Volvo 940 estate, 4.81 m"}
 NOTE = {c: c.capitalize() for c in cars}             # id -> name of its note
 NAME = {r["id"]: r["name"] for r in racers}
+car_link = lambda r: "[[%s]]" % NOTE[r["model"]] if r["model"] in cars else "Brunhilde, a truck"
+peak = lambda e: max(a * b / 7023 for a, b in e["curve"])
 written = []
 
 
@@ -71,8 +77,8 @@ def table(head, rows):
 
 def effects(e):
     """What a part does, in words."""
-    names = {"mass": ("%+d kg", 1), "torque": ("%+d%% torque", 100), "top": ("%+d%% at high revs", 100), "drag": ("%+d%% drag", 100), "clutch": ("holds %+d Nm", 1), "transfer": ("%+d%% weight shift", 100)}
-    out = [names[k][0] % round(v * names[k][1]) for k, v in e.items() if k in names and v]
+    names = {"mass": ("%+d kg", 1), "torque": ("%+d%% torque", 100), "top": ("%+d%% at high revs", 100), "drag": ("%+d%% drag", 100), "clutch": ("holds %+d Nm", 1), "transfer": ("%+d%% weight shift", 100), "boost": ("up to %.1f bar", 0), "hold": ("takes %+d%% torque", 100)}
+    out = [names[k][0] % (v if k == "boost" else round((v - (k == "hold")) * names[k][1])) for k, v in e.items() if k in names and v]
     return out + (["tires with grip %.2f" % e["grip"]] if "grip" in e else [])
 
 
@@ -92,6 +98,12 @@ for c in cars:
     ["Price in good condition", "€%d" % i["price"]], ["Drive", f["drive"]], ["Engine", "%d cylinders, %s" % (f["cylinders"], "diesel" if f["diesel"] else "petrol")],
     ["Power", "%d hp" % f["hp"]], ["Torque", "%d Nm at %d rpm" % (f["torque"], f["torque_rpm"])], ["Rev limit", "%d rpm" % f["limiter"]], ["Weight, empty", "%d kg" % f["mass"]],
     ["Flawless 1/8 mile, stock", "%.2f s" % f["eighth"]], ["Flawless 1/4 mile, stock", "%.2f s" % f["quarter"]]])}
+
+## Other engines
+
+{table(["Engine", "Power", "Rebuilt", "Fits"], [[engines[e]["name"], "%d hp" % peak(engines[e]), "€%d" % engines[e]["price"], "Bolts in" if how == "bolt" else "Needs mounts"] for e, how in i["swaps"].items()])}
+
+More in [[Engine swaps]].
 
 ## Wheels and tires
 
@@ -117,7 +129,7 @@ More in [[Body kits]].
 note("cars/Cars", ["car"], f"""
 # Cars
 
-Seven to start with, styled after cars you see in any European parking lot, with no badges and changed names. Side by side in [[Car line-up.canvas|Car line-up]], and why they look the way they do in [[Car shapes]].
+Seven to start with and two more once the Industrial zone opens, styled after cars you see in any European parking lot, with no badges and changed names. Side by side in [[Car line-up.canvas|Car line-up]], and why they look the way they do in [[Car shapes]].
 
 {table(["Car", "Price", "Drive", "Power", "Weight", "1/8 mile", "1/4 mile"], [["[[%s]]" % NOTE[c], "€%d" % cars[c]["price"], facts["cars"][c]["drive"], "%d hp" % facts["cars"][c]["hp"], "%d kg" % facts["cars"][c]["mass"], "%.2f s" % facts["cars"][c]["eighth"], "%.2f s" % facts["cars"][c]["quarter"]] for c in by_price])}
 
@@ -132,18 +144,18 @@ def scene(lines):
 
 
 for n, r in enumerate(racers):
-    f, boss = facts["racers"][r["id"]], r is racers[-1]
-    changes = effects(r.get("effects", {}))
-    looks = ([{"replica": "Chinese replicas", "original": "original alloys", "mesh": "BBQ mesh wheels"}[r["rims"]["style"]] + ", %d inch" % r["rims"]["inch"]] if "rims" in r else []) + (["body kit: " + ", ".join(r["kit"])] if r.get("kit") else []) + (["sport exhaust"] if r.get("looks") else []) + (["purple underglow and a wall of bass"] if r.get("show") else [])
+    f, boss, where = facts["racers"][r["id"]], r["id"] in bosses, home[r["id"]]
+    changes = effects(r.get("effects", {})) + (["engine: " + engines[r["engine"]]["name"]] if "engine" in r else []) + (["turbo at %.1f bar" % r["boost"]] if "boost" in r else [])
+    looks = ([{"steel": "plain steel wheels", "replica": "Chinese replicas", "original": "original alloys", "mesh": "BBQ mesh wheels"}[r["rims"]["style"]] + ", %d inch" % r["rims"]["inch"]] if "rims" in r else []) + (["body kit: " + ", ".join(r["kit"])] if r.get("kit") else []) + (["sport exhaust"] if r.get("looks") else []) + (["purple underglow and a wall of bass"] if r.get("show") else [])
     note("people/" + r["name"], ["person", "boss" if boss else "racer"], f"""
 # {r['name']}
 
-![[face-{r['id']}.png]]
+{" ".join("![[face-%s.png]]" % w for w in dict.fromkeys([r['id']] + [w for w, _ in r['before'] if w != 'mia']))}
 
-**Number {f['rank']}{" and boss of The Blocks" if boss else ""}** on [[The Board]]. {r['car']}.
+**Number {f['rank']}{" and boss of " + where if boss else ""}** on [[The Board]], {where}. {r['car']}.
 
 {table(["", ""], [
-    ["Car", "[[%s]]" % NOTE[r["model"]]], ["Race", "%s mile" % f["length"]], ["First win", "€%d%s" % (r["prize"], " and Kevin's subwoofer" if boss else "")], ["Rematch", "€%d" % (r["prize"] // 2)],
+    ["Car", car_link(r)], ["Race", "%s mile on %s" % (f["length"], f["road"].lower())], ["First win", "€%d%s" % (r["prize"], " and " + r["trophy"]["name"] if boss else "")], ["Rematch", "€%d" % (r["prize"] // 2)],
     ["Power and weight", "%d hp, %d kg" % (f["hp"], f["mass"])], ["Flawless in this car", "%.2f s" % f["time"]], ["Driving skill", "%d%%" % round(r["skill"] * 100)]])}
 
 Changed on the car: {", ".join(changes) or "nothing, completely stock"}.{" Looks: " + ", ".join(looks) + "." if looks else ""}
@@ -160,17 +172,18 @@ Changed on the car: {", ".join(changes) or "nothing, completely stock"}.{" Looks
 
 {scene(r['wins'])}
 
-{"Before: [[%s]]." % racers[n - 1]["name"] if n else "The first one you meet."} {"Next: [[%s]]." % racers[n + 1]["name"] if not boss else "After this, The Blocks is yours. See [[Story]]."}
-""", "`blocks.json`", {"rank": f["rank"], "prize": r["prize"], "race": '"%s"' % f["length"], "flawless_s": round(f["time"], 2)})
+{"Before: [[%s]]." % racers[n - 1]["name"] if n else "The first one you meet."} {"Next: [[%s]]." % racers[n + 1]["name"] if n + 1 < len(racers) else ""}{" After this, %s is yours. See [[Story]]." % where if boss else ""}
+""", "`blocks.json`" if where == "The Blocks" else "`industrial.json`", {"rank": f["rank"], "prize": r["prize"], "race": '"%s"' % f["length"], "flawless_s": round(f["time"], 2)})
 
 note("systems/The Board", ["system"], f"""
 # The Board
 
-Fifty names, sprayed on the wall under the ring road bridge. [[Mia]] keeps it. Beat the next one and you take their place. Drawn out as a climb in [[The Blocks.canvas|The Blocks]].
+Fifty names, sprayed on the wall under the ring road bridge. [[Mia]] keeps it. Beat the next one and you take their place. Drawn out as a climb in [[The Blocks.canvas|The Blocks]] and [[The Industrial zone.canvas|The Industrial zone]].
 
 ![[board.png]]
+![[board-zone.png]]
 
-{table(["Number", "Racer", "Car", "Race", "First win", "Flawless"], [[facts["racers"][r["id"]]["rank"], "[[%s]]%s" % (r["name"], " (boss)" if r is racers[-1] else ""), "[[%s]]" % NOTE[r["model"]], facts["racers"][r["id"]]["length"], "€%d" % r["prize"], "%.2f s" % facts["racers"][r["id"]]["time"]] for r in racers])}
+{(chr(10) * 2).join("## %s%s%s" % (d["name"], chr(10) * 2, table(["Number", "Racer", "Car", "Race", "Road", "First win", "Flawless"], [[facts["racers"][r["id"]]["rank"], "[[%s]]%s" % (r["name"], " (boss)" if r["id"] in bosses else ""), car_link(r), facts["racers"][r["id"]]["length"], facts["racers"][r["id"]]["road"], "€%d" % r["prize"], "%.2f s" % facts["racers"][r["id"]]["time"]] for r in c])) for d, c in zip(districts, climbs))}
 
 *Flawless* is what that car could do in perfect hands. The racers make mistakes, so you can win with a slightly slower car.
 
@@ -178,9 +191,10 @@ Fifty names, sprayed on the wall under the ring road bridge. [[Mia]] keeps it. B
 - A **rematch** pays half and costs nobody their place.
 - Losing never costs you yours.
 - The page shows tonight's and tomorrow's road, see [[Weather]].
+- The Industrial zone opens the morning after [[Kevin]]. The Blocks stays open for rematches.
 
-Design: [[GDD#The Blocks, racer by racer]]
-""", "`blocks.json`", {"gdd": '"11"'})
+Design: [[GDD#The Blocks, racer by racer]] and [[GDD#Chapter two the Industrial zone, racer by racer]]
+""", "`blocks.json` and `industrial.json`", {"gdd": '"11"'})
 
 # --- Systems that are lists -------------------------------------------------
 tool = lambda t: garage["tools"][t]["name"] if t else "-"
@@ -190,7 +204,7 @@ for j in garage["jobs"]:
 
 
 def job_row(j):
-    products = " / ".join("%s €%d" % (p["name"], p["price"]) for p in j.get("products", [])) or ("€%d" % j["price"] if "price" in j else "its own shop page" if "shop" in j else "see [[Body kits]]" if j.get("kit") else "free")
+    products = " / ".join("%s €%d" % (p["name"], p["price"]) for p in j.get("products", [])) or ("see [[Engine swaps]]" if j["id"] == "swap" else "€%d" % j["price"] if "price" in j else "its own shop page" if "shop" in j else "see [[Body kits]]" if j.get("kit") else "free")
     what = effects(j.get("effects", {})) + [w for p in j.get("products", [])[-1:] for w in effects(p.get("effects", {}))]
     return ["**%s**<br>*%s*" % (j["name"], j["text"]), "%s %d" % (garage["skills"][j["skill"]], j["level"]), "%d h%s" % (j["hours"], " ⬆" if j.get("lift") else ""), tool(j.get("tool")), {"yes": "Yes", "partly": "Partly", "none": "No"}.get(j.get("video"), "-"), products, ", ".join(what) or "-"]
 
@@ -217,9 +231,9 @@ note("systems/Tools", ["system", "garage"], f"""
 
 Bought once, kept forever. You buy them on the page of the job that needs them.
 
-{table(["Tool", "Price", "For"], [[t["name"], "€%d" % t["price"], "a third off every job under the car, see [[Two-post lift]]" if k == "lift" else jobs_with(k)] for k, t in garage["tools"].items()])}
+{table(["Tool", "Price", "For"], [[t["name"], "€%d" % t["price"] + (", or €%d a day" % t["rent"] if "rent" in t else ""), "a third off every job under the car, see [[Two-post lift]]" if k == "lift" else jobs_with(k)] for k, t in garage["tools"].items()])}
 
-An engine hoist already stands in the [[Warehouse]], waiting for the first engine swap. See [[What is missing]].
+An engine hoist already stands in the [[Warehouse]], so there you need not buy or rent one. See [[Engine swaps]].
 """, "`garage.json`", {"gdd": '"7"'})
 
 need = {j["slot"]: j["name"] for j in garage["jobs"] if "slot" in j}
@@ -237,15 +251,15 @@ Aggressive ignition wears out the engine and can break it, see [[Wear and risk]]
 Design: [[GDD#9. Tuning]]
 """, "`garage.json`", {"gdd": '"9"'})
 
-types = {"season": "All-season", "sport": "Sport", "semi": "Semi-slick"}
+types = {"season": "All-season", "sport": "Sport", "semi": "Semi-slick", "rain": "Rain", "loose": "Gravel"}
 note("systems/Tires", ["system", "looks"], f"""
 # Tires
 
 The cheapest way to get faster. {len(tires['brands'])} brands, {len(tires['lines'])} tires, {len(tires['sizes'])} real sizes. Sold at [[Tunershop]].
 
-{table(["Tire", "Type", "From", "Grip", "Wears", "When it slides", "Rolls"], [["**%s** %s" % (t["brand"], t["name"]), types[t["type"]], "€%d" % t["price"], "%.2f" % t["grip"], "%d%%" % round(t["wear"] * 100), "nervous" if t["slide"] <= -0.03 else "forgiving" if t["slide"] >= 0.03 else "normal", "heavy" if t["rolling"] > 1.03 else "light" if t["rolling"] < 0.95 else "normal"] for t in tires["lines"]])}
+{table(["Tire", "Type", "From", "Grip", "Soaked road", "Gravel", "Wears", "When it slides", "Rolls"], [["**%s** %s" % (t["brand"], t["name"]), types[t["type"]], "€%d" % t["price"], "%.2f" % t["grip"], "%.2f" % (t["grip"] * t.get("wet", 1) * garage["roads"]["asphalt"]["soaked"]), "%.2f" % (t["grip"] * t.get("loose", 1) * garage["roads"]["gravel"]["grip"]), "%d%%" % round(t["wear"] * 100), "nervous" if t["slide"] <= -0.03 else "forgiving" if t["slide"] >= 0.03 else "normal", "heavy" if t["rolling"] > 1.03 else "light" if t["rolling"] < 0.95 else "normal"] for t in tires["lines"]])}
 
-Prices are for a 175 wide tire on a 14 inch rim. Wider and bigger costs more.
+Prices are for a 175 wide tire on a 14 inch rim. Wider and bigger costs more. Rain and gravel tires are sold once the Industrial zone is open, see [[Roads]].
 
 ## Brands
 
@@ -264,6 +278,26 @@ Sizes: {", ".join(tires['sizes'])}.
 
 Design: [[GDD#10. Customization]]
 """, "`tires.json`", {"gdd": '"10"'})
+
+fits = {e: [(c, cars[c]["swaps"][e]) for c in cars if e in cars[c]["swaps"]] for e in engines}
+note("systems/Engine swaps", ["system", "garage"], f"""
+# Engine swaps
+
+Out with the old heart, in with a bigger one. From the Industrial zone on, bolt-on parts stop being enough.
+
+![[swap.png]]
+
+{table(["Engine", "Power", "Torque", "Holds", "Rebuilt", "Goes into"], [["**%s**<br>*%s*" % (e["name"], e["text"]), "%d hp%s" % (peak(e), ", diesel" if e.get("diesel") else ""), "%d Nm" % max(p[1] for p in e["curve"]), "%d Nm" % e["strength"], "€%d" % e["price"], ", ".join("[[%s]]%s" % (NOTE[c], "" if how == "bolt" else " (mounts)") for c, how in fits[k])] for k, e in engines.items()])}
+
+- **Only realistic swaps.** A car takes the engines people really fit in it, and no others. Where that comes from: [[GDD#17. Real-life examples behind the jobs]].
+- **Mounts:** these don't bolt straight in. A kit costs €240, and the job takes half as long again.
+- An engine comes with its **own gearbox**. The old engine is yours to sell or to put back.
+- **Used** on [[Makobook]], with the usual [[Hidden faults]], or **rebuilt** at the full price.
+- You need Engines 4 and a hoist, or [[Uncle Ferdi]]. See [[Jobs]] and [[Tools]].
+- **Holds** is the torque the engine and gearbox can take. A turbo can push past it, see [[Turbos]].
+
+Design: [[GDD#Engine swaps]]
+""", "`engines.json` and `cars.json`", {"gdd": '"8"'})
 
 note("systems/Wheels", ["system", "looks"], f"""
 # Wheels
@@ -408,7 +442,7 @@ note("code/Code files", ["code"], f"""
 See [[Textures and light]].
 """, "the scripts in `game`")
 
-makes = {"build_cars.py": "The seven cars", "build_kits.py": "A body kit per car", "build_wheels.py": "Tires and rims", "build_parts.py": "Loose parts for shops and ads", "build_blocks.py": "The street of The Blocks", "build_home.py": "The driveway", "build_warehouse.py": "The warehouse and the lift", "build_people.py": "Portraits", "build_textures.py": "Surface textures", "build_sounds.py": "Short sounds and background noise", "build_font.py": "The pixel font"}
+makes = {"build_industrial.py": "The Industrial zone, with its four roads", "build_truck.py": "Frau Diesel's truck", "build_cars.py": "The nine cars", "build_kits.py": "A body kit per car", "build_wheels.py": "Tires and rims", "build_parts.py": "Loose parts for shops and ads", "build_blocks.py": "The street of The Blocks", "build_home.py": "The driveway", "build_warehouse.py": "The warehouse and the lift", "build_people.py": "Portraits", "build_textures.py": "Surface textures", "build_sounds.py": "Short sounds and background noise", "build_font.py": "The pixel font"}
 arts = {f: read(ART, f) for f in sorted(os.listdir(ART)) if f.endswith(".py")}
 note("look/Build scripts", ["look", "code"], f"""
 # Build scripts
@@ -516,30 +550,42 @@ m.edge("Race", "You", "prize, wear", "top", "bottom", RED)
 m.edge("Work", "You", "experience", "left", "right", BLUE)
 m.save()
 
+def climb(m, racers, scenes, before, trophy, columns=4):
+    """The racers of one district, left to right, then right to left, and so on."""
+    for n, r in enumerate(racers):
+        row, step = divmod(n, columns)
+        back, last = row % 2 == 1, step == columns - 1
+        x, y = (columns - 1 - step if back else step) * 660, row * 500
+        f, boss = facts["racers"][r["id"]], r is racers[-1]
+        m.picture("face " + r["id"], "face-%s.png" % r["id"], x, y, 200, 150)
+        m.text(r["id"], "## %d  [[%s]]%s\n%s, %d hp\n%s mile, %s, %.2f s\n**€%d**%s" % (f["rank"], r["name"], "  BOSS" if boss else "", car_link(r), f["hp"], f["length"], f["road"].lower(), f["time"], r["prize"], trophy if boss else ""), x + 210, y, 300, 190, RED if boss else {"1/4": ORANGE, "1/2": YELLOW}.get(f["length"]))
+        if n in scenes:  # below the racer, or beside the last one of a row
+            key, t = scenes[n]
+            m.text(key, t, x + 570 if last else x + 180, y + 25 if last else y + 250, 360, 140, PURPLE)
+            m.edge(r["id"], key, "", *(("right", "left") if last else ("bottom", "top")), PURPLE)
+        if n and step == 0:
+            m.edge(before, r["id"], "", "bottom", "top")
+        elif back:
+            m.edge("face " + before, r["id"], "", "left", "right")
+        else:
+            m.edge(before, "face " + r["id"])
+        before = r["id"]
+
+
+m = Map("The Industrial zone")
+m.text("title", "# The Industrial zone\nFrom number 39 to number 30. Rules: [[The Board]]. Scenes: [[Story]]", 0, -420, 620, 120, PURPLE)
+m.text("start", "## Arrival\n[[Mia]] shows you round and leaves quickly. Your name goes on the wall in chalk.\n*\"Paint is for people who stay.\"*", -560, 0, 400, 190, GREEN)
+climb(m, climbs[1], {1: ("after 2", "**After 2**\nGO HOME, in the dust on your car. [[Uncle Ferdi]] explains [[Engine swaps]]."), 3: ("after 4", "**After 4**\n[[Viktor]] looked under your hood and went white."), 6: ("after 7", "**After 7**\nA photo in the canteen: Ferdi, a trophy, and somebody cut out with scissors."),
+                    8: ("after 9", "**After 9**\nThe airfield? Ferdi hears a kettle. He has no kettle."), 9: ("after boss", "**After Frau Diesel**\nYour name, in truck paint. And one sentence from Ferdi.")}, "start", " and her air horn")
+m.text("legend", "Orange: quarter mile\nYellow: half mile\nRed: boss\nPurple: a story scene", 700, -420, 280, 140)
+m.save()
+
 m = Map("The Blocks")
 m.text("title", "# The Blocks\nFrom nobody to number 40. Rules: [[The Board]]. Scenes: [[Story]]", 0, -420, 620, 120, PURPLE)
 m.text("start", "## You\nA red [[Corsetta]] with a blue door, €300, and [[Uncle Ferdi]].\n*\"I've seen better ones in the river.\"*", -560, 0, 400, 190, GREEN)
 scenes = {0: ("after 1", "**After 1 win**\nYour name is on the wall. [[Mia]] may have misspelled it."), 3: ("after 4", "**After 4**\n[[Uncle Ferdi]]: a [[Corsetta]] won't be enough any more. Start looking."), 6: ("after 7", "**After 7**\nPeople ask about you. [[Dominik]] is *in the area. A lot.*"),
           9: ("after 10", "**After 10**\nFerdi was on that Board once. *Check your timing belt before you race the kid.*"), 10: ("after boss", "**After Kevin**\nSilence. The industrial zone has heard of you.")}
-before = "start"
-for n, r in enumerate(racers):  # left to right, then right to left, and so on
-    row, step = divmod(n, 4)
-    back, last = row % 2 == 1, step == 3
-    x, y = (3 - step if back else step) * 660, row * 500
-    f, boss = facts["racers"][r["id"]], r is racers[-1]
-    m.picture("face " + r["id"], "face-%s.png" % r["id"], x, y, 200, 150)
-    m.text(r["id"], "## %d  [[%s]]%s\n[[%s]], %d hp\n%s mile, %.2f s flawless\n**€%d**%s" % (f["rank"], r["name"], "  BOSS" if boss else "", NOTE[r["model"]], f["hp"], f["length"], f["time"], r["prize"], " and a subwoofer" if boss else ""), x + 210, y, 300, 190, RED if boss else ORANGE if f["length"] == "1/4" else None)
-    if n in scenes:  # below the racer, or beside the last one of a row
-        key, t = scenes[n]
-        m.text(key, t, x + 570 if last else x + 180, y + 25 if last else y + 250, 360, 140, PURPLE)
-        m.edge(r["id"], key, "", *(("right", "left") if last else ("bottom", "top")), PURPLE)
-    if n and step == 0:
-        m.edge(before, r["id"], "", "bottom", "top")
-    elif back:
-        m.edge("face " + before, r["id"], "", "left", "right")
-    else:
-        m.edge(before, "face " + r["id"])
-    before = r["id"]
+climb(m, climbs[0], scenes, "start", " and a subwoofer")
 m.text("legend", "Orange: quarter mile\nRed: boss\nPurple: a story scene", 700, -420, 280, 120)
 m.save()
 

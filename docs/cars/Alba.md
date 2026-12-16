@@ -25,6 +25,15 @@ quarter_s: 19.27
 | Flawless 1/8 mile, stock | 12.89 s |
 | Flawless 1/4 mile, stock | 19.27 s |
 
+## Other engines
+
+| Engine | Power | Rebuilt | Fits |
+|---|---|---|---|
+| Alba 2.0 Twin Flame | 149 hp | €780 | Bolts in |
+| Alba 3.2 V6 | 249 hp | €3400 | Needs mounts |
+
+More in [[Engine swaps]].
+
 ## Wheels and tires
 
 Comes on **195/60 R15**. These sizes fit: 195/60 R15, 205/55 R15, 205/60 R15, 195/55 R16, 205/50 R16, 205/55 R16, 225/50 R16, 205/40 R17, 205/45 R17, 215/45 R17, 225/45 R17, 215/35 R18, 225/35 R18, 225/40 R18. See [[Tires]] and [[Wheels]].
@@ -43,6 +52,7 @@ More in [[Body kits]].
 ## Who drives one
 
 - [[Giulia]], number 46: Alba Romera 174 on good tires. Today it starts
+- [[Zofia]], number 33: Alba 3.2 V6. Eleven layers of paint
 
 ## Behind the scenes
 

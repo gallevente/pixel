@@ -12,7 +12,9 @@ Every car has its own kit, modelled on its own bodywork. Nothing floats, and not
 |---|---|---|---|---|---|
 | [[Corsetta]] | GSY Dream | €55 | €70 | €60 | €95 |
 | [[Swallow]] | GTy | €50 | €60 | €50 | €65 |
+| [[Loganov]] | Cupa | €60 | €75 | €65 | €85 |
 | [[Alba]] | Autodelirio | €110 | €130 | €105 | €120 |
+| [[Volta]] | R-Elk | €95 | €120 | €100 | €115 |
 | [[Gulf]] | Votek R | €90 | €120 | €95 | €110 |
 | [[Civet]] | Mugel | €85 | €110 | €90 | €160 |
 | [[Audax]] | S-Lime | €120 | €150 | €125 | €90 |

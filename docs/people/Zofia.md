@@ -1,0 +1,44 @@
+---
+tags: [person, racer]
+rank: 33
+prize: 2000
+race: "1/2"
+flawless_s: 22.82
+---
+# Zofia
+
+![[face-zofia.png]]
+
+**Number 33** on [[The Board]], Industrial zone. Alba 3.2 V6. Eleven layers of paint.
+
+|  |  |
+|---|---|
+| Car | [[Alba]] |
+| Race | 1/2 mile on asphalt |
+| First win | €2000 |
+| Rematch | €1000 |
+| Power and weight | 250 hp, 1215 kg |
+| Flawless in this car | 22.82 s |
+| Driving skill | 85% |
+
+Changed on the car: -70 kg, tires with grip 1.04, engine: Alba 3.2 V6. Looks: BBQ mesh wheels, 18 inch, body kit: lip, skirts, diffuser, wing, sport exhaust.
+
+## Before the race
+
+> **Zofia:** Did you paint that yourself? With what, a broom?
+> **Zofia:** Stay behind me. The view is better there anyway.
+
+## When you win
+
+> **Zofia:** Fine. Bring it round some time. I can't look at that door any longer.
+
+## When you lose
+
+> **Zofia:** You can look at it all the way home. From behind.
+
+Before: [[Olli and Ulli]]. Next: [[Henk]].
+
+> [!info]- Made from `industrial.json`
+> Refreshed by `tools/build_vault.py`. Write below **My notes**, that part is kept.
+
+## My notes

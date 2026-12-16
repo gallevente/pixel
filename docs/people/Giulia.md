@@ -9,12 +9,12 @@ flawless_s: 12.58
 
 ![[face-giulia.png]]
 
-**Number 46** on [[The Board]]. Alba Romera 174 on good tires. Today it starts.
+**Number 46** on [[The Board]], The Blocks. Alba Romera 174 on good tires. Today it starts.
 
 |  |  |
 |---|---|
 | Car | [[Alba]] |
-| Race | 1/8 mile |
+| Race | 1/8 mile on asphalt |
 | First win | €290 |
 | Rematch | €145 |
 | Power and weight | 107 hp, 1210 kg |

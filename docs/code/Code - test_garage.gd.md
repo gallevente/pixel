@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 488
+lines: 678
 ---
 # test_garage.gd
 
-`game/test_garage.gd`, 488 lines
+`game/test_garage.gd`, 678 lines
 
 Run: godot --headless --path game --script res://test_garage.gd Checks jobs, skills, wear, tuning and saving. Never touches the real save.
 
@@ -20,6 +20,8 @@ Nothing else uses it.
 |---|---|---|
 |  | `get_part()` | A fresh part in your hands. option picks the product, or the tire line. |
 |  | `finish()` | Does a job to the end, sleeping when the day runs out. |
+|  | `cars()` | Every car a player can own, also the ones that come later. |
+|  | `take()` | Another car with every part in this condition, straight into your hands. |
 
 Back to [[Architecture]] or [[Code files]].
 

@@ -9,12 +9,12 @@ flawless_s: 13.96
 
 ![[face-dominik.png]]
 
-**Number 50** on [[The Board]]. Opal Corsetta 1.2, stock.
+**Number 50** on [[The Board]], The Blocks. Opal Corsetta 1.2, stock.
 
 |  |  |
 |---|---|
 | Car | [[Corsetta]] |
-| Race | 1/8 mile |
+| Race | 1/8 mile on asphalt |
 | First win | €90 |
 | Rematch | €45 |
 | Power and weight | 59 hp, 900 kg |

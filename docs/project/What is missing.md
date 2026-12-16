@@ -15,14 +15,17 @@ tags: [project]
 - [ ] Saved [[Tuning]] presets
 - [ ] Burnout and nitro in the [[Drag race]]
 - [ ] Expert mode with clutch and gear lever, see [[Controls]]
-- [ ] Engine swaps with a hoist. It already stands in the [[Warehouse]], waiting
+- [x] [[Engine swaps]] with a hoist
+- [x] [[Turbos]], half mile races, four [[Roads]]
 - [ ] Training for Electronics, see [[Skills]]
 - [ ] Loading an old copy after starting over, see [[Save game]]
 - [ ] Interiors
-- [ ] More districts, roll racing, pink slips, junkyard, barn finds
+- [ ] Three more districts, roll racing, pink slips, junkyard, barn finds
 
 ## Never checked
 
 - [ ] Any phone: speed, thumb reach, text size
-- [ ] Sound, by ear
+- [ ] Sound, by ear. New: the turbo, the factory at night and Frau Diesel's horn
+- [ ] The Industrial zone played from start to finish by a person. Is it fun, and is the money right?
+- [ ] Engine swaps for the Gulf and the Corsetta: not confirmed by a good source, see [[GDD#17. Real-life examples behind the jobs]]
 - [ ] Real Swift, Civic and A4 dimensions, see [[Car shapes]]

@@ -9,12 +9,12 @@ flawless_s: 18.3
 
 ![[face-ondra.png]]
 
-**Number 45** on [[The Board]]. Hondo Civet 1.6, borrowed from his sister.
+**Number 45** on [[The Board]], The Blocks. Hondo Civet 1.6, borrowed from his sister.
 
 |  |  |
 |---|---|
 | Car | [[Civet]] |
-| Race | 1/4 mile |
+| Race | 1/4 mile on asphalt |
 | First win | €350 |
 | Rematch | €175 |
 | Power and weight | 115 hp, 1080 kg |

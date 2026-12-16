@@ -9,12 +9,12 @@ flawless_s: 12.85
 
 ![[face-steve.png]]
 
-**Number 47** on [[The Board]]. Opal Corsetta, everything bolted on.
+**Number 47** on [[The Board]], The Blocks. Opal Corsetta, everything bolted on.
 
 |  |  |
 |---|---|
 | Car | [[Corsetta]] |
-| Race | 1/8 mile |
+| Race | 1/8 mile on asphalt |
 | First win | €230 |
 | Rematch | €115 |
 | Power and weight | 67 hp, 830 kg |

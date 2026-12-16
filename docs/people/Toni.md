@@ -9,12 +9,12 @@ flawless_s: 11.22
 
 ![[face-toni.png]]
 
-**Number 41** on [[The Board]]. Bayern 320 Coupe, sideways since 1997.
+**Number 41** on [[The Board]], The Blocks. Bayern 320 Coupe, sideways since 1997.
 
 |  |  |
 |---|---|
 | Car | [[Bayern]] |
-| Race | 1/8 mile |
+| Race | 1/8 mile on asphalt |
 | First win | €700 |
 | Rematch | €350 |
 | Power and weight | 166 hp, 1270 kg |

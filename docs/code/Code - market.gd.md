@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 445
+lines: 454
 ---
 # market.gd
 
-`game/market.gd`, 445 lines
+`game/market.gd`, 454 lines
 
 Buying and selling: Makobook ads, haggling, visits, Tunershop orders and the forum. Works on the save game in Game.data. No graphics here. 
 
@@ -18,7 +18,7 @@ Buying and selling: Makobook ads, haggling, visits, Tunershop orders and the for
 
 | Part | Function | What it does |
 |---|---|---|
-| Items | `build()` | Makes a part from a short description: {job, line, size}, {job, style, inch}, {job, model} or {job, product}. |
+| Items | `build()` | Makes a part from a short description: {job, line, size}, {job, style, inch}, {job, model}, {job, engine} or {job, product}. |
 | Items | `tire_price()` | Bigger and wider costs more, as everywhere. |
 | Items | `modernize()` | Saves from before tire sizes and fitted body kits: old style parts are swapped for what they would be now. |
 | Items | `value()` | What an honest person would pay for it used. |

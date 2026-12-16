@@ -25,6 +25,15 @@ quarter_s: 19.33
 | Flawless 1/8 mile, stock | 12.81 s |
 | Flawless 1/4 mile, stock | 19.33 s |
 
+## Other engines
+
+| Engine | Power | Rebuilt | Fits |
+|---|---|---|---|
+| Suzumi 1.3 GTy | 101 hp | €540 | Bolts in |
+| Suzumi 1.6 16V | 106 hp | €480 | Needs mounts |
+
+More in [[Engine swaps]].
+
 ## Wheels and tires
 
 Comes on **155/70 R13**. These sizes fit: 145/70 R13, 155/70 R13, 165/65 R13, 175/60 R13, 155/65 R14, 165/65 R14, 175/60 R14, 185/55 R14, 165/55 R15, 185/45 R16. See [[Tires]] and [[Wheels]].
@@ -44,6 +53,7 @@ More in [[Body kits]].
 
 - [[Petra]], number 48: Suzumi Swallow 1.3, stock and screaming
 - [[Lars]], number 42: Suzumi Swallow with no interior, no heating and no mercy
+- [[Miro]], number 37: Suzumi Swallow with a turbo from something bigger
 
 ## Behind the scenes
 

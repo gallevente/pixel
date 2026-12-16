@@ -25,6 +25,15 @@ quarter_s: 18.25
 | Flawless 1/8 mile, stock | 12.31 s |
 | Flawless 1/4 mile, stock | 18.25 s |
 
+## Other engines
+
+| Engine | Power | Rebuilt | Fits |
+|---|---|---|---|
+| Bayern 2.8 six | 193 hp | €1300 | Bolts in |
+| Bayern 3.0 M six | 240 hp | €3300 | Bolts in |
+
+More in [[Engine swaps]].
+
 ## Wheels and tires
 
 Comes on **205/60 R15**. These sizes fit: 195/60 R15, 205/55 R15, 205/60 R15, 195/55 R16, 205/50 R16, 205/55 R16, 225/50 R16, 205/45 R17, 215/45 R17, 225/45 R17, 215/35 R18, 225/35 R18, 225/40 R18. See [[Tires]] and [[Wheels]].
@@ -43,6 +52,7 @@ More in [[Body kits]].
 ## Who drives one
 
 - [[Toni]], number 41: Bayern 320 Coupe, sideways since 1997
+- [[Viktor]], number 31: Bayern 3.0 M six. He has never told anyone what's in it
 
 ## Behind the scenes
 
