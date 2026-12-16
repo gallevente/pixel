@@ -120,7 +120,7 @@ func _sound_and_screen(redraw: Callable) -> void:
 func _ask() -> void:
 	_clear()
 	_text("Start over?", 30, Hud.ORANGE)
-	_text("Back to day 1, with €300 and a tired Corsetta. A copy of your game from day %d stays on this device." % Game.data.day, 20, Hud.PAPER)
+	_text("Back to day 1, with €1,000 and no car. A copy of your game from day %d stays on this device." % Game.data.day, 20, Hud.PAPER)
 	_button("NO, KEEP MY GAME", _main)
 	_button("YES, START OVER", func() -> void:
 		Game.start_over()

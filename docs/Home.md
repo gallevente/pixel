@@ -4,7 +4,7 @@ aliases: [Start here, Project Pixel]
 ---
 # Project Pixel
 
-A 2.5D drag racing and car building game with a pixel look. You start with a tired Corsetta on your parents' driveway and climb the [[The Board|Board]] until you are the fastest name in town.
+A 2.5D drag racing and car building game with a pixel look. You start with €1,000 and an empty driveway, buy your first car on [[Makobook]], and climb the [[The Board|Board]] until you are the fastest name in town.
 
 ![[street-start.png]]
 

@@ -64,6 +64,9 @@ func _ready() -> void:
 	if Game.climbed: # on to the next name
 		Game.climbed = false
 		Game.rival = Game.next_rival()
+	if Game.data.choosing: # nothing to do here yet except look for a car
+		_tab = PHONE_TAB
+		_phone.page = "makobook"
 	refresh(true)
 	if Game.at_title:
 		_open_menu()
@@ -209,7 +212,7 @@ func _rebuild_car() -> void:
 	_height_shown = Game.data.tune.height / 1000.0
 	var inside: bool = Game.data.place == "warehouse"
 	_car.position.y = 0.0 if inside else 0.06
-	_car.visible = not Game.car_away()
+	_car.visible = not Game.car_away() and not Game.data.choosing
 	for c in _others:
 		c.free()
 	_others = []
@@ -417,12 +420,13 @@ func refresh(car := false) -> void:
 	_status.text = "Day %d   %s   €%d%s" % [d.day, Game.night_time() if d.hour >= Game.DAY_END else Game.clock_text(), d.cash, "" if _sky_now() == "dry" else "   " + Game.district.weather[_sky_now()].name]
 	for b: Button in _buttons.get_children() + [_hint]:
 		b.disabled = _busy
+	_sleep_button.disabled = _busy or d.choosing
 	if _cash_shown >= 0.0 and _cash_shown != d.cash:
 		Game.play("cash")
 	_cash_shown = d.cash
 	for i in TABS.size():
 		(_tab_row.get_child(i) as Button).set_pressed_no_signal(i == _tab)
-		(_tab_row.get_child(i) as Button).disabled = _busy
+		(_tab_row.get_child(i) as Button).disabled = _busy or d.choosing
 	for c in list.get_children():
 		list.remove_child(c)
 		c.queue_free()
@@ -460,6 +464,17 @@ func to_bottom() -> void:
 	await get_tree().process_frame # the new messages need a size first
 	await get_tree().process_frame
 	_scroll.scroll_vertical = int(_scroll.get_v_scroll_bar().max_value)
+
+## The first car has just been paid for: it stands on the driveway, and the story can begin.
+func welcome(ad: Dictionary) -> void:
+	_phone.page = "home"
+	open_tab(0)
+	refresh(true)
+	var lines := Game.story()
+	if lines:
+		lines = lines.duplicate()
+		lines.insert(1, ["ferdi", ad.remark])
+	await _talk.play(lines)
 
 ## Opens the job that fits this part, with the part already picked. Works for parts you own and new ones.
 func open_job_for(item: Dictionary) -> void:
@@ -804,7 +819,7 @@ func _board_row(i: int, heading: String) -> void:
 
 func _go_racing() -> void:
 	var foe: Dictionary = Game.info.rivals[Game.rival]
-	await _talk.play(Game.tell("before " + foe.id, foe.before))
+	await _talk.play(Game.tell("before " + foe.id, Game.lines_of(foe, "before")))
 	Game.data.hour = maxf(Game.data.hour, Game.DAY_END)
 	Game.save_game()
 	get_tree().change_scene_to_file("res://race/race.tscn")

@@ -340,7 +340,7 @@ func _finish() -> void:
 
 ## What they have to say about it, once per person and result.
 func _after_words(won: bool) -> void:
-	var lines: Array = Game.tell(("beaten " if won else "lost to ") + _foe.id, _foe.beaten if won else _foe.wins)
+	var lines: Array = Game.tell(("beaten " if won else "lost to ") + _foe.id, Game.lines_of(_foe, "beaten" if won else "wins"))
 	if lines:
 		await get_tree().create_timer(1.6).timeout
 		await _talk.play(lines)

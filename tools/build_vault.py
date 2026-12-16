@@ -84,7 +84,7 @@ def effects(e):
 
 # What each type really was. Only for our own reference, these names never appear in the game.
 REAL = {
-    "corsetta": {"": "made up, between the 1.0 and the 1.2", "opal10": "1.0 12V, Z10XE", "opal10d": "1.0 Twinport, Z10XEP", "opal12": "1.2 16V, Z12XE", "opal12d": "1.2 Twinport, Z12XEP", "opal14": "1.4 16V, Z14XE", "opal18": "1.8 GSi, Z18XE", "opal13cdt": "1.3 CDTI, Z13DT", "opal17di": "1.7 DI, Y17DTL", "opal17dt": "1.7 DTI, Y17DT", "opal17cdt": "1.7 CDTI, Z17DTH"},
+    "corsetta": {"": "made up. Only in games started before you could pick a car", "opal10": "1.0 12V, Z10XE", "opal10d": "1.0 Twinport, Z10XEP", "opal12": "1.2 16V, Z12XE", "opal12d": "1.2 Twinport, Z12XEP", "opal14": "1.4 16V, Z14XE", "opal18": "1.8 GSi, Z18XE", "opal13cdt": "1.3 CDTI, Z13DT", "opal17di": "1.7 DI, Y17DTL", "opal17dt": "1.7 DTI, Y17DT", "opal17cdt": "1.7 CDTI, Z17DTH"},
     "swallow": {"": "1.3, 68 hp", "suzumi10": "1.0, G10A", "suzumi13v": "1.3 16V, G13BB", "4x4": "1.3 with four-wheel drive, 2000", "suzumi13": "GTi, G13B"},
     "alba": {"": "1.6 TS ECO", "alba16": "1.6 TS", "alba20": "2.0 TS", "alba32": "3.2 GTA V6 24V", "alba19a": "1.9 JTD 101", "alba19b": "1.9 JTD 110", "alba19c": "1.9 JTD 116", "alba19d": "1.9 JTD M-Jet 120", "alba19e": "1.9 JTD 16V 140", "alba19f": "1.9 JTD 16V 150", "alba19g": "1.9 JTD 16V 170"},
     "gulf": {"": "1.9 TDI 90", "volk14": "1.4 16V", "volk16": "1.6 8V", "volk16v": "1.6 16V", "volk16f": "1.6 FSI", "volk18": "1.8 20V", "volk20": "2.0", "volk18a": "1.8 T 150", "volk18t": "1.8 T 180", "volk23": "2.3 V5, 10 valves", "volk23v": "2.3 V5, 20 valves", "volk28": "2.8 V6 4Motion", "volk32": "R32", "volk19s": "1.9 SDI", "volk19a": "1.9 TDI 101", "volk19b": "1.9 TDI 110", "volk19c": "1.9 TDI 115", "volk19d": "1.9 TDI 131", "volk19": "1.9 TDI 150"},
@@ -142,7 +142,7 @@ More in [[Body kits]].
 
 ## Who drives one
 
-{chr(10).join("- [[%s]], number %d: %s" % (r["name"], facts["racers"][r["id"]]["rank"], r["car"]) for r in drivers) or "Nobody on [[The Board]] yet."}{chr(10) + "- **You**, at the start" if c == "corsetta" else ""}
+{chr(10).join("- [[%s]], number %d: %s" % (r["name"], facts["racers"][r["id"]]["rank"], r["car"]) for r in drivers) or "Nobody on [[The Board]] yet."}{chr(10) + "- **You**, if you pick it as your first car. See [[First five minutes]]" if c in [f["model"] for f in shop["first"]["ads"]] else ""}
 
 ## Behind the scenes
 
@@ -154,7 +154,7 @@ More in [[Body kits]].
 note("cars/Cars", ["car"], f"""
 # Cars
 
-Seven to start with and two more once the Industrial zone opens, styled after cars you see in any European parking lot, with no badges and changed names. Side by side in [[Car line-up.canvas|Car line-up]], and why they look the way they do in [[Car shapes]].
+Eight from the start and the [[Volta]] once the Industrial zone opens, styled after cars you see in any European parking lot, with no badges and changed names. Side by side in [[Car line-up.canvas|Car line-up]], and why they look the way they do in [[Car shapes]].
 
 {table(["Car", "Price", "Drive", "Power", "Weight", "1/8 mile", "1/4 mile"], [["[[%s]]" % NOTE[c], "€%d" % cars[c]["price"], facts["cars"][c]["drive"], "%d hp" % facts["cars"][c]["hp"], "%d kg" % facts["cars"][c]["mass"], "%.2f s" % facts["cars"][c]["eighth"], "%.2f s" % facts["cars"][c]["quarter"]] for c in by_price])}
 
@@ -628,7 +628,7 @@ m.save()
 
 m = Map("The Blocks")
 m.text("title", "# The Blocks\nFrom nobody to number 40. Rules: [[The Board]]. Scenes: [[Story]]", 0, -420, 620, 120, PURPLE)
-m.text("start", "## You\nA red [[Corsetta]] with a blue door, €300, and [[Uncle Ferdi]].\n*\"I've seen better ones in the river.\"*", -560, 0, 400, 190, GREEN)
+m.text("start", "## You\n€1,000, an empty driveway and [[Uncle Ferdi]]. Pick a [[Corsetta]], a [[Swallow]] or a [[Loganov]].\n*\"I've seen better ones in the river.\"*", -560, 0, 400, 190, GREEN)
 scenes = {0: ("after 1", "**After 1 win**\nYour name is on the wall. [[Mia]] may have misspelled it."), 3: ("after 4", "**After 4**\n[[Uncle Ferdi]]: a [[Corsetta]] won't be enough any more. Start looking."), 6: ("after 7", "**After 7**\nPeople ask about you. [[Dominik]] is *in the area. A lot.*"),
           9: ("after 10", "**After 10**\nFerdi was on that Board once. *Check your timing belt before you race the kid.*"), 10: ("after boss", "**After Kevin**\nSilence. The industrial zone has heard of you.")}
 climb(m, climbs[0], scenes, "start", " and a subwoofer")

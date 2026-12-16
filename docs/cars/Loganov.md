@@ -66,6 +66,7 @@ More in [[Body kits]].
 ## Who drives one
 
 - [[Jana]], number 39: Dacha Loganov 1.6. Bought new, with her own money
+- **You**, if you pick it as your first car. See [[First five minutes]]
 
 ## Behind the scenes
 

@@ -22,10 +22,13 @@
 		"kevin": {"name": "Kevin", "skin": "f0c4a8", "hair": "d8b870", "cut": "capback", "top": "7a3cc0", "extra": ["chain", "headphones"]}
 	},
 	"racers": [
-		{"id": "dominik", "name": "Dominik", "model": "corsetta", "car": "Opal Corsetta 1.2, stock", "skill": 0.45, "prize": 90, "paint": "3f5f8f",
+		{"id": "dominik", "name": "Dominik", "model": "corsetta", "car": "Opal Corsetta 1.0, stock", "skill": 0.45, "prize": 90, "paint": "3f5f8f",
 			"before": [["dominik", "Is that a blue door? On a red car? Did you lose a bet?"], ["dominik", "Mine is all one colour. That's called class."]],
 			"beaten": [["dominik", "My foot slipped. The sun was in my eyes."], ["mia", "It's nine in the evening, Dominik."]],
-			"wins": [["dominik", "Ha! Tell your door I said hi."]]},
+			"wins": [["dominik", "Ha! Tell your door I said hi."]],
+			"special": {
+				"swallow": {"before": [["dominik", "Your hood is red. The car isn't. Does the rest of it know?"], ["dominik", "Mine is all one colour. That's called class."]], "wins": [["dominik", "Ha! Careful on the way home, your hood wants to leave you too."]]},
+				"loganov": {"before": [["dominik", "Taxi! Oh. Sorry. Is this one still working?"], ["dominik", "How many kinds of white is that? Mine is all one colour. That's called class."]], "wins": [["dominik", "Ha! What do I owe you for the ride?"]]}}},
 		{"id": "rudi", "name": "Rudi", "model": "gulf", "car": "Volkswerk Gulf, 380,000 km, still on the first clutch", "skill": 0.72, "prize": 130, "paint": "8c9098", "effects": {"grip": 0.72, "mass": 70, "torque": -0.06},
 			"before": [["rudi", "I drive to work with this. Twenty two years, same oil."], ["rudi", "One race, then I have to be in bed."]],
 			"beaten": [["rudi", "Good. Now I can finally change that oil."]],

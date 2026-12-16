@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 442
+lines: 454
 ---
 # phone.gd
 
-`game/garage/phone.gd`, 442 lines
+`game/garage/phone.gd`, 454 lines
 
 Your phone: Makobook, Tunershop, ShitboxForum and your own parts. Fills the garage's side panel. The rules are in market.gd.
 

@@ -108,7 +108,8 @@ func modernize() -> void:
 	for offer in d.ads + d.selling: # cars that were for sale before there were types and half miles
 		if offer.item.has("car"):
 			offer.item.car.merge({variant = "", best_quarter = 0.0, best_half = 0.0})
-	fill(AD_COUNT - d.ads.size())
+	if not d.choosing:
+		fill(AD_COUNT - d.ads.size())
 
 ## What an honest person would pay for it used.
 func value(item: Dictionary, condition := -1.0) -> float:
@@ -244,6 +245,21 @@ func make_ad() -> Dictionary:
 		chat = [], seen = false, asked = false, visited = false, found = false, guess = [], blocked = false,
 	}
 
+## One of the three cars you can start with. The sellers are real, but the dice are not: no faults, and they always answer.
+func first_ad(f: Dictionary) -> Dictionary:
+	var car: Dictionary = game.make_car(f.model, f.color, 50.0, f.variant)
+	for slot in f.parts:
+		car.parts[slot].condition = float(f.parts[slot])
+	car.parts.engine.name = f.engine
+	for panel in f.paint:
+		car.paint[panel] = {color = f.paint[panel], quality = 40.0, seed = 3.0}
+	game.data.next_uid += 1
+	return {
+		id = game.data.next_uid, seller = f.seller, who = f.who, item = car_item(car), claim = float(f.claim), text = f.text,
+		price = int(f.price), floor = int(f.floor), patience = 3, days = 99, scripted = true, tip = f.tip, remark = f.remark,
+		chat = [], seen = false, asked = false, visited = false, found = false, guess = [], blocked = false,
+	}
+
 func fill(count := AD_COUNT) -> void:
 	for i in count:
 		game.data.ads.append(make_ad())
@@ -258,7 +274,7 @@ func _line(ad: Dictionary, line: Variant) -> String:
 
 ## True when the seller reads the message and simply never answers.
 func _left_on_seen(ad: Dictionary, extra := 0.0) -> bool:
-	if ad.visited or game.rng.randf() >= info.sellers[ad.seller].seen + extra:
+	if ad.visited or ad.get("scripted", false) or game.rng.randf() >= info.sellers[ad.seller].seen + extra:
 		return false
 	ad.seen = true
 	return true
@@ -290,7 +306,7 @@ func offer(ad: Dictionary, amount: int) -> void:
 		_say(ad, false, _line(ad, s.accept))
 		return
 	ad.patience -= 1
-	if low and (s.touchy or game.rng.randf() < 0.15):
+	if low and not ad.get("scripted", false) and (s.touchy or game.rng.randf() < 0.15):
 		ad.blocked = true
 		_say(ad, false, s.insult)
 		return
@@ -353,6 +369,10 @@ func buy(ad: Dictionary) -> bool:
 		for slot in item.car.parts: # an untrained eye learns the truth on the road
 			var part: Dictionary = item.car.parts[slot]
 			part.unknown = part.get("fault", "") != "" and not ad.found
+		if game.data.choosing:
+			game.first_car(item.car)
+			game.save_game()
+			return true
 		game.data.garage.append(item.car)
 		game.data.ads.erase(ad)
 		game.save_game()

@@ -79,6 +79,8 @@ func _init() -> void:
 func _ready() -> void:
 	if "chapter2" in OS.get_cmdline_user_args():
 		_try_chapter_two()
+	elif "newgame" in OS.get_cmdline_user_args(): # the first day, without touching your own game
+		can_save = false
 	else:
 		load_game()
 	var file := ConfigFile.new()
@@ -120,8 +122,9 @@ func _apply_settings() -> void:
 
 func new_game() -> void:
 	data = {
-		version = VERSION, day = 1, hour = DAY_START, cash = 300, races = 0, wins = 0,
+		version = VERSION, day = 1, hour = DAY_START, cash = int(market.info.first.cash), races = 0, wins = 0,
 		skills = {}, tools = [], studied = [], learned_today = [],
+		choosing = true, # no car yet: the driveway is empty and makobook has three ads
 		garage = [], place = "driveway",
 		ads_day = 0, # last day you looked at makobook
 		progress = 0, heard = [], weather = ["dry", "dry"], # beaten so far, scenes seen, today and tomorrow
@@ -129,7 +132,7 @@ func new_game() -> void:
 		rented = {}, # tool -> the day you have it
 		stash = [], ads = [], orders = [], selling = [], threads = [], news = [], next_uid = 0,
 	}
-	var car := make_car("corsetta", "")
+	var car := make_car("corsetta", "") # nobody sees this one. The rules always need a car, until you buy yours
 	car.parts = {
 		tires = {name = "Tired Dunloop Allround", size = cars.corsetta.tire, condition = 45.0, fit = 100.0, effects = {grip = 0.758}},
 		engine = {name = "1.2 with 214,000 km", condition = 62.0, fit = 100.0},
@@ -142,12 +145,28 @@ func new_game() -> void:
 	data.merge(car)
 	for s in info.skills:
 		data.skills[s] = {level = 0, xp = 0.0}
+	data.ads = market.info.first.ads.map(market.first_ad)
+
+## The car you picked becomes yours, and makobook opens for real.
+func first_car(car: Dictionary) -> void:
+	for k in CAR_KEYS:
+		data[k] = car[k]
+	data.choosing = false
+	data.ads = []
+	market.fill()
+
+## For tests and for trying things out: the tired Corsetta that everything was tuned with, and €300.
+func skip_choice() -> void:
+	data.choosing = false
+	data.cash = 300
+	data.ads = []
 	market.fill()
 
 ## For trying things out: starts the morning after Kevin, with a decent car. Never saves, so your own game is safe.
 func _try_chapter_two() -> void:
 	can_save = false
 	at_title = false
+	data.choosing = false
 	data.merge(make_car("bayern", "1e3a30", 75.0), true)
 	for make in [{job = "intake", product = 0}, {job = "exhaust", product = 0}, {job = "ecu", product = 0}, {job = "coilovers", product = 0}, {job = "tires", line = "han_sport", size = tire_size()}]:
 		data.parts[make.job] = market.build(make, 80.0)
@@ -198,6 +217,7 @@ func load_game() -> void:
 		var loaded = JSON.parse_string(FileAccess.get_file_as_string(path))
 		if loaded is Dictionary and loaded.get("version") == VERSION:
 			data.merge(loaded, true) # anything missing keeps its new-game value
+			data.choosing = loaded.get("choosing", false) # older games began with a car
 			if data.place == "garage": # what the warehouse used to be
 				data.place = "warehouse"
 			for car in [data] + data.garage:
@@ -542,13 +562,22 @@ func tell(key: String, lines: Array) -> Array:
 	save_game()
 	return lines
 
+## What a racer says. Some have something to say about the car you came with.
+func lines_of(foe: Dictionary, what: String) -> Array:
+	return foe.get("special", {}).get(data.model, {}).get(what, foe[what])
+
 func story() -> Array:
+	if data.choosing:
+		return tell("first car", market.info.first.intro)
 	var lines := tell("story %d" % data.progress, district.story.get(str(int(data.progress)), []))
 	var here := district_of(next_rival())
 	return lines if lines else tell("intro " + here.id, here.get("intro", []))
 
 ## One sentence on what to do next, so nobody has to guess. Also sets hint_to, the place to do it.
 func hint() -> String:
+	if data.choosing:
+		hint_to = "makobook"
+		return "Your driveway is empty. Buy your first car on makobook."
 	hint_to = "race"
 	if data.progress >= info.rivals.size():
 		return "%s is yours. Race anyone you like." % districts[-1].name

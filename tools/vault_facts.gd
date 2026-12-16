@@ -15,6 +15,7 @@ func _initialize() -> void:
 func _run() -> void:
 	await create_timer(0.3).timeout
 	game.new_game()
+	game.skip_choice()
 	var facts := {cars = {}, racers = {}, engines = {}, types = {}}
 	for id in game.engines:
 		var e: Dictionary = game.engines[id]

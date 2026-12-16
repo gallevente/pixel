@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 460
+lines: 480
 ---
 # market.gd
 
-`game/market.gd`, 460 lines
+`game/market.gd`, 480 lines
 
 Buying and selling: Makobook ads, haggling, visits, Tunershop orders and the forum. Works on the save game in Game.data. No graphics here. 
 
@@ -25,6 +25,7 @@ Buying and selling: Makobook ads, haggling, visits, Tunershop orders and the for
 | Items | `_plain()` | Parts read better in lower case, cars keep their name. |
 | Ads | `car_item()` | Wraps a car you own, or one that is for sale, as an item. |
 | Ads | `_random_part()` | A used part somebody might sell. Two out of three are for a car you own. |
+| Ads | `first_ad()` | One of the three cars you can start with. The sellers are real, but the dice are not: no faults, and they always answer. |
 | Ads | `_left_on_seen()` | True when the seller reads the message and simply never answers. |
 | Ads | `offers()` | Three sensible offers below the current price. |
 | Ads | `expert()` | Knowing the subject: a forum thread or some experience. |

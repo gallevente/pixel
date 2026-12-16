@@ -3,7 +3,7 @@ tags: [car]
 ---
 # Cars
 
-Seven to start with and two more once the Industrial zone opens, styled after cars you see in any European parking lot, with no badges and changed names. Side by side in [[Car line-up.canvas|Car line-up]], and why they look the way they do in [[Car shapes]].
+Eight from the start and the [[Volta]] once the Industrial zone opens, styled after cars you see in any European parking lot, with no badges and changed names. Side by side in [[Car line-up.canvas|Car line-up]], and why they look the way they do in [[Car shapes]].
 
 | Car | Price | Drive | Power | Weight | 1/8 mile | 1/4 mile |
 |---|---|---|---|---|---|---|

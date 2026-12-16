@@ -25,7 +25,7 @@ gdd: "12"
 
 ## Pace
 
-You start with €300. Six simulated players all finished The Blocks in **49 to 63 races**, on **day 14 to 17**, usually ending in a [[Civet]] or a [[Bayern]]. Racing stays worth more than flipping parts full time. That is one of the [[Tests]].
+You start with €1,000 and no car. After buying one, €285 to €465 is left, see [[First five minutes]]. Before that was built, with a given Corsetta and €300, six simulated players all finished The Blocks in **49 to 63 races**, on **day 14 to 17**, usually ending in a [[Civet]] or a [[Bayern]]. Racing stays worth more than flipping parts full time. That is one of the [[Tests]].
 
 The Industrial zone has only been checked race by race, not as a whole climb: bolt-on parts win against the first three, an engine gets you to about the middle, and a turbo to the end.
 

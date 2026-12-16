@@ -23,7 +23,7 @@ Every car was sold with several engines, and the ones on [[Makobook]] are no dif
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
 | **1.0** | 1.0 12V, Z10XE | 58 hp | 85 Nm | Front | €684 | 21.1 s | 16 in 100 |
-| **1.2** | made up, between the 1.0 and the 1.2 | 59 hp | 93 Nm | Front | €700 | 21.0 s | never for sale |
+| **1.2** | made up. Only in games started before you could pick a car | 59 hp | 93 Nm | Front | €700 | 21.0 s | never for sale |
 | **1.0 Doubleport** | 1.0 Twinport, Z10XEP | 60 hp | 88 Nm | Front | €700 | 20.9 s | 14 in 100 |
 | **1.7 DI** | 1.7 DI, Y17DTL | 65 hp | 130 Nm | Front | €748 | 20.4 s | 6 in 100 |
 | **1.3 CDT** | 1.3 CDTI, Z13DT | 70 hp | 170 Nm | Front | €780 | 19.7 s | 8 in 100 |

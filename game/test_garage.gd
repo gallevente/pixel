@@ -13,6 +13,7 @@ func check(ok: bool, what: String) -> void:
 func fresh() -> void:
 	game.rng.seed = 5 # before the ads are made as well, so every run is the same
 	game.new_game()
+	game.skip_choice()
 	game.rng.seed = 5
 
 ## A fresh part in your hands. option picks the product, or the tire line.
@@ -278,7 +279,7 @@ func _init() -> void:
 	for id in offered:
 		offered[id].sort()
 		print("  %-9s %3d ads, €%d to €%d, usually €%d" % [id, offered[id].size(), offered[id][0], offered[id][-1], offered[id][offered[id].size() / 2]])
-	check(offered.size() == 7 and car_ads > 300 and car_ads < 600, "all seven cars turn up (%d of 2000 ads)" % car_ads)
+	check(offered.size() == 8 and car_ads > 300 and car_ads < 600, "all eight cars turn up (%d of 2000 ads)" % car_ads)
 	var mine: float = time()
 	var car_ad: Dictionary = m.make_ad()
 	while not car_ad.item.has("car") or car_ad.item.car.model != "bayern" or car_ad.item.car.variant != "" or car_ad.item.fault != "": car_ad = m.make_ad()
@@ -525,11 +526,11 @@ func _init() -> void:
 	check(true, "every engine fits somewhere and makes its car clearly faster")
 
 	fresh()
-	check(not game.unlocked(game.job("swap")) and not game.unlocked(game.job("turbo")) and game.market_cars().size() == 7, "none of it shows up in The Blocks")
+	check(not game.unlocked(game.job("swap")) and not game.unlocked(game.job("turbo")) and game.market_cars().size() == 8, "none of it shows up in The Blocks")
 	var zone: int = game.districts[1].from
 	game.data.progress = zone
 	game.data.cash = 20000
-	check(game.market_cars().size() == 9 and "truck" not in game.market_cars(), "afterwards two new cars are for sale, and the truck is not")
+	check(game.market_cars().size() == 9 and "truck" not in game.market_cars(), "afterwards the Volta is for sale, and the truck is not")
 	var types := {}
 	for i in 3000:
 		var ad: Dictionary = m.make_ad()

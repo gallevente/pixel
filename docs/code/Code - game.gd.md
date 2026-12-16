@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 1269
+lines: 1298
 ---
 # game.gd
 
-`game/game.gd`, 1269 lines
+`game/game.gd`, 1298 lines
 
 Everything that happens outside a race: money, clock, skills, jobs, wear and saving. Loaded once as the global "Game". No graphics here, so it can be tested on its own.
 
@@ -19,6 +19,8 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | Part | Function | What it does |
 |---|---|---|
 | Sound and settings | `play()` | Plays one of the sounds in game/sounds. |
+| Sound and settings | `first_car()` | The car you picked becomes yours, and makobook opens for real. |
+| Sound and settings | `skip_choice()` | For tests and for trying things out: the tired Corsetta that everything was tuned with, and €300. |
 | Sound and settings | `_try_chapter_two()` | For trying things out: starts the morning after Kevin, with a decent car. Never saves, so your own game is safe. |
 | Sound and settings | `is_fresh()` | Nothing has happened in this game yet. |
 | Sound and settings | `start_over()` | A new game. The old one is kept as a copy, under a name that is never used twice. |
@@ -51,6 +53,7 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | The Board | `mile()` | "1/8", "1/4" or "1/2" |
 | The Board | `prize()` | Full prize for taking somebody's place, half for beating them again. |
 | The Board | `tell()` | Lines that were not heard yet. They count as heard from now on. |
+| The Board | `lines_of()` | What a racer says. Some have something to say about the car you came with. |
 | The Board | `hint()` | One sentence on what to do next, so nobody has to guess. Also sets hint_to, the place to do it. |
 | The Board | `_idea()` | The cheapest thing that still helps. Looks at today's ads first, because used is cheaper. |
 | The Board | `_find()` | Points at the best affordable ad for this job, or at the job itself when there is none. |

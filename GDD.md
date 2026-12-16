@@ -62,6 +62,7 @@ You live in a grey European city with no money, no garage and the worst hatchbac
 | Power in chapter two | Engine swaps **and** turbos. Swaps stay realistic: a car only takes engines people really put in it |
 | Races in chapter two | The weather changes during the night, races differ in length as in CSR2, and roads differ in surface |
 | Vehicles in chapter two | Frau Diesel's truck and two new cars, the Volta 940 Kombi and the Dacha Loganov |
+| First car | The player buys it on Makobook, scripted: the Corsetta, the Swallow or the Loganov |
 | Story of chapter two | Ferdi's past, and a zone where somebody from The Blocks is not welcome |
 
 **Assumed, please confirm:**
@@ -182,11 +183,11 @@ Almost 20 seconds is too long for a first race, so class E starts on the 1/8 mil
 
 Style rule: keep the overall look of the real car, leave off every badge and logo, and change the name.
 
-**The seven starter cars.** You begin with the Corsetta. The others turn up on Makobook. All times are a flawless 1/8 mile on worn tires.
+**The seven starter cars.** You begin with a Corsetta, a Swallow or a Loganov, your choice (section 13). All others turn up on Makobook. All times are a flawless 1/8 mile on worn tires.
 
 | Working name | Looks like | Drive | Power and weight | 1/8 mile | Character |
 |---|---|---|---|---|---|
-| **Opal Corsetta 1.2** | Round small hatch, early 2000s | Front | 59 hp, 900 kg | 13.96 s | Slow, loyal, rusty. One blue door, one lost hubcap |
+| **Opal Corsetta 1.0** | Round small hatch, early 2000s | Front | 58 hp, 890 kg | 13.96 s | Slow, loyal, rusty. One blue door, one lost hubcap |
 | **Suzumi Swallow 1.3** | Small 90s hatch | Front | 69 hp, 800 kg | 12.81 s | Weighs nothing |
 | **Alba Romera 174** | Italian hatch with a shield grille | Front | 105 hp, 1210 kg | 12.89 s | Beautiful and cheap for what it is |
 | **Volkswerk Gulf 1.9 TD** | Upright late 90s hatch | Front | 90 hp diesel, 1250 kg | 13.15 s | Huge torque, black smoke, short revs |
@@ -210,7 +211,7 @@ Style rule: keep the overall look of the real car, leave off every badge and log
 | **Volta 940 Kombi** | Swedish brick of a wagon, early 90s | Rear | 116 hp, 1400 kg | Carries a fridge. Takes a lot of boost |
 | **Brunhilde** | Cab-over truck without its trailer | Rear | About 1,300 hp, 5.3 t, like a real racing truck | Frau Diesel's. Not for sale |
 
-They turn up on Makobook once the Industrial zone is open.
+The Volta turns up on Makobook once the Industrial zone is open. The Loganov is there from the start, because it can be your first car.
 
 **Later cars (ideas):** Pujo 205 Rallye, Audax Quattra coupe, Merkedis 190 Evo, Porsha 964 and the final boss car.
 
@@ -676,7 +677,7 @@ Dialogue is short: a few chat bubbles before and after a race, always skippable.
 
 | Item | Starting value |
 |---|---|
-| Starting cash | €300 |
+| Starting cash | €1,000, for the first car. About €300 to €450 is left after that |
 | Class E win / rematch / loss | €90 to €700 / half / about a tenth |
 | Class E boss | €1,500 |
 | Used bolt-on part | €20 to €80 |
@@ -729,6 +730,15 @@ Landscape only. The race camera follows the player, tilted down about 16°, with
 
 The goal is that a stranger understands the game without help.
 
+- **You buy your first car yourself.** The game opens on an empty driveway. Ferdi has found three cars on Makobook, and the player picks one with €1,000 in savings:
+
+| Car | Asks | As bought, 1/8 mile | Character | Flaw |
+|---|---|---|---|---|
+| Corsetta 1.0 | €700 | 13.87 s | A bit of everything | One blue door |
+| Swallow 1.0 | €600 | 13.94 s | Weighs nothing, leaves the most money | A red hood |
+| Loganov 1.4, an old taxi | €800 | 13.68 s | The strongest, the heaviest and the most worn | Four kinds of white |
+
+  This teaches asking, looking and haggling before anything else. The ads are scripted: no hidden faults, nobody leaves you on seen, and a cheeky offer is never an insult. All three can beat Dominik as bought.
 - **Title screen:** start or continue, sound, full screen. It is also the menu during the game. Starting over keeps a copy of the old save.
 - **First two races are coached.** The start lights wait until the revs are in the green. After that the screen says what to do at each moment, with a ring around the control to press. Somebody who does only what it says beats Dominik.
 - **The hint line is a button.** It says who is next, how much time is missing and what helps, and a tap goes there: the Board, a job, or a fitting ad on Makobook that you can afford.
@@ -808,6 +818,8 @@ Checked on 15 December 2026. **Installed:** Blender 5.3, Node, Godot 4.8 (in `to
 | Check the physics | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://race/test_physics.gd` |
 | Check jobs, wear and tuning | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --quit-after 3 --script res://test_garage.gd` |
 | Refresh the Obsidian notes in `docs` | `D:\5.3\python\bin\python.exe tools\build_vault.py`, with `--facts` for new times and pictures |
+| Look at the first day, without saving | `tools\godot\Godot_v4.8-stable_win64.exe --path game -- newgame` |
+| Check the first day | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_start.gd` |
 | Check the pause menu | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_pause.gd` |
 | Rebuild a model | `D:\blender.exe --background --factory-startup --python art\build_cars.py -- gulf` (or `build_kits.py`, `build_wheels.py`, `build_blocks.py`, `build_industrial.py`, `build_truck.py`, `build_home.py`, `build_warehouse.py`, `build_parts.py`). Trees, people, windows and signs are shared in `scenery.py` |
 | Change tire sizes, brands or rims | Edit `game\data\tires.json`. New sizes also need `build_wheels.py` |
@@ -920,7 +932,7 @@ Looked up on 15 December 2026. **Read** means the page itself was opened. **Summ
 | Loganov | Dacia Logan, first generation | Read: [Wikipedia](https://de.wikipedia.org/wiki/Dacia_Logan), [torque](https://en.wikipedia.org/wiki/Dacia_Logan) |
 | Volta | Volvo 940 estate | Read: [Wikipedia](https://de.wikipedia.org/wiki/Volvo_940), [torque](https://en.wikipedia.org/wiki/Volvo_900_Series) |
 
-**One exception:** the Corsetta you start with. Its 1.2 makes 59 hp, while the real 1.2 made 75 and the 1.0 made 58. It stays as it is because the whole first chapter is tuned around it.
+**One exception:** games started before 16 December 2026 have a Corsetta 1.2 with 59 hp, which never existed. New games sell you the real 1.0.
 
 **Borrowed from Project Zomboid** (all from summaries of player guides, since its wiki blocks automated reading):
 

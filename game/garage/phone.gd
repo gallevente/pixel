@@ -140,12 +140,18 @@ func _page_home() -> void:
 		b.add_theme_stylebox_override("hover", g.box(app[3].lightened(0.15), 3))
 		b.add_theme_color_override("font_color", g.INK)
 		b.add_theme_color_override("font_hover_color", g.INK)
+		if Game.data.choosing and app[0] != "makobook": # first things first
+			b.disabled = true
+			b.add_theme_stylebox_override("disabled", g.box(app[3].darkened(0.6), 3))
 
 func _page_makobook() -> void:
 	Game.data.ads_day = Game.data.day
 	_header("makobook", TEAL, "Buy local. Regret local.")
+	if Game.data.choosing:
+		g.add_text("Ferdi sent you three. Pick your first car.", 20, g.ORANGE)
 	for a in Game.data.ads:
 		var note: String = "%s   •   %s" % [a.who, "last day" if a.days <= 1 else "%d days left" % a.days]
+		if a.get("scripted", false): note = a.who
 		if a.blocked: note = a.who + " blocked you"
 		elif a.seen: note = a.who + "   •   Seen ✓✓"
 		elif a.visited: note = a.who + "   •   you had a look"
@@ -189,6 +195,8 @@ func _page_ad() -> void:
 		l.add_theme_color_override("font_color", t[2])
 		side.add_child(l)
 	g.add_text("\"%s\"" % ad.text, 20)
+	if ad.has("tip"):
+		g.add_text("Ferdi: %s" % ad.tip, 20, g.ORANGE)
 
 	for line in ad.chat:
 		_bubble(line.text, line.me)
@@ -234,7 +242,11 @@ func _page_ad() -> void:
 				_market.point_out(ad)
 				_after_message())
 		g.add_button("BUY IT   €%d" % ad.price, func() -> void:
-			if _market.buy(ad):
+			if ad.get("scripted", false):
+				var bought := ad # the page forgets it once it is sold
+				if _market.buy(bought):
+					g.welcome(bought)
+			elif _market.buy(ad):
 				open("makobook" if whole_car else "parts")
 				if whole_car:
 					g.refresh(true)

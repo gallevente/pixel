@@ -9,7 +9,7 @@ flawless_s: 13.96
 
 ![[face-dominik.png]]
 
-**Number 50** on [[The Board]], The Blocks. Opal Corsetta 1.2, stock.
+**Number 50** on [[The Board]], The Blocks. Opal Corsetta 1.0, stock.
 
 |  |  |
 |---|---|

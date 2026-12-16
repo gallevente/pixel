@@ -17,6 +17,12 @@ In PowerShell.
 & D:\pixel\tools\godot\Godot_v4.8-stable_win64.exe --path D:\pixel\game -- chapter2
 ```
 
+**Look at the first day,** with the empty driveway and the choice of three cars. It never saves either.
+
+```powershell
+& D:\pixel\tools\godot\Godot_v4.8-stable_win64.exe --path D:\pixel\game -- newgame
+```
+
 **Check physics, garage and pause menu**
 
 ```powershell
@@ -29,6 +35,10 @@ In PowerShell.
 
 ```powershell
 & D:\pixel\tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path D:\pixel\game --script res://test_pause.gd
+```
+
+```powershell
+& D:\pixel\tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path D:\pixel\game --script res://test_start.gd
 ```
 
 **Rebuild a model**, for example the cars. See [[Build scripts]].

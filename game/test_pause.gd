@@ -71,6 +71,7 @@ func start_race() -> void:
 func _run() -> void:
 	await process_frame
 	game.new_game()
+	game.skip_choice()
 	game.data.heard = ["story 0"]
 	game.data.races = 5 # no coaching
 	game.data.weather = ["dry", "dry"]

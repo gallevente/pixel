@@ -14,7 +14,7 @@ from carkit import Car
 
 
 def corsetta():
-    """Opal Corsetta 1.2: round little hatch, high tail lights, black trim everywhere. 3.82 m."""
+    """Opal Corsetta: round little hatch, high tail lights, black trim everywhere. 3.82 m."""
     c = Car("corsetta",
             [(-1.9085, 0.27, 0.56, 0.56, 0.02), (-1.86, 0.23, 0.66, 0.66, 0.04), (-1.72, 0.205, 0.755, 0.745, 0.05), (-1.45, 0.19, 0.86, 0.80, 0.055),
              (-1.135, 0.19, 0.935, 0.818, 0.055), (-0.85, 0.19, 0.975, 0.822, 0.045), (-0.20, 0.19, 0.985, 0.823, 0.04), (0.60, 0.19, 1.005, 0.823, 0.03),

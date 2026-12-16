@@ -3,15 +3,15 @@ tags: [code]
 ---
 # Code files
 
-19 scripts, 6055 lines. How they fit together: [[Architecture]] and [[Code map.canvas|Code map]].
+20 scripts, 6261 lines. How they fit together: [[Architecture]] and [[Code map.canvas|Code map]].
 
 | Script | Lines | What it is |
 |---|---|---|
-| [[Code - game.gd]] | 1269 | Everything that happens outside a race: money, clock, skills, jobs, wear and saving. |
-| [[Code - test_garage.gd]] | 745 | Run: godot --headless --path game --script res://test_garage.gd Checks jobs, skills, wear, tuning and saving. |
-| [[Code - garage.gd]] | 878 | The driveway: your car on the left, what you can do with it on the right. |
-| [[Code - phone.gd]] | 442 | Your phone: Makobook, Tunershop, ShitboxForum and your own parts. |
-| [[Code - market.gd]] | 460 | Buying and selling: Makobook ads, haggling, visits, Tunershop orders and the forum. |
+| [[Code - game.gd]] | 1298 | Everything that happens outside a race: money, clock, skills, jobs, wear and saving. |
+| [[Code - test_garage.gd]] | 746 | Run: godot --headless --path game --script res://test_garage.gd Checks jobs, skills, wear, tuning and saving. |
+| [[Code - garage.gd]] | 893 | The driveway: your car on the left, what you can do with it on the right. |
+| [[Code - market.gd]] | 480 | Buying and selling: Makobook ads, haggling, visits, Tunershop orders and the forum. |
+| [[Code - phone.gd]] | 454 | Your phone: Makobook, Tunershop, ShitboxForum and your own parts. |
 | [[Code - race.gd]] | 387 | One drag race: the lights, the two cars, the weather and the time slip. |
 | [[Code - car_view.gd]] | 279 | Shows a CarSim: model, wheels, body movement, smoke and sound. |
 | [[Code - photo_booth.gd]] | 197 | Takes pixel photos of parts, cars and people with a tiny camera of its own. |
@@ -20,8 +20,9 @@ tags: [code]
 | [[Code - street.gd]] | 164 | Puts a street together from the models of a district: road, buildings, props, lamps and the crowd. |
 | [[Code - menu.gd]] | 159 | Title screen, settings and the pause menu during a race. |
 | [[Code - car_sim.gd]] | 165 | Straight-line car physics. |
+| [[Code - test_start.gd]] | 128 | Run: godot --headless --path game --script res://test_start.gd Plays the first day by pressing the real buttons: no car, three ads, haggling, the first race. |
 | [[Code - test_physics.gd]] | 115 | Run: godot --headless --path game --script res://race/test_physics.gd Checks the physics against the targets in GDD.md section 4. |
-| [[Code - test_pause.gd]] | 145 | Run: godot --headless --path game --script res://test_pause.gd Checks the pause menu in a race with real keys, touches and clicks. |
+| [[Code - test_pause.gd]] | 146 | Run: godot --headless --path game --script res://test_pause.gd Checks the pause menu in a race with real keys, touches and clicks. |
 | [[Code - talk.gd]] | 103 | A short scene: one face and one line at a time. |
 | [[Code - sounds.gd]] | 65 | Placeholder sounds made in code. |
 | [[Code - car_spec.gd]] | 48 | Everything the physics needs to know about one car. |

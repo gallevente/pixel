@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 878
+lines: 893
 ---
 # garage.gd
 
-`game/garage/garage.gd`, 878 lines
+`game/garage/garage.gd`, 893 lines
 
 The driveway: your car on the left, what you can do with it on the right. Drag on the car to look around. All rules live in game.gd; this only shows them.
 
@@ -23,6 +23,7 @@ Nothing else uses it.
 | World | `_show_hoist()` | The hoist stands at the nose while an engine is being swapped. Returns the engine that hangs on it. |
 | World | `_set_lift()` | Puts the car up: on the lift if you have one, otherwise on four stands. |
 | Pages | `_follow_hint()` | Goes to the place the hint talks about. |
+| Pages | `welcome()` | The first car has just been paid for: it stands on the driveway, and the story can begin. |
 | Pages | `open_job_for()` | Opens the job that fits this part, with the part already picked. Works for parts you own and new ones. |
 | Pages | `_describe_engine()` | What this engine would do for the car, before you pay for it. |
 | Doing things | `_work()` | Plays a short scene while the clock runs, then shows how it went. |
