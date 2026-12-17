@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Mitsubashi GT-Zero 3.0 V6 24V"
+drive = 0
+mass = 1555.0
+driven_load = 0.61
+cg_ratio = 0.2
+drag_area = 0.62
+torque = PackedVector2Array(700, 141.4, 2600, 236.6, 4500, 272, 6000, 263.4, 6700, 158.0)
+idle = 750.0
+limiter = 6600.0
+launch_rpm = 2424.0
+gears = PackedFloat32Array(3.55, 2.05, 1.38, 1.05, 0.85)
+final_drive = 3.42
+efficiency = 0.9
+clutch_torque = 455.2
+engine_inertia = 0.18
+wheel_inertia = 2.45
+wheel_radius = 0.32695
+tire_grip = 0.72
+cylinders = 6
+diesel = false

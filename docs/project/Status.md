@@ -3,7 +3,7 @@ tags: [project]
 ---
 # Status
 
-**17 December 2026.** The first two districts are playable: The Blocks and the Industrial zone. To see the second one straight away: [[How to run it]]. Of the third one, the Harbour, the first step is built: the place itself ([[The Harbour]]), [[Races for cars]], [[Street reputation]] and [[Nitrous]]. Try it with `-- chapter3`. It joins the normal game once its own cars and racers are in: [[GDD#Chapter three the Harbour, racer by racer]].
+**17 December 2026.** The first two districts are playable: The Blocks and the Industrial zone. To see the second one straight away: [[How to run it]]. Of the third one, the Harbour, two steps are built: the place itself ([[The Harbour]]), [[Races for cars]], [[Street reputation]], [[Nitrous]], and its ten [[Cars]]. Try it with `-- chapter3`. It joins the normal game once its own cars and racers are in: [[GDD#Chapter three the Harbour, racer by racer]].
 
 | Step of the roadmap | |
 |---|---|

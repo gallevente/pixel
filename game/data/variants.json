@@ -275,5 +275,73 @@
 		"mitsu8": {"label": "VIII", "weight": 17},
 		"mitsu8m": {"label": "VIII MR", "weight": 6},
 		"mitsu9": {"label": "IX", "weight": 8}
+	}},
+	"karolla": {"title": "Toyama Karolla", "short": "Karolla", "types": {
+		"": {"label": "1.3", "weight": 13.46},
+		"toyama14v": {"label": "1.4 VVT-i", "weight": 9.62},
+		"toyama16": {"label": "1.6", "weight": 8.65},
+		"toyama19d": {"label": "1.9 D", "weight": 5.77},
+		"toyama20d": {"label": "2.0 D", "weight": 7.69},
+		"toyama20d4d": {"label": "2.0 D-4D", "weight": 4.81}
+	}},
+	"hachi": {"title": "Toyama Hachi", "short": "Hachi", "types": {
+		"": {"label": "GT 1.6", "weight": 15.62},
+		"toyama16gk": {"label": "GT 1.6 Kat", "weight": 12.5},
+		"toyama15h": {"label": "1.5", "weight": 9.38},
+		"toyama16j": {"label": "GT-Apex (Japan)", "weight": 6.25},
+		"toyama16c": {"label": "SR5", "weight": 6.25}
+	}},
+	"sylvie": {"title": "Nizzan Sylvie", "short": "Sylvie", "types": {
+		"": {"label": "2.0", "weight": 21.43},
+		"nizzan20t": {"label": "2.0 Turbo", "weight": 14.29},
+		"nizzan20tk": {"label": "2.0 Turbo K's", "weight": 7.14},
+		"nizzan24": {"label": "2.4", "weight": 7.14}
+	}},
+	"gtzero": {"title": "Mitsubashi GT-Zero", "short": "GT-Zero", "types": {
+		"": {"label": "3.0 V6 24V", "weight": 19.08},
+		"mitsu30s": {"label": "3.0 V6", "weight": 15.27},
+		"mitsu30tt": {"label": "Twin Turbo", "weight": 7.63, "drive": "all"},
+		"mitsu30tj": {"label": "Twin Turbo (Japan)", "weight": 5.73, "drive": "all"},
+		"mitsu30tu": {"label": "Twin Turbo (America)", "weight": 2.29, "drive": "all"}
+	}},
+	"zett350": {"title": "Nizzan 350 Zett", "short": "350 Zett", "types": {
+		"": {"label": "3.5 V6", "weight": 23.53},
+		"nizzan35r": {"label": "3.5 V6 Rev Up", "weight": 14.71},
+		"nizzan35h": {"label": "3.5 V6 HR", "weight": 11.76}
+	}},
+	"zett370": {"title": "Nizzan 370 Zett", "short": "370 Zett", "types": {
+		"": {"label": "3.7 V6", "weight": 44.44},
+		"nizzan37n": {"label": "Nizmo", "weight": 5.56}
+	}},
+	"rz7": {"title": "Mazdo RZ-7", "short": "RZ-7", "types": {
+		"": {"label": "Twin Turbo", "weight": 17.39},
+		"mazdo13": {"label": "Type R", "weight": 17.39},
+		"mazdo13b": {"label": "Type RB", "weight": 8.7},
+		"mazdo13r": {"label": "Type RS", "weight": 6.52}
+	}},
+	"skyliner": {"title": "Nizzan Skyliner", "short": "Skyliner", "types": {
+		"": {"label": "GT", "weight": 16.67},
+		"nizzan25": {"label": "25GT", "weight": 19.44},
+		"nizzan25t": {"label": "25GT-T", "weight": 8.33},
+		"four": {"label": "25GT Four", "weight": 4.17, "drive": "all", "engine": "nizzan25"},
+		"gtr": {"label": "GT-R", "weight": 1.39, "drive": "all", "engine": "nizzan26", "value": 2.5}
+	}},
+	"suprema": {"title": "Toyama Suprema", "short": "Suprema", "types": {
+		"": {"label": "3.0", "weight": 33.33},
+		"toyama30tt": {"label": "3.0 Twin Turbo", "weight": 16.67, "value": 1.6}
+	}},
+	"junior": {"title": "Merkedis Junior", "short": "Junior", "types": {
+		"": {"label": "190 E", "weight": 10.98},
+		"merk20d": {"label": "190 D", "weight": 12.81},
+		"merk25d": {"label": "190 D 2.5", "weight": 7.32},
+		"merk25dt": {"label": "190 D 2.5 Turbo", "weight": 2.74},
+		"merk20m": {"label": "190", "weight": 4.57},
+		"merk18e": {"label": "190 E 1.8", "weight": 4.57},
+		"merk23e": {"label": "190 E 2.3", "weight": 3.66},
+		"merk26e": {"label": "190 E 2.6", "weight": 1.83},
+		"merk23e16": {"label": "190 E 2.3-16", "weight": 0.91, "value": 1.4},
+		"merk25e16": {"label": "190 E 2.5-16", "weight": 0.46, "value": 1.5},
+		"merk32amg": {"label": "190 E 3.2 AMG", "weight": 0.09, "value": 1.6},
+		"merk25evo": {"label": "2.5-16 Evolution II", "weight": 0.05, "value": 4.0}
 	}}
 }

@@ -338,7 +338,7 @@ func car_price(car: Dictionary) -> float:
 	var worth := func(id: String) -> float:
 		return maxf(basic + 1.6 * (engines[id].price - usual), basic * 0.55) if id else basic
 	return minf(worth.call(engine_id(car.model, car.get("variant", ""))), worth.call(car.parts.engine.get("engine", ""))) \
-		* {"front": 0.9, "all": 1.1}.get(type_of(car).get("drive", ""), 1.0)
+		* {"front": 0.9, "all": 1.1}.get(type_of(car).get("drive", ""), 1.0) * type_of(car).get("value", 1.0) # collectors pay for some of them
 
 ## Some types came with other driven wheels than the rest.
 func _set_drive(s: CarSpec, to: String) -> void:
@@ -367,7 +367,7 @@ func _complete_engine(e: Dictionary) -> void:
 		var nm: float = e.nm[0]
 		var turbo: bool = e.get("turbo", false)
 		var diesel: bool = e.get("diesel", false)
-		e.limiter = top + (800.0 if diesel else 600.0 if top < 6500.0 else 400.0)
+		e.limiter = e.get("redline", top + (800.0 if diesel else 600.0 if top < 6500.0 else 400.0))
 		e.curve = [[700, nm * (0.35 if turbo else 0.52)], [(700.0 + e.nm[1]) / 2.0, nm * (0.72 if turbo else 0.87)], [e.nm[1], nm]]
 		if e.nm.size() > 2: # flat until here, as turbo engines like it
 			e.curve.append([e.nm[2], nm])
@@ -379,7 +379,7 @@ func _complete_engine(e: Dictionary) -> void:
 		var fast := 0.93 * pow(hp * 1588.0, 1.0 / 3.0) # top speed in m/s, from power against wind. Top gear is made for it.
 		e.final = snappedf(top / 9.55 * 0.305 / (fast * e.gears[-1]), 0.01)
 	e.power = e.curve.reduce(func(best: float, p: Array) -> float: return maxf(best, p[0] * p[1] / 7023.0), 0.0)
-	e.merge({turbo = false, diesel = false})
+	e.merge({turbo = false, diesel = false, rotary = false})
 
 func model(id: String) -> PackedScene:
 	return load("res://models/%s.glb" % id)
@@ -1415,6 +1415,7 @@ func _put_engine(s: CarSpec, e: Dictionary, id: String) -> void:
 	s.final_drive = e.final
 	s.cylinders = int(e.cylinders)
 	s.diesel = e.get("diesel", false)
+	s.rotary = e.get("rotary", false)
 	s.mass += e.kg - cars[id].engine_kg
 
 ## kit: the effects of a turbo kit. Small ones wake up early, big ones need revs.
@@ -1651,7 +1652,7 @@ func after_race(sim: CarSim, won: bool, run_time: float, failure := {}) -> int:
 	var harsh := {
 		tires = 1.0 + minf(sim.spin_time, 2.0),
 		clutch = 1.0 + clampf((sim.launched_at - 4000.0) / 1000.0, 0.0, 2.0),
-		engine = (1.0 + minf(sim.limiter_time, 2.0)) * (2.0 if data.parts.oil.condition < 30.0 else 1.0) * (1.0 + maxf(data.tune.ignition - 4.0, 0.0) * 0.3 if has("ecu") else 1.0),
+		engine = (1.0 + minf(sim.limiter_time, 2.0)) * (2.0 if data.parts.oil.condition < 30.0 else 1.0) * (2.0 if sim.spec.rotary else 1.0) * (1.0 + maxf(data.tune.ignition - 4.0, 0.0) * 0.3 if has("ecu") else 1.0),
 		gearbox = 1.0 + sim.shift_loss * 4.0,
 		shafts = 1.0 + maxf(sim.spec.tire_grip - 0.9, 0.0) * 5.0,
 	}

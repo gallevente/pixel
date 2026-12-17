@@ -427,7 +427,108 @@ def evo(c):
     return k
 
 
-KITS = {f.__name__: f for f in (corsetta, swallow, gulf, civet, alba, bayern, audax, loganov, volta, trabent, semyorka, klassik, oktavia, passage, fiver, audax6, avantgard, julietta, imprezza, bokster, neo, evo)}
+def karolla(c):
+    """The homologation special, for a car nobody homologated anything for."""
+    k = Kit(c)
+    k.lip(0.84, lambda f: 0.030 + 0.020 * mid(f), lambda f: 0.165, c.paint)
+    k.skirts(lambda f: 0.024, lambda f: 0.165, c.paint)
+    k.diffuser(0.80, lambda f: 0.028, lambda f: 0.175, fins=3)
+    k.roof_spoiler(1.30, 0.24, 0.010, 0.60, c.paint, sweep=0.03)
+    return k
+
+
+def hachi(c):
+    """What the tofu shop's son would bolt on, if he had money."""
+    k = Kit(c)
+    k.lip(0.80, lambda f: 0.030 + 0.020 * ends(f), lambda f: 0.180, c.plastic)
+    k.skirts(lambda f: 0.022, lambda f: 0.180, c.plastic)
+    k.diffuser(0.78, lambda f: 0.026, lambda f: 0.190, fins=3)
+    k.roof_spoiler(1.86, 0.16, 0.040, 0.60, c.plastic, sweep=0.02)
+    return k
+
+
+def sylvie(c):
+    """Deep lip, square skirts and a wing on stilts, as every drift video wants it."""
+    k = Kit(c)
+    k.lip(0.92, lambda f: 0.040 + 0.020 * ends(f), lambda f: 0.140, c.paint, splitter=0.030)
+    k.skirts(lambda f: 0.034, lambda f: 0.140, c.paint)
+    k.diffuser(0.92, lambda f: 0.036, lambda f: 0.160, fins=5)
+    k.wing(2.00, 0.68, 0.17, 0.22, 0.48, c.paint, plates=0.08)
+    return k
+
+
+def gtzero(c):
+    """Its own spoilers moved by themselves. These ones stay put."""
+    k = Kit(c)
+    k.lip(0.98, lambda f: 0.036 + 0.020 * ends(f), lambda f: 0.140, c.paint, splitter=0.030)
+    k.skirts(lambda f: 0.030, lambda f: 0.145, c.paint)
+    k.diffuser(0.98, lambda f: 0.036, lambda f: 0.160, fins=6, width=0.30)
+    k.wing(2.06, 0.76, 0.10, 0.24, 0.54, c.paint, plates=0.07)
+    return k
+
+
+def zett350(c):
+    """Lower, wider, and a lip that finds every speed bump in town."""
+    k = Kit(c)
+    k.lip(0.96, lambda f: 0.040 + 0.024 * ends(f), lambda f: 0.140, c.paint, splitter=0.035)
+    k.skirts(lambda f: 0.032, lambda f: 0.145, c.paint)
+    k.diffuser(0.96, lambda f: 0.040, lambda f: 0.160, fins=6, width=0.30)
+    k.roof_spoiler(1.98, 0.14, 0.030, 0.70, c.paint, sweep=0.05)
+    return k
+
+
+def zett370(c):
+    """The racing department's version, with a tail that turns up at the end."""
+    k = Kit(c)
+    k.lip(0.98, lambda f: 0.044 + 0.024 * ends(f), lambda f: 0.140, c.plastic, splitter=0.040)
+    k.skirts(lambda f: 0.034, lambda f: 0.145, c.paint, fin=0.014)
+    k.diffuser(0.98, lambda f: 0.042, lambda f: 0.160, fins=6, width=0.32)
+    k.wing(1.96, 0.72, 0.10, 0.22, 0.50, c.plastic, plates=0.07)
+    return k
+
+
+def rz7(c):
+    """From a rotary shop that will also sell you a spare engine."""
+    k = Kit(c)
+    k.lip(0.90, lambda f: 0.036 + 0.030 * mid(f), lambda f: 0.140, c.paint, splitter=0.030)
+    k.skirts(lambda f: 0.030, lambda f: 0.140, c.paint)
+    k.diffuser(0.92, lambda f: 0.036, lambda f: 0.155, fins=5)
+    k.wing(1.92, 0.72, 0.13, 0.22, 0.50, c.paint, plates=0.08, bow=0.04)
+    return k
+
+
+def skyliner(c):
+    """What the tuning house put on the ones that went to the Nurburgring."""
+    k = Kit(c)
+    k.lip(0.94, lambda f: 0.040 + 0.020 * ends(f), lambda f: 0.140, c.plastic, splitter=0.040, canards=1)
+    k.skirts(lambda f: 0.034, lambda f: 0.145, c.paint, fin=0.016)
+    k.diffuser(0.96, lambda f: 0.040, lambda f: 0.160, fins=6, width=0.30)
+    k.wing(2.04, 0.70, 0.15, 0.24, 0.50, c.paint, plates=0.08)
+    return k
+
+
+def suprema(c):
+    """It came with the hoop wing. This one is the hoop wing, a lip and skirts to match."""
+    k = Kit(c)
+    k.lip(0.96, lambda f: 0.036 + 0.020 * ends(f), lambda f: 0.140, c.paint, splitter=0.030)
+    k.skirts(lambda f: 0.030, lambda f: 0.145, c.paint)
+    k.diffuser(0.96, lambda f: 0.036, lambda f: 0.160, fins=6, width=0.30)
+    k.wing(1.98, 0.78, 0.22, 0.24, 0.62, c.paint, plates=0.06, bow=0.08)
+    return k
+
+
+def junior(c):
+    """The second evolution: a wing you can adjust with a spanner, and a chin to match."""
+    k = Kit(c)
+    k.lip(0.92, lambda f: 0.050 + 0.030 * ends(f), lambda f: 0.150, c.paint, splitter=0.030)
+    k.skirts(lambda f: 0.040, lambda f: 0.150, c.paint)
+    k.diffuser(0.88, lambda f: 0.036, lambda f: 0.165, fins=4)
+    k.wing(1.98, 0.72, 0.17, 0.26, 0.50, c.paint, plates=0.10, decks=2)
+    return k
+
+
+KITS = {f.__name__: f for f in (corsetta, swallow, gulf, civet, alba, bayern, audax, loganov, volta, trabent, semyorka, klassik, oktavia, passage, fiver, audax6, avantgard, julietta, imprezza, bokster, neo, evo,
+                                karolla, hachi, sylvie, gtzero, zett350, zett370, rz7, skyliner, suprema, junior)}
 
 if __name__ == "__main__":
     wanted = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else list(KITS)

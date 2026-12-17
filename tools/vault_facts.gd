@@ -34,7 +34,7 @@ func _run() -> void:
 				most = p
 		facts.cars[id] = {
 			name = s.name, drive = ["Front", "Rear", "All"][s.drive], mass = s.mass - 75.0, hp = game.power(s), torque = most.y, torque_rpm = most.x,
-			limiter = s.limiter, gears = s.gears.size(), diesel = s.diesel, cylinders = s.cylinders,
+			limiter = s.limiter, gears = s.gears.size(), diesel = s.diesel, cylinders = s.cylinders, rotary = s.rotary,
 			eighth = game.flawless(s, game.EIGHTH).finish, quarter = game.flawless(s, game.QUARTER).finish,
 		}
 	for i in game.info.rivals.size():

@@ -11,6 +11,7 @@
 			"mass": 1210.0,
 			"name": "Alba Romera 174",
 			"quarter": 19.2749999999995,
+			"rotary": false,
 			"torque": 140.0,
 			"torque_rpm": 4200.0
 		},
@@ -25,6 +26,7 @@
 			"mass": 1490.0,
 			"name": "Audax 4A 1.9 TD quattra",
 			"quarter": 18.4166666666663,
+			"rotary": false,
 			"torque": 285.0,
 			"torque_rpm": 1900.0
 		},
@@ -39,6 +41,7 @@
 			"mass": 1480.0,
 			"name": "Audax 6A 2.5 V6 TD 150",
 			"quarter": 18.3166666666663,
+			"rotary": false,
 			"torque": 310.0,
 			"torque_rpm": 1500.0
 		},
@@ -53,6 +56,7 @@
 			"mass": 1575.0,
 			"name": "Merkedis Avantgard 220 CDT",
 			"quarter": 18.5333333333329,
+			"rotary": false,
 			"torque": 340.0,
 			"torque_rpm": 2000.0
 		},
@@ -67,6 +71,7 @@
 			"mass": 1340.0,
 			"name": "Bayern 320 Coupe",
 			"quarter": 18.2499999999996,
+			"rotary": false,
 			"torque": 190.0,
 			"torque_rpm": 4200.0
 		},
@@ -81,6 +86,7 @@
 			"mass": 1250.0,
 			"name": "Porsha Bokster 2.5",
 			"quarter": 16.8999999999997,
+			"rotary": false,
 			"torque": 245.0,
 			"torque_rpm": 4500.0
 		},
@@ -95,6 +101,7 @@
 			"mass": 1080.0,
 			"name": "Hondo Civet 1.6",
 			"quarter": 18.4249999999996,
+			"rotary": false,
 			"torque": 139.0,
 			"torque_rpm": 4800.0
 		},
@@ -109,6 +116,7 @@
 			"mass": 900.0,
 			"name": "Opal Corsetta 1.2",
 			"quarter": 21.0333333333328,
+			"rotary": false,
 			"torque": 93.0,
 			"torque_rpm": 3500.0
 		},
@@ -123,6 +131,7 @@
 			"mass": 1410.0,
 			"name": "Mitsubashi Lanser Evo VII",
 			"quarter": 14.9749999999998,
+			"rotary": false,
 			"torque": 383.0,
 			"torque_rpm": 3500.0
 		},
@@ -137,8 +146,24 @@
 			"mass": 1410.0,
 			"name": "Bayern Fiver 520",
 			"quarter": 18.7499999999996,
+			"rotary": false,
 			"torque": 190.0,
 			"torque_rpm": 4200.0
+		},
+		"gtzero": {
+			"cylinders": 6,
+			"diesel": false,
+			"drive": "Front",
+			"eighth": 11.8916666666666,
+			"gears": 5,
+			"hp": 225,
+			"limiter": 6600.0,
+			"mass": 1480.0,
+			"name": "Mitsubashi GT-Zero 3.0 V6 24V",
+			"quarter": 17.3416666666663,
+			"rotary": false,
+			"torque": 272.0,
+			"torque_rpm": 4500.0
 		},
 		"gulf": {
 			"cylinders": 4,
@@ -151,8 +176,24 @@
 			"mass": 1250.0,
 			"name": "Volkswerk Gulf 1.9 TD",
 			"quarter": 19.8916666666662,
+			"rotary": false,
 			"torque": 210.0,
 			"torque_rpm": 1900.0
+		},
+		"hachi": {
+			"cylinders": 4,
+			"diesel": false,
+			"drive": "Rear",
+			"eighth": 12.1666666666666,
+			"gears": 5,
+			"hp": 124,
+			"limiter": 7000.0,
+			"mass": 950.0,
+			"name": "Toyama Hachi GT 1.6",
+			"quarter": 17.983333333333,
+			"rotary": false,
+			"torque": 142.0,
+			"torque_rpm": 5200.0
 		},
 		"imprezza": {
 			"cylinders": 4,
@@ -165,6 +206,7 @@
 			"mass": 1280.0,
 			"name": "Subura Imprezza 2.0",
 			"quarter": 18.5416666666663,
+			"rotary": false,
 			"torque": 184.0,
 			"torque_rpm": 3600.0
 		},
@@ -179,8 +221,39 @@
 			"mass": 1285.0,
 			"name": "Alba Julietta 1.4 Turbo 120",
 			"quarter": 18.6916666666662,
+			"rotary": false,
 			"torque": 206.0,
 			"torque_rpm": 1750.0
+		},
+		"junior": {
+			"cylinders": 4,
+			"diesel": false,
+			"drive": "Rear",
+			"eighth": 12.5333333333333,
+			"gears": 5,
+			"hp": 122,
+			"limiter": 5700.0,
+			"mass": 1150.0,
+			"name": "Merkedis Junior 190 E",
+			"quarter": 18.6583333333329,
+			"rotary": false,
+			"torque": 178.0,
+			"torque_rpm": 3500.0
+		},
+		"karolla": {
+			"cylinders": 4,
+			"diesel": false,
+			"drive": "Front",
+			"eighth": 13.2166666666666,
+			"gears": 5,
+			"hp": 86,
+			"limiter": 6000.0,
+			"mass": 1050.0,
+			"name": "Toyama Karolla 1.3",
+			"quarter": 19.8583333333328,
+			"rotary": false,
+			"torque": 120.0,
+			"torque_rpm": 4200.0
 		},
 		"klassik": {
 			"cylinders": 5,
@@ -193,6 +266,7 @@
 			"mass": 1350.0,
 			"name": "Merkedis Klassik 250 D",
 			"quarter": 20.8833333333328,
+			"rotary": false,
 			"torque": 158.0,
 			"torque_rpm": 2600.0
 		},
@@ -207,6 +281,7 @@
 			"mass": 980.0,
 			"name": "Dacha Loganov 1.4",
 			"quarter": 20.0916666666662,
+			"rotary": false,
 			"torque": 112.0,
 			"torque_rpm": 3000.0
 		},
@@ -221,6 +296,7 @@
 			"mass": 1415.0,
 			"name": "Bayern Neo 320",
 			"quarter": 17.6916666666663,
+			"rotary": false,
 			"torque": 210.0,
 			"torque_rpm": 4250.0
 		},
@@ -235,6 +311,7 @@
 			"mass": 1245.0,
 			"name": "Skado Oktavia 1.9 TD 90",
 			"quarter": 19.8833333333328,
+			"rotary": false,
 			"torque": 210.0,
 			"torque_rpm": 1900.0
 		},
@@ -249,8 +326,24 @@
 			"mass": 1375.0,
 			"name": "Volkswerk Passage 1.9 TD 131",
 			"quarter": 18.5499999999996,
+			"rotary": false,
 			"torque": 310.0,
 			"torque_rpm": 1900.0
+		},
+		"rz7": {
+			"cylinders": 2,
+			"diesel": false,
+			"drive": "Rear",
+			"eighth": 11.5666666666666,
+			"gears": 5,
+			"hp": 239,
+			"limiter": 8000.0,
+			"mass": 1300.0,
+			"name": "Mazdo RZ-7 Twin Turbo",
+			"quarter": 16.633333333333,
+			"rotary": true,
+			"torque": 294.0,
+			"torque_rpm": 5000.0
 		},
 		"semyorka": {
 			"cylinders": 4,
@@ -263,8 +356,39 @@
 			"mass": 1030.0,
 			"name": "Lado Semyorka 1.5",
 			"quarter": 21.2499999999994,
+			"rotary": false,
 			"torque": 105.0,
 			"torque_rpm": 3400.0
+		},
+		"skyliner": {
+			"cylinders": 6,
+			"diesel": false,
+			"drive": "Rear",
+			"eighth": 12.3166666666666,
+			"gears": 5,
+			"hp": 155,
+			"limiter": 7000.0,
+			"mass": 1345.0,
+			"name": "Nizzan Skyliner GT",
+			"quarter": 18.2333333333329,
+			"rotary": false,
+			"torque": 186.0,
+			"torque_rpm": 4400.0
+		},
+		"suprema": {
+			"cylinders": 6,
+			"diesel": false,
+			"drive": "Rear",
+			"eighth": 11.7416666666666,
+			"gears": 6,
+			"hp": 220,
+			"limiter": 6400.0,
+			"mass": 1480.0,
+			"name": "Toyama Suprema 3.0",
+			"quarter": 17.1249999999997,
+			"rotary": false,
+			"torque": 294.0,
+			"torque_rpm": 4800.0
 		},
 		"swallow": {
 			"cylinders": 4,
@@ -277,8 +401,24 @@
 			"mass": 800.0,
 			"name": "Suzumi Swallow 1.3",
 			"quarter": 19.3333333333329,
+			"rotary": false,
 			"torque": 103.0,
 			"torque_rpm": 3500.0
+		},
+		"sylvie": {
+			"cylinders": 4,
+			"diesel": false,
+			"drive": "Rear",
+			"eighth": 11.95,
+			"gears": 5,
+			"hp": 160,
+			"limiter": 7000.0,
+			"mass": 1140.0,
+			"name": "Nizzan Sylvie 2.0",
+			"quarter": 17.558333333333,
+			"rotary": false,
+			"torque": 188.0,
+			"torque_rpm": 4800.0
 		},
 		"trabent": {
 			"cylinders": 2,
@@ -291,6 +431,7 @@
 			"mass": 615.0,
 			"name": "Trabent 601",
 			"quarter": 24.6333333333326,
+			"rotary": false,
 			"torque": 54.0,
 			"torque_rpm": 3000.0
 		},
@@ -305,6 +446,7 @@
 			"mass": 5300.0,
 			"name": "Brunhilde",
 			"quarter": 14.8583333333331,
+			"rotary": false,
 			"torque": 5300.0,
 			"torque_rpm": 1300.0
 		},
@@ -319,8 +461,39 @@
 			"mass": 1400.0,
 			"name": "Volta 940 Kombi",
 			"quarter": 19.5166666666662,
+			"rotary": false,
 			"torque": 185.0,
 			"torque_rpm": 2750.0
+		},
+		"zett350": {
+			"cylinders": 6,
+			"diesel": false,
+			"drive": "Rear",
+			"eighth": 11.4916666666667,
+			"gears": 6,
+			"hp": 280,
+			"limiter": 6800.0,
+			"mass": 1530.0,
+			"name": "Nizzan 350 Zett 3.5 V6",
+			"quarter": 16.5666666666664,
+			"rotary": false,
+			"torque": 363.0,
+			"torque_rpm": 4800.0
+		},
+		"zett370": {
+			"cylinders": 6,
+			"diesel": false,
+			"drive": "Rear",
+			"eighth": 11.4083333333333,
+			"gears": 6,
+			"hp": 331,
+			"limiter": 7400.0,
+			"mass": 1510.0,
+			"name": "Nizzan 370 Zett 3.7 V6",
+			"quarter": 16.3166666666664,
+			"rotary": false,
+			"torque": 366.0,
+			"torque_rpm": 5200.0
 		}
 	},
 	"engines": {
@@ -816,6 +989,30 @@
 			"price": 220.0,
 			"torque": 128.0
 		},
+		"mazdo13": {
+			"holds": 441.0,
+			"hp": 255,
+			"price": 3340.0,
+			"torque": 294.0
+		},
+		"mazdo13b": {
+			"holds": 441.0,
+			"hp": 265,
+			"price": 3650.0,
+			"torque": 294.0
+		},
+		"mazdo13r": {
+			"holds": 471.0,
+			"hp": 280,
+			"price": 4150.0,
+			"torque": 314.0
+		},
+		"merk18e": {
+			"holds": 225.0,
+			"hp": 109,
+			"price": 460.0,
+			"torque": 150.0
+		},
 		"merk18k": {
 			"holds": 360.0,
 			"hp": 163,
@@ -846,6 +1043,12 @@
 			"price": 550.0,
 			"torque": 172.0
 		},
+		"merk20m": {
+			"holds": 247.5,
+			"hp": 90,
+			"price": 290.0,
+			"torque": 165.0
+		},
 		"merk22e": {
 			"holds": 315.0,
 			"hp": 150,
@@ -858,11 +1061,35 @@
 			"price": 710.0,
 			"torque": 198.0
 		},
+		"merk23e16": {
+			"holds": 352.5,
+			"hp": 185,
+			"price": 1570.0,
+			"torque": 235.0
+		},
+		"merk25d": {
+			"holds": 231.0,
+			"hp": 90,
+			"price": 290.0,
+			"torque": 154.0
+		},
 		"merk25dt": {
 			"holds": 346.5,
 			"hp": 126,
 			"price": 640.0,
 			"torque": 231.0
+		},
+		"merk25e16": {
+			"holds": 360.0,
+			"hp": 204,
+			"price": 1980.0,
+			"torque": 240.0
+		},
+		"merk25evo": {
+			"holds": 367.5,
+			"hp": 235,
+			"price": 2760.0,
+			"torque": 245.0
 		},
 		"merk26e": {
 			"holds": 330.0,
@@ -917,6 +1144,12 @@
 			"hp": 231,
 			"price": 2650.0,
 			"torque": 300.0
+		},
+		"merk32amg": {
+			"holds": 457.5,
+			"hp": 234,
+			"price": 2730.0,
+			"torque": 305.0
 		},
 		"merk32cdt": {
 			"holds": 750.0,
@@ -984,6 +1217,30 @@
 			"price": 17210.0,
 			"torque": 630.0
 		},
+		"mitsu30s": {
+			"holds": 376.5,
+			"hp": 166,
+			"price": 1220.0,
+			"torque": 251.0
+		},
+		"mitsu30tj": {
+			"holds": 640.5,
+			"hp": 280,
+			"price": 4150.0,
+			"torque": 427.0
+		},
+		"mitsu30tt": {
+			"holds": 610.5,
+			"hp": 286,
+			"price": 4370.0,
+			"torque": 407.0
+		},
+		"mitsu30tu": {
+			"holds": 640.5,
+			"hp": 324,
+			"price": 5840.0,
+			"torque": 427.0
+		},
 		"mitsu7a": {
 			"holds": 514.5,
 			"hp": 272,
@@ -1007,6 +1264,66 @@
 			"hp": 286,
 			"price": 4370.0,
 			"torque": 392.0
+		},
+		"nizzan20t": {
+			"holds": 397.5,
+			"hp": 200,
+			"price": 1890.0,
+			"torque": 265.0
+		},
+		"nizzan20tk": {
+			"holds": 412.5,
+			"hp": 220,
+			"price": 2360.0,
+			"torque": 275.0
+		},
+		"nizzan24": {
+			"holds": 325.5,
+			"hp": 155,
+			"price": 1040.0,
+			"torque": 217.0
+		},
+		"nizzan25": {
+			"holds": 382.5,
+			"hp": 200,
+			"price": 1890.0,
+			"torque": 255.0
+		},
+		"nizzan25t": {
+			"holds": 514.5,
+			"hp": 280,
+			"price": 4150.0,
+			"torque": 343.0
+		},
+		"nizzan26": {
+			"holds": 588.0,
+			"hp": 280,
+			"price": 4150.0,
+			"torque": 392.0
+		},
+		"nizzan35h": {
+			"holds": 537.0,
+			"hp": 313,
+			"price": 5390.0,
+			"torque": 358.0
+		},
+		"nizzan35r": {
+			"holds": 529.5,
+			"hp": 301,
+			"price": 4920.0,
+			"torque": 353.0
+		},
+		"nizzan37": {
+			"holds": 549.0,
+			"hp": 331,
+			"price": 6140.0,
+			"torque": 366.0
+		},
+		"nizzan37n": {
+			"holds": 561.0,
+			"hp": 344,
+			"price": 6720.0,
+			"torque": 374.0
 		},
 		"opal10": {
 			"holds": 127.5,
@@ -1182,11 +1499,83 @@
 			"price": 480.0,
 			"torque": 142.0
 		},
+		"toyama14v": {
+			"holds": 195.0,
+			"hp": 97,
+			"price": 350.0,
+			"torque": 130.0
+		},
+		"toyama15h": {
+			"holds": 180.0,
+			"hp": 85,
+			"price": 260.0,
+			"torque": 120.0
+		},
+		"toyama16": {
+			"holds": 217.5,
+			"hp": 110,
+			"price": 470.0,
+			"torque": 145.0
+		},
+		"toyama16bz": {
+			"holds": 243.0,
+			"hp": 165,
+			"price": 1210.0,
+			"torque": 162.0
+		},
+		"toyama16c": {
+			"holds": 175.5,
+			"hp": 75,
+			"price": 190.0,
+			"torque": 117.0
+		},
+		"toyama16gk": {
+			"holds": 210.0,
+			"hp": 115,
+			"price": 520.0,
+			"torque": 140.0
+		},
+		"toyama16j": {
+			"holds": 223.5,
+			"hp": 130,
+			"price": 690.0,
+			"torque": 149.0
+		},
+		"toyama18z": {
+			"holds": 270.0,
+			"hp": 192,
+			"price": 1720.0,
+			"torque": 180.0
+		},
+		"toyama19d": {
+			"holds": 187.5,
+			"hp": 69,
+			"price": 160.0,
+			"torque": 125.0
+		},
+		"toyama20d": {
+			"holds": 196.5,
+			"hp": 72,
+			"price": 170.0,
+			"torque": 131.0
+		},
+		"toyama20d4d": {
+			"holds": 322.5,
+			"hp": 90,
+			"price": 290.0,
+			"torque": 215.0
+		},
 		"toyama30": {
 			"holds": 700.0,
 			"hp": 220,
 			"price": 2600.0,
 			"torque": 284.0
+		},
+		"toyama30tt": {
+			"holds": 661.5,
+			"hp": 330,
+			"price": 6100.0,
+			"torque": 441.0
 		},
 		"trab23": {
 			"holds": 76.5,
@@ -2571,6 +2960,53 @@
 				"torque": 500.0
 			}
 		},
+		"gtzero": {
+			"": {
+				"drive": "Front",
+				"hp": 225,
+				"mass": 1480.0,
+				"name": "Mitsubashi GT-Zero 3.0 V6 24V",
+				"price": 7500.0,
+				"quarter": 17.3416666666663,
+				"torque": 272.0
+			},
+			"mitsu30s": {
+				"drive": "Front",
+				"hp": 166,
+				"mass": 1480.0,
+				"name": "Mitsubashi GT-Zero 3.0 V6",
+				"price": 5468.0,
+				"quarter": 18.0083333333329,
+				"torque": 251.0
+			},
+			"mitsu30tj": {
+				"drive": "All",
+				"hp": 280,
+				"mass": 1582.0,
+				"name": "Mitsubashi GT-Zero Twin Turbo (Japan)",
+				"price": 11171.6,
+				"quarter": 15.0583333333331,
+				"torque": 427.0
+			},
+			"mitsu30tt": {
+				"drive": "All",
+				"hp": 286,
+				"mass": 1582.0,
+				"name": "Mitsubashi GT-Zero Twin Turbo",
+				"price": 11558.8,
+				"quarter": 15.4083333333331,
+				"torque": 407.0
+			},
+			"mitsu30tu": {
+				"drive": "All",
+				"hp": 324,
+				"mass": 1582.0,
+				"name": "Mitsubashi GT-Zero Twin Turbo (America)",
+				"price": 14146.0,
+				"quarter": 14.7083333333331,
+				"torque": 427.0
+			}
+		},
 		"gulf": {
 			"": {
 				"drive": "Front",
@@ -2744,6 +3180,53 @@
 				"torque": 320.0
 			}
 		},
+		"hachi": {
+			"": {
+				"drive": "Rear",
+				"hp": 124,
+				"mass": 950.0,
+				"name": "Toyama Hachi GT 1.6",
+				"price": 8500.0,
+				"quarter": 17.983333333333,
+				"torque": 142.0
+			},
+			"toyama15h": {
+				"drive": "Rear",
+				"hp": 85,
+				"mass": 947.0,
+				"name": "Toyama Hachi 1.5",
+				"price": 7924.0,
+				"quarter": 19.5083333333329,
+				"torque": 120.0
+			},
+			"toyama16c": {
+				"drive": "Rear",
+				"hp": 75,
+				"mass": 950.2,
+				"name": "Toyama Hachi SR5",
+				"price": 7812.0,
+				"quarter": 20.1333333333328,
+				"torque": 117.0
+			},
+			"toyama16gk": {
+				"drive": "Rear",
+				"hp": 115,
+				"mass": 950.2,
+				"name": "Toyama Hachi GT 1.6 Kat",
+				"price": 8340.0,
+				"quarter": 18.1249999999996,
+				"torque": 140.0
+			},
+			"toyama16j": {
+				"drive": "Rear",
+				"hp": 130,
+				"mass": 950.2,
+				"name": "Toyama Hachi GT-Apex (Japan)",
+				"price": 8612.0,
+				"quarter": 17.7999999999996,
+				"torque": 149.0
+			}
+		},
 		"imprezza": {
 			"": {
 				"drive": "All",
@@ -2881,6 +3364,172 @@
 				"price": 6952.0,
 				"quarter": 17.7749999999996,
 				"torque": 350.0
+			}
+		},
+		"junior": {
+			"": {
+				"drive": "Rear",
+				"hp": 122,
+				"mass": 1150.0,
+				"name": "Merkedis Junior 190 E",
+				"price": 1500.0,
+				"quarter": 18.6583333333329,
+				"torque": 178.0
+			},
+			"merk18e": {
+				"drive": "Rear",
+				"hp": 109,
+				"mass": 1118.6,
+				"name": "Merkedis Junior 190 E 1.8",
+				"price": 1292.0,
+				"quarter": 19.1249999999996,
+				"torque": 150.0
+			},
+			"merk20d": {
+				"drive": "Rear",
+				"hp": 75,
+				"mass": 1150.0,
+				"name": "Merkedis Junior 190 D",
+				"price": 860.0,
+				"quarter": 21.3583333333328,
+				"torque": 126.0
+			},
+			"merk20m": {
+				"drive": "Rear",
+				"hp": 90,
+				"mass": 1125.0,
+				"name": "Merkedis Junior 190",
+				"price": 1020.0,
+				"quarter": 19.6333333333329,
+				"torque": 165.0
+			},
+			"merk23e": {
+				"drive": "Rear",
+				"hp": 132,
+				"mass": 1134.6,
+				"name": "Merkedis Junior 190 E 2.3",
+				"price": 1692.0,
+				"quarter": 18.1833333333329,
+				"torque": 198.0
+			},
+			"merk23e16": {
+				"drive": "Rear",
+				"hp": 185,
+				"mass": 1134.6,
+				"name": "Merkedis Junior 190 E 2.3-16",
+				"price": 4295.2,
+				"quarter": 17.0416666666663,
+				"torque": 235.0
+			},
+			"merk25d": {
+				"drive": "Rear",
+				"hp": 90,
+				"mass": 1174.0,
+				"name": "Merkedis Junior 190 D 2.5",
+				"price": 1020.0,
+				"quarter": 20.3249999999995,
+				"torque": 154.0
+			},
+			"merk25dt": {
+				"drive": "Rear",
+				"hp": 126,
+				"mass": 1186.0,
+				"name": "Merkedis Junior 190 D 2.5 Turbo",
+				"price": 1580.0,
+				"quarter": 18.5333333333329,
+				"torque": 231.0
+			},
+			"merk25e16": {
+				"drive": "Rear",
+				"hp": 204,
+				"mass": 1141.0,
+				"name": "Merkedis Junior 190 E 2.5-16",
+				"price": 5586.0,
+				"quarter": 16.7999999999997,
+				"torque": 240.0
+			},
+			"merk25evo": {
+				"drive": "Rear",
+				"hp": 235,
+				"mass": 1141.0,
+				"name": "Merkedis Junior 2.5-16 Evolution II",
+				"price": 19888.0,
+				"quarter": 16.6249999999997,
+				"torque": 245.0
+			},
+			"merk26e": {
+				"drive": "Rear",
+				"hp": 160,
+				"mass": 1160.2,
+				"name": "Merkedis Junior 190 E 2.6",
+				"price": 2348.0,
+				"quarter": 17.483333333333,
+				"torque": 220.0
+			},
+			"merk32amg": {
+				"drive": "Rear",
+				"hp": 234,
+				"mass": 1179.4,
+				"name": "Merkedis Junior 190 E 3.2 AMG",
+				"price": 7878.4,
+				"quarter": 16.583333333333,
+				"torque": 305.0
+			}
+		},
+		"karolla": {
+			"": {
+				"drive": "Front",
+				"hp": 86,
+				"mass": 1050.0,
+				"name": "Toyama Karolla 1.3",
+				"price": 1100.0,
+				"quarter": 19.8583333333328,
+				"torque": 120.0
+			},
+			"toyama14v": {
+				"drive": "Front",
+				"hp": 97,
+				"mass": 1051.8,
+				"name": "Toyama Karolla 1.4 VVT-i",
+				"price": 1244.0,
+				"quarter": 19.0749999999996,
+				"torque": 130.0
+			},
+			"toyama16": {
+				"drive": "Front",
+				"hp": 110,
+				"mass": 1058.2,
+				"name": "Toyama Karolla 1.6",
+				"price": 1436.0,
+				"quarter": 18.5999999999996,
+				"torque": 145.0
+			},
+			"toyama19d": {
+				"drive": "Front",
+				"hp": 69,
+				"mass": 1092.8,
+				"name": "Toyama Karolla 1.9 D",
+				"price": 940.0,
+				"quarter": 21.1499999999994,
+				"torque": 125.0
+			},
+			"toyama20d": {
+				"drive": "Front",
+				"hp": 72,
+				"mass": 1096.0,
+				"name": "Toyama Karolla 2.0 D",
+				"price": 956.0,
+				"quarter": 20.8916666666661,
+				"torque": 131.0
+			},
+			"toyama20d4d": {
+				"drive": "Front",
+				"hp": 90,
+				"mass": 1108.0,
+				"name": "Toyama Karolla 2.0 D-4D",
+				"price": 1148.0,
+				"quarter": 19.4166666666662,
+				"torque": 215.0
 			}
 		},
 		"klassik": {
@@ -3469,6 +4118,44 @@
 				"torque": 370.0
 			}
 		},
+		"rz7": {
+			"": {
+				"drive": "Rear",
+				"hp": 239,
+				"mass": 1300.0,
+				"name": "Mazdo RZ-7 Twin Turbo",
+				"price": 19000.0,
+				"quarter": 16.633333333333,
+				"torque": 294.0
+			},
+			"mazdo13": {
+				"drive": "Rear",
+				"hp": 255,
+				"mass": 1299.6,
+				"name": "Mazdo RZ-7 Type R",
+				"price": 19752.0,
+				"quarter": 16.5749999999997,
+				"torque": 294.0
+			},
+			"mazdo13b": {
+				"drive": "Rear",
+				"hp": 265,
+				"mass": 1299.6,
+				"name": "Mazdo RZ-7 Type RB",
+				"price": 20248.0,
+				"quarter": 16.5416666666664,
+				"torque": 294.0
+			},
+			"mazdo13r": {
+				"drive": "Rear",
+				"hp": 280,
+				"mass": 1299.6,
+				"name": "Mazdo RZ-7 Type RS",
+				"price": 21048.0,
+				"quarter": 16.4499999999997,
+				"torque": 314.0
+			}
+		},
 		"semyorka": {
 			"": {
 				"drive": "Rear",
@@ -3516,6 +4203,73 @@
 				"torque": 128.0
 			}
 		},
+		"skyliner": {
+			"": {
+				"drive": "Rear",
+				"hp": 155,
+				"mass": 1345.0,
+				"name": "Nizzan Skyliner GT",
+				"price": 14000.0,
+				"quarter": 18.2333333333329,
+				"torque": 186.0
+			},
+			"four": {
+				"drive": "All",
+				"hp": 200,
+				"mass": 1451.0,
+				"name": "Nizzan Skyliner 25GT Four",
+				"price": 16896.0,
+				"quarter": 17.058333333333,
+				"torque": 255.0
+			},
+			"gtr": {
+				"drive": "All",
+				"hp": 280,
+				"mass": 1466.2,
+				"name": "Nizzan Skyliner GT-R",
+				"price": 52184.0,
+				"quarter": 14.8499999999998,
+				"torque": 392.0
+			},
+			"nizzan25": {
+				"drive": "Rear",
+				"hp": 200,
+				"mass": 1361.0,
+				"name": "Nizzan Skyliner 25GT",
+				"price": 15360.0,
+				"quarter": 17.258333333333,
+				"torque": 255.0
+			},
+			"nizzan25t": {
+				"drive": "Rear",
+				"hp": 280,
+				"mass": 1373.0,
+				"name": "Nizzan Skyliner 25GT-T",
+				"price": 18976.0,
+				"quarter": 16.6916666666664,
+				"torque": 343.0
+			}
+		},
+		"suprema": {
+			"": {
+				"drive": "Rear",
+				"hp": 220,
+				"mass": 1480.0,
+				"name": "Toyama Suprema 3.0",
+				"price": 18000.0,
+				"quarter": 17.1249999999997,
+				"torque": 294.0
+			},
+			"toyama30tt": {
+				"drive": "Rear",
+				"hp": 330,
+				"mass": 1492.0,
+				"name": "Toyama Suprema 3.0 Twin Turbo",
+				"price": 38374.4,
+				"quarter": 16.5999999999997,
+				"torque": 441.0
+			}
+		},
 		"swallow": {
 			"": {
 				"drive": "Front",
@@ -3561,6 +4315,44 @@
 				"price": 1060.0,
 				"quarter": 18.9083333333329,
 				"torque": 108.0
+			}
+		},
+		"sylvie": {
+			"": {
+				"drive": "Rear",
+				"hp": 160,
+				"mass": 1140.0,
+				"name": "Nizzan Sylvie 2.0",
+				"price": 8000.0,
+				"quarter": 17.558333333333,
+				"torque": 188.0
+			},
+			"nizzan20t": {
+				"drive": "Rear",
+				"hp": 200,
+				"mass": 1152.0,
+				"name": "Nizzan Sylvie 2.0 Turbo",
+				"price": 9232.0,
+				"quarter": 16.8749999999997,
+				"torque": 265.0
+			},
+			"nizzan20tk": {
+				"drive": "Rear",
+				"hp": 220,
+				"mass": 1152.0,
+				"name": "Nizzan Sylvie 2.0 Turbo K's",
+				"price": 9984.0,
+				"quarter": 16.7499999999997,
+				"torque": 275.0
+			},
+			"nizzan24": {
+				"drive": "Rear",
+				"hp": 155,
+				"mass": 1152.8,
+				"name": "Nizzan Sylvie 2.4",
+				"price": 7872.0,
+				"quarter": 17.5749999999996,
+				"torque": 217.0
 			}
 		},
 		"trabent": {
@@ -3691,6 +4483,55 @@
 				"price": 1588.0,
 				"quarter": 20.2999999999995,
 				"torque": 190.0
+			}
+		},
+		"zett350": {
+			"": {
+				"drive": "Rear",
+				"hp": 280,
+				"mass": 1530.0,
+				"name": "Nizzan 350 Zett 3.5 V6",
+				"price": 9500.0,
+				"quarter": 16.5666666666664,
+				"torque": 363.0
+			},
+			"nizzan35h": {
+				"drive": "Rear",
+				"hp": 313,
+				"mass": 1530.0,
+				"name": "Nizzan 350 Zett 3.5 V6 HR",
+				"price": 11484.0,
+				"quarter": 16.458333333333,
+				"torque": 358.0
+			},
+			"nizzan35r": {
+				"drive": "Rear",
+				"hp": 301,
+				"mass": 1530.0,
+				"name": "Nizzan 350 Zett 3.5 V6 Rev Up",
+				"price": 10732.0,
+				"quarter": 16.483333333333,
+				"torque": 353.0
+			}
+		},
+		"zett370": {
+			"": {
+				"drive": "Rear",
+				"hp": 331,
+				"mass": 1510.0,
+				"name": "Nizzan 370 Zett 3.7 V6",
+				"price": 15000.0,
+				"quarter": 16.3166666666664,
+				"torque": 366.0
+			},
+			"nizzan37n": {
+				"drive": "Rear",
+				"hp": 344,
+				"mass": 1510.4,
+				"name": "Nizzan 370 Zett Nizmo",
+				"price": 15928.0,
+				"quarter": 16.3166666666664,
+				"torque": 374.0
 			}
 		}
 	}

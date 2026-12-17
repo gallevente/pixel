@@ -283,7 +283,7 @@ func _init() -> void:
 	for id in offered:
 		offered[id].sort()
 		print("  %-9s %3d ads, €%d to €%d, usually €%d" % [id, offered[id].size(), offered[id][0], offered[id][-1], offered[id][offered[id].size() / 2]])
-	check(offered.size() == 13 and car_ads > 480 and car_ads < 720, "all thirteen cars of The Blocks turn up (%d of 2000 ads)" % car_ads)
+	check(offered.size() == 15 and car_ads > 480 and car_ads < 720, "all fifteen cars of The Blocks turn up (%d of 2000 ads)" % car_ads)
 	var mine: float = time()
 	var car_ad: Dictionary = m.make_ad()
 	while not car_ad.item.has("car") or car_ad.item.car.model != "bayern" or car_ad.item.car.variant != "" or car_ad.item.fault != "": car_ad = m.make_ad()
@@ -601,17 +601,17 @@ func _init() -> void:
 	check(true, "every engine fits somewhere and makes its car clearly faster")
 
 	fresh()
-	check(not game.unlocked(game.job("swap")) and not game.unlocked(game.job("turbo")) and game.market_cars().size() == 13, "none of it shows up in The Blocks")
+	check(not game.unlocked(game.job("swap")) and not game.unlocked(game.job("turbo")) and game.market_cars().size() == 15, "none of it shows up in The Blocks")
 	var zone: int = game.districts[1].from
 	game.data.progress = zone
 	game.data.cash = 20000
-	check(game.market_cars().size() == 18 and "volta" in game.market_cars() and "truck" not in game.market_cars(), "afterwards the Volta and the big sedans are for sale, and the truck is not")
+	check(game.market_cars().size() == 20 and "volta" in game.market_cars() and "truck" not in game.market_cars(), "afterwards the Volta and the big sedans are for sale, and the truck is not")
 	var steps := []
 	for p in range(zone, 21):
 		game.data.progress = p
 		steps.append(game.market_cars().size())
 	game.data.progress = zone
-	check(steps == [18, 18, 19, 19, 20, 21, 21, 22, 22, 22], "and there is always something new to save for: %s" % [steps])
+	check(steps == [20, 20, 21, 21, 22, 23, 23, 24, 24, 24], "and there is always something new to save for: %s" % [steps])
 	var keep: Dictionary = game.data.duplicate(true)
 	game.data.merge(game.make_car("evo", "", 80.0), true)
 	check(game.has("wing") and game.data.parts.wing.condition > 0.0 and game.rival_state({model = "evo"}).parts.has("wing"), "an Evo comes with its wing")

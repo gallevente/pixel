@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Mazdo RZ-7 Twin Turbo"
+drive = 1
+mass = 1375.0
+driven_load = 0.5
+cg_ratio = 0.18
+drag_area = 0.55
+torque = PackedVector2Array(700, 102.9, 2850, 211.7, 5000, 294, 6500, 258.2, 8100, 154.9)
+idle = 850.0
+limiter = 8000.0
+launch_rpm = 2800.0
+gears = PackedFloat32Array(3.55, 2.05, 1.38, 1.05, 0.85)
+final_drive = 3.63
+efficiency = 0.88
+clutch_torque = 490.4
+engine_inertia = 0.112
+wheel_inertia = 2.7
+wheel_radius = 0.3157
+tire_grip = 0.72
+cylinders = 2
+diesel = false
+rotary = true

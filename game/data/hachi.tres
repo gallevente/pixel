@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Toyama Hachi GT 1.6"
+drive = 1
+mass = 1025.0
+driven_load = 0.5
+cg_ratio = 0.21
+drag_area = 0.62
+torque = PackedVector2Array(700, 73.8, 2950, 123.5, 5200, 142, 6600, 131.9, 7100, 79.2)
+idle = 850.0
+limiter = 7000.0
+launch_rpm = 3464.0
+gears = PackedFloat32Array(3.55, 2.05, 1.38, 1.05, 0.85)
+final_drive = 4.58
+efficiency = 0.88
+clutch_torque = 247.2
+engine_inertia = 0.124
+wheel_inertia = 2.26
+wheel_radius = 0.2888
+tire_grip = 0.72
+cylinders = 4
+diesel = false

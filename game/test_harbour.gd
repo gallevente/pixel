@@ -86,6 +86,18 @@ func rules() -> void:
 	game.auto_tune()
 	check(game.data.tune.shot >= 25.0 and not game._too_much(), "auto-tune picks a shot that everything can take: %d hp" % game.data.tune.shot)
 
+	print("The rotary:")
+	var wear := {}
+	for id in ["rz7", "suprema"]:
+		fresh()
+		for k in game.CAR_KEYS: game.data[k] = game.make_car(id, "", 90.0)[k]
+		var engine: float = game.data.parts.engine.condition
+		game.rival = here
+		game.after_race(CarSim.new(game.spec()), false, 14.0)
+		wear[id] = engine - game.data.parts.engine.condition
+	check(game.specs.rz7.rotary and not game.specs.suprema.rotary and absf(wear.rz7 - wear.suprema * 2.0) < 0.01, "a rotary wears twice as fast (%.2f%% against %.2f%% a race)" % [wear.rz7, wear.suprema])
+	check(Sounds.engine(2, false, true).data != Sounds.engine(2, false, false).data, "and it sounds like one")
+
 	print("Reputation:")
 	game.new_game()
 	game.skip_choice()

@@ -30,6 +30,7 @@ func _init(id: String, colors := {}, volume := 1.0, state := {}) -> void:
 	var other := Game.engine_of(state) # what was swapped in decides what you hear
 	var cylinders: int = other.get("cylinders", spec.cylinders)
 	var diesel: bool = other.get("diesel", false) if other else spec.diesel
+	var rotary: bool = other.get("rotary", false) if other else spec.rotary
 	rotation.y = PI / 2.0 # the model faces +Z, the road runs along +X
 	var scene := Game.model(id).instantiate()
 	var root := scene.find_child("body").get_parent()
@@ -60,9 +61,9 @@ func _init(id: String, colors := {}, volume := 1.0, state := {}) -> void:
 
 	for side in 2:
 		_smoke.append(_make_smoke())
-	var voice := "%d %s" % [cylinders, diesel]
+	var voice := "%d %s %s" % [cylinders, diesel, rotary]
 	if not _voices.has(voice):
-		_voices[voice] = Sounds.engine(cylinders, diesel)
+		_voices[voice] = Sounds.engine(cylinders, diesel, rotary)
 	if not _voices.has("squeal"):
 		_voices.squeal = Sounds.squeal()
 	if diesel:

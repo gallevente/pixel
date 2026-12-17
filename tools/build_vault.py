@@ -49,8 +49,24 @@ MEASURED = {
     "civet": "Honda Civic sedan (1996), 4.45 m", "alba": "Alfa Romeo 147, 3 doors, 4.22 m", "bayern": "BMW E36 coupe, 4.43 m", "audax": "Audi A4 B6 sedan, 4.55 m", "loganov": "Dacia Logan sedan (2004), 4.25 m", "volta": "Volvo 940 estate, 4.81 m",
     "trabent": "Trabant 601, 3.56 m", "semyorka": "Lada 2107, 4.15 m", "klassik": "Mercedes-Benz W124 sedan, 4.74 m", "oktavia": "Skoda Octavia Mk1 (1U), 4.51 m", "passage": "VW Passat B5.5 sedan, 4.70 m",
     "fiver": "BMW E39 sedan, 4.78 m", "audax6": "Audi A6 C5 sedan, 4.80 m", "avantgard": "Mercedes-Benz W211 sedan, 4.82 m", "julietta": "Alfa Romeo Giulietta (940), 4.35 m", "imprezza": "Subaru Impreza WRX (GD, 2001), 4.41 m",
-    "bokster": "Porsche Boxster (986), 4.32 m", "neo": "BMW E92 coupe, 4.58 m", "evo": "Mitsubishi Lancer Evolution VIII, 4.49 m"}
-NOTE = {c: {"audax6": "Audax 6A"}.get(c, c.capitalize()) for c in cars}             # id -> name of its note
+    "bokster": "Porsche Boxster (986), 4.32 m", "neo": "BMW E92 coupe, 4.58 m", "evo": "Mitsubishi Lancer Evolution VIII, 4.49 m",
+    "karolla": "Toyota Corolla E110 Compact, 3 doors, 4.12 m", "hachi": "Toyota AE86 Sprinter Trueno, 4.21 m", "sylvie": "Nissan Silvia S14, 4.52 m", "gtzero": "Mitsubishi GTO first series, 4.60 m",
+    "zett350": "Nissan 350Z, 4.31 m", "zett370": "Nissan 370Z, 4.25 m", "rz7": "Mazda RX-7 FD, 4.29 m", "skyliner": "Nissan Skyline R34 coupe, 4.58 m", "suprema": "Toyota Supra A80, 4.52 m",
+    "junior": "Mercedes-Benz W201 sedan, 4.42 m"}
+HARBOUR_RACERS = ["Ines", "Captain Piet", "Kasia", "Yusuf", "Dino", "Kostas", "Linh", "Balti", "Noor", "The Importer"]  # from GDD section 11, until harbour.json has them
+
+
+def after(c):
+    """When a car turns up on makobook. The Harbour's racers are not in the game yet, so they have no note."""
+    n = cars[c].get("from")
+    if not n:
+        return "from the start"
+    if n <= len(racers):
+        return "after [[%s]]" % racers[n - 1]["name"]
+    return "after %s, in the Harbour" % HARBOUR_RACERS[n - 1 - len(racers)]
+
+
+NOTE = {c: {"audax6": "Audax 6A", "gtzero": "GT-Zero", "zett350": "350 Zett", "zett370": "370 Zett", "rz7": "RZ-7"}.get(c, c.capitalize()) for c in cars}             # id -> name of its note
 NAME = {r["id"]: r["name"] for r in racers}
 car_link = lambda r: "[[%s]]" % NOTE[r["model"]] if r["model"] in cars else "Brunhilde, a truck"
 written = []
@@ -108,7 +124,18 @@ REAL = {
     "imprezza": {"": "2.0", "subu15": "1.5", "subu16": "1.6 TS", "subu20r": "2.0 R", "subu20t": "WRX 2.0", "subu25t": "WRX 2.5", "subu20s": "WRX STI 2.0", "subu25s": "WRX STI 2.5"},
     "bokster": {"": "2.5", "porsha27": "2.7, 1999", "porsha27b": "2.7, 2002", "porsha32": "S 3.2, 1999", "porsha32b": "S 3.2, 2002"},
     "neo": {"": "320i", "bayern20n": "318i", "bayern25n": "325i", "bayern30n": "330i", "bayern35n": "335i", "xwheels": "335i xDrive", "bayernm40": "M3", "bayern20dn": "320d", "bayern25dn": "325d", "bayern30dn": "330d", "xwheelsd": "330d xDrive", "bayern35dn": "335d"},
-    "evo": {"": "Evolution VII", "mitsu7a": "Evolution VII GT-A", "mitsu8": "Evolution VIII", "mitsu8m": "Evolution VIII MR", "mitsu9": "Evolution IX"}}
+    "evo": {"": "Evolution VII", "mitsu7a": "Evolution VII GT-A", "mitsu8": "Evolution VIII", "mitsu8m": "Evolution VIII MR", "mitsu9": "Evolution IX"},
+    "karolla": {"": "1.3, 4E-FE", "toyama14v": "1.4 VVT-i, 4ZZ-FE", "toyama16": "1.6, 4A-FE", "toyama19d": "1.9 D, 1WZ, a Peugeot engine", "toyama20d": "2.0 D, 2C-E", "toyama20d4d": "2.0 D-4D, 1CD-FTV"},
+    "hachi": {"": "Corolla GT, 4A-GE, Europe", "toyama16gk": "Corolla GT with catalyst, from 1985", "toyama15h": "AE85, 3A-U, Japan", "toyama16j": "Sprinter Trueno GT-APEX, 4A-GEU, Japan, gross figure", "toyama16c": "Corolla SR5, 4A-C, America"},
+    "sylvie": {"": "Silvia / 200SX, SR20DE", "nizzan20t": "200SX Turbo, SR20DET", "nizzan20tk": "Silvia K's, SR20DET after 1996", "nizzan24": "240SX, KA24DE, America"},
+    "gtzero": {"": "GTO SR / 3000 GT SL, 6G72 DOHC", "mitsu30s": "3000 GT, 6G72 SOHC, America", "mitsu30tt": "3000 GT VR-4, Europe", "mitsu30tj": "GTO Twin Turbo, Japan", "mitsu30tu": "3000 GT VR-4, America, from 1994"},
+    "zett350": {"": "VQ35DE", "nizzan35r": "VQ35DE Rev Up", "nizzan35h": "VQ35HR"},
+    "zett370": {"": "VQ37VHR", "nizzan37n": "Nismo"},
+    "rz7": {"": "RX-7, Europe, 13B-REW", "mazdo13": "Type R, Japan", "mazdo13b": "Type RB, series 8", "mazdo13r": "Type RS, series 8"},
+    "skyliner": {"": "GT, RB20DE", "nizzan25": "25GT, RB25DE", "nizzan25t": "25GT-T, RB25DET", "four": "25GT FOUR", "gtr": "GT-R, RB26DETT"},
+    "suprema": {"": "Supra, 2JZ-GE", "toyama30tt": "Supra Turbo, 2JZ-GTE, Europe"},
+    "junior": {"": "190 E", "merk20d": "190 D, OM601, from 1989", "merk25d": "190 D 2.5, OM602", "merk25dt": "190 D 2.5 Turbo", "merk20m": "190, carburettor, 1982", "merk18e": "190 E 1.8",
+               "merk23e": "190 E 2.3 with catalyst", "merk26e": "190 E 2.6 with catalyst", "merk23e16": "190 E 2.3-16", "merk25e16": "190 E 2.5-16", "merk32amg": "190 E 3.2 AMG", "merk25evo": "190 E 2.5-16 Evolution II"}}
 rare = lambda id, t: "never for sale" if not variants[id]["types"][t]["weight"] else "%.1g in 100" % (100 * variants[id]["types"][t]["weight"] / sum(v["weight"] for v in variants[id]["types"].values())) if variants[id]["types"][t]["weight"] < 5 else "%d in 100" % round(100 * variants[id]["types"][t]["weight"] / sum(v["weight"] for v in variants[id]["types"].values()))
 
 
@@ -130,7 +157,7 @@ for c in cars:
 ![[car-{c}.png]]
 
 {table(["", ""], [
-    ["Price in good condition", "€%d" % i["price"]], ["Drive", f["drive"]], ["Engine", "%d cylinders, %s" % (f["cylinders"], "diesel" if f["diesel"] else "petrol")],
+    ["Price in good condition", "€%d" % i["price"]], ["Drive", f["drive"]], ["Engine", "two rotors, petrol" if f.get("rotary") else "%d cylinders, %s" % (f["cylinders"], "diesel" if f["diesel"] else "petrol")],
     ["Power", "%d hp" % f["hp"]], ["Torque", "%d Nm at %d rpm" % (f["torque"], f["torque_rpm"])], ["Rev limit", "%d rpm" % f["limiter"]], ["Weight, empty", "%d kg" % f["mass"]],
     ["Flawless 1/8 mile, stock", "%.2f s" % f["eighth"]], ["Flawless 1/4 mile, stock", "%.2f s" % f["quarter"]]])}
 
@@ -172,7 +199,7 @@ note("cars/Cars", ["car"], f"""
 
 {sum(1 for c in cars.values() if not c.get('from'))} from the start and {sum(1 for c in cars.values() if c.get('from'))} that open up as you climb, styled after cars you see in any parking lot between Stuttgart and Vladivostok, with no badges and changed names. Side by side in [[Car line-up.canvas|Car line-up]], and why they look the way they do in [[Car shapes]].
 
-{table(["Car", "On Makobook", "Price", "Drive", "Power", "Weight", "1/8 mile", "1/4 mile"], [["[[%s]]" % NOTE[c], "from the start" if not cars[c].get("from") else "after [[%s]]" % racers[cars[c]["from"] - 1]["name"], "€%d" % cars[c]["price"], facts["cars"][c]["drive"], "%d hp" % facts["cars"][c]["hp"], "%d kg" % facts["cars"][c]["mass"], "%.2f s" % facts["cars"][c]["eighth"], "%.2f s" % facts["cars"][c]["quarter"]] for c in by_price])}
+{table(["Car", "On Makobook", "Price", "Drive", "Power", "Weight", "1/8 mile", "1/4 mile"], [["[[%s]]" % NOTE[c], after(c), "€%d" % cars[c]["price"], facts["cars"][c]["drive"], "%d hp" % facts["cars"][c]["hp"], "%d kg" % facts["cars"][c]["mass"], "%.2f s" % facts["cars"][c]["eighth"], "%.2f s" % facts["cars"][c]["quarter"]] for c in by_price])}
 
 Prices are for a car in good condition. A used one on [[Makobook]] costs less and hides more. Times are flawless runs in a stock car on a dry road.
 
@@ -556,7 +583,7 @@ note("code/Code files", ["code"], f"""
 See [[Textures and light]].
 """, "the scripts in `game`")
 
-makes = {"build_industrial.py": "The Industrial zone, with its four roads", "build_harbour.py": "The Harbour: quay, ships, granary, road 6 and Buda", "build_truck.py": "Frau Diesel's truck", "build_cars.py": "All cars you can own", "more_cars.py": "The thirteen newer ones, used by build_cars.py", "build_kits.py": "A body kit per car", "build_wheels.py": "Tires and rims", "build_parts.py": "Loose parts for shops and ads", "build_blocks.py": "The street of The Blocks", "build_home.py": "The driveway", "build_warehouse.py": "The warehouse and the lift", "build_people.py": "Portraits", "build_textures.py": "Surface textures", "build_sounds.py": "Short sounds and background noise", "build_font.py": "The pixel font"}
+makes = {"build_industrial.py": "The Industrial zone, with its four roads", "build_harbour.py": "The Harbour: quay, ships, granary, road 6 and Buda", "harbour_cars.py": "The ten cars of the Harbour, used by build_cars.py", "build_truck.py": "Frau Diesel's truck", "build_cars.py": "All cars you can own", "more_cars.py": "The thirteen newer ones, used by build_cars.py", "build_kits.py": "A body kit per car", "build_wheels.py": "Tires and rims", "build_parts.py": "Loose parts for shops and ads", "build_blocks.py": "The street of The Blocks", "build_home.py": "The driveway", "build_warehouse.py": "The warehouse and the lift", "build_people.py": "Portraits", "build_textures.py": "Surface textures", "build_sounds.py": "Short sounds and background noise", "build_font.py": "The pixel font"}
 arts = {f: read(ART, f) for f in sorted(os.listdir(ART)) if f.endswith(".py")}
 note("look/Build scripts", ["look", "code"], f"""
 # Build scripts

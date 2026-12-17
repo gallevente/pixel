@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Nizzan 350 Zett 3.5 V6"
+drive = 1
+mass = 1605.0
+driven_load = 0.5
+cg_ratio = 0.19
+drag_area = 0.62
+torque = PackedVector2Array(700, 188.8, 2750, 315.8, 4800, 363, 6200, 317.2, 6900, 190.3)
+idle = 750.0
+limiter = 6800.0
+launch_rpm = 1800.0
+gears = PackedFloat32Array(3.75, 2.15, 1.48, 1.14, 0.94, 0.8)
+final_drive = 3.49
+efficiency = 0.88
+clutch_torque = 600.8
+engine_inertia = 0.2
+wheel_inertia = 2.8
+wheel_radius = 0.32165
+tire_grip = 0.72
+cylinders = 6
+diesel = false

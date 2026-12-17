@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Merkedis Junior 190 E"
+drive = 1
+mass = 1225.0
+driven_load = 0.5
+cg_ratio = 0.21
+drag_area = 0.66
+torque = PackedVector2Array(700, 92.6, 2100, 154.9, 3500, 178, 5100, 168.0, 5800, 100.8)
+idle = 850.0
+limiter = 5700.0
+launch_rpm = 3176.0
+gears = PackedFloat32Array(3.55, 2.05, 1.38, 1.05, 0.85)
+final_drive = 3.56
+efficiency = 0.88
+clutch_torque = 304.8
+engine_inertia = 0.14
+wheel_inertia = 2.61
+wheel_radius = 0.31075
+tire_grip = 0.72
+cylinders = 4
+diesel = false

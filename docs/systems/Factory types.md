@@ -69,6 +69,19 @@ Every car was sold with several engines, and the ones on [[Makobook]] are no dif
 | **1.3 16V** | 1.3 16V, G13BB | 86 hp | 108 Nm | Front | €1060 | 18.9 s | 16 in 100 |
 | **GTy** | GTi, G13B | 101 hp | 113 Nm | Front | €1508 | 18.1 s | 6 in 100 |
 
+## [[Karolla]]
+
+*Toyota Corolla E110 Compact, 3 doors, 4.12 m*
+
+| Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
+|---|---|---|---|---|---|---|---|
+| **1.9 D** | 1.9 D, 1WZ, a Peugeot engine | 69 hp | 125 Nm | Front | €940 | 21.1 s | 12 in 100 |
+| **2.0 D** | 2.0 D, 2C-E | 72 hp | 131 Nm | Front | €956 | 20.9 s | 15 in 100 |
+| **1.3** | 1.3, 4E-FE | 86 hp | 120 Nm | Front | €1100 | 19.9 s | 27 in 100 |
+| **2.0 D-4D** | 2.0 D-4D, 1CD-FTV | 90 hp | 215 Nm | Front | €1148 | 19.4 s | 1e+01 in 100 |
+| **1.4 VVT-i** | 1.4 VVT-i, 4ZZ-FE | 97 hp | 130 Nm | Front | €1244 | 19.1 s | 19 in 100 |
+| **1.6** | 1.6, 4A-FE | 110 hp | 145 Nm | Front | €1436 | 18.6 s | 17 in 100 |
+
 ## [[Loganov]]
 
 *Dacia Logan sedan (2004), 4.25 m*
@@ -100,6 +113,25 @@ Every car was sold with several engines, and the ones on [[Makobook]] are no dif
 | **2.0 Twin Flame** | 2.0 TS | 150 hp | 181 Nm | Front | €2076 | 17.8 s | 14 in 100 |
 | **1.9 JTX 170** | 1.9 JTD 16V 170 | 170 hp | 330 Nm | Front | €2892 | 17.6 s | 2 in 100 |
 | **GTX 3.2 V6** | 3.2 GTA V6 24V | 250 hp | 300 Nm | Front | €6268 | 16.7 s | 6 in 100 |
+
+## [[Junior]]
+
+*Mercedes-Benz W201 sedan, 4.42 m*
+
+| Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
+|---|---|---|---|---|---|---|---|
+| **190 D** | 190 D, OM601, from 1989 | 75 hp | 126 Nm | Rear | €860 | 21.4 s | 26 in 100 |
+| **190** | 190, carburettor, 1982 | 90 hp | 165 Nm | Rear | €1020 | 19.6 s | 9 in 100 |
+| **190 D 2.5** | 190 D 2.5, OM602 | 90 hp | 154 Nm | Rear | €1020 | 20.3 s | 15 in 100 |
+| **190 E 1.8** | 190 E 1.8 | 109 hp | 150 Nm | Rear | €1292 | 19.1 s | 9 in 100 |
+| **190 E** | 190 E | 122 hp | 178 Nm | Rear | €1500 | 18.7 s | 22 in 100 |
+| **190 D 2.5 Turbo** | 190 D 2.5 Turbo | 126 hp | 231 Nm | Rear | €1580 | 18.5 s | 5 in 100 |
+| **190 E 2.3** | 190 E 2.3 with catalyst | 132 hp | 198 Nm | Rear | €1692 | 18.2 s | 7 in 100 |
+| **190 E 2.6** | 190 E 2.6 with catalyst | 160 hp | 220 Nm | Rear | €2348 | 17.5 s | 4 in 100 |
+| **190 E 2.3-16** | 190 E 2.3-16 | 185 hp | 235 Nm | Rear | €4295 | 17.0 s | 2 in 100 |
+| **190 E 2.5-16** | 190 E 2.5-16 | 204 hp | 240 Nm | Rear | €5586 | 16.8 s | 0.9 in 100 |
+| **190 E 3.2 AMG** | 190 E 3.2 AMG | 234 hp | 305 Nm | Rear | €7878 | 16.6 s | 0.2 in 100 |
+| **2.5-16 Evolution II** | 190 E 2.5-16 Evolution II | 235 hp | 245 Nm | Rear | €19888 | 16.6 s | 0.1 in 100 |
 
 ## [[Klassik]]
 
@@ -361,6 +393,41 @@ Every car was sold with several engines, and the ones on [[Makobook]] are no dif
 | **2.0 JTX 170** | 2.0 JTDm 170 | 170 hp | 350 Nm | Front | €6952 | 17.8 s | 12 in 100 |
 | **Quadri 1.75 Turbo** | 1750 TBi Quadrifoglio Verde | 235 hp | 340 Nm | Front | €9304 | 17.0 s | 4 in 100 |
 
+## [[GT-Zero]]
+
+*Mitsubishi GTO first series, 4.60 m*
+
+| Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
+|---|---|---|---|---|---|---|---|
+| **3.0 V6** | 3000 GT, 6G72 SOHC, America | 166 hp | 251 Nm | Front | €5468 | 18.0 s | 31 in 100 |
+| **3.0 V6 24V** | GTO SR / 3000 GT SL, 6G72 DOHC | 225 hp | 272 Nm | Front | €7500 | 17.3 s | 38 in 100 |
+| **Twin Turbo (Japan)** | GTO Twin Turbo, Japan | 280 hp | 427 Nm | All | €11171 | 15.1 s | 11 in 100 |
+| **Twin Turbo** | 3000 GT VR-4, Europe | 286 hp | 407 Nm | All | €11558 | 15.4 s | 15 in 100 |
+| **Twin Turbo (America)** | 3000 GT VR-4, America, from 1994 | 324 hp | 427 Nm | All | €14146 | 14.7 s | 5 in 100 |
+
+## [[Sylvie]]
+
+*Nissan Silvia S14, 4.52 m*
+
+| Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
+|---|---|---|---|---|---|---|---|
+| **2.4** | 240SX, KA24DE, America | 155 hp | 217 Nm | Rear | €7872 | 17.6 s | 14 in 100 |
+| **2.0** | Silvia / 200SX, SR20DE | 160 hp | 188 Nm | Rear | €8000 | 17.6 s | 43 in 100 |
+| **2.0 Turbo** | 200SX Turbo, SR20DET | 200 hp | 265 Nm | Rear | €9232 | 16.9 s | 29 in 100 |
+| **2.0 Turbo K's** | Silvia K's, SR20DET after 1996 | 220 hp | 275 Nm | Rear | €9984 | 16.7 s | 14 in 100 |
+
+## [[Hachi]]
+
+*Toyota AE86 Sprinter Trueno, 4.21 m*
+
+| Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
+|---|---|---|---|---|---|---|---|
+| **SR5** | Corolla SR5, 4A-C, America | 75 hp | 117 Nm | Rear | €7812 | 20.1 s | 12 in 100 |
+| **1.5** | AE85, 3A-U, Japan | 85 hp | 120 Nm | Rear | €7924 | 19.5 s | 19 in 100 |
+| **GT 1.6 Kat** | Corolla GT with catalyst, from 1985 | 115 hp | 140 Nm | Rear | €8340 | 18.1 s | 25 in 100 |
+| **GT 1.6** | Corolla GT, 4A-GE, Europe | 124 hp | 142 Nm | Rear | €8500 | 18.0 s | 31 in 100 |
+| **GT-Apex (Japan)** | Sprinter Trueno GT-APEX, 4A-GEU, Japan, gross figure | 130 hp | 149 Nm | Rear | €8612 | 17.8 s | 12 in 100 |
+
 ## [[Neo]]
 
 *BMW E92 coupe, 4.58 m*
@@ -392,6 +459,16 @@ Every car was sold with several engines, and the ones on [[Makobook]] are no dif
 | **S 3.2** | S 3.2, 1999 | 252 hp | 305 Nm | Rear | €11532 | 16.4 s | 14 in 100 |
 | **S 3.2 260** | S 3.2, 2002 | 260 hp | 310 Nm | Rear | €11916 | 16.3 s | 12 in 100 |
 
+## [[350 Zett]]
+
+*Nissan 350Z, 4.31 m*
+
+| Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
+|---|---|---|---|---|---|---|---|
+| **3.5 V6** | VQ35DE | 280 hp | 363 Nm | Rear | €9500 | 16.6 s | 47 in 100 |
+| **3.5 V6 Rev Up** | VQ35DE Rev Up | 301 hp | 353 Nm | Rear | €10732 | 16.5 s | 29 in 100 |
+| **3.5 V6 HR** | VQ35HR | 313 hp | 358 Nm | Rear | €11484 | 16.5 s | 24 in 100 |
+
 ## [[Evo]]
 
 *Mitsubishi Lancer Evolution VIII, 4.49 m*
@@ -403,6 +480,47 @@ Every car was sold with several engines, and the ones on [[Makobook]] are no dif
 | **VII** | Evolution VII | 280 hp | 383 Nm | All | €14000 | 15.0 s | 33 in 100 |
 | **VIII MR** | Evolution VIII MR | 280 hp | 400 Nm | All | €14000 | 14.7 s | 12 in 100 |
 | **IX** | Evolution IX | 286 hp | 392 Nm | All | €14352 | 14.9 s | 16 in 100 |
+
+## [[Skyliner]]
+
+*Nissan Skyline R34 coupe, 4.58 m*
+
+| Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
+|---|---|---|---|---|---|---|---|
+| **GT** | GT, RB20DE | 155 hp | 186 Nm | Rear | €14000 | 18.2 s | 33 in 100 |
+| **25GT Four** | 25GT FOUR | 200 hp | 255 Nm | All | €16896 | 17.1 s | 8 in 100 |
+| **25GT** | 25GT, RB25DE | 200 hp | 255 Nm | Rear | €15360 | 17.3 s | 39 in 100 |
+| **GT-R** | GT-R, RB26DETT | 280 hp | 392 Nm | All | €52184 | 14.8 s | 3 in 100 |
+| **25GT-T** | 25GT-T, RB25DET | 280 hp | 343 Nm | Rear | €18976 | 16.7 s | 17 in 100 |
+
+## [[370 Zett]]
+
+*Nissan 370Z, 4.25 m*
+
+| Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
+|---|---|---|---|---|---|---|---|
+| **3.7 V6** | VQ37VHR | 331 hp | 366 Nm | Rear | €15000 | 16.3 s | 89 in 100 |
+| **Nizmo** | Nismo | 344 hp | 374 Nm | Rear | €15928 | 16.3 s | 11 in 100 |
+
+## [[Suprema]]
+
+*Toyota Supra A80, 4.52 m*
+
+| Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
+|---|---|---|---|---|---|---|---|
+| **3.0** | Supra, 2JZ-GE | 220 hp | 294 Nm | Rear | €18000 | 17.1 s | 67 in 100 |
+| **3.0 Twin Turbo** | Supra Turbo, 2JZ-GTE, Europe | 330 hp | 441 Nm | Rear | €38374 | 16.6 s | 33 in 100 |
+
+## [[RZ-7]]
+
+*Mazda RX-7 FD, 4.29 m*
+
+| Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
+|---|---|---|---|---|---|---|---|
+| **Twin Turbo** | RX-7, Europe, 13B-REW | 239 hp | 294 Nm | Rear | €19000 | 16.6 s | 35 in 100 |
+| **Type R** | Type R, Japan | 255 hp | 294 Nm | Rear | €19752 | 16.6 s | 35 in 100 |
+| **Type RB** | Type RB, series 8 | 265 hp | 294 Nm | Rear | €20248 | 16.5 s | 17 in 100 |
+| **Type RS** | Type RS, series 8 | 280 hp | 314 Nm | Rear | €21048 | 16.4 s | 13 in 100 |
 
 The quarter mile is a flawless run on the worn tires it comes with. Where the figures come from: [[GDD#17. Real-life examples behind the jobs]].
 

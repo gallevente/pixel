@@ -25,16 +25,22 @@ Out with the old heart, in with a bigger one. From the Industrial zone on, bolt-
 | **Bayern 2.8 six**<br>*What your car should have had in the first place.* | 193 hp | 280 Nm | 450 Nm | €1300 | [[Bayern]] |
 | **Bayern 3.0 M six**<br>*One letter on the valve cover. Doubles the insurance.* | 240 hp | 305 Nm | 460 Nm | €3300 | [[Bayern]] |
 | **Volta 2.3 Turbo**<br>*Painted red, built like a church.* | 165 hp | 264 Nm | 420 Nm | €850 | [[Volta]] |
-| **Toyama 3.0 six**<br>*Nobody has ever broken one. Many have tried.* | 220 hp | 284 Nm | 700 Nm | €2600 | [[Volta]] (mounts) |
+| **Toyama 3.0 six**<br>*Nobody has ever broken one. Many have tried.* | 220 hp | 284 Nm | 700 Nm | €2600 | [[Volta]] (mounts), [[Sylvie]] (mounts) |
 | **Dacha 1.6 16V**<br>*The luxury version had this one. And a radio.* | 105 hp | 148 Nm | 210 Nm | €420 | [[Loganov]] |
 | **Renolt 2.0 Sport**<br>*Somebody climbed mountains with this. In this car.* | 172 hp | 200 Nm | 290 Nm | €1450 | [[Loganov]] (mounts) |
 | **Volkswerk 1.4 16V**<br>*Moves the car. That is all they promised.* | 75 hp | 128 Nm | 192 Nm | €190 | [[Trabent]] (mounts) |
 | **Volkswerk 3.2 R**<br>*Two tailpipes, six cylinders, and a seat that hugs you. Hold on to it.* | 241 hp | 320 Nm | 480 Nm | €2920 | [[Oktavia]] (mounts) |
 | **Bayern M 3.2**<br>*A hundred horses per litre, without a turbo. Somebody still smiles about it.* | 321 hp | 350 Nm | 525 Nm | €5200 | [[Fiver]] (mounts) |
+| **Merkedis 3.2 24V**<br>*The one everybody puts in everything.* | 220 hp | 310 Nm | 465 Nm | €2360 | [[Junior]] (mounts) |
 | **Porsha 3.4 flat six**<br>*Out of the big brother. Goes in without a hammer.* | 300 hp | 350 Nm | 525 Nm | €4880 | [[Bokster]] |
 | **Volkswerk 1.3 G**<br>*A small engine with a snail that has to be rebuilt every summer.* | 113 hp | 150 Nm | 225 Nm | €500 | [[Trabent]] (mounts) |
+| **Toyama 1.6 20V Blacktop**<br>*Five valves a cylinder and a black cam cover. Revs until your ears give up.* | 165 hp | 162 Nm | 243 Nm | €1210 | [[Karolla]], [[Hachi]] (mounts) |
+| **Toyama 1.8 VVTL-i**<br>*Does nothing until 6000. Then the second cam wakes up and screams.* | 192 hp | 180 Nm | 270 Nm | €1720 | [[Karolla]] (mounts) |
+| **Nizzan 2.0 Turbo**<br>*The engine half the world puts in everything that drifts.* | 200 hp | 265 Nm | 397 Nm | €1890 | [[Hachi]] (mounts) |
+| **Nizzan 3.7 V6**<br>*Variable valve lift, variable everything. Loud in a good way.* | 331 hp | 366 Nm | 549 Nm | €6140 | [[350 Zett]] (mounts) |
+| **Nizzan 2.5 six Turbo**<br>*One turbo, 280 on paper, and a whistle you can hear from the other bank.* | 280 hp | 343 Nm | 514 Nm | €4150 | [[Sylvie]] (mounts) |
 
-- **Every engine a car was ever sold with** bolts in as well: 176 engines in total. They are in [[Factory types]]. Ferdi only offers the ones stronger than what you have.
+- **Every engine a car was ever sold with** bolts in as well: 212 engines in total. They are in [[Factory types]]. Ferdi only offers the ones stronger than what you have.
 - **Only realistic swaps.** A car takes the engines people really fit in it, and no others. Where that comes from: [[GDD#17. Real-life examples behind the jobs]].
 - **Mounts:** these don't bolt straight in. A kit costs €240, and the job takes half as long again.
 - An engine comes with its **own gearbox**. The old engine is yours to sell or to put back.

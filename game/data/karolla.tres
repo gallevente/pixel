@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Toyama Karolla 1.3"
+drive = 0
+mass = 1125.0
+driven_load = 0.61
+cg_ratio = 0.22
+drag_area = 0.66
+torque = PackedVector2Array(700, 62.4, 2450, 104.4, 4200, 120, 5400, 111.8, 6100, 67.1)
+idle = 850.0
+limiter = 6000.0
+launch_rpm = 3640.0
+gears = PackedFloat32Array(3.55, 2.05, 1.38, 1.05, 0.85)
+final_drive = 4.24
+efficiency = 0.9
+clutch_torque = 212.0
+engine_inertia = 0.113
+wheel_inertia = 1.95
+wheel_radius = 0.29155
+tire_grip = 0.72
+cylinders = 4
+diesel = false

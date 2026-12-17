@@ -8,7 +8,7 @@ Every model, texture, sound and letter is made by a script in `art`. Run it, and
 | Script | Makes | About |
 |---|---|---|
 | `build_blocks.py` | The street of The Blocks | The Blocks: street, apartment buildings and props for district 1. |
-| `build_cars.py` | All cars you can own | The seven starter cars, and the two that come with the Industrial zone. The thirteen in more_cars.py are built here too. |
+| `build_cars.py` | All cars you can own | The seven starter cars, and the two that come with the Industrial zone. The thirteen in more_cars.py and the ten in harbour_cars.py are built here too. |
 | `build_font.py` | The pixel font | Draws the game's own pixel font and writes game/font/pixel.ttf. |
 | `build_harbour.py` | The Harbour: quay, ships, granary, road 6 and Buda | The Harbour, district 3, modelled on the Szabadkikoto in Csepel, Budapest: quay, cranes, barges, the mole with the |
 | `build_home.py` | The driveway | Where you start: your parents' driveway. |
@@ -21,6 +21,7 @@ Every model, texture, sound and letter is made by a script in `art`. Run it, and
 | `build_truck.py` | Frau Diesel's truck | Brunhilde, Frau Diesel's truck: a cab-over tractor without its trailer. 5.9 m long, 2.5 m wide. |
 | `build_warehouse.py` | The warehouse and the lift | The rented warehouse, closed on all sides, and the two-post lift you can buy for it. |
 | `build_wheels.py` | Tires and rims | Every tire size in game/data/tires.json at its true size, and every rim design. |
+| `harbour_cars.py` | The ten cars of the Harbour, used by build_cars.py | The ten cars of the Harbour, from a Toyota you never notice to the one on every bedroom wall. Built by build_cars.py. |
 | `more_cars.py` | The thirteen newer ones, used by build_cars.py | Thirteen more cars, from a two-stroke to a rally legend. Built by build_cars.py, like the first nine. |
 
 Shared toolboxes: `carkit.py`, `kit.py`, `scenery.py`.

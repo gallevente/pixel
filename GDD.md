@@ -215,7 +215,7 @@ Style rule: keep the overall look of the real car, leave off every badge and log
 | **Audax 4A 1.9 TD quattra** | Early 2000s sedan | All | 130 hp diesel, 1490 kg | 11.97 s | Best launch, heavy |
 | **Bayern 320 Coupe** | 90s coupe with two nostrils | Rear | 150 hp, 1340 kg | 12.31 s | Six cylinders. Punishes too much gas the hardest |
 
-**Every car comes in its factory types.** The real counterparts were sold with up to nineteen different engines, so the cars on Makobook are too: 233 types in total. A Romera can be a 105 hp 1.6, one of seven diesels, or the GTX with a 250 hp V6.
+**Every car comes in its factory types.** The real counterparts were sold with up to nineteen different engines, so the cars on Makobook are too: 281 types in total. A Romera can be a 105 hp 1.6, one of seven diesels, or the GTX with a 250 hp V6.
 
 - **Rare is rare.** How often each type turns up is an estimate of what you would see in a European parking lot, not a count. Over 30 days in The Blocks there is about a 40% chance of seeing anything with 200 hp or more.
 - **The price follows the engine,** but sellers have moods. Nearly one time in five, one of those can be had for under €2,500. Finding it is the hunt from section 1.
@@ -256,26 +256,29 @@ The Volta turns up on Makobook once the Industrial zone is open. The Loganov is 
 - **What they are for:** around Viktor, and after him. An Evo, an M Coupe or a 335 with the usual bolt-on parts beats him. A cheap car with a big engine does it too.
 - The Evo comes with its wing. In the Bokster the new engine goes in from behind.
 
-**New in chapter three: ten cars off the ship** (designed, not built)
+**New in chapter three: ten cars off the ship**
 
 | Working name | Looks like | Real counterpart | On Makobook | Drive | Base and strongest type | In good condition |
 |---|---|---|---|---|---|---|
-| **Toyama Karolla** | Round-eyed hatch that outlives its owners | Corolla E110 | From the start | Front | 86 hp, up to the Japanese 165 hp twin cam | €1,100 |
-| **Merkedis Junior** | The small one with the big doors, late 80s | 190E W201 | From the start | Rear | 72 hp diesel, up to the 235 hp 2.5-16 with the huge wing | €1,500 |
-| **Toyama Hachi** | Light 80s coupe, pop-up or fixed lights | Corolla AE86 | After Frau Diesel | Rear | 83 hp, up to 130 hp | €8,500 |
-| **Nizzan Sylvie** | Low 90s coupe | Silvia S14 | After Frau Diesel | Rear | 160 hp, up to the 220 hp turbo | €8,000 |
-| **Mitsubashi GT-Zero** | Wide, heavy and full of gadgets | GTO | After Kasia | Front or all | 225 hp, up to about 320 hp with two turbos | €7,500 |
+| **Toyama Karolla** | Round-eyed 3-door hatch that outlives its owners | Corolla E110 | From the start | Front | 69 hp diesel, up to the 110 hp 1.6 | €1,100 |
+| **Merkedis Junior** | The small one built like the big ones, late 80s | 190E W201 | From the start | Rear | 75 hp diesel, up to the 235 hp 2.5-16 Evolution II | €1,500 |
+| **Toyama Hachi** | Light 80s hatch coupe with pop-up lights | Corolla AE86 Trueno | After Frau Diesel | Rear | 75 hp, up to 130 hp | €8,500 |
+| **Nizzan Sylvie** | Low 90s coupe | Silvia S14 | After Frau Diesel | Rear | 155 hp, up to the 220 hp turbo | €8,000 |
+| **Mitsubashi GT-Zero** | Wide, heavy, pop-up lights | GTO, first series | After Kasia | Front or all | 166 hp, up to 324 hp with two turbos | €7,500 |
 | **Nizzan 350 Zett** | Short, round and muscular | 350Z | After Yusuf | Rear | 280 hp, up to 313 hp | €9,500 |
 | **Mazdo RZ-7** | A drop of water with a rotary in it | RX-7 FD | After Kostas | Rear | 239 hp, up to 280 hp | €19,000 |
-| **Nizzan 370 Zett** | The same idea with sharper teeth | 370Z | After Linh | Rear | 328 hp, up to about 350 hp | €15,000 |
-| **Nizzan Skyliner** | Square coupe with four round tail lights | Skyline R34 | After Balti | Rear or all | 155 hp, up to the GT-R with 280 hp on paper | €14,000, a GT-R far more |
-| **Toyama Suprema** | Long nose, round back, enormous wing | Supra A80 | After Noor | Rear | 220 hp, up to 330 hp with two turbos | €18,000 |
+| **Nizzan 370 Zett** | The same idea with sharper teeth | 370Z | After Linh | Rear | 331 hp, up to the 344 hp Nizmo | €15,000 |
+| **Nizzan Skyliner** | Square coupe with four round tail lights | Skyline R34 coupe | After Balti | Rear or all | 155 hp, up to the GT-R with 280 hp on paper | €14,000, a GT-R two and a half times that |
+| **Toyama Suprema** | Long nose, round back, the hoop wing | Supra A80 | After Noor | Rear | 220 hp, up to 330 hp with two turbos | €18,000 |
 
-- **The power figures are from memory.** Like the others, every car gets its full list of factory types, checked against a source when it is built (section 17).
+- **Built, with 48 factory types and 36 new engines.** The figures come from German and English Wikipedia (section 17). Where a page gave no torque or rpm, they are from memory, and section 17 says which.
+- **Only engines sold in that body.** The Japanese 165 hp twin cam was never in the Karolla hatch, so it is a swap that bolts in, not a type. Versions that appeared only in summaries and never on a page, such as the Japanese 280 hp Suprema, were left out.
+- **Collectors pay more** for some types: the GT-R two and a half times, the Suprema twin turbo 1.6 times, the 2.5-16 Evolution II four times. `value` in `variants.json`.
 - Each car opens just before you meet the racer who drives one, so you see what it can do and what it costs at the same time.
 - The Karolla and the Junior belong on every street from the first day, so they also turn up in The Blocks. The bot has to play chapter one again after that (section 14).
 - **The rotary** gets its own engine sound, and wears twice as fast as other engines.
-- The Toyama 3.0 six that is already sold for the Volta is the engine of the Suprema. It bolts in there, and needs mounts in the Sylvie.
+- The Toyama 3.0 six that is already sold for the Volta is the engine of the Suprema. It needs mounts in the Sylvie.
+- The RZ-7 takes no other engine. The rotary is the point of the car, and the swaps people do were hardly quicker in the game.
 
 **Later cars (ideas):** Pujo 205 Rallye, Audax Quattra coupe, Porsha 964 and the final boss car.
 
@@ -532,6 +535,11 @@ Arrives in chapter two, when bolt-on parts stop being enough.
 | Bayern | Bayern 2.8 six, 193 hp. Bayern 3.0 M six, 240 hp | |
 | Volta | Volta 2.3 Turbo, 165 hp | Toyama 3.0 six, 220 hp |
 | Loganov | Dacha 1.6 16V, 105 hp | Renolt 2.0 Sport, 172 hp |
+| Karolla | Toyama 1.6 20V Blacktop, 165 hp | Toyama 1.8 VVTL-i, 192 hp |
+| Hachi | | Toyama 1.6 20V, 165 hp. Nizzan 2.0 Turbo, 200 hp |
+| Sylvie | | Nizzan 2.5 six Turbo, 280 hp. Toyama 3.0 six, 220 hp |
+| 350 Zett | | Nizzan 3.7 V6, 331 hp |
+| Junior | | Merkedis 3.2 24V, 220 hp |
 
 ### Turbos
 
@@ -1036,7 +1044,7 @@ Models are built by scripts in `art/`. Rebuilding overwrites the `.blend` file, 
 
 Each step ends in something playable. Don't start the next one until its test is passed.
 
-**Status, 17 December 2026:** the Harbour is designed, and its first step is built: races for cars, reputation, nitrous, and the place itself, modelled on the Szabadkikötő. It can be tried with `-- chapter3` and is not part of the normal game until its own cars and racers are in. Step 1 is approved. Steps 2 and 3 are playable: driveway, jobs, skills, wear, tuning, Makobook, Tunershop, ShitboxForum, seven cars with their own body kits, tires in real sizes from nine brands. Step 4 is playable and polished once: the Board with ten racers and Kevin, story scenes, weather, the warehouse with its lift, a title screen with settings, coached first races, hints that lead somewhere, our own pixel font, sky, rain and sounds, a pause menu, and a detailed street, driveway and warehouse. Step 5 has started: the Industrial zone is playable with ten racers and Frau Diesel, realistic engine swaps, turbos, four kinds of road, weather that turns during the night, half mile races and two new cars. **Still open in step 4:** wraps, real sound recordings, and the real test, strangers finishing the district without help. Not in yet: nasty surprises during jobs, saved tune presets, burnout, nitro and expert mode. The phone port waits for step 6.
+**Status, 17 December 2026:** the Harbour is designed, and its first two steps are built: races for cars, reputation, nitrous, the place itself, modelled on the Szabadkikötő, and its ten cars. It can be tried with `-- chapter3` and is not part of the normal game until its own cars and racers are in. Step 1 is approved. Steps 2 and 3 are playable: driveway, jobs, skills, wear, tuning, Makobook, Tunershop, ShitboxForum, seven cars with their own body kits, tires in real sizes from nine brands. Step 4 is playable and polished once: the Board with ten racers and Kevin, story scenes, weather, the warehouse with its lift, a title screen with settings, coached first races, hints that lead somewhere, our own pixel font, sky, rain and sounds, a pause menu, and a detailed street, driveway and warehouse. Step 5 has started: the Industrial zone is playable with ten racers and Frau Diesel, realistic engine swaps, turbos, four kinds of road, weather that turns during the night, half mile races and two new cars. **Still open in step 4:** wraps, real sound recordings, and the real test, strangers finishing the district without help. Not in yet: nasty surprises during jobs, saved tune presets, burnout, nitro and expert mode. The phone port waits for step 6.
 
 | Step | Build | Done when |
 |---|---|---|
@@ -1054,7 +1062,7 @@ Each step ends in something playable. Don't start the next one until its test is
 | Step | Build | Done when |
 |---|---|---|
 | **3a** (built) | Races for cars, reputation, nitrous, and the place. Tried out with four guests from the Industrial zone | Losing a car hurts, refusing hurts differently, and nobody gets stuck |
-| **3b** | The ten cars, with body kits and all factory types | Every car passes the clipping check and has a checked engine list |
+| **3b** (built) | The ten cars, with body kits and all factory types | Every car passes the clipping check and has a checked engine list |
 | **3c** | Ten faces, the racers and the story. Then the Harbour opens in the normal game | You can play from Ines to the Importer |
 | **3d** | Containers, carbon, plastic windows, race gearbox | Reading the paper pays off, bidding blind doesn't |
 | **3e** | The bot plays all three chapters, then fixes and notes | It finishes every time, and chapters one and two are as hard as before |
@@ -1150,7 +1158,22 @@ Looked up on 15 December 2026. **Read** means the page itself was opened. **Summ
 | Neo | BMW E92 coupe | Read: [Wikipedia](https://de.wikipedia.org/wiki/BMW_E90) |
 | Evo | Mitsubishi Lancer Evolution VII to IX | Summary: [Wikipedia](https://www.wikipedia.org/wiki/LanEvo), [supercars.net](https://www.supercars.net/blog/all-brands/mitsubishi/mitsubishi-lancer-evo-guide/). Japanese and European cars differ, and the GT-A is from memory |
 
-**Swaps in the newer cars** (bigger engines in the Oktavia, the Lado, the Trabent, the Passage and the Fiver, and the 3.4 in the Bokster) are things people are known to do, from memory and not looked up.
+**Swaps in the newer cars** (bigger engines in the Oktavia, the Lado, the Trabent, the Passage and the Fiver, and the 3.4 in the Bokster) are things people are known to do, from memory and not looked up. The same goes for the swaps of the ten Harbour cars.
+
+**The ten cars of the Harbour,** looked up on 17 December 2026. Read means the tables on the page itself.
+
+| Car | Real counterpart | Source | From memory |
+|---|---|---|---|
+| Karolla | Toyota Corolla E110, 3-door Compact | Read: [Wikipedia](https://de.wikipedia.org/wiki/Toyota_Corolla), section E11, and [Wikipedia](https://en.wikipedia.org/wiki/Toyota_Corolla_(E110)) for size | Kerb weight of the 1.3. Rpm and torque of the 20V Blacktop, and all of the 1.8 VVTL-i |
+| Hachi | Toyota Corolla AE86 Sprinter Trueno | Read: [Wikipedia](https://de.wikipedia.org/wiki/Toyota_Corolla), section AE85/AE86, and [Wikipedia](https://en.wikipedia.org/wiki/Toyota_AE86) | Rpm of the European and Japanese twin cam, torque of the 1.5 |
+| Sylvie | Nissan Silvia S14 | Read: [Wikipedia](https://de.wikipedia.org/wiki/Nissan_200SX) | Tire size |
+| GT-Zero | Mitsubishi GTO / 3000 GT, first series | Read: [Wikipedia](https://de.wikipedia.org/wiki/Mitsubishi_3000_GT) and [Wikipedia](https://en.wikipedia.org/wiki/Mitsubishi_3000GT) | Track |
+| 350 Zett | Nissan 350Z | Read: [Wikipedia](https://de.wikipedia.org/wiki/Nissan_350Z) and [Wikipedia](https://en.wikipedia.org/wiki/Nissan_350Z). They disagree on the HR engine; the German figures are used | Tire size |
+| 370 Zett | Nissan 370Z | Read: [Wikipedia](https://de.wikipedia.org/wiki/Nissan_370Z) and [Wikipedia](https://en.wikipedia.org/wiki/Nissan_370Z). The Nizmo has 344 hp, as in the German table | |
+| RZ-7 | Mazda RX-7 FD | Read: [Wikipedia](https://de.wikipedia.org/wiki/Mazda_RX-7) and [Wikipedia](https://en.wikipedia.org/wiki/Mazda_RX-7) | Track, and the rpm of the 255 and 265 hp versions |
+| Skyliner | Nissan Skyline R34 coupe | Read: [Wikipedia](https://de.wikipedia.org/wiki/Nissan_Skyline), section R34, technical data | Tire size |
+| Suprema | Toyota Supra A80 | Read: [Wikipedia](https://de.wikipedia.org/wiki/Toyota_Supra), the A80 tables | Track |
+| Junior | Mercedes-Benz W201 | Read: [Wikipedia](https://de.wikipedia.org/wiki/Mercedes-Benz_W_201) | Tire size and track. The 190 D, 190 E, 2.3, 2.6 and 2.5 Turbo share their engines with the Klassik, as the real cars did |
 | Loganov | Dacia Logan, first generation | Read: [Wikipedia](https://de.wikipedia.org/wiki/Dacia_Logan), [torque](https://en.wikipedia.org/wiki/Dacia_Logan) |
 | Volta | Volvo 940 estate | Read: [Wikipedia](https://de.wikipedia.org/wiki/Volvo_940), [torque](https://en.wikipedia.org/wiki/Volvo_900_Series) |
 

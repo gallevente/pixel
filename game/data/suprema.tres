@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Toyama Suprema 3.0"
+drive = 1
+mass = 1555.0
+driven_load = 0.5
+cg_ratio = 0.19
+drag_area = 0.58
+torque = PackedVector2Array(700, 152.9, 2750, 255.8, 4800, 294, 5800, 266.4, 6500, 159.8)
+idle = 750.0
+limiter = 6400.0
+launch_rpm = 2248.0
+gears = PackedFloat32Array(3.75, 2.15, 1.48, 1.14, 0.94, 0.8)
+final_drive = 3.54
+efficiency = 0.88
+clutch_torque = 490.4
+engine_inertia = 0.18
+wheel_inertia = 2.8
+wheel_radius = 0.32165
+tire_grip = 0.72
+cylinders = 6
+diesel = false

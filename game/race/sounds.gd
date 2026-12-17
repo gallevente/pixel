@@ -18,14 +18,15 @@ static func _loop(samples: PackedFloat32Array) -> AudioStreamWAV:
 	return wav
 
 ## Slightly uneven cylinders, as tired engines sound. More cylinders run smoother, diesels clatter.
-static func engine(cylinders := 4, diesel := false) -> AudioStreamWAV:
+## A rotary fires three times as often for its size and has no valves: a smooth, high buzz instead of a beat.
+static func engine(cylinders := 4, diesel := false, rotary := false) -> AudioStreamWAV:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 12
-	var fire := int(RATE * 60.0 / ENGINE_RPM / (cylinders / 2.0)) # samples between two ignitions
-	var bangs := cylinders * 8
-	var uneven := 0.10 if cylinders > 4 else 0.30
-	var tone := 62.0 if diesel else 110.0 if cylinders > 4 else 85.0
-	var fade := 80.0 if diesel else 55.0
+	var fire := int(RATE * 60.0 / ENGINE_RPM / (cylinders / 2.0) / (3.0 if rotary else 1.0)) # samples between two ignitions
+	var bangs := cylinders * (24 if rotary else 8)
+	var uneven := 0.04 if rotary else 0.10 if cylinders > 4 else 0.30
+	var tone := 62.0 if diesel else 190.0 if rotary else 110.0 if cylinders > 4 else 85.0
+	var fade := 80.0 if diesel else 120.0 if rotary else 55.0
 	var out := PackedFloat32Array()
 	out.resize(fire * bangs)
 	for n in bangs:

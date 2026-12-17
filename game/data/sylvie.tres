@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Nizzan Sylvie 2.0"
+drive = 1
+mass = 1215.0
+driven_load = 0.5
+cg_ratio = 0.2
+drag_area = 0.6
+torque = PackedVector2Array(700, 97.8, 2750, 163.6, 4800, 188, 6400, 175.6, 7100, 105.3)
+idle = 850.0
+limiter = 7000.0
+launch_rpm = 3096.0
+gears = PackedFloat32Array(3.55, 2.05, 1.38, 1.05, 0.85)
+final_drive = 4.08
+efficiency = 0.88
+clutch_torque = 320.8
+engine_inertia = 0.14
+wheel_inertia = 2.7
+wheel_radius = 0.31595
+tire_grip = 0.72
+cylinders = 4
+diesel = false

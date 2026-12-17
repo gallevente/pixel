@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Nizzan Skyliner GT"
+drive = 1
+mass = 1420.0
+driven_load = 0.5
+cg_ratio = 0.2
+drag_area = 0.63
+torque = PackedVector2Array(700, 96.7, 2550, 161.8, 4400, 186, 6400, 170.1, 7100, 102.1)
+idle = 750.0
+limiter = 7000.0
+launch_rpm = 3112.0
+gears = PackedFloat32Array(3.55, 2.05, 1.38, 1.05, 0.85)
+final_drive = 4.13
+efficiency = 0.88
+clutch_torque = 317.6
+engine_inertia = 0.14
+wheel_inertia = 2.72
+wheel_radius = 0.31715
+tire_grip = 0.72
+cylinders = 6
+diesel = false

@@ -22,7 +22,8 @@ tags: [project]
 - [ ] Loading an old copy after starting over, see [[Save game]]
 - [ ] Interiors
 - [x] [[The Harbour]], step 3a: the place, [[Races for cars]], [[Street reputation]], [[Nitrous]]
-- [ ] The Harbour, steps 3b to 3e: ten cars, its own racers and story, containers and carbon, the bot test. See [[GDD#14. Roadmap]]
+- [x] The Harbour, step 3b: ten [[Cars]] with their factory types and kits
+- [ ] The Harbour, steps 3c to 3e: its own racers and story, containers and carbon, the bot test. See [[GDD#14. Roadmap]]
 - [ ] Two more districts, roll racing, junkyard, barn finds
 
 ## Never checked
@@ -30,6 +31,7 @@ tags: [project]
 - [ ] Any phone: speed, thumb reach, text size
 - [ ] [[The Harbour]] on a phone: the far side is heavy
 - [ ] Is it fun to bet a car you like? Only a person can tell
+- [ ] The ten Harbour cars next to photos of the real ones, by somebody who knows them
 - [ ] Sound, by ear. New: the turbo, the factory at night and Frau Diesel's horn
 - [ ] The Industrial zone played from start to finish by a person. Is it fun, and is the money right?
 - [ ] Engine swaps for the Gulf and the Corsetta: not confirmed by a good source, see [[GDD#17. Real-life examples behind the jobs]]

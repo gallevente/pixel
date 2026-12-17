@@ -205,6 +205,19 @@ engine("engine_3", 3, cover)
 engine("engine_5", 5, cover)
 engine("engine_v8", 8, cover, vee=True)
 
+b = Batch()  # a rotary with its two turbos: short, flat, and nearly all housing
+housing = mat("rotor_housing", (150, 154, 160), 0.6, 0.4)
+for k, x in enumerate((-0.10, 0.06)):
+    b.cyl((x, 0, 0.0), (x + 0.15, 0, 0.0), 0.20, 0.20, housing, 14)
+    b.cyl((x + 0.15, 0, 0.0), (x + 0.16, 0, 0.0), 0.205, 0.205, dark, 14)
+b.cyl((-0.14, 0, 0.0), (-0.10, 0, 0.0), 0.21, 0.21, dark, 14)
+b.cyl((0.22, 0, 0.0), (0.42, 0, -0.02), 0.13, 0.11, steel, 10)                       # gearbox bell
+b.box((-0.04, 0, 0.26), (0.30, 0.22, 0.10), cover)                                  # intake
+turbocharger(b, 0.04, -0.27, -0.02, 0.95)
+turbocharger(b, -0.10, -0.25, 0.12, 0.85)
+b.cyl((-0.10, -0.32, 0.10), (-0.30, -0.20, 0.24), 0.034, 0.034, hose, 8)
+b.build("engine_r")
+
 b = Batch()
 turbocharger(b, 0, 0, 0, 2.2)
 b.cyl((0.12, 0.23, 0.11), (0.12, 0.34, 0.02), 0.085, 0.075, rust, 8)

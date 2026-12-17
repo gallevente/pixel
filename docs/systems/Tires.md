@@ -4,7 +4,7 @@ gdd: "10"
 ---
 # Tires
 
-The cheapest way to get faster. 9 brands, 15 tires, 43 real sizes. Sold at [[Tunershop]].
+The cheapest way to get faster. 9 brands, 15 tires, 47 real sizes. Sold at [[Tunershop]].
 
 | Tire | Type | From | Grip | Soaked road | Gravel | Wears | When it slides | Rolls |
 |---|---|---|---|---|---|---|---|---|
@@ -47,7 +47,7 @@ Prices are for a 175 wide tire on a 14 inch rim. Wider and bigger costs more. Ra
 - **Taller overall** makes the gearing longer, so it pulls less and runs out of revs later.
 - **Bigger rims** are heavier to spin up.
 
-Sizes: 145/70 R13, 155/70 R13, 165/65 R13, 175/60 R13, 155/65 R14, 165/65 R14, 175/60 R14, 185/55 R14, 185/60 R14, 165/55 R15, 175/55 R15, 185/55 R15, 195/50 R15, 185/65 R15, 195/60 R15, 205/55 R15, 205/60 R15, 185/45 R16, 195/45 R16, 195/55 R16, 205/50 R16, 205/55 R16, 225/50 R16, 195/40 R17, 205/40 R17, 205/45 R17, 215/45 R17, 225/45 R17, 215/35 R18, 225/35 R18, 225/40 R18, 145/80 R13, 175/70 R13, 195/65 R15, 205/65 R15, 225/60 R15, 225/55 R16, 235/45 R17, 245/45 R17, 235/40 R18, 245/40 R18, 245/35 R18, 315/80 R22.
+Sizes: 145/70 R13, 155/70 R13, 165/65 R13, 175/60 R13, 155/65 R14, 165/65 R14, 175/60 R14, 185/55 R14, 185/60 R14, 165/55 R15, 175/55 R15, 185/55 R15, 195/50 R15, 185/65 R15, 195/60 R15, 205/55 R15, 205/60 R15, 185/45 R16, 195/45 R16, 195/55 R16, 205/50 R16, 205/55 R16, 225/50 R16, 195/40 R17, 205/40 R17, 205/45 R17, 215/45 R17, 225/45 R17, 215/35 R18, 225/35 R18, 225/40 R18, 145/80 R13, 175/70 R13, 195/65 R15, 205/65 R15, 225/60 R15, 225/55 R16, 235/45 R17, 245/45 R17, 235/40 R18, 245/40 R18, 245/35 R18, 175/65 R14, 245/45 R18, 225/50 R18, 255/40 R18, 315/80 R22.
 
 Design: [[GDD#10. Customization]]
 
