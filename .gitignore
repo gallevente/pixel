@@ -7,6 +7,8 @@ __pycache__/
 
 # Big, and not ours to version
 tools/godot/
+tools/android/
+builds/
 tools/_empty/
 backups/
 
