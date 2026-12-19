@@ -43,8 +43,13 @@ jobs:
       - name: Export the Xcode project
         run: |
           mkdir -p builds/ios
-          "$GODOT_BIN" --headless --path game --import || true
-          "$GODOT_BIN" --headless --path game --export-release "iOS" ../builds/ios/pixel.ipa
+          "$GODOT_BIN" --headless --path game --import > import.log 2>&1 || true
+          if ! "$GODOT_BIN" --headless --path game --export-release "iOS" ../builds/ios/pixel.ipa > export.log 2>&1 || ! ls builds/ios/*.xcodeproj > /dev/null 2>&1; then
+            # logs need a sign-in, annotations don't: show what Godot said
+            grep -iE "error|missing|invalid|not specified|failed" export.log | head -8 | while read -r line; do echo "::error title=Godot export::$line"; done
+            tail -5 export.log | while read -r line; do echo "::warning title=Godot export, last lines::$line"; done
+            exit 1
+          fi
           ls -la builds/ios
 
       - name: Build it without signing
@@ -54,7 +59,9 @@ jobs:
           scheme="${project%.xcodeproj}"
           xcodebuild -project "$project" -scheme "$scheme" -configuration Release -sdk iphoneos \
             -destination "generic/platform=iOS" -derivedDataPath dd \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" build | tail -40
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" build > xcode.log 2>&1 \
+            || { grep -E "error:" xcode.log | head -8 | while read -r line; do echo "::error title=Xcode::$line"; done; exit 1; }
+          tail -3 xcode.log
           mkdir -p Payload
           cp -R dd/Build/Products/Release-iphoneos/*.app Payload/
           zip -qry ProjectPixel.ipa Payload
