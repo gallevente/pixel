@@ -15,7 +15,7 @@ jobs:
     env:
       GODOT: "4.8"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Keep the export templates between runs
         id: templates
@@ -26,13 +26,15 @@ jobs:
 
       - name: Get Godot
         run: |
-          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT}-stable/Godot_v${GODOT}-stable_macos.universal.zip"
+          curl -fsSL --retry 3 -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT}-stable/Godot_v${GODOT}-stable_macos.arm64.zip"
           unzip -q godot.zip
+          app=$(ls -d *.app | head -1)
+          echo "GODOT_BIN=$PWD/$app/Contents/MacOS/Godot" >> "$GITHUB_ENV"
 
       - name: Get the iOS export template
         if: steps.templates.outputs.cache-hit != 'true'
         run: |
-          curl -fsSL -o templates.tpz "https://github.com/godotengine/godot/releases/download/${GODOT}-stable/Godot_v${GODOT}-stable_export_templates.tpz"
+          curl -fsSL --retry 3 -o templates.tpz "https://github.com/godotengine/godot/releases/download/${GODOT}-stable/Godot_v${GODOT}-stable_export_templates.tpz"
           unzip -q templates.tpz "templates/ios.zip" "templates/version.txt"
           dest="$HOME/Library/Application Support/Godot/export_templates/${GODOT}.stable"
           mkdir -p "$dest"
@@ -41,8 +43,8 @@ jobs:
       - name: Export the Xcode project
         run: |
           mkdir -p builds/ios
-          ./Godot.app/Contents/MacOS/Godot --headless --path game --import || true
-          ./Godot.app/Contents/MacOS/Godot --headless --path game --export-release "iOS" ../builds/ios/pixel.ipa
+          "$GODOT_BIN" --headless --path game --import || true
+          "$GODOT_BIN" --headless --path game --export-release "iOS" ../builds/ios/pixel.ipa
           ls -la builds/ios
 
       - name: Build it without signing
