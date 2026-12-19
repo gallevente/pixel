@@ -16,6 +16,7 @@ Every car has its own kit, modelled on its own bodywork. Nothing floats, and not
 | [[Swallow]] | GTy | €50 | €60 | €50 | €65 |
 | [[Karolla]] | G6R Look | €80 | €100 | €80 | €90 |
 | [[Loganov]] | Cupa | €60 | €75 | €65 | €85 |
+| [[Civet '89]] | Kanjo Line | €75 | €95 | €80 | €90 |
 | [[Alba]] | Autodelirio | €110 | €130 | €105 | €120 |
 | [[Junior]] | Evo Zwei | €160 | €190 | €150 | €260 |
 | [[Klassik]] | AMX | €120 | €150 | €120 | €130 |

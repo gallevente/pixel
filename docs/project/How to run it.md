@@ -17,7 +17,7 @@ In PowerShell.
 & D:\pixel\tools\godot\Godot_v4.8-stable_win64.exe --path D:\pixel\game -- chapter2
 ```
 
-**Look at the Harbour,** chapter three. Starts the morning after [[Frau Diesel]] with a fast Bayern Neo, a spare car and €9,000. Its racers are guests for now. It never saves.
+**Look at the Harbour,** chapter three. Starts the morning after [[Frau Diesel]] with a fast Bayern Neo, a spare car and €9,000. It never saves. In the normal game the Harbour opens the morning after Frau Diesel.
 
 ```powershell
 & D:\pixel\tools\godot\Godot_v4.8-stable_win64.exe --path D:\pixel\game -- chapter3
@@ -51,11 +51,13 @@ In PowerShell.
 & D:\pixel\tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path D:\pixel\game --script res://test_harbour.gd
 ```
 
-**Let a bot play the whole game.** It has a save of its own, so yours is safe. `car` is the first car, 0 to 2. See [[Game test]].
+**Let a bot play the whole game,** all three chapters, Brown included. It has a save of its own, so yours is safe. `car` is the first car, 0 to 2. See [[Game test]].
 
 ```powershell
-& D:\pixel\tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path D:\pixel\game --script res://test_play.gd -- car=0 seed=1 days=150
+& D:\pixel\tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path D:\pixel\game --script res://test_play.gd -- car=0 seed=1 days=220 until=31
 ```
+
+**Put it on the iPhone.** See [[iPhone build]].
 
 **Rebuild a model**, for example the cars. See [[Build scripts]].
 

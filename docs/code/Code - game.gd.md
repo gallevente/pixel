@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 1734
+lines: 1837
 ---
 # game.gd
 
-`game/game.gd`, 1734 lines
+`game/game.gd`, 1837 lines
 
 Everything that happens outside a race: money, clock, skills, jobs, wear and saving. Loaded once as the global "Game". No graphics here, so it can be tested on its own.
 
@@ -23,7 +23,7 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | Sound and settings | `first_car()` | The car you picked becomes yours, and makobook opens for real. |
 | Sound and settings | `skip_choice()` | For tests and for trying things out: the tired Corsetta that everything was tuned with, and €300. |
 | Sound and settings | `_try_chapter_two()` | For trying things out: starts the morning after Kevin, with a decent car. Never saves, so your own game is safe. |
-| Sound and settings | `_try_chapter_three()` | The same for the Harbour, which is not finished: its racers are guests from the Industrial zone until the real ones move in. |
+| Sound and settings | `_try_chapter_three()` | The same for the Harbour: the morning after Frau Diesel, with a good car and a second one to bet. |
 | Sound and settings | `is_fresh()` | Nothing has happened in this game yet. |
 | Sound and settings | `start_over()` | A new game. The old one is kept as a copy, under a name that is never used twice. |
 | Cars | `make_car()` | A used car in about this condition. An empty color means as modelled, an empty variant the type in its .tres file. |
@@ -71,6 +71,11 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | Money | `_stranger()` | k: 0 easy, 1 even, 2 hard. |
 | Races for cars, and what people think of you | `rep_counts()` | Reputation only counts once there is somewhere to race for cars. |
 | Races for cars, and what people think of you | `no_bet()` | Empty when racer i would race you for cars tonight, otherwise the reason why not. |
+| Races for cars, and what people think of you | `welsh()` | You won, and they drive off with their own key. Your car stays yours, theirs stays theirs, and their name is worth nothing now. |
+| Races for cars, and what people think of you | `give_back()` | Dominik's father's car goes back to him: the one you are in, or garage[i]. |
+| Races for cars, and what people think of you | `hand_to_dominik()` | Straight from the crate back to Dominik, without ever driving it home. |
+| Races for cars, and what people think of you | `keep_junior()` | People saw you keep it. |
+| Races for cars, and what people think of you | `junior_at()` | Where Dominik's father's car is: -1 when you are in it, its place in the garage, or -2 when it isn't yours. |
 | Races for cars, and what people think of you | `stake()` | The car racer i puts up: one they won from you, or their own. |
 | Races for cars, and what people think of you | `_car_of()` | The car of a racer as a real one, with everything that is on it, ready to change hands. |
 | Races for cars, and what people think of you | `spec_of()` | Everything a car of yours can do, also while you are in another one. |
@@ -101,6 +106,7 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | Engines | `stress()` | The hardest pull there is, with the nitrous on top. That one only counts from 3000 rpm. |
 | Engines | `refill_price()` | Filling the bottle up again, in euro. |
 | Engines | `strength()` | Newton metres this part can take for a long time. |
+| Engines | `stock_gears()` | The ratios the engine's own gearbox has, before anybody touched a slider. |
 | Engines | `overload()` | How far you are over that, as a share. 0 is fine. |
 | Engines | `spec()` | Your car as it is now, ready for the physics. Pass a tune to try one out. |
 | Engines | `_on_the_road()` | Tire and rim size. Wide grips, narrow rolls. A tall side forgives, a low one snaps loose. Big rims look great and are heavy to spin up. |

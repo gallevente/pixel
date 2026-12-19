@@ -63,7 +63,7 @@ More in [[Body kits]].
 
 ## Who drives one
 
-Nobody on [[The Board]] yet.
+- [[Captain Piet]], number 28: Toyama Hachi. No seats, no carpet, no radio. Just him and the cobbles
 
 ## Behind the scenes
 

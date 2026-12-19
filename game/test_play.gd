@@ -1,7 +1,8 @@
 extends SceneTree
 ## A bot that plays the whole game with the real screens: it buys a car, follows the hints, works, races and sleeps.
-## Run: godot --headless --path game --script res://test_play.gd -- car=0 seed=1 days=90 until=21
-##   car: which of the three first cars, 0 to 2.   until: stop at this many places on the Board, 21 is everybody.   skill: how well it drives.
+## Run: godot --headless --path game --script res://test_play.gd -- car=0 seed=1 days=200 until=31
+##   car: which of the three first cars, 0 to 2.   until: stop at this many places on the Board, 31 is everybody.   skill: how well it drives.
+## In the Harbour it races for money, keeps a second car for Brown, races him for cars, and bids on containers it can read.
 ## talk=1 also prints every day and every race. It saves and loads for real, but in a file of its own, so your game is safe.
 
 const SLOT := "bot"
@@ -11,15 +12,15 @@ var rng := RandomNumberGenerator.new()
 var skill := 0.78
 var problems := {} ## what went wrong -> how often
 var races := 0
-var count := {board = 0, board_won = 0, money = 0, money_won = 0, gigs = 0, lessons = 0, ferdi = 0, own_jobs = 0, broke_down = 0, rain_on_the_way = 0, cars = 0, reloads = 0, sold = 0}
-var earned := {board = 0, money = 0, gigs = 0}
+var count := {board = 0, board_won = 0, money = 0, money_won = 0, gigs = 0, lessons = 0, ferdi = 0, own_jobs = 0, broke_down = 0, rain_on_the_way = 0, cars = 0, reloads = 0, sold = 0, for_cars = 0, cars_won = 0, cars_lost = 0, containers = 0}
+var earned := {board = 0, money = 0, gigs = 0, containers = 0}
 var milestones := []
 var stuck_hint := {} ## hint -> days in a row
 var tried := 0
 
 func _initialize() -> void:
 	game = root.get_node("Game")
-	var args := {car = "0", seed = "1", days = "90", until = "21", skill = "0.78"}
+	var args := {car = "0", seed = "1", days = "200", until = "31", skill = "0.78"}
 	for a in OS.get_cmdline_user_args():
 		args[a.get_slice("=", 0)] = a.get_slice("=", 1)
 	game.slot = SLOT
@@ -52,6 +53,9 @@ func settle() -> void:
 			for l in s._talk._lines:
 				look_at_text(game.fill(l[1]), "dialogue")
 			s._talk._end()
+		elif "_popup" in s and s._popup.visible and s._popup_shade.visible: # a question: whoever asked answers it
+			read(s._popup, "question")
+			return
 		elif "_popup" in s and s._popup.visible:
 			read(s._popup, "message")
 			s._popup.hide()
@@ -357,11 +361,18 @@ func race(i: int) -> bool:
 	var who: Dictionary = game.foe(i)
 	var cash: int = game.data.cash
 	var progress := int(game.data.progress)
-	var b := button("RACE " + who.name.to_upper())
+	var keys: bool = who.get("only_cars", false)
+	var b := button("RACE %s%s" % [who.name.to_upper(), " FOR CARS" if keys else "   "])
 	if not b:
-		wrong("no button to race %s (%s)" % [who.name, game.can_race()])
+		wrong("no button to race %s (%s)" % [who.name, game.can_race() if game.can_race() else game.no_bet(i)])
 		return false
 	b.pressed.emit()
+	if keys:
+		count.for_cars += 1
+		await settle()
+		if not await press("PUT YOUR KEYS DOWN") or not await press("RACE FOR THE CARS"):
+			wrong("the keys never go on the crate")
+			return false
 	for k in 600:
 		await process_frame
 		if current_scene and current_scene.name == "Race" and current_scene.is_node_ready():
@@ -431,7 +442,76 @@ func race(i: int) -> bool:
 		if current_scene and current_scene.name == "Garage" and current_scene.is_node_ready():
 			break
 	await settle()
+	await answer_keys()
 	return won
+
+## After a race for cars: take the car home, give Dominik his back, or hand over the keys. The bot always pays.
+func answer_keys() -> void:
+	for k in 6:
+		if not current_scene._popup_shade.visible:
+			return
+		var answered := false
+		for choice in ["GIVE IT BACK", "TAKE IT HOME", "SELL IT ON THE QUAY", "HAND OVER THE KEYS", "OH"]:
+			if button(choice):
+				count.cars_won += int(choice in ["TAKE IT HOME", "SELL IT ON THE QUAY"])
+				count.cars_lost += int(choice == "HAND OVER THE KEYS")
+				milestones.append("day %d: %s" % [game.data.day, {"GIVE IT BACK": "gave Dominik his car back", "TAKE IT HOME": "won a car and took it home", "SELL IT ON THE QUAY": "won a car and sold it on the quay", "HAND OVER THE KEYS": "lost a race for cars and handed over the %s" % game.car_name(), "OH": "left a race for cars"}[choice]])
+				print("  " + milestones[-1])
+				await press(choice)
+				answered = true
+				break
+		if not answered:
+			wrong("a question nobody can answer")
+			current_scene._popup.hide()
+			current_scene._popup_shade.hide()
+			return
+
+## Somebody who only races for cars needs a second car at home. The cheapest one will do.
+func buy_spare() -> void:
+	if not game.data.garage.is_empty() or game.hours_left() < 1.0 or not game.market.room_for_car():
+		return
+	var cheap: Array = game.data.ads.filter(func(a: Dictionary) -> bool: return a.item.has("car") and game.market.can_message(a) and a.price <= game.data.cash - 300)
+	if cheap.is_empty():
+		return
+	cheap.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.price < b.price)
+	current_scene._phone.ad = cheap[0]
+	current_scene._phone.go("ad")
+	await settle()
+	if await press("GO AND LOOK") and await press("BUY IT"):
+		count.cars += 1
+		milestones.append("day %d: bought a spare %s to put on the crate one day, €%d" % [game.data.day, cheap[0].item.name, cheap[0].price])
+		print("  " + milestones[-1])
+
+## On auction days, with money to spare: read the forms and bid on what looks like a car, an engine or parts.
+func containers() -> void:
+	if game.market.lots().is_empty() or game.data.cash < 4000 or game.hours_left() < 2.0 or game.data.lots.went:
+		return
+	current_scene._phone.go("quay")
+	await settle()
+	if not await press("GO TO THE QUAY"):
+		return
+	var c: Dictionary = game.market.info.containers
+	var junk: Array = c.junk.map(func(j: Dictionary) -> String: return j.form)
+	for k in game.market.lots().size():
+		var lot: Dictionary = game.market.lots()[k]
+		var from_cars: bool = lot.country in ["Japan", "Germany"]
+		var limit: int = 0 if lot.form in junk else 800 if lot.form in c.parts_forms else 4000 if from_cars and lot.kg >= 850 else 1500 if from_cars and lot.kg <= 450 else 0
+		limit = mini(limit, int(game.data.cash) - 2500)
+		current_scene._phone._lot = k
+		current_scene._phone.open("lot")
+		await settle()
+		read(current_scene, "container")
+		while lot.state == "open":
+			var next: int = lot.price + game.market.bid_step(lot.price) if lot.holder else maxi(lot.price, 100)
+			if next > limit:
+				await press("LET IT GO")
+			elif not await press("BID €%d" % next):
+				break
+		if lot.state == "won":
+			var cash: int = game.data.cash
+			if await press("PAY €"):
+				count.containers += 1
+				earned.containers += int(lot.value) - (cash - int(game.data.cash))
 
 func gap(i: int) -> float:
 	return game.run_time(true, i, true) - game.run_time(false, i, true)
@@ -443,6 +523,8 @@ func night() -> void:
 	for k in 3: # the Board first
 		var i: int = game.next_rival()
 		if game.can_race() or i != int(game.data.progress) or gap(i) > (0.9 if game.mile(i) == "1/2" else 0.45):
+			break
+		if game.info.rivals[i].get("only_cars", false) and (game.no_bet(i) or game.bet_gap(i) > -0.3): # with the cars that would really be on the crate, and clearly quicker
 			break
 		if not await race(i) and races - start >= 3:
 			break
@@ -475,6 +557,9 @@ func day() -> void:
 			wrong("can't rent the warehouse or buy the lift")
 		milestones.append("day %d: %s" % [game.data.day, "bought the lift" if game.has_lift() else "moved to the warehouse"])
 		print("  " + milestones[-1])
+	if game.info.rivals[game.next_rival()].get("only_cars", false) and game.data.garage.is_empty():
+		await buy_spare()
+	await containers()
 	if game.data.working.is_empty():
 		await tires_for(game.next_rival())
 	while game.hours_left() >= 1.0: # what is left of the day: money when short, otherwise school

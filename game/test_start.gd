@@ -105,7 +105,7 @@ func _run() -> void:
 		check(not game.data.choosing and game.data.model == model and current_scene._car.visible, "it stands on the driveway")
 		check(game.data.cash == 1000 - ad.price and game.data.garage.is_empty() and game.data.ads.size() == 9, "€%d left, and makobook is full of ordinary ads" % game.data.cash)
 		said = await listen()
-		check(said.size() == 7 and said[1] == ad.remark and "Dominik" in said[5], "the story begins: \"%s\"" % said[1])
+		check(said.size() == 8 and said[1] == ad.remark and "Dominik" in said[5] and "same school" in said[6].to_lower(), "the story begins: \"%s\"" % said[1])
 		await picture("n_home_%s" % model)
 		check("Your car can do it" in game.hint() and not button("RACE").disabled, "and the first race is open")
 		await press("RACE")

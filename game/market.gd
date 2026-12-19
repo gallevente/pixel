@@ -108,7 +108,7 @@ func modernize() -> void:
 	d.ads = d.ads.filter(func(a: Dictionary) -> bool: return a.item.has("car") or a.item.has("new_price"))
 	for offer in d.ads + d.selling: # cars that were for sale before there were types and half miles
 		if offer.item.has("car"):
-			offer.item.car.merge({variant = "", best_quarter = 0.0, best_half = 0.0})
+			offer.item.car.merge({variant = "", best_quarter = 0.0, best_half = 0.0, fathers = false})
 	fill(had - d.ads.size()) # only for ads that were too old to read, or restarting would bring new ones every time
 
 ## What an honest person would pay for it used.
@@ -197,10 +197,14 @@ func _random_part(job_id: String, condition: float, faulty: bool, gold: bool) ->
 		"tires":
 			var lines: Array = game.tires.lines.filter(game.unlocked).map(func(l: Dictionary) -> String: return l.id)
 			return build({job = "tires", line = _pick(["pir_semi", "toy_semi", "moc_sport"]) if gold else _pick(lines), size = _pick(game.cars[id].sizes)}, condition, job_id if faulty else "")
-		"wheels":
-			var kind: String = "mesh" if gold else _weighted({"steel": 2, "replica": 4, "original": 4, "mesh": 1})
-			var all: Array = game.inches(id).filter(func(i: int) -> bool: return i <= game.tires.rims[kind].max)
-			return build({job = "wheels", style = kind, inch = _pick(all)}, condition, "" if not faulty else "fake" if kind == "original" else job_id)
+		"wheels": # the size first, then a design that comes in it
+			var inch: int = _pick(game.inches(id))
+			var kinds := {"steel": 2, "replica": 4, "original": 4, "mesh": 1}
+			for k in kinds.keys():
+				if inch > game.tires.rims[k].max:
+					kinds.erase(k)
+			var kind: String = "mesh" if gold else _weighted(kinds)
+			return build({job = "wheels", style = kind, inch = inch}, condition, "" if not faulty else "fake" if kind == "original" else job_id)
 		"swap":
 			return build({job = "swap", engine = _pick(game.cars[id].swaps.keys().filter(func(e: String) -> bool: return game.engine_power(e, id) > game.engine_power("", id) + 5.0))}, condition, job_id if faulty else "")
 	if game.job(job_id).get("kit", false):
@@ -435,6 +439,153 @@ func take_back(sale: Dictionary) -> void:
 		game.data.stash.append(sale.item)
 	game.save_game()
 
+# --- Sealed containers --------------------------------------------------------
+
+const RIVALS := ["scrap", "collector", "flipper"]
+
+## Three containers on the quay every third day, once the Harbour knows you. [] on other days.
+func lots() -> Array:
+	var c: Dictionary = info.containers
+	if not game.unlocked(c) or int(game.data.day) % 3 != 0:
+		return []
+	if game.data.lots.get("day", 0) != game.data.day:
+		game.data.lots = {day = game.data.day, went = false, list = [make_lot(), make_lot(), make_lot()]}
+	return game.data.lots.list
+
+## Days until the next auction, 0 when it is today.
+func next_lots() -> int:
+	return (3 - int(game.data.day) % 3) % 3
+
+## What is inside decides the form, never the other way round: weight, country and port are always true.
+## The sentence is honest about rubbish, and a valuable load may hide behind a dull one.
+func make_lot() -> Dictionary:
+	var c: Dictionary = info.containers
+	var lot := {kind = _weighted({junk = 8, parts = 8, engine = 3, car = 1}), items = [], state = "open", price = 0, holder = "", log = []}
+	match lot.kind:
+		"junk":
+			var j: Dictionary = _pick(c.junk)
+			game.data.next_uid += 1
+			lot.items = [{uid = game.data.next_uid, name = j.name, value = j.value, note = "Out of a container", photo = "crate", condition = 100.0, fault = "", unknown = false}]
+			lot.merge({kg = int(j.kg * game.rng.randf_range(0.92, 1.08)), country = j.country, form = j.form})
+		"parts":
+			var n: int = game.rng.randi_range(1, 3)
+			for i in n:
+				lot.items.append(_container_part())
+			lot.merge({kg = 90 + n * game.rng.randi_range(45, 130), country = _weighted({Japan = 35, Germany = 40, Italy = 25}), form = _pick(c.parts_forms)})
+		"engine":
+			var id: String = _pick(c.engines)
+			var faulty: bool = game.rng.randf() < 0.25
+			var e := build({job = "swap", engine = id}, snappedf(game.rng.randf_range(35.0, 90.0), 1.0), "swap" if faulty else "")
+			e.unknown = faulty
+			lot.items = [e]
+			lot.merge({kg = int(game.engines[id].get("kg", 150.0)) + game.rng.randi_range(60, 130), country = "Germany" if id.begins_with("merk") else "Japan", form = _pick(c.engine_forms + c.covers)})
+		"car":
+			var id: String = _pick(c.cars)
+			var types := {}
+			for t in game.variants[id].types:
+				types[t] = game.variants[id].types[t].weight
+			var car: Dictionary = game.make_car(id, _pick(game.cars[id].colors), game.rng.randf_range(30.0, 70.0), _weighted(types))
+			var item := car_item(car)
+			if game.rng.randf() < 0.3: # sat in a container for a year: something gave up
+				var fault: String = _pick(CAR_FAULTS)
+				car.parts[fault].merge({fault = fault, unknown = true}, true)
+				item.fault = fault
+			lot.items = [item]
+			lot.merge({kg = int(game.specs[id].mass) - 75 + game.rng.randi_range(30, 90), country = "Germany" if id == "junior" else "Japan", form = _pick(c.car_forms) if game.rng.randf() < 0.4 else _pick(c.covers)})
+	lot.port = _pick(c.ports[lot.country])
+	lot.value = lot.items.reduce(func(sum: float, i: Dictionary) -> float: return sum + value(i), 0.0)
+	# what each regular would pay at most
+	var collects: bool = game.rng.randf() < (0.75 if lot.kind in ["car", "engine"] else 0.3 if lot.value > 2500.0 else 0.0)
+	var flips: float = maxf(lot.value * game.rng.randf_range(0.5, 1.0), 200.0) if lot.kind == "parts" else game.rng.randf_range(200.0, 600.0) if lot.kind == "junk" else game.rng.randf_range(300.0, 800.0) # parts he can price
+	lot.most = {scrap = round_price(lot.kg * 0.3), collector = round_price(lot.value * game.rng.randf_range(0.55, 0.85)) if collects else 0, flipper = round_price(flips)}
+	_rivals_bid(lot, 100)
+	return lot
+
+## A used part worth taking home: good tires, wheels, a kit, carbon or a race gearbox.
+func _container_part() -> Dictionary:
+	var condition := snappedf(game.rng.randf_range(40.0, 90.0), 1.0)
+	var id: String = _pick(info.containers.cars)
+	match _weighted({tires = 4, wheels = 3, turbo = 2, nitrous = 2, carbon = 3, bucket = 2, kit = 2, racebox = 1, shafts = 1, clutch = 1}):
+		"tires":
+			return build({job = "tires", line = _pick(["moc_sport", "bad_sport", "toy_semi", "pir_semi"]), size = _pick(game.cars[id].sizes)}, condition)
+		"wheels":
+			var inch: int = _pick(game.inches(id))
+			return build({job = "wheels", style = _pick(["original", "mesh", "deep5"].filter(func(r: String) -> bool: return inch <= game.tires.rims[r].max)), inch = inch}, condition)
+		"carbon":
+			return make_item(_pick(["carbon_hood", "carbon_lid", "carbon_doors", "plexi"]), 0, condition)
+		"kit":
+			return build({job = _pick(["lip", "skirts", "diffuser", "wing"]), model = id}, condition)
+		"turbo", "nitrous":
+			return make_item(_pick(["turbo", "nitrous"]), game.rng.randi() % 2, condition)
+		"bucket": return make_item("bucket", 0, condition)
+		"racebox": return make_item("racebox", 0, condition)
+		"shafts": return make_item("shafts", 1, condition)
+	return make_item("clutch", 2, condition)
+
+func bid_step(price: int) -> int:
+	return maxi(50, round_price(price * 0.1))
+
+## The regulars bid against each other from this price on. Whoever wants it most holds it, at one step over the second.
+func _rivals_bid(lot: Dictionary, from: int) -> void:
+	var keen: Array = RIVALS.filter(func(r: String) -> bool: return lot.most[r] >= from).map(func(r: String) -> Array: return [lot.most[r], r])
+	keen.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0])
+	if keen.is_empty():
+		return
+	var name := func(r: String) -> String: return info.containers.bidders[r]
+	if keen.size() > 1:
+		lot.price = mini(int(keen[0][0]), round_price(keen[1][0]) + bid_step(int(keen[1][0])))
+		lot.log.append("%s drops out at €%d." % [name.call(keen[1][1]), keen[1][0]])
+	else:
+		lot.price = from
+	lot.holder = keen[0][1]
+	lot.log.append("%s: €%d." % [name.call(lot.holder), lot.price])
+
+func can_bid(lot: Dictionary, amount: int) -> bool:
+	return lot.state == "open" and game.data.lots.get("went", false) and amount <= game.data.cash and not (game.rep_counts() and game.data.rep < game.SHADY)
+
+## You bid. The regulars answer, or it is yours.
+func bid(lot: Dictionary, amount: int) -> void:
+	if not can_bid(lot, amount):
+		return
+	lot.price = amount
+	lot.holder = "you"
+	lot.log.append("You: €%d." % amount)
+	_rivals_bid(lot, amount + bid_step(amount))
+	if lot.holder == "you":
+		lot.state = "won"
+		lot.log.append("Going once, going twice... yours, for €%d." % amount)
+	game.save_game()
+
+func let_go(lot: Dictionary) -> void:
+	if lot.state == "open" and lot.holder not in ["", "you"]:
+		lot.state = "lost"
+		lot.log.append("Sold to %s for €%d." % [info.containers.bidders[lot.holder].to_lower(), lot.price])
+	elif lot.state == "open":
+		lot.state = "passed"
+	game.save_game()
+
+## Pay, open the doors, and take what is inside. A car with no room at home goes to the scrap dealer for half. Returns what happened.
+func open_lot(lot: Dictionary) -> Array:
+	if lot.state != "won" or game.data.cash < lot.price:
+		return []
+	game.data.cash -= int(lot.price)
+	lot.state = "opened"
+	var out := []
+	for item in lot.items:
+		if item.has("car"):
+			if room_for_car():
+				game.data.garage.append(item.car)
+				out.append("A whole %s, under a centimetre of dust. It's at home now." % item.name)
+			else:
+				var cash := round_price(value(item) * 0.5)
+				game.data.cash += cash
+				out.append("A whole %s. No room at home, so the scrap dealer takes it for €%d." % [item.name, cash])
+		else:
+			game.data.stash.append(item)
+			out.append(item.name + ("" if item.has("value") else ", %d%%" % item.condition))
+	game.save_game()
+	return out
+
 # --- Overnight --------------------------------------------------------------
 
 ## Moves everything on by a day. Returns the news for the morning.
@@ -481,6 +632,9 @@ func new_day() -> Array:
 			d.cash += int(sale.price)
 			d.selling.erase(sale)
 			news.append("Sold: %s to %s for €%d." % [what, buyer, sale.price])
+			if sale.item.get("car", {}).get("fathers", false):
+				d.dominik = "sold"
+				news.append("Dominik saw his father's car on makobook. He didn't write anything. He didn't have to.")
 		elif game.rng.randf() < 0.6:
 			news.append("%s: \"Is this still available?\" You said yes. Seen ✓✓" % buyer)
 	return news

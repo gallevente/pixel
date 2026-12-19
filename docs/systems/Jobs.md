@@ -4,7 +4,7 @@ gdd: "7"
 ---
 # Jobs
 
-29 things you can do to a car. Every job needs a skill level, hours of daylight and sometimes a tool. You do it yourself, or [[Uncle Ferdi]] does it for money.
+35 things you can do to a car. Every job needs a skill level, hours of daylight and sometimes a tool. You do it yourself, or [[Uncle Ferdi]] does it for money.
 
 ![[jobs.png]]
 
@@ -55,6 +55,7 @@ gdd: "7"
 |---|---|---|---|---|---|---|
 | **Coilovers**<br>*Lower car, less weight leaving the front wheels. Unlocks ride height.* | Mechanics 3 | 10 h ⬆ | Spring compressor | Partly | Coilovers €290 | -10% weight shift |
 | **Adjustable final drive**<br>*Deep gearbox surgery. Unlocks the final drive slider.* | Mechanics 6 | 20 h ⬆ | Workshop press | No | Gear set €180 | - |
+| **Race gearbox**<br>*Shifts in half the time, holds 80% more torque, and every gear gets its own slider. Whines like a tram. You will love it.* | Mechanics 6 | 16 h ⬆ | Workshop press | No | Race gearbox €3400 | takes +80% torque |
 
 ## Looks
 
@@ -73,6 +74,16 @@ gdd: "7"
 | **Side skirts**<br>*Closes the gap between the wheels. Getting out takes practice.* | Body and paint 1 | 3 h | - | Yes | see [[Body kits]] | -1% drag, +5 kg |
 | **Rear diffuser**<br>*Cut out for the exhaust. Diffuses mostly rainwater.* | Body and paint 2 | 3 h | - | Yes | see [[Body kits]] | -1% drag, +3 kg |
 | **Rear wing**<br>*Does nothing at these speeds, except everything.* | Body and paint 1 | 2 h | - | Yes | see [[Body kits]] | +3% drag, +4 kg |
+
+## Carbon and plastic
+
+| Job | Needs | Time | Tool | Video | Part or price | Does |
+|---|---|---|---|---|---|---|
+| **Carbon hood**<br>*Eleven kilos lighter, and black weave you can see from the other bank. Stays black until you paint it.* | Body and paint 4 | 3 h | - | Partly | Carbon hood €650 | -11 kg |
+| **Carbon boot lid**<br>*Eight kilos you will never carry again. Neither will you carry shopping.* | Body and paint 4 | 3 h | - | Partly | Carbon boot lid €450 | -8 kg |
+| **Carbon front doors**<br>*Twenty-six kilos lighter. No window handles, no armrest, no mercy.* | Body and paint 4 | 3 h | - | Partly | Carbon front doors €950 | -26 kg |
+| **Plastic windows**<br>*Fifteen kilos less glass. Scratched after a week, and it looks it.* | Body and paint 3 | 5 h | - | Yes | Plastic windows €380 | -15 kg |
+| **Bucket seat**<br>*Thirteen kilos lighter than the old seat. Nobody over forty gets out alone.* | Mechanics 1 | 1 h | - | Yes | Bucket seat €220 | -13 kg |
 
 ## Practice
 

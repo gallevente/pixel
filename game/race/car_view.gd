@@ -22,6 +22,7 @@ var _soot: CPUParticles3D
 var _flame: CPUParticles3D ## blue, from the exhaust
 var _purge: CPUParticles3D ## white, at the line: somebody has a bottle
 var _bass := false ## the whole car jumps to the beat
+var _parts := {} ## what is fitted, for carbon panels and plastic windows
 
 ## id: the car model. colors: material name -> Color, to repaint it.
 ## state: the car from the save game: {parts, paint, tune}. Volume 0 = parked, no sound or lights.
@@ -45,6 +46,7 @@ func _init(id: String, colors := {}, volume := 1.0, state := {}) -> void:
 	_nose = _chassis.find_child("mount_nose", true, false).position.z
 	_fit_wheels(id, state)
 	_fit_parts(id, state)
+	_parts = state.get("parts", {})
 	_paint(colors, state.get("paint", {}), volume <= 0.0)
 	_show_off(state.get("show", {}), volume)
 	if volume <= 0.0:
@@ -168,7 +170,14 @@ func _paint(colors: Dictionary, jobs: Dictionary, parked: bool) -> void:
 		for i in part.mesh.get_surface_count():
 			var source: StandardMaterial3D = part.mesh.surface_get_material(i)
 			var m: Material
-			if source.resource_name in ["paint", "door_paint"]:
+			var carbon: bool = not jobs.has(panel) and ((panel == "hood" and _parts.has("carbon_hood")) or (panel in ["door_l", "door_r"] and _parts.has("carbon_doors")))
+			if carbon and source.resource_name in ["paint", "door_paint"]:
+				var weave: StandardMaterial3D = source.duplicate()
+				weave.albedo_color = Color(0.11, 0.115, 0.13)
+				weave.roughness = 0.3
+				weave.metallic = 0.25
+				m = weave
+			elif source.resource_name in ["paint", "door_paint"]:
 				# what the factory or the last owner left, until you paint it yourself
 				var old: Color = colors.get(source.resource_name, source.albedo_color)
 				var job: Dictionary = jobs.get(panel, {color = old, quality = 95.0, seed = 3.0})
@@ -181,8 +190,10 @@ func _paint(colors: Dictionary, jobs: Dictionary, parked: bool) -> void:
 			else:
 				m = source.duplicate()
 				if m.resource_name == "glass":
-					m.roughness = 0.05
+					m.roughness = 0.45 if _parts.has("plexi") else 0.05 # plastic windows go milky
 					m.metallic_specular = 0.9
+					if _parts.has("plexi"):
+						m.albedo_color = m.albedo_color.lightened(0.25)
 				if colors.has(m.resource_name):
 					m.albedo_color = colors[m.resource_name]
 				if parked: # the lights are off

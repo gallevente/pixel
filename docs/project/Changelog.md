@@ -7,6 +7,8 @@ Newest first. Every line has a zip in `backups`, see [[Backups]].
 
 | Date | What | Backup |
 |---|---|---|
+| 20 December 2026 | **Chapter three finished (steps 3c to 3e).** The Harbour opens after [[Frau Diesel]]. Ten racers with faces and backstories from the user's lore document: [[Lucille]], Ondra's sister, instead of Ines, and [[Brown]] instead of the Importer, in a golden [[Civet '89]] built from the user's photos. Dino doesn't pay, Kostas forgives, Dominik's father's car can go back to him. [[Containers]], [[Carbon and the race gearbox]], three new wheel designs. The bot plays all three chapters. Also: hints no longer get stuck on "turn it down" when turning down isn't enough | `step5_harbour_3c_3e` |
+| 20 December 2026 | [[iPhone build]]: GitHub's cloud Mac builds an unsigned app, Sideloadly puts it on the phone | in Git |
 | 17 December 2026 | **Chapter three, step 3b:** ten [[Cars]], from the [[Karolla]] to the [[Suprema]], with 48 factory types, 36 engines and a body kit each. The [[RZ-7]] has a rotary: its own sound, twice the wear. The [[Karolla]] and the [[Junior]] are for sale from the first day | `step5_harbour_3b` |
 | 17 December 2026 | **Chapter three, step 3a:** [[The Harbour]], modelled on the Szabadkikötő with road 6 and Buda behind it, [[Races for cars]], [[Street reputation]] and [[Nitrous]]. Also fixed: Enter after a race let you win the same stranger's money again | `step5_harbour_3a` |
 | 16 December 2026 | [[The Board]]: the higher, the better the car. Eight racers drive one of the new [[Cars]], each tuned so the race is exactly as hard as before | step5_board_cars |

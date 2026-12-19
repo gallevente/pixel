@@ -64,7 +64,7 @@ More in [[Body kits]].
 
 ## Who drives one
 
-Nobody on [[The Board]] yet.
+- [[Lucille]], number 29: Toyama Karolla with the Japanese twin cam and a turbo. Even more pink than her sister's
 
 ## Behind the scenes
 

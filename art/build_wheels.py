@@ -165,6 +165,18 @@ def rim(name, style, parent=None):
                     p1 = (0.45, math.cos(c1) * 0.95, math.sin(c1) * 0.95)
                     b.cyl(p0, p1, 0.030, 0.030, gold, 4, caps=False)
             ring(0.90, 1.03, 0.50, chrome)
+        elif style == "deep5":                          # Brown's: five curved spokes set deep, a wide polished lip with rivets
+            ring(0.70, 1.03, 0.495, chrome)
+            b.cyl((0.12, 0, 0), (0.49, 0, 0), 0.70, 0.70, chrome, SIDES, caps=False)
+            for k in range(20):
+                t = math.tau * k / 20
+                y, z = math.cos(t) * 0.75, math.sin(t) * 0.75
+                b.cyl((0.495, y, z), (0.53, y, z), 0.028, 0.022, steel, 5)
+            for k in range(5):
+                t = math.tau * k / 5 + 0.3
+                spoke(t, 0.12, 0.22, 0.12, 0.42, 0.18, 0.15, silver)
+                spoke(t + 0.16, 0.40, 0.18, 0.15, 0.71, 0.13, 0.12, silver)
+            hub = 0.24
         else:                                           # "five"
             for k in range(5):
                 spoke(math.tau * k / 5 + 0.3, 0.12, hub, 0.15, 0.95, 0.46, 0.12, silver)
@@ -172,7 +184,7 @@ def rim(name, style, parent=None):
     return b.build(name, parent)
 
 
-STYLES = ("cap7", "cap8", "dial", "steel", "rusty", "five", "twin", "steel_black", "replica", "original", "mesh", "truck", "moon", "holes", "ten")
+STYLES = ("cap7", "cap8", "dial", "steel", "rusty", "five", "twin", "steel_black", "replica", "original", "mesh", "truck", "moon", "holes", "ten", "deep5")
 
 
 def assemble(name, style, size, radius, side, mount):

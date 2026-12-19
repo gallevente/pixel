@@ -1,12 +1,12 @@
 ---
 tags: [code]
-lines: 554
+lines: 639
 ---
 # test_play.gd
 
-`game/test_play.gd`, 554 lines
+`game/test_play.gd`, 639 lines
 
-A bot that plays the whole game with the real screens: it buys a car, follows the hints, works, races and sleeps. Run: godot --headless --path game --script res://test_play.gd -- car=0 seed=1 days=90 until=21 car: which of the three first cars, 0 to 2.   until: stop at this many places on the Board, 21 is everybody.   skill: how well it drives.
+A bot that plays the whole game with the real screens: it buys a car, follows the hints, works, races and sleeps. Run: godot --headless --path game --script res://test_play.gd -- car=0 seed=1 days=200 until=31 car: which of the three first cars, 0 to 2.   until: stop at this many places on the Board, 31 is everybody.   skill: how well it drives.
 
 **Uses:** [[Code - ai_driver.gd]]
 
@@ -29,6 +29,9 @@ Nothing else uses it.
 | Working | `service()` | What keeps the car alive. |
 | Working | `clear_out()` | Puts the old stuff on makobook. |
 | Working | `follow_hint()` | Goes where the orange line points. Returns false when there is nothing left to do with it today. |
+| Racing | `answer_keys()` | After a race for cars: take the car home, give Dominik his back, or hand over the keys. The bot always pays. |
+| Racing | `buy_spare()` | Somebody who only races for cars needs a second car at home. The cheapest one will do. |
+| Racing | `containers()` | On auction days, with money to spare: read the forms and bid on what looks like a car, an engine or parts. |
 
 Back to [[Architecture]] or [[Code files]].
 

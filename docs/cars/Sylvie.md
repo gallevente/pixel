@@ -62,7 +62,7 @@ More in [[Body kits]].
 
 ## Who drives one
 
-Nobody on [[The Board]] yet.
+- [[Kasia]], number 27: Nizzan Sylvie Turbo. The flames are her own work, freehand
 
 ## Behind the scenes
 

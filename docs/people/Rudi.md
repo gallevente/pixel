@@ -31,6 +31,7 @@ Changed on the car: +40 kg, -1% torque, tires with grip 0.74, engine: Merkedis 3
 ## When you win
 
 > **Rudi:** Good. Now I can finally change that oil.
+> **Rudi:** Tell Ferdi that Rudi says hello. He won't answer. He never does. Not since that night.
 
 ## When you lose
 

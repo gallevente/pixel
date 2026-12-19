@@ -8,6 +8,7 @@ const FORUM := Color("a8683c")
 const PINK := Color("b0587c")
 const SLATE := Color("7c90a8")
 const MOSS := Color("8ca05c")
+const QUAY := Color("6c8cb0")
 const ME := Color("2f6f6a")
 const THEM := Color("3a3b48")
 var g ## the garage screen
@@ -18,6 +19,7 @@ var _size := "" ## tire size on the shop page
 var _type := "season"
 var _inch := 0
 var _chosen := {} ## what the order button buys
+var _lot := 0 ## which container on the quay
 
 var _market: Market = Game.market
 var booth := PhotoBooth.new()
@@ -122,6 +124,8 @@ func build() -> void:
 		"forum": _page_forum()
 		"parts": _page_parts()
 		"item": _page_item()
+		"quay": _page_quay()
+		"lot": _page_lot()
 		_: _page_home()
 
 # --- Pages ------------------------------------------------------------------
@@ -136,7 +140,7 @@ func _page_home() -> void:
 		["forum", "ShitboxForum", "Learn what to look for", FORUM],
 		["parts", "Your parts", "%d lying around, %d for sale" % [Game.data.stash.size(), Game.data.selling.size()], PINK],
 		["place", "Walls & Roofs", "Warehouse to rent, 5 minutes away" if Game.data.place == "driveway" else "Your warehouse" if Game.has_lift() else "Your warehouse. It could use a lift", SLATE],
-	]:
+	] + ([["quay", "Quay Auctions", "Three containers today!" if _market.next_lots() == 0 else "Next auction in %d day%s" % [_market.next_lots(), "" if _market.next_lots() == 1 else "s"], QUAY]] if Game.unlocked(_market.info.containers) else []):
 		var b: Button = g.add_button("%s\n%s" % [app[1], app[2]], open.bind(app[0]))
 		b.custom_minimum_size.y = 84
 		b.add_theme_stylebox_override("normal", g.box(app[3], 3))
@@ -360,7 +364,7 @@ func _page_rims() -> void:
 		g.add_text("You have tires for these." if ready else "You also need a set of %d inch tires." % _inch, 20, g.GREEN if ready else g.RED.lightened(0.25))
 	for id in Game.tires.rims:
 		var rim: Dictionary = Game.tires.rims[id]
-		if _inch > int(rim.max):
+		if _inch > int(rim.max) or not Game.unlocked(rim):
 			continue
 		var price := _market.rim_price(id, _inch)
 		var weight: float = rim.mass + (_inch - Game.size_of(Game.cars[Game.data.model].tire).inch) * 2.5
@@ -446,7 +450,7 @@ func _page_parts() -> void:
 
 func _state_of(i: Dictionary) -> String:
 	if i.has("value"):
-		return "Came out of your car"
+		return i.get("note", "Came out of your car")
 	if i.get("unknown", false):
 		return "About %d%%, history unknown" % snappedi(int(i.condition), 10)
 	return "%d%%%s" % [i.condition, ", " + _market.fault_text(i.fault) if i.get("fault", "") else ""]
@@ -470,3 +474,82 @@ func _page_item() -> void:
 			_market.sell(item, how)
 			open("parts"))))
 	g.add_text("Cheap sells fast. Greedy mostly gets you \"Is this still available?\"", 20, g.GREY)
+
+# --- Quay auctions ------------------------------------------------------------
+
+func _kg(kg: int) -> String:
+	return "{0},{1}".format([kg / 1000, "%03d" % (kg % 1000)]) if kg >= 1000 else str(kg)
+
+func _page_quay() -> void:
+	_header("Quay Auctions", QUAY, "Sealed. Unclaimed. Cash only.")
+	var lots := _market.lots()
+	if lots.is_empty():
+		var n := _market.next_lots()
+		g.add_text("No auction today. The next one is in %d day%s." % [n, "" if n == 1 else "s"], 20, g.ORANGE)
+		g.add_text("Every third day the containers nobody picked up are sold on the quay, three at a time. You only see what's inside after you paid. Read the customs form: the weight and the port never lie.", 20, g.GREY)
+		return
+	if Game.rep_counts() and Game.data.rep < Game.SHADY:
+		g.add_text("The auctioneer looks at you and shakes his head. Rats don't bid here.", 20, g.RED.lightened(0.25))
+	if not Game.data.lots.went:
+		g.add_text("You can read the papers from here. To bid, you have to stand on the quay.", 20, g.GREY)
+		g.add_button("GO TO THE QUAY   2 h", func() -> void:
+			Game.data.hour += 2.0
+			Game.data.lots.went = true
+			Game.save_game()
+			g.refresh(), Game.hours_left() >= 2.0)
+		if Game.hours_left() < 2.0:
+			g.add_text("Too late today. The quay closes at eight.", 20, g.GREY)
+	for i in lots.size():
+		var lot: Dictionary = lots[i]
+		var state: String = {"won": "yours, unpaid", "opened": "opened", "lost": "gone", "passed": "let go"}.get(lot.state, "€%d" % lot.price if lot.holder else "no bids")
+		_row(booth.photo({photo = "container", uid = 300 + i, condition = 100.0}, "stock", Vector2(96, 72)), "%d. \"%s\"" % [i + 1, lot.form], "%s kg from %s, %s" % [_kg(lot.kg), lot.port, lot.country], state, func() -> void:
+			_lot = i
+			open("lot"), g.GREY if lot.state in ["lost", "passed", "opened"] else g.ORANGE)
+	g.add_text("The regulars: the scrap dealer only looks at the weight. The collector hardly ever bids, and when he does, he knows something. The flipper bids on everything and gives up early.", 20, g.GREY)
+
+func _page_lot() -> void:
+	var lots := _market.lots()
+	if _lot >= lots.size():
+		page = "quay"
+		return _page_quay()
+	var lot: Dictionary = lots[_lot]
+	_header("Quay Auctions", QUAY, "Container %d" % (_lot + 1), "quay")
+	g.add_text("CUSTOMS FORM", 20, g.ORANGE)
+	g.add_text("Goods: \"%s\"\nWeight: %s kg\nShipped from: %s, %s" % [lot.form, _kg(lot.kg), lot.port, lot.country], 30, g.PAPER)
+	if Game.data.dominik == "friend":
+		g.add_text("Dominik: \"%s\"" % _market.info.containers.hints[lot.kind], 20, g.GREEN)
+	for line in lot.log:
+		g.add_text(line, 20, g.GREY)
+	match lot.state:
+		"open":
+			var step := _market.bid_step(lot.price)
+			var small: int = lot.price + step if lot.holder else maxi(lot.price, 100)
+			var big := Market.round_price(maxf(small * 1.3, small + 200))
+			_button_row([small, big].map(func(amount: int) -> Button:
+				return g.make_button("BID €%d" % amount, func() -> void:
+					_market.bid(lot, amount)
+					Game.play("ping")
+					g.refresh(), _market.can_bid(lot, amount))))
+			g.add_button("LET IT GO", func() -> void:
+				_market.let_go(lot)
+				g.refresh())
+			if not Game.data.lots.went:
+				g.add_text("Go to the quay first.", 20, g.GREY)
+			elif Game.data.cash < small:
+				g.add_text("Not enough cash on you.", 20, g.RED.lightened(0.25))
+		"won":
+			g.add_button("PAY €%d AND OPEN IT" % lot.price, func() -> void:
+				var found := _market.open_lot(lot)
+				lot.found = found
+				Game.save_game()
+				g.refresh(true)
+				Game.play("lift")
+				g.say("Container %d" % (_lot + 1), ["The doors squeal. Dust everywhere. Somebody holds up a lamp."] + found + ["Paid: €%d. Worth about €%d." % [lot.price, Market.round_price(lot.value)]], g.INK), Game.data.cash >= lot.price)
+		"opened":
+			g.add_text("Inside:", 20, g.ORANGE)
+			for line in lot.get("found", []):
+				g.add_text(line, 20, g.PAPER)
+		"lost":
+			g.add_text("Somebody else gets to find out what was in it.", 20, g.GREY)
+		"passed":
+			g.add_text("You let it go.", 20, g.GREY)

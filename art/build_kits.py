@@ -527,8 +527,18 @@ def junior(c):
     return k
 
 
+def civic89(c):
+    """Osaka loop style: a black chin, plain skirts and a small lip on the boot. Nothing that would slow it down on a night run."""
+    k = Kit(c)
+    k.lip(0.86, lambda f: 0.034 + 0.018 * ends(f), lambda f: 0.160, c.plastic, splitter=0.025)
+    k.skirts(lambda f: 0.026, lambda f: 0.160, c.paint)
+    k.diffuser(0.82, lambda f: 0.030, lambda f: 0.170, fins=3)
+    k.roof_spoiler(1.98, 0.10, 0.025, 0.62, c.paint, sweep=0.03)
+    return k
+
+
 KITS = {f.__name__: f for f in (corsetta, swallow, gulf, civet, alba, bayern, audax, loganov, volta, trabent, semyorka, klassik, oktavia, passage, fiver, audax6, avantgard, julietta, imprezza, bokster, neo, evo,
-                                karolla, hachi, sylvie, gtzero, zett350, zett370, rz7, skyliner, suprema, junior)}
+                                karolla, hachi, sylvie, gtzero, zett350, zett370, rz7, skyliner, suprema, junior, civic89)}
 
 if __name__ == "__main__":
     wanted = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else list(KITS)

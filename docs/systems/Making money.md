@@ -54,6 +54,8 @@ The app is called Helping Hands. Two jobs a day, each once, so there is nothing 
 
 **Industrial zone:** Shift Leader Sam, Forklift Fritzi, The Welder's Brother, Night Bus Nora, Crane Number Two, Cement Igor, Overtime Ulla, The Auditor, Dogwalker Dimi, Rolf from Accounting
 
+**Harbour:** Docker Dani, The Night Ferry, Customs Kati, Barge Bela, Number Six Norbi, Scrap Sari, The Grain Inspector, Crane Karcsi, Fish Soup Feri, The Pilot
+
 > [!info]- Made from `garage.json`, `blocks.json` and `industrial.json`
 > Refreshed by `tools/build_vault.py`. Write below **My notes**, that part is kept.
 

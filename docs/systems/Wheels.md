@@ -12,6 +12,9 @@ Original or Chinese? From ten metres nobody knows.
 | Chinese replicas | €90 | +9 kg | 7 | 18 inch | *From ten metres nobody knows.* |
 | Original alloys | €240 | -8 kg | 10 | 18 inch | *The real thing, with papers.* |
 | BBQ mesh wheels | €420 | -14 kg | 15 | 18 inch | *Forged, light, and cleaned with a toothbrush every Sunday.* |
+| Ten-spoke alloys | €300 | -9 kg | 11 | 18 inch | *Thin spokes, lots of them. Every Japanese car's favourite.* |
+| Flat disc wheels | €200 | -4 kg | 8 | 16 inch | *A flat face full of holes. Cools the brakes, ruins your cleaning brush.* |
+| Deep dish fives | €560 | -6 kg | 18 | 17 inch | *Five spokes set deep, a polished lip with rivets. Brown runs a set. Now you can too.* |
 
 - Prices are for 14 inch. Every inch more costs 18% extra.
 - Fitting another size needs [[Tires]] in that size.

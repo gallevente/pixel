@@ -96,6 +96,19 @@ Every car was sold with several engines, and the ones on [[Makobook]] are no dif
 | **1.6** | 1.6 MPI | 87 hp | 128 Nm | Front | €1428 | 19.5 s | 20 in 100 |
 | **1.6 16V** | 1.6 16V | 105 hp | 148 Nm | Front | €1668 | 18.5 s | 6 in 100 |
 
+## [[Civet '89]]
+
+*Honda Civic sedan, 4th generation (ED), 4.20 m, from the user's own photos of a champagne gold one*
+
+| Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
+|---|---|---|---|---|---|---|---|
+| **1.3** | 1.3, D13B1 | 75 hp | 103 Nm | Front | €1240 | 19.7 s | 18 in 100 |
+| **1.4 GL** | 1.4 GL, D14A1 | 90 hp | 113 Nm | Front | €1400 | 19.2 s | 32 in 100 |
+| **1.5 Turbo 4WD, one of one** | Brown's, one of one: a D15 with a turbo, converted to four driven wheels | 90 hp | 121 Nm | All | €1848 | 19.1 s | never for sale |
+| **1.5 GL** | 1.5 GL, D15B2, from 1989 | 90 hp | 121 Nm | Front | €1400 | 18.9 s | 30 in 100 |
+| **1.6i 4WD** | 1.6i 4WD, Japan, the Alps and Scandinavia | 109 hp | 136 Nm | All | €1839 | 18.4 s | 6 in 100 |
+| **1.6i** | 1.6i, D16A6 | 109 hp | 136 Nm | Front | €1672 | 18.3 s | 14 in 100 |
+
 ## [[Alba]]
 
 *Alfa Romeo 147, 3 doors, 4.22 m*

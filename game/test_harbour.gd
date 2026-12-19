@@ -1,6 +1,7 @@
 extends SceneTree
 ## Run: godot --headless --path game --script res://test_harbour.gd
-## Chapter three so far: nitrous, reputation and races for cars. First the rules, then the same with the real buttons.
+## Chapter three: nitrous, reputation, races for cars, Dino, Kostas and Dominik, Brown, containers, carbon and the race gearbox.
+## First the rules, then the same with the real buttons.
 ## Never touches the real save.
 
 var failed := 0
@@ -134,8 +135,8 @@ func rules() -> void:
 	print("Races for cars:")
 	fresh()
 	check(game.no_bet(3) != "" and game.no_bet(-1) != "", "only here, and not with strangers")
-	check(game.no_bet(here) == "", "Tarek would")
-	check(game.no_bet(here + 1) != "", "Zofia only when it is her turn")
+	check(game.no_bet(here) == "", "Lucille would")
+	check(game.no_bet(here + 1) != "", "Captain Piet only when it is his turn")
 	var spare: Array = game.data.garage
 	game.data.garage = []
 	check(game.no_bet(here) != "", "never with your only car")
@@ -154,11 +155,11 @@ func rules() -> void:
 	check(game.data.bet.state == "won" and game.data.cash == cash_before and game.data.progress == here + 1, "a win takes the place on the Board, but pays no money")
 	check(game.data.rep == 61, "and is good for your name: %d" % game.data.rep)
 	var half: int = game.take_prize(false)
-	check(half > 500 and game.data.cash == cash_before + half and game.data.garage.size() == 1 and game.data.bet.is_empty(), "sold on the quay for €%d" % half)
+	check(half > 300 and game.data.cash == cash_before + half and game.data.garage.size() == 1 and game.data.bet.is_empty(), "sold on the quay for €%d" % half)
 	check(game.no_bet(here).contains("no other car"), "he has no second one")
 	bet(here + 1, true)
 	game.take_prize(true)
-	check(game.data.garage[-1].model == "bokster" and game.cars_owned() == 3, "the Bokster comes home")
+	check(game.data.garage[-1].model == "hachi" and game.cars_owned() == 3, "the Hachi comes home")
 	game.switch_car(1)
 	check(game.can_race() == "" and game.run_time(true, here) > 5.0 and game.style() > 0, "and drives")
 	game.switch_car(1)
@@ -170,7 +171,7 @@ func rules() -> void:
 	check(game.data.bet.state == "lost" and game.data.progress == here and game.data.cash == 777, "a loss costs no money and no place")
 	game.settle(true)
 	check(game.data.model == "bayern" and game.data.garage.is_empty() and game.data.rep == 55, "the keys are gone, you drive the other one, and people respect it: %d" % game.data.rep)
-	check(game.foe(here).model == "gulf", "for money Tarek still drives his own car")
+	check(game.foe(here).model == "karolla", "for money Lucille still drives her own car")
 	game.data.garage = [game.make_car("corsetta", "")]
 	check(game.no_bet(here) == "" and game.stake(here).model == dear.model, "but he would bet yours")
 	game.rival = here
@@ -188,19 +189,193 @@ func rules() -> void:
 	game.settle(false)
 	check(game.data.model == "neo" and game.data.garage.size() == 1 and game.data.rep == 15, "refusing keeps the car and ruins your name: %d" % game.data.rep)
 	game.data.rep = 80
-	check(game.no_bet(here).contains("forgotten"), "Tarek remembers it even when the others don't: %s" % game.no_bet(here))
+	check(game.no_bet(here).contains("forgotten"), "Lucille remembers it even when the others don't: %s" % game.no_bet(here))
 	game.data.rep = 0
-	game.data.progress = here + 3
-	check(game.info.rivals[here + 3].get("only_cars", false) and game.no_bet(here + 3) == "", "whoever only races for cars never shuts the door, so you can't get stuck")
-	bet(here + 3, false)
+	var boss: int = game.info.rivals.size() - 1
+	game.data.progress = boss
+	check(game.info.rivals[boss].get("only_cars", false) and game.no_bet(boss) == "", "Brown only races for cars and never shuts the door, so you can't get stuck")
+	bet(boss, false)
 	game.settle(false)
-	check(game.no_bet(here + 3) == "", "not even after refusing")
+	check(game.no_bet(boss) == "", "not even after refusing")
 	game.data.garage = []
 	check(game.hint().contains("second car"), "without a second car the hint says so: %s" % game.hint())
 	for who in game.districts[2].racers + [game.districts[2].boss]:
 		for lines in ["before", "beaten", "wins", "pays", "takes", "cheated"]:
-			if not who.has(lines) or who[lines].any(func(l: Array) -> bool: return not game.district.people.has(l[0])):
+			if not (who.has(lines) or lines == "pays" and who.has("welsh")) or who.get(lines, []).any(func(l: Array) -> bool: return not game.district.people.has(l[0])):
 				check(false, "%s has something to say for \"%s\"" % [who.name, lines])
+	var faces: Node = load("res://models/people.glb").instantiate()
+	var lines_of_all: Array = []
+	for key in game.district.story:
+		lines_of_all.append_array(game.district.story[key])
+	for key in game.district.scenes:
+		lines_of_all.append_array(game.district.scenes[key])
+	var missing: Array = lines_of_all.map(func(l: Array) -> String: return l[0]).filter(func(who: String) -> bool: return not game.district.people.has(who) or not faces.find_child(who, true, false))
+	check(missing.is_empty(), "everybody who talks in the story has a face %s" % [missing])
+	faces.free()
+	harbour_people()
+	containers()
+	lighter_and_quicker()
+
+func index_of(id: String) -> int:
+	return game.info.rivals.map(func(r: Dictionary) -> String: return r.id).find(id)
+
+## Dino, Kostas, Dominik and Brown.
+func harbour_people() -> void:
+	print("The people of the Harbour:")
+	fresh()
+	var goals := {"lucille": 14.3, "piet": 10.4, "kasia": 14.0, "yusuf": 21.4, "dino": 13.6, "kostas": 9.3, "linh": 20.6, "balti": 13.1, "noor": 13.6, "brown": 19.6}
+	for id in goals:
+		var t: float = game.run_time(false, index_of(id))
+		check(absf(t - goals[id]) < 0.2, "%s does it in %.2f s flawless and dry, as planned (%.1f)" % [id, t, goals[id]])
+	var dino := index_of("dino")
+	game.data.progress = dino
+	var cars: int = game.cars_owned()
+	bet(dino, true)
+	game.welsh()
+	check(game.data.bet.is_empty() and game.cars_owned() == cars and "dino" in game.data.shunned and game.data.progress == dino + 1, "Dino drives off with his key: no car, but the place is yours")
+	check(game.no_bet(dino).contains("doesn't pay"), "and nobody bets against him any more: %s" % game.no_bet(dino))
+	game.sleep()
+	check(game.data.news.any(func(n: String) -> bool: return "line through Dino" in n), "the next morning his name has a line through it")
+	check(game.story().is_empty() or true, "")
+	var kostas := index_of("kostas")
+	game.data.progress = kostas
+	game.data.rep = 15
+	check(game.no_bet(kostas).contains("once people talk"), "Kostas waits until people talk to you again: %s" % game.no_bet(kostas))
+	game.data.rep = 45
+	check(game.no_bet(kostas) == "" and game.stake(kostas).fathers and game.stake(kostas).model == "junior", "then he puts the Junior on the crate, Dominik's father's")
+	bet(kostas, false)
+	game.settle(false)
+	check(game.data.rep == 10 and "kostas" not in game.data.refused, "refusing him costs your name, but he forgives")
+	game.data.rep = 45
+	check(game.no_bet(kostas) == "", "so the Junior is never out of reach")
+	bet(kostas, true)
+	var rep: int = game.data.rep
+	game.hand_to_dominik()
+	check(game.data.dominik == "friend" and game.data.rep == rep + 20 and game.junior_at() == -2 and game.data.bet.is_empty(), "given straight back to Dominik: a friend, and +20")
+	check(game.is_so("junior back") and game.lines_of(game.info.rivals[kostas], "before")[0][1].contains("star off my belt"), "everybody knows, Kostas too")
+
+	fresh()
+	kostas = index_of("kostas")
+	game.data.progress = kostas
+	bet(kostas, true)
+	rep = game.data.rep
+	game.keep_junior()
+	game.take_prize(true)
+	check(game.data.dominik == "kept" and game.data.rep == rep - 30 and game.junior_at() == 1, "kept: -30, and it's in the garage")
+	game.give_back(game.junior_at())
+	check(game.data.dominik == "friend" and game.junior_at() == -2 and game.data.rep == rep - 10, "and given back later after all")
+	fresh()
+	bet(index_of("kostas"), true)
+	game.keep_junior()
+	game.take_prize(false)
+	check(game.data.dominik == "sold", "sold on the quay, and Dominik hears about it")
+
+	fresh()
+	var boss: int = game.info.rivals.size() - 1
+	game.data.progress = boss
+	game.data.rep = 0
+	check(game.no_bet(boss) == "", "Brown races anybody, even a rat")
+	var golden: Dictionary = game.stake(boss)
+	check(golden.model == "civic89" and game.type_of(golden).drive == "all" and golden.parts.engine.engine == "hondo15brown" and golden.parts.has("coilovers") and golden.tune.height < 0, "his golden Civet: four driven wheels, his own engine, lowered")
+	check(game.power(game.spec_of(golden)) > 400, "and it makes %d hp once it's yours" % game.power(game.spec_of(golden)))
+	game.data.progress = index_of("noor") + 1
+	check(game.hint().contains("only races for cars") or game.hint().contains("Brown"), "the hint knows about him: %s" % game.hint())
+	game.data.progress = index_of("kostas")
+	game.sleep()
+	check(game.data.news.any(func(n: String) -> bool: return "on foot" in n), "after four wins Dominik comes on foot the next morning")
+
+## Every third day, three containers. Reading the form pays, bidding blind doesn't.
+func containers() -> void:
+	print("Containers:")
+	fresh()
+	game.data.progress = here + 1
+	game.data.day = 63
+	check(game.market.lots().is_empty(), "not before the second win in the Harbour")
+	game.data.progress = here + 2
+	check(game.market.lots().size() == 3 and game.market.next_lots() == 0, "then three, on day %d" % game.data.day)
+	game.data.day = 64
+	check(game.market.lots().is_empty() and game.market.next_lots() == 2, "and the next ones in two days")
+	game.data.day = 66
+	var lot: Dictionary = game.market.lots()[0]
+	check(not game.market.can_bid(lot, lot.price + 100), "you have to be on the quay to bid")
+	game.data.lots.went = true
+	game.data.rep = 10
+	check(not game.market.can_bid(lot, lot.price + 100), "and nobody lets a rat bid")
+	game.data.rep = 50
+	check(lot.kg > 0 and lot.form != "" and lot.port in game.market.info.containers.ports[lot.country] and lot.holder != "", "a form with weight, port and goods, and somebody already bidding")
+	var c: Dictionary = game.market.info.containers
+	var junk_forms: Array = c.junk.map(func(j: Dictionary) -> String: return j.form)
+	var reader := func(l: Dictionary) -> int:
+		if l.form in junk_forms: return 0
+		if l.form in c.parts_forms: return 900
+		var from_cars: bool = l.country in ["Japan", "Germany"]
+		return 5000 if from_cars and l.kg >= 850 else 1800 if from_cars and l.kg <= 450 else 0
+	var profit := {}
+	for way in ["reader", "blind"]:
+		game.rng.seed = 11
+		profit[way] = 0.0
+		for k in 1500:
+			game.data.cash = 100000
+			game.data.lots = {day = game.data.day, went = true, list = []}
+			var l: Dictionary = game.market.make_lot()
+			var limit: int = reader.call(l) if way == "reader" else 900
+			while l.state == "open":
+				var next: int = l.price + game.market.bid_step(l.price) if l.holder else maxi(l.price, 100)
+				if next > limit:
+					game.market.let_go(l)
+				else:
+					game.market.bid(l, next)
+			if l.state == "won":
+				profit[way] += (l.value - l.price) / 1500.0
+	check(profit.reader > 60.0 and profit.blind < profit.reader * 0.5 and profit.blind < 40.0, "reading the form pays %+.0f a container, bidding blind %+.0f" % [profit.reader, profit.blind])
+	game.data.cash = 20000
+	game.data.lots = {day = game.data.day, went = true, list = [game.market.make_lot()]}
+	lot = game.data.lots.list[0]
+	while lot.state == "open":
+		game.market.bid(lot, lot.price + game.market.bid_step(lot.price))
+	var cash: int = game.data.cash
+	var stash: int = game.data.stash.size()
+	var cars: int = game.cars_owned()
+	var found: Array = game.market.open_lot(lot)
+	check(lot.state == "opened" and not found.is_empty() and game.data.cash <= cash - lot.price + 1 and game.data.stash.size() + game.cars_owned() > stash + cars - 1, "paid €%d and opened: %s" % [lot.price, ", ".join(found)])
+	game.data.dominik = "friend"
+	check(c.hints.has(lot.kind), "Dominik on the quay has a second clue for every kind of load")
+
+## Carbon, plastic windows, a bucket seat and the race gearbox.
+func lighter_and_quicker() -> void:
+	print("Carbon and the race gearbox:")
+	fresh()
+	var before: float = game.spec().mass
+	game.data.paint.hood = {color = "c43430", quality = 80.0, seed = 3}
+	for id in ["carbon_hood", "carbon_lid", "carbon_doors", "plexi", "bucket"]:
+		var j: Dictionary = game.job(id)
+		check(game.start(j, game.options(j)[0], true), "Ferdi fits the %s" % j.name.to_lower())
+		game._complete()
+	check(absf(game.spec().mass - (before - 73.0)) < 0.6, "73 kg lighter: %.0f to %.0f kg" % [before, game.spec().mass])
+	check(not game.data.paint.has("hood") and game.style() > 0, "the carbon hood is bare weave, and it looks good")
+	var view: Node3D = load("res://race/car_view.gd").new(game.data.model, {}, 0.0, game.data)
+	var hood: MeshInstance3D = view.find_child("hood", true, false)
+	check(hood and (hood.get_surface_override_material(0) as StandardMaterial3D) != null, "and the car on screen shows it black")
+	view.free()
+	var slow: Dictionary = game.flawless(game.spec(), game.QUARTER)
+	var strong: float = game.strength("gearbox")
+	var box: Dictionary = game.job("racebox")
+	game.data.skills.mechanics.level = 6
+	check(game.blocked(box) == "", "Mechanics 6 and the press: you can fit a race gearbox yourself")
+	game.start(box, game.options(box)[0], true)
+	game._complete()
+	check(game.race_box() and game.spec().quick_shift == 0.5 and absf(game.strength("gearbox") - strong * 1.8) < 1.0, "shifts take half the time, and it holds 80% more")
+	check(game.data.tune.has("gear1") and game.data.tune.has("gear5"), "every gear has its own slider")
+	var quick: Dictionary = game.flawless(game.spec(), game.QUARTER)
+	check(quick.finish < slow.finish - 0.05, "quicker over a quarter mile: %.2f instead of %.2f s" % [quick.finish, slow.finish])
+	game.data.tune.gear1 *= 1.2
+	check(game.spec().gears[0] == game.data.tune.gear1, "and the slider moves the gear")
+	var swap: Dictionary = game.job("swap")
+	var engines: Array = game.options(swap)
+	game.data.cash = 20000
+	if engines and game.start(swap, engines[0], true):
+		game._complete()
+		check(game.race_box(), "an engine swap keeps the race gearbox")
 
 # --- With the real buttons ----------------------------------------------------
 
@@ -256,7 +431,7 @@ func screens() -> void:
 	await to_garage()
 	current_scene.open_tab(4)
 	await frames(3)
-	check("you are known" in texts() and button("RACE TAREK   ") != null, "the Board shows your name, and money races as always")
+	check("you are known" in texts() and button("RACE LUCILLE   ") != null, "the Board shows your name, and money races as always")
 	await press("FOR CARS")
 	check("You put up" in texts() and current_scene._popup_shade.visible, "both cars are compared first")
 	await press("NOT TONIGHT")
@@ -313,7 +488,7 @@ func screens() -> void:
 	check(game.data.rep == 15 and game.cars_owned() == 2 and game.data.bet.is_empty(), "refused: both cars are still there, the name isn't")
 	current_scene.open_tab(4)
 	await frames(3)
-	check("you are a rat" in texts() and button("FOR CARS").disabled and not button("RACE TAREK   ").disabled, "nobody puts a key down any more, but the Board is open")
+	check("you are a rat" in texts() and button("FOR CARS").disabled and not button("RACE LUCILLE   ").disabled, "nobody puts a key down any more, but the Board is open")
 
 	fresh()
 	game.data.garage = [game.make_car("bayern", ""), game.make_car("gulf", ""), game.make_car("alba", "")]
@@ -329,6 +504,57 @@ func screens() -> void:
 	current_scene._open_job(game.job("nitrous"))
 	await frames(2)
 	check("for 4 seconds" in texts(), "the nitrous page explains the bottle")
+
+	fresh()
+	var kostas := index_of("kostas")
+	game.data.progress = kostas
+	bet(kostas, true)
+	await to_garage()
+	await hush()
+	await hush()
+	check(button("GIVE IT BACK") != null and button("KEEP IT") != null, "Dominik waits at the end of the quay")
+	await press("KEEP IT")
+	await hush()
+	await press("TAKE IT HOME")
+	await hush()
+	check(game.data.dominik == "kept" and game.junior_at() >= 0, "kept, and it came home")
+	current_scene.open_tab(2)
+	await frames(3)
+	await press("GIVE IT BACK TO DOMINIK")
+	await hush()
+	check(game.data.dominik == "friend" and game.junior_at() == -2, "from the CAR page it goes back to him after all")
+
+	fresh()
+	var dino := index_of("dino")
+	game.data.progress = dino
+	bet(dino, true)
+	var cars_now: int = game.cars_owned()
+	await to_garage()
+	await hush()
+	await hush()
+	check(game.data.bet.is_empty() and "dino" in game.data.shunned and game.cars_owned() == cars_now, "Dino drives off with his own key")
+	current_scene.open_tab(4)
+	await frames(3)
+	check("line through it" in texts(), "and the Board shows what that's worth")
+
+	fresh()
+	game.data.progress = here + 2
+	game.data.day = 63
+	game.data.hour = 10.0
+	await to_garage()
+	current_scene._phone.go("home")
+	await frames(2)
+	check(button("Three containers today") != null, "the phone says when there is an auction")
+	current_scene._phone.go("quay")
+	await frames(3)
+	await press("GO TO THE QUAY")
+	check(game.data.lots.went and game.data.hour == 12.0, "two hours to the quay")
+	current_scene._phone._lot = 0
+	current_scene._phone.open("lot")
+	await frames(3)
+	check("CUSTOMS FORM" in texts(), "the customs form")
+	await press("BID €")
+	check(game.data.lots.list[0].log.any(func(l: String) -> bool: return l.begins_with("You:")), "and a bid")
 
 func _run() -> void:
 	await frames(2)

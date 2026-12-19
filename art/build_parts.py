@@ -264,4 +264,74 @@ for s in (-1, 1):
 b.cyl((0, 0, 1.96), (0, 0, 1.75), 0.010, 0.010, steel, 4)
 b.cyl((0, 0, 1.78), (0, 0, 1.70), 0.030, 0.012, steel, 6)
 b.build("hoist")
+# --- The Harbour: containers, what comes out of them, carbon and a race gearbox
+weave = mat("carbon", (34, 36, 40), 0.35, 0.2)
+weave2 = mat("carbon_light", (58, 60, 66), 0.3, 0.2)
+clear = mat("plexi", (170, 196, 210), 0.1)
+wood = mat("crate", (168, 128, 82), 1.0)
+wood2 = mat("crate_dark", (128, 94, 60), 1.0)
+box_blue = mat("container_blue", (44, 86, 140), 0.8)
+box_rust = mat("container_rust", (124, 70, 44), 1.0)
+
+b = Batch()  # a sealed container, as it stands on the quay
+b.box((0, 0, 0.30), (1.20, 0.50, 0.50), box_blue)
+for i in range(13):
+    b.box((-0.57 + i * 0.095, -0.256, 0.30), (0.035, 0.012, 0.46), box_rust if i % 5 == 2 else box_blue, 0.9)
+b.box((0.61, 0, 0.30), (0.02, 0.48, 0.48), box_rust)
+for z in (0.06, 0.54):
+    b.box((0, 0, z), (1.22, 0.52, 0.03), dark)
+b.box((0.625, -0.06, 0.30), (0.01, 0.015, 0.40), steel)
+b.box((0.625, 0.06, 0.30), (0.01, 0.015, 0.40), steel)
+b.build("container")
+
+b = Batch()  # a crate of something nobody wanted
+b.box((0, 0, 0.18), (0.56, 0.42, 0.34), wood)
+for z in (0.05, 0.18, 0.31):
+    b.box((0, -0.214, z), (0.58, 0.01, 0.06), wood2)
+for x in (-0.25, 0.25):
+    b.box((x, -0.216, 0.18), (0.05, 0.01, 0.34), wood2)
+b.build("crate")
+
+b = Batch()  # carbon hood: black weave, a lighter check across it
+b.box((0, 0, 0.02), (0.56, 0.44, 0.02), weave, 0.9)
+for i in range(7):
+    b.box((-0.24 + i * 0.08, 0, 0.032), (0.012, 0.42, 0.004), weave2)
+b.box((0, -0.20, 0.035), (0.30, 0.03, 0.01), weave2)
+b.build("carbon_hood")
+
+b = Batch()  # a carbon door, inside out: no handle, no armrest, a strap to close it
+b.box((0, 0, 0.22), (0.58, 0.05, 0.40), weave, 0.92)
+b.box((0, -0.03, 0.32), (0.40, 0.01, 0.16), dark)
+b.box((0.10, -0.035, 0.16), (0.16, 0.012, 0.02), mat("strap", (196, 44, 40), 0.9))
+b.build("carbon_door")
+
+b = Batch()
+b.box((0, 0, 0.02), (0.52, 0.30, 0.02), weave, 0.85)
+b.box((0, 0.14, 0.035), (0.50, 0.02, 0.012), weave2)
+b.build("carbon_lid")
+
+b = Batch()  # plastic windows, still in their film
+b.box((0, 0, 0.18), (0.50, 0.012, 0.32), clear, 0.9)
+b.box((0.10, 0, 0.18), (0.18, 0.016, 0.28), mat("film", (220, 226, 230), 0.4))
+b.build("plexi")
+
+b = Batch()  # bucket seat
+red_cloth = mat("bucket", (40, 40, 46), 1.0)
+b.box((0, 0, 0.08), (0.44, 0.46, 0.10), red_cloth)
+b.box((0, 0.20, 0.38), (0.44, 0.10, 0.58), red_cloth, 0.85)
+for x in (-0.20, 0.20):
+    b.box((x, 0.02, 0.24), (0.06, 0.40, 0.26), red_cloth)
+b.box((0, 0.20, 0.56), (0.12, 0.11, 0.06), dark)
+b.box((0, -0.03, 0.15), (0.20, 0.20, 0.02), mat("bucket_red", (176, 36, 34), 1.0))
+b.build("bucket")
+
+b = Batch()  # race gearbox: a fat alloy case with cooling fins
+case = mat("race_case", (150, 154, 162), 0.3, 0.6)
+b.cyl((-0.26, 0, 0), (-0.06, 0, 0), 0.24, 0.20, case, 10)
+b.box((0.10, 0, 0), (0.36, 0.30, 0.30), case, 0.9)
+for i in range(6):
+    b.box((-0.02 + i * 0.055, 0, 0.16), (0.02, 0.28, 0.04), steel)
+b.cyl((0.28, 0, 0.02), (0.40, 0, 0.02), 0.05, 0.04, steel, 7)
+b.cyl((0.06, 0, 0.15), (0.06, 0, 0.34), 0.03, 0.03, mat("knob_red", (196, 40, 36), 0.6), 6)
+b.build("gearbox_race")
 kit.save("parts")

@@ -60,7 +60,7 @@ More in [[Body kits]].
 
 ## Who drives one
 
-Nobody on [[The Board]] yet.
+- [[Dino]], number 25: Nizzan 350 Zett with nitrous. The badges say 370
 
 ## Behind the scenes
 

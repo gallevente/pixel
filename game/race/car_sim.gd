@@ -82,8 +82,8 @@ func shift_up() -> void:
 	var error := rpm() - spec.shift_rpm(gear)
 	var miss := maxf(absf(error) - 150.0, 0.0)
 	last_shift = "perfect" if miss == 0.0 else "good" if miss < 300.0 else "early" if error < 0.0 else "late"
-	_shift_left = lerpf(0.22, 0.45, minf(miss / 1200.0, 1.0))
-	shift_loss += _shift_left - 0.22
+	_shift_left = lerpf(0.22, 0.45, minf(miss / 1200.0, 1.0)) * spec.quick_shift
+	shift_loss += _shift_left - 0.22 * spec.quick_shift
 	gear += 1
 
 func step(dt: float) -> void:

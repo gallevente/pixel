@@ -69,7 +69,7 @@ More in [[Body kits]].
 
 ## Who drives one
 
-Nobody on [[The Board]] yet.
+- [[Kostas]], number 24: Merkedis Junior 2.5-16. It was Dominik's father's
 
 ## Behind the scenes
 

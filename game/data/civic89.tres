@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CarSpec" format=3]
+
+[ext_resource type="Script" path="res://race/car_spec.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Hondo Civet '89 1.4 GL"
+drive = 0
+mass = 1015.0
+driven_load = 0.62
+cg_ratio = 0.21
+drag_area = 0.61
+torque = PackedVector2Array(700, 58.8, 2600, 98.3, 4500, 113, 6300, 100.3, 6800, 60.2)
+idle = 850.0
+limiter = 6700.0
+launch_rpm = 3700.0
+gears = PackedFloat32Array(3.55, 2.05, 1.38, 1.05, 0.85)
+final_drive = 4.25
+efficiency = 0.9
+clutch_torque = 201.0
+engine_inertia = 0.116
+wheel_inertia = 1.9
+wheel_radius = 0.2876
+tire_grip = 0.72
+cylinders = 4
+diesel = false

@@ -30,7 +30,8 @@ Changed on the car: -70 kg, +9% torque, +5% at high revs, tires with grip 0.91. 
 
 ## When you win
 
-> **Big Steve:** Well done. Really. Come by some time, I'll show you my garage.
+> **Big Steve:** Well done. Really. Say hello to Ferdi, he still owes me a carburettor from 1994.
+> **Big Steve:** Come by some time, I'll show you my garage.
 > **Mia:** He never shows anybody his garage.
 
 ## When you lose

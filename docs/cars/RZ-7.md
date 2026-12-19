@@ -60,7 +60,7 @@ More in [[Body kits]].
 
 ## Who drives one
 
-Nobody on [[The Board]] yet.
+- [[Linh]], number 23: Mazdo RZ-7 with nitrous. Two rotors and a scanner's eye for detail
 
 ## Behind the scenes
 

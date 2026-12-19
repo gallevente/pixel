@@ -9,7 +9,7 @@ flawless_s: 18.3
 
 ![[face-ondra.png]]
 
-**Number 45** on [[The Board]], The Blocks. Hondo Civet 1.6, borrowed from his sister.
+**Number 45** on [[The Board]], The Blocks. Hondo Civet 1.6, borrowed from her big sister. Purple, of course.
 
 |  |  |
 |---|---|
@@ -30,7 +30,7 @@ Changed on the car: tires with grip 0.76.
 
 ## When you win
 
-> **Ondra:** Okay. It's fine. It's fine. How do I explain the tires?
+> **Ondra:** Okay. It's fine. It's fine. How do I explain the tires to Lucille?
 
 ## When you lose
 

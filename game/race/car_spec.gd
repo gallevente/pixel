@@ -29,6 +29,7 @@ enum Drive { FRONT, REAR, ALL }
 @export var launch_control := 0.0 ## rpm held at the lights on full gas, 0 = off
 @export var nitro := 0.0 ## horsepower of the nitrous shot, 0 = none
 @export var nitro_time := 0.0 ## seconds of gas in the bottle
+@export var quick_shift := 1.0 ## how long a shift takes, 0.5 with a race gearbox
 
 func torque_at(rpm: float) -> float:
 	for i in range(1, torque.size()):

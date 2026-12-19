@@ -27,6 +27,8 @@ Changed on the car: +5% torque.
 
 > **Frau Diesel:** So you're the one who's been beating my people. On their breaks.
 > **Frau Diesel:** Eleven trucks I own. This one is Brunhilde. She doesn't pull anything any more. She's retired.
+> **Frau Diesel:** In my day I drove fifteen hundred kilometres a night. Every night.
+> **Mia:** Nobody has ever told her that's impossible. Nobody is going to start tonight.
 > **Mia:** Half a mile. Please stay in your own lane. Please.
 > **Frau Diesel:** Little one, I AM the lane.
 
@@ -43,7 +45,7 @@ Changed on the car: +5% torque.
 > **Frau Diesel:** Did you feel that? That was just the wind from her.
 > **Mia:** Are you all right? You have soot on your teeth.
 
-Before: [[Viktor]].  After this, Industrial zone is yours. See [[Story]].
+Before: [[Viktor]]. Next: [[Lucille]]. After this, Industrial zone is yours. See [[Story]].
 
 > [!info]- Made from `industrial.json`
 > Refreshed by `tools/build_vault.py`. Write below **My notes**, that part is kept.

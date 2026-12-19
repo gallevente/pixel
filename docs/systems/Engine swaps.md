@@ -19,8 +19,8 @@ Out with the old heart, in with a bigger one. From the Industrial zone on, bolt-
 | **Volkswerk 1.9 TD Sport**<br>*The same smoke, twice the torque.* | 150 hp, diesel | 320 Nm | 470 Nm | €950 | [[Gulf]] |
 | **Volkswerk 1.8 Turbo**<br>*In half the cars from one factory. That makes parts cheap.* | 180 hp | 235 Nm | 370 Nm | €1150 | [[Gulf]], [[Audax]] |
 | **Volkswerk 2.8 VR**<br>*Six cylinders folded into the space of four. Sounds like a lion with a cold.* | 204 hp | 270 Nm | 420 Nm | €1500 | [[Gulf]] (mounts), [[Oktavia]] (mounts) |
-| **Hondo 1.6 VTi**<br>*Sleeps until 6000. Then it screams for another two thousand.* | 160 hp | 148 Nm | 230 Nm | €1250 | [[Civet]] |
-| **Hondo 2.0 Type K**<br>*Sits the wrong way round, so nothing lines up. Worth it.* | 200 hp | 193 Nm | 330 Nm | €2300 | [[Civet]] (mounts) |
+| **Hondo 1.6 VTi**<br>*Sleeps until 6000. Then it screams for another two thousand.* | 160 hp | 148 Nm | 230 Nm | €1250 | [[Civet]], [[Civet '89]] (mounts) |
+| **Hondo 2.0 Type K**<br>*Sits the wrong way round, so nothing lines up. Worth it.* | 200 hp | 193 Nm | 330 Nm | €2300 | [[Civet]] (mounts), [[Civet '89]] (mounts) |
 | **Audax 2.7 Biturbo**<br>*Two turbos, and no room for your hands. Bring small friends.* | 250 hp | 350 Nm | 520 Nm | €2900 | [[Audax]] (mounts), [[Passage]] |
 | **Bayern 2.8 six**<br>*What your car should have had in the first place.* | 193 hp | 280 Nm | 450 Nm | €1300 | [[Bayern]] |
 | **Bayern 3.0 M six**<br>*One letter on the valve cover. Doubles the insurance.* | 240 hp | 305 Nm | 460 Nm | €3300 | [[Bayern]] |
@@ -40,7 +40,7 @@ Out with the old heart, in with a bigger one. From the Industrial zone on, bolt-
 | **Nizzan 3.7 V6**<br>*Variable valve lift, variable everything. Loud in a good way.* | 331 hp | 366 Nm | 549 Nm | €6140 | [[350 Zett]] (mounts) |
 | **Nizzan 2.5 six Turbo**<br>*One turbo, 280 on paper, and a whistle you can hear from the other bank.* | 280 hp | 343 Nm | 514 Nm | €4150 | [[Sylvie]] (mounts) |
 
-- **Every engine a car was ever sold with** bolts in as well: 212 engines in total. They are in [[Factory types]]. Ferdi only offers the ones stronger than what you have.
+- **Every engine a car was ever sold with** bolts in as well: 216 engines in total. They are in [[Factory types]]. Ferdi only offers the ones stronger than what you have.
 - **Only realistic swaps.** A car takes the engines people really fit in it, and no others. Where that comes from: [[GDD#17. Real-life examples behind the jobs]].
 - **Mounts:** these don't bolt straight in. A kit costs €240, and the job takes half as long again.
 - An engine comes with its **own gearbox**. The old engine is yours to sell or to put back.

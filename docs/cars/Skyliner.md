@@ -61,7 +61,7 @@ More in [[Body kits]].
 
 ## Who drives one
 
-Nobody on [[The Board]] yet.
+- [[Noor]], number 21: Nizzan Skyliner GT-R. The papers are real, she checked twice
 
 ## Behind the scenes
 

@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 1032
+lines: 1095
 ---
 # garage.gd
 
-`game/garage/garage.gd`, 1032 lines
+`game/garage/garage.gd`, 1095 lines
 
 The driveway: your car on the left, what you can do with it on the right. Drag on the car to look around. All rules live in game.gd; this only shows them.
 
@@ -30,6 +30,7 @@ Nothing else uses it.
 | Pages | `_stranger_row()` | Somebody who isn't on the Board and doesn't want to be. The picture shows the car. |
 | Races for cars | `_offer_keys()` | Both cars next to each other, and a way out. Then the same question again. |
 | Races for cars | `_after_bet()` | Back from the harbour. Whatever happened there has to be settled first, also after closing the game in the middle of it. |
+| Races for cars | `_fathers_car()` | Dominik is standing at the end of the quay. |
 | Doing things | `_work()` | Plays a short scene while the clock runs, then shows how it went. |
 
 Back to [[Architecture]] or [[Code files]].

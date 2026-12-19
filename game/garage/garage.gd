@@ -720,6 +720,29 @@ func _page_tune() -> void:
 			Game.save_game())
 		list.add_child(slider)
 		add_text(s.text, 20, GREY)
+	if Game.race_box():
+		add_text("RACE GEARBOX", 20, ORANGE)
+		var stock := Game.stock_gears()
+		for i in stock.size():
+			var key := "gear%d" % (i + 1)
+			var title := add_text("", 20)
+			var label := func(v: float) -> void:
+				title.text = "Gear %d: %.2f" % [i + 1, v]
+			label.call(Game.data.tune.get(key, stock[i]))
+			var slider := HSlider.new()
+			slider.min_value = snappedf(stock[i] * 0.75, 0.01)
+			slider.max_value = snappedf(stock[i] * 1.25, 0.01)
+			slider.step = 0.01
+			slider.value = Game.data.tune.get(key, stock[i])
+			slider.custom_minimum_size.y = 44
+			slider.value_changed.connect(func(v: float) -> void:
+				Game.data.tune[key] = v
+				label.call(v))
+			slider.drag_ended.connect(func(_changed: bool) -> void:
+				show_time.call()
+				Game.save_game())
+			list.add_child(slider)
+		add_text("Shorter gears pull harder, taller ones reach further. Shifts take half the time.", 20, GREY)
 	add_button("AUTO-TUNE", func() -> void:
 		Game.auto_tune()
 		refresh(true))
@@ -772,6 +795,8 @@ func _page_car() -> void:
 			Game.save_game()
 			_job = {}
 			refresh(true), not _busy)
+		if other.get("fathers", false) and other.working.is_empty():
+			add_button("GIVE IT BACK TO DOMINIK", _give_back.bind(i), not _busy)
 		if other.working.is_empty():
 			var item := Game.market.car_item(other)
 			_phone._button_row(Market.ASKS.keys().map(func(how: String) -> Button:
@@ -779,8 +804,15 @@ func _page_car() -> void:
 					Game.market.sell_car(i, how)
 					refresh(true)
 					say("On makobook", ["The %s is for sale. Now we wait for \"Is this still available?\"" % its_name]))))
+	if Game.data.fathers and not Game.data.garage.is_empty() and Game.data.working.is_empty():
+		add_button("GIVE THIS CAR BACK TO DOMINIK", _give_back.bind(-1), not _busy)
 	if Game.data.garage.is_empty():
 		add_text("One car. There is room for %d." % Game.car_limit(), 20, GREY)
+
+func _give_back(i: int) -> void:
+	Game.give_back(i)
+	refresh(true)
+	await _talk.play(Game.district.scenes.dominik_late)
 
 func _page_skills() -> void:
 	for skill in Game.info.trainable:
@@ -872,7 +904,10 @@ func _board_row(i: int, heading: String) -> void:
 	if heading:
 		add_text(heading, 20, ORANGE)
 	var mark := "✓ " if i < int(Game.data.progress) else ""
-	_phone._row(_phone.booth.photo({photo = "face:" + foe.id, condition = 100.0}, "stock", Vector2(96, 72)), "%s#%d  %s%s" % [mark, Game.rank_of(i), foe.name, "  BOSS" if foe.get("boss", false) else ""], ("%s mile, %s. " % [Game.mile(i), Game.road(i).name.to_lower()] if i >= Game.districts[1].from else "") + foe.car, _prize_text(i), func() -> void:
+	var about: String = ("%s mile, %s. " % [Game.mile(i), Game.road(i).name.to_lower()] if i >= Game.districts[1].from else "") + foe.car
+	if foe.id in Game.data.shunned:
+		about = "His name has a line through it. Nobody stands next to him any more."
+	_phone._row(_phone.booth.photo({photo = "face:" + foe.id, condition = 100.0}, "stock", Vector2(96, 72)), "%s#%d  %s%s" % [mark, Game.rank_of(i), foe.name, "  BOSS" if foe.get("boss", false) else ""], about, _prize_text(i), func() -> void:
 		if open:
 			Game.rival = i
 			to_top()
@@ -923,7 +958,35 @@ func _after_bet() -> void:
 
 func _won_keys(who: Dictionary) -> void:
 	var car := Game.stake(int(Game.data.bet.i))
+	if who.get("welsher", false) and not Game.data.lost.get(who.id, []): # he drives off with his own key
+		await _talk.play(who.get("welsh", []))
+		Game.welsh()
+		_settled()
+		return
 	await _talk.play(who.get("pays", []))
+	if car.get("fathers", false):
+		_fathers_car(car)
+		return
+	_take_or_sell(car)
+
+## Dominik is standing at the end of the quay.
+func _fathers_car(car: Dictionary) -> void:
+	if Game.data.dominik == "kept": # decided before the game was closed
+		return _take_or_sell(car)
+	await _talk.play(Game.district.scenes.dominik_asks)
+	say("Dominik's father's car", ["The %s. Dominik's father raced it, then Dominik lost it. Now it's yours." % Game.car_name(car),
+		"Give it back, and you have a friend. Keep it, and everybody here sees you keep it: reputation %d becomes %d." % [Game.data.rep, maxi(int(Game.data.rep) - 30, 0)],
+		"You can still give it back later, as long as you own it."], INK,
+		[["GIVE IT BACK", func() -> void:
+			Game.hand_to_dominik()
+			await _talk.play(Game.district.scenes.dominik_back)
+			_settled()],
+		["KEEP IT", func() -> void:
+			Game.keep_junior()
+			await _talk.play(Game.district.scenes.dominik_kept)
+			_take_or_sell(car)]])
+
+func _take_or_sell(car: Dictionary) -> void:
 	var half := Market.round_price(Game.car_value(car) * 0.5)
 	var room: bool = Game.market.room_for_car()
 	var choices := [["SELL IT ON THE QUAY   €%d" % half, func() -> void:

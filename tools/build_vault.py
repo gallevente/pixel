@@ -34,7 +34,7 @@ if "--facts" in sys.argv:
 
 garage, cars, tires, shop, engines = (json.loads(read(DATA, n + ".json")) for n in ("garage", "cars", "tires", "makobook", "engines"))
 variants = json.loads(read(DATA, "variants.json"))
-districts = [json.loads(read(DATA, n + ".json")) for n in ("blocks", "industrial")]
+districts = [json.loads(read(DATA, n + ".json")) for n in ("blocks", "industrial", "harbour")]
 cars = {c: i for c, i in cars.items() if not i.get("npc")}  # her truck is not for sale
 facts = json.loads(read(PICTURES, "facts.json"))
 climbs = [d["racers"] + [d["boss"]] for d in districts]
@@ -52,21 +52,16 @@ MEASURED = {
     "bokster": "Porsche Boxster (986), 4.32 m", "neo": "BMW E92 coupe, 4.58 m", "evo": "Mitsubishi Lancer Evolution VIII, 4.49 m",
     "karolla": "Toyota Corolla E110 Compact, 3 doors, 4.12 m", "hachi": "Toyota AE86 Sprinter Trueno, 4.21 m", "sylvie": "Nissan Silvia S14, 4.52 m", "gtzero": "Mitsubishi GTO first series, 4.60 m",
     "zett350": "Nissan 350Z, 4.31 m", "zett370": "Nissan 370Z, 4.25 m", "rz7": "Mazda RX-7 FD, 4.29 m", "skyliner": "Nissan Skyline R34 coupe, 4.58 m", "suprema": "Toyota Supra A80, 4.52 m",
-    "junior": "Mercedes-Benz W201 sedan, 4.42 m"}
-HARBOUR_RACERS = ["Ines", "Captain Piet", "Kasia", "Yusuf", "Dino", "Kostas", "Linh", "Balti", "Noor", "The Importer"]  # from GDD section 11, until harbour.json has them
+    "junior": "Mercedes-Benz W201 sedan, 4.42 m", "civic89": "Honda Civic sedan, 4th generation (ED), 4.20 m, from the user's own photos of a champagne gold one"}
 
 
 def after(c):
-    """When a car turns up on makobook. The Harbour's racers are not in the game yet, so they have no note."""
+    """When a car turns up on makobook."""
     n = cars[c].get("from")
-    if not n:
-        return "from the start"
-    if n <= len(racers):
-        return "after [[%s]]" % racers[n - 1]["name"]
-    return "after %s, in the Harbour" % HARBOUR_RACERS[n - 1 - len(racers)]
+    return "after [[%s]]" % racers[n - 1]["name"] if n else "from the start"
 
 
-NOTE = {c: {"audax6": "Audax 6A", "gtzero": "GT-Zero", "zett350": "350 Zett", "zett370": "370 Zett", "rz7": "RZ-7"}.get(c, c.capitalize()) for c in cars}             # id -> name of its note
+NOTE = {c: {"audax6": "Audax 6A", "gtzero": "GT-Zero", "zett350": "350 Zett", "zett370": "370 Zett", "rz7": "RZ-7", "civic89": "Civet '89"}.get(c, c.capitalize()) for c in cars}             # id -> name of its note
 NAME = {r["id"]: r["name"] for r in racers}
 car_link = lambda r: "[[%s]]" % NOTE[r["model"]] if r["model"] in cars else "Brunhilde, a truck"
 written = []
@@ -135,7 +130,8 @@ REAL = {
     "skyliner": {"": "GT, RB20DE", "nizzan25": "25GT, RB25DE", "nizzan25t": "25GT-T, RB25DET", "four": "25GT FOUR", "gtr": "GT-R, RB26DETT"},
     "suprema": {"": "Supra, 2JZ-GE", "toyama30tt": "Supra Turbo, 2JZ-GTE, Europe"},
     "junior": {"": "190 E", "merk20d": "190 D, OM601, from 1989", "merk25d": "190 D 2.5, OM602", "merk25dt": "190 D 2.5 Turbo", "merk20m": "190, carburettor, 1982", "merk18e": "190 E 1.8",
-               "merk23e": "190 E 2.3 with catalyst", "merk26e": "190 E 2.6 with catalyst", "merk23e16": "190 E 2.3-16", "merk25e16": "190 E 2.5-16", "merk32amg": "190 E 3.2 AMG", "merk25evo": "190 E 2.5-16 Evolution II"}}
+               "merk23e": "190 E 2.3 with catalyst", "merk26e": "190 E 2.6 with catalyst", "merk23e16": "190 E 2.3-16", "merk25e16": "190 E 2.5-16", "merk32amg": "190 E 3.2 AMG", "merk25evo": "190 E 2.5-16 Evolution II"},
+    "civic89": {"": "1.4 GL, D14A1", "hondo13b": "1.3, D13B1", "hondo15b": "1.5 GL, D15B2, from 1989", "hondo16a": "1.6i, D16A6", "four": "1.6i 4WD, Japan, the Alps and Scandinavia", "brown": "Brown's, one of one: a D15 with a turbo, converted to four driven wheels"}}
 rare = lambda id, t: "never for sale" if not variants[id]["types"][t]["weight"] else "%.1g in 100" % (100 * variants[id]["types"][t]["weight"] / sum(v["weight"] for v in variants[id]["types"].values())) if variants[id]["types"][t]["weight"] < 5 else "%d in 100" % round(100 * variants[id]["types"][t]["weight"] / sum(v["weight"] for v in variants[id]["types"].values()))
 
 
@@ -211,7 +207,11 @@ def scene(lines):
     return "\n".join("> **%s:** %s" % (people[w]["name"], t.replace("{car}", "*[your car]*")) for w, t in lines)
 
 
-WHEN = {"seats in": "with the back seats still in", "gravel tires": "on gravel tires", "nice paint": "with clean paint", "swapped": "after an engine swap", "more cars": "with more than one car", "quick": "in a car that is fast enough"}
+WHEN = {"seats in": "with the back seats still in", "gravel tires": "on gravel tires", "nice paint": "with clean paint", "swapped": "after an engine swap", "more cars": "with more than one car", "quick": "in a car that is fast enough",
+        "welshed": "after Dino drove off with his key", "junior back": "after Dominik got his father's car back", "junior kept": "after you kept Dominik's father's car", "junior home": "after you won the Junior from him"}
+SOURCE = {"The Blocks": "`blocks.json`", "Industrial zone": "`industrial.json`", "Harbour": "`harbour.json`"}
+RIMS = {"steel": "plain steel wheels", "replica": "Chinese replicas", "original": "original alloys", "mesh": "BBQ mesh wheels", "ten": "ten-spoke alloys", "holes": "flat disc wheels", "deep5": "deep dish fives with a polished lip"}
+FOR_CARS = {"pays": "When you win the cars", "welsh": "When you win the cars", "takes": "When you lose the cars and pay", "cheated": "When you lose the cars and refuse"}
 
 
 def special(r):
@@ -225,7 +225,7 @@ def special(r):
 for n, r in enumerate(racers):
     f, boss, where = facts["racers"][r["id"]], r["id"] in bosses, home[r["id"]]
     changes = effects(r.get("effects", {})) + (["engine: " + engines[r["engine"]]["name"]] if "engine" in r else []) + (["turbo at %.1f bar" % r["boost"]] if "boost" in r else [])
-    looks = ([{"steel": "plain steel wheels", "replica": "Chinese replicas", "original": "original alloys", "mesh": "BBQ mesh wheels"}[r["rims"]["style"]] + ", %d inch" % r["rims"]["inch"]] if "rims" in r else []) + (["body kit: " + ", ".join(r["kit"])] if r.get("kit") else []) + (["sport exhaust"] if r.get("looks") else []) + (["purple underglow and a wall of bass"] if r.get("show") else [])
+    looks = ([RIMS[r["rims"]["style"]] + ", %d inch" % r["rims"]["inch"]] if "rims" in r else []) + (["lowered %d mm" % -r["low"]] if "low" in r else []) + (["nitrous, %d hp" % r["nitro"]] if "nitro" in r else []) + (["body kit: " + ", ".join(r["kit"])] if r.get("kit") else []) + (["sport exhaust"] if r.get("looks") else []) + (["purple underglow and a wall of bass"] if r.get("show") else [])
     note("people/" + r["name"], ["person", "boss" if boss else "racer"], f"""
 # {r['name']}
 
@@ -234,7 +234,7 @@ for n, r in enumerate(racers):
 **Number {f['rank']}{" and boss of " + where if boss else ""}** on [[The Board]], {where}. {r['car']}.
 
 {table(["", ""], [
-    ["Car", car_link(r)], ["Race", "%s mile on %s" % (f["length"], f["road"].lower())], ["First win", "€%d%s" % (r["prize"], " and " + r["trophy"]["name"] if boss else "")], ["Rematch", "€%d" % (r["prize"] // 2)],
+    ["Car", car_link(r)], ["Race", "%s mile on %s" % (f["length"], f["road"].lower())], ["First win", "only for cars: the car itself" if r.get("only_cars") else "€%d%s" % (r["prize"], " and " + r["trophy"]["name"] if "trophy" in r else "")], ["Rematch", "none, only for cars" if r.get("only_cars") else "€%d" % (r["prize"] // 2)],
     ["Power and weight", "%d hp, %d kg" % (f["hp"], f["mass"])], ["Flawless in this car", "%.2f s" % f["time"]], ["Driving skill", "%d%%" % round(r["skill"] * 100)]])}
 
 Changed on the car: {", ".join(changes) or "nothing, completely stock"}.{" Looks: " + ", ".join(looks) + "." if looks else ""}
@@ -251,8 +251,8 @@ Changed on the car: {", ".join(changes) or "nothing, completely stock"}.{" Looks
 
 {scene(r['wins'])}
 
-{special(r)}{"Before: [[%s]]." % racers[n - 1]["name"] if n else "The first one you meet."} {"Next: [[%s]]." % racers[n + 1]["name"] if n + 1 < len(racers) else ""}{" After this, %s is yours. See [[Story]]." % where if boss else ""}
-""", "`blocks.json`" if where == "The Blocks" else "`industrial.json`", {"rank": f["rank"], "prize": r["prize"], "race": '"%s"' % f["length"], "flawless_s": round(f["time"], 2)})
+{"".join("## %s%s%s%s" % (FOR_CARS[k], chr(10) * 2, scene(r[k]), chr(10) * 2) for k in FOR_CARS if k in r)}{special(r)}{"Before: [[%s]]." % racers[n - 1]["name"] if n else "The first one you meet."} {"Next: [[%s]]." % racers[n + 1]["name"] if n + 1 < len(racers) else ""}{" After this, %s is yours. See [[Story]]." % where if boss else ""}
+""", SOURCE[where], {"rank": f["rank"], "prize": r["prize"], "race": '"%s"' % f["length"], "flawless_s": round(f["time"], 2)})
 
 note("systems/The Board", ["system"], f"""
 # The Board
@@ -271,10 +271,11 @@ Fifty names, sprayed on the wall under the ring road bridge. [[Mia]] keeps it. B
 - **Losing** pays a little, also once a night.
 - Losing never costs you yours.
 - The page shows tonight's and tomorrow's road, see [[Weather]].
-- The Industrial zone opens the morning after [[Kevin]]. The Blocks stays open for rematches.
+- The Industrial zone opens the morning after [[Kevin]], the Harbour the morning after [[Frau Diesel]]. Earlier districts stay open for rematches.
+- In the Harbour every racer also races for cars, and [[Brown]] only for cars. See [[Races for cars]] and [[Street reputation]].
 
-Design: [[GDD#The Blocks, racer by racer]] and [[GDD#Chapter two the Industrial zone, racer by racer]]
-""", "`blocks.json` and `industrial.json`", {"gdd": '"11"'})
+Design: [[GDD#The Blocks, racer by racer]], [[GDD#Chapter two the Industrial zone, racer by racer]] and [[GDD#Chapter three the Harbour, racer by racer]]
+""", "`blocks.json`, `industrial.json` and `harbour.json`", {"gdd": '"11"'})
 
 # --- Systems that are lists -------------------------------------------------
 tool = lambda t: garage["tools"][t]["name"] if t else "-"
@@ -583,7 +584,7 @@ note("code/Code files", ["code"], f"""
 See [[Textures and light]].
 """, "the scripts in `game`")
 
-makes = {"build_industrial.py": "The Industrial zone, with its four roads", "build_harbour.py": "The Harbour: quay, ships, granary, road 6 and Buda", "harbour_cars.py": "The ten cars of the Harbour, used by build_cars.py", "build_truck.py": "Frau Diesel's truck", "build_cars.py": "All cars you can own", "more_cars.py": "The thirteen newer ones, used by build_cars.py", "build_kits.py": "A body kit per car", "build_wheels.py": "Tires and rims", "build_parts.py": "Loose parts for shops and ads", "build_blocks.py": "The street of The Blocks", "build_home.py": "The driveway", "build_warehouse.py": "The warehouse and the lift", "build_people.py": "Portraits", "build_textures.py": "Surface textures", "build_sounds.py": "Short sounds and background noise", "build_font.py": "The pixel font"}
+makes = {"build_industrial.py": "The Industrial zone, with its four roads", "build_harbour.py": "The Harbour: quay, ships, granary, road 6 and Buda", "harbour_cars.py": "The ten cars of the Harbour and Brown's Civet '89, used by build_cars.py", "build_truck.py": "Frau Diesel's truck", "build_cars.py": "All cars you can own", "more_cars.py": "The thirteen newer ones, used by build_cars.py", "build_kits.py": "A body kit per car", "build_wheels.py": "Tires and rims", "build_parts.py": "Loose parts for shops and ads", "build_blocks.py": "The street of The Blocks", "build_home.py": "The driveway", "build_warehouse.py": "The warehouse and the lift", "build_people.py": "Portraits", "build_textures.py": "Surface textures", "build_sounds.py": "Short sounds and background noise", "build_font.py": "The pixel font"}
 arts = {f: read(ART, f) for f in sorted(os.listdir(ART)) if f.endswith(".py")}
 note("look/Build scripts", ["look", "code"], f"""
 # Build scripts

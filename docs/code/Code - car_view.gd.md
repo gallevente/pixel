@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 314
+lines: 325
 ---
 # car_view.gd
 
-`game/race/car_view.gd`, 314 lines
+`game/race/car_view.gd`, 325 lines
 
 Shows a CarSim: model, wheels, body movement, smoke and sound.
 

@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 486
+lines: 640
 ---
 # market.gd
 
-`game/market.gd`, 486 lines
+`game/market.gd`, 640 lines
 
 Buying and selling: Makobook ads, haggling, visits, Tunershop orders and the forum. Works on the save game in Game.data. No graphics here. 
 
@@ -34,6 +34,13 @@ Buying and selling: Makobook ads, haggling, visits, Tunershop orders and the for
 | Ads | `room_for_car()` | Cars you put up for sale stay on the driveway until somebody collects them. |
 | Tunershop | `order()` | make: see build(). |
 | Selling | `sell_car()` | Puts data.garage[i] up for sale. The car you are using can't be sold, so you always keep one. |
+| Sealed containers | `lots()` | Three containers on the quay every third day, once the Harbour knows you. [] on other days. |
+| Sealed containers | `next_lots()` | Days until the next auction, 0 when it is today. |
+| Sealed containers | `make_lot()` | What is inside decides the form, never the other way round: weight, country and port are always true. The sentence is honest about rubbish, and a valuable load may hide behind a dull one. |
+| Sealed containers | `_container_part()` | A used part worth taking home: good tires, wheels, a kit, carbon or a race gearbox. |
+| Sealed containers | `_rivals_bid()` | The regulars bid against each other from this price on. Whoever wants it most holds it, at one step over the second. |
+| Sealed containers | `bid()` | You bid. The regulars answer, or it is yours. |
+| Sealed containers | `open_lot()` | Pay, open the doors, and take what is inside. A car with no room at home goes to the scrap dealer for half. Returns what happened. |
 | Overnight | `new_day()` | Moves everything on by a day. Returns the news for the morning. |
 
 Back to [[Architecture]] or [[Code files]].

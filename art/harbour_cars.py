@@ -2,7 +2,7 @@
 
 Lengths, widths, heights, wheelbases and tracks are those of the real cars (looked up on Wikipedia on 17 December 2026,
 see GDD section 17). The shapes were read off side and rear photos. No badges, no logos, no real names."""
-from kit import mat
+from kit import Batch, mat
 from carkit import Car
 from more_cars import doors, grille
 
@@ -378,4 +378,67 @@ def junior():
     return c.done((2.10, 1.00), exhaust_x=-0.48)
 
 
-HARBOUR = (karolla, hachi, sylvie, gtzero, zett350, zett370, rz7, skyliner, suprema, junior)
+def civic89():
+    """Hondo Civet '89, the four-door one from 1987 to 1991. Brown's is champagne gold. Built from the user's own photos of a
+    Hungarian car: long low hood, tall thin-pillared glass, a long flat boot, black rubber bands round both ends and down the doors,
+    a sunroof and mud flaps. 4.20 m, 2.50 m between the axles."""
+    c = Car("civic89",
+            [(-2.10, 0.25, 0.52, 0.70, 0.01), (-2.08, 0.23, 0.60, 0.77, 0.02), (-2.01, 0.205, 0.665, 0.81, 0.03), (-1.80, 0.195, 0.705, 0.83, 0.035),
+             (-1.30, 0.19, 0.77, 0.838, 0.035), (-0.95, 0.19, 0.83, 0.84, 0.03), (0.0, 0.19, 0.875, 0.84, 0.02), (0.75, 0.19, 0.90, 0.84, 0.015),
+             (1.20, 0.20, 0.915, 0.835, 0.015), (1.60, 0.215, 0.93, 0.82, 0.015), (2.02, 0.23, 0.935, 0.80, 0.015), (2.06, 0.235, 0.905, 0.79, 0.01),
+             (2.08, 0.24, 0.76, 0.786, 0.01), (2.095, 0.245, 0.62, 0.78, 0.01), (2.10, 0.26, 0.55, 0.76, 0.01)],
+            [(-0.97, 0.885, 0.72), (-0.70, 1.07, 0.745), (-0.46, 1.225, 0.758), (-0.22, 1.318, 0.764), (0.25, 1.338, 0.765), (0.70, 1.328, 0.76),
+             (0.88, 1.295, 0.755), (1.03, 1.21, 0.745), (1.16, 1.10, 0.737), (1.27, 1.005, 0.73), (1.31, 0.975, 0.727)],
+            (-1.30, 1.20), 0.2876, 0.725, (192, 170, 128), lean=0.19)
+    doors(c, ([(-0.88, 0.87), (0.10, 0.882)], [(-0.84, 0.27), (0.10, 0.27)]), ([(0.16, 0.884), (0.90, 0.902)], [(0.16, 0.27), (0.70, 0.27), (0.82, 0.58)]))
+    c.panel("hood", "top", [(-0.62, -1.00), (0, -1.03), (0.62, -1.00)], [(-0.62, -2.00), (0, -2.05), (0.62, -2.00)])
+    front = [(-0.68, 0.985), (-0.48, 1.125), (-0.26, 1.255), (0.07, 1.300)]
+    rear = [(0.18, 1.300), (0.68, 1.295), (0.86, 1.245), (0.98, 1.13)]
+    c.window(front, [(-0.65, 0.945), (0.07, 0.955)], shine=(-0.38, 0.95, 1.26))
+    c.window(rear, [(0.18, 0.957), (0.92, 0.972)], shine=(0.34, 0.96, 1.27))
+    c.rect("side", 0.66, 0.686, 0.93, 1.29, c.dark, mirror=True, out=0.020, rows=3, cols=2)   # the bar in the rear door glass
+    c.rect("side", 0.08, 0.17, 0.90, 1.28, c.dark, mirror=True, out=0.016, rows=4, cols=2)    # black B-pillar
+    for line in (front, rear):  # smoked rain visors over the door glass
+        deep, high = min(q for _, q in line), max(q for _, q in line)
+        lift = [(p, q - 0.05 * (1 - (q - deep) / (high - deep)) + 0.012 * (q - deep) / (high - deep)) for p, q in line]
+        c.both("side", [(p, q + 0.034) for p, q in lift], [(p, q + 0.010) for p, q in lift], c.dark, out=0.022, rows=1, cols=10)
+    c.screens((0.895, 1.30, 0.66, 0.57), (0.985, 1.29, 0.64, 0.56))
+    c.rect("top", -0.34, 0.34, -0.20, 0.28, c.dark, out=0.010, rows=2, cols=4)               # sunroof
+    c.rect("top", -0.31, 0.31, -0.17, 0.25, c.glass, out=0.014, rows=2, cols=4)
+    reach_f, reach_r = c.reach("front"), c.reach("rear")
+    c.bumper("bumper_f", "front", 0.28, 0.56)
+    c.rect("front", -reach_f, reach_f, 0.480, 0.572, c.plastic, out=0.034, rows=2, cols=25)  # the black rubber band
+    c.rect("front", -0.95 * reach_f, 0.95 * reach_f, 0.275, 0.305, c.dark, out=0.036, rows=1, cols=25)  # lip under it
+    c.rect("front", -0.40, 0.40, 0.418, 0.446, c.dark, out=0.028, rows=1, cols=9)            # two slots in the lower bumper
+    c.rect("front", -0.40, 0.40, 0.352, 0.380, c.dark, out=0.028, rows=1, cols=9)
+    c.rect("front", -0.41, 0.41, 0.392, 0.400, c.chrome, out=0.029, rows=1, cols=9)
+    c.rect("front", 0.50, 0.66, 0.392, 0.440, c.amber, mirror=True, out=0.028, rows=1, cols=4)
+    # wide flat headlights that wrap round the corner, a black slot between them where the hood comes down
+    c.both("front", [(0.19, 0.700), (0.82, 0.712)], [(0.24, 0.580), (0.82, 0.578)], c.lens, out=0.018, rows=3, cols=10)
+    c.both("front", [(0.27, 0.668), (0.50, 0.672)], [(0.29, 0.605), (0.50, 0.603)], c.lamp, out=0.021, rows=2, cols=4)
+    c.both("front", [(0.66, 0.690), (0.80, 0.694)], [(0.66, 0.600), (0.80, 0.598)], c.chrome, out=0.021, rows=2, cols=3)
+    c.rect("front", -0.19, 0.19, 0.618, 0.655, c.dark, out=0.020, rows=1, cols=7)
+    # wide tail lamps, amber outside, red inside with a white reversing light, a black panel across the lid between them
+    c.both("rear", [(0.34, 0.875), (0.62, 0.870)], [(0.34, 0.738), (0.62, 0.738)], c.tail, out=0.016, rows=4, cols=6)
+    c.both("rear", [(0.62, 0.870), (0.80, 0.862)], [(0.62, 0.738), (0.80, 0.746)], c.amber, out=0.016, rows=4, cols=4)
+    c.rect("rear", 0.36, 0.45, 0.80, 0.858, c.lens, mirror=True, out=0.021, rows=1, cols=3)
+    c.rect("rear", -0.34, 0.34, 0.752, 0.858, c.dark, out=0.018, rows=2, cols=9)
+    c.gate(0.80, 0.80, 0.735, 0.935, deck=(1.31, 2.05, 0.66))
+    c.bumper("bumper_r", "rear", 0.28, 0.66)
+    c.rect("rear", -reach_r, reach_r, 0.525, 0.612, c.plastic, out=0.034, rows=2, cols=25)
+    c.rect("rear", 0.50, 0.68, 0.38, 0.425, c.tail, mirror=True, out=0.026, rows=1, cols=4)  # reflectors low in the corners
+    c.rect("side", -0.98, 0.84, 0.505, 0.555, c.plastic, mirror=True, out=0.030, rows=1, cols=16)  # rubbing strip along the doors
+    c.plates((0, 0.425), (0, 0.455), out=0.036)
+    c.handles([(-0.08, 0.878), (0.72, 0.895)], c.dark)
+    c.mirrors(-0.68, 1.00, c.plastic)
+    flaps = Batch()  # mud flaps behind every wheel
+    for y in c.axles:
+        for s in (-1, 1):
+            flaps.box((s * 0.74, y + c.arch_r + 0.012, 0.215), (0.17, 0.012, 0.21), c.dark)
+    flaps.build("flaps", c.root)
+    c.pipes([-0.42])
+    c.wheels("steel", "175/70 R13")
+    return c.done((2.02, 0.955), exhaust_x=-0.42)
+
+
+HARBOUR = (karolla, hachi, sylvie, gtzero, zett350, zett370, rz7, skyliner, suprema, junior, civic89)

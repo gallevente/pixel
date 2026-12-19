@@ -1,4 +1,4 @@
-"""Portraits of everyone in the story, built from the descriptions in game/data/blocks.json and industrial.json.
+"""Portraits of everyone in the story, built from the descriptions in game/data/blocks.json, industrial.json and harbour.json.
 Run: blender --background --factory-startup --python art/build_people.py
 Faces look towards -Y. The chin is at z = 0."""
 import json
@@ -11,7 +11,7 @@ import kit
 from kit import Batch, empty, loft, mat
 
 PEOPLE = {}
-for district in ("blocks", "industrial"):
+for district in ("blocks", "industrial", "harbour"):
     PEOPLE.update(json.load(open(os.path.join(kit.ROOT, "game", "data", district + ".json"), encoding="utf-8"))["people"])
 N = 12
 
@@ -94,6 +94,25 @@ def person(name, p):
         b.box((0, -0.118, 0.172), (0.120 * w, 0.070, 0.010), hat)
         b.box((0, 0.004, 0.262), (0.022, 0.150, 0.022), hat)
         loft("hair_back", [oval(0.05, 0.080 * w, 0.050, 0.052), oval(0.17, 0.092 * w, 0.070, 0.036)], hair, root)
+    elif cut == "captain":  # white peaked cap with a black visor and a gold band
+        white = mat("cap_white", (236, 234, 226), 0.8)
+        loft("cap", shell(1.14, 0.165, 0.030, 0.006), white, root)
+        b.cyl((0, 0.004, 0.258), (0, 0.004, 0.282), 0.112 * w, 0.120 * w, white, 12)
+        b.cyl((0, 0.004, 0.178), (0, 0.004, 0.196), 0.106 * w, 0.106 * w, gold, 12)
+        b.box((0, -0.122, 0.176), (0.130 * w, 0.075, 0.010), black)
+        loft("hair_back", [oval(0.05, 0.080 * w, 0.050, 0.052), oval(0.17, 0.092 * w, 0.070, 0.036)], hair, root)
+    elif cut == "hat":  # a felt hat with a brim, the kind you take off for somebody
+        felt = mat(f"{name}_hat", (70, 52, 38), 1.0)
+        b.cyl((0, 0.004, 0.196), (0, 0.004, 0.206), 0.170 * w, 0.170 * w, felt, 14)
+        b.cyl((0, 0.004, 0.200), (0, 0.004, 0.300), 0.100 * w, 0.090 * w, felt, 12)
+        b.cyl((0, 0.004, 0.205), (0, 0.004, 0.228), 0.103 * w, 0.101 * w, black, 12)
+        loft("hair_back", [oval(0.05, 0.080 * w, 0.050, 0.052), oval(0.17, 0.092 * w, 0.070, 0.036)], hair, root)
+    elif cut == "toque":  # a cook's hat, tall and white
+        white = mat("cap_white", (236, 234, 226), 0.8)
+        b.cyl((0, 0.004, 0.170), (0, 0.004, 0.215), 0.102 * w, 0.102 * w, white, 12)
+        b.cyl((0, 0.004, 0.215), (0, 0.004, 0.292), 0.104 * w, 0.126 * w, white, 12)
+        b.cyl((0, 0.004, 0.292), (0, 0.004, 0.308), 0.126 * w, 0.090 * w, white, 12)
+        loft("hair_back", [oval(0.05, 0.080 * w, 0.050, 0.052), oval(0.16, 0.090 * w, 0.070, 0.036)], hair, root)
     elif cut == "bald":
         loft("hair_back", [oval(0.075, 0.094 * w, 0.070, 0.030), oval(0.140, 0.096 * w, 0.074, 0.028)], hair, root)
 

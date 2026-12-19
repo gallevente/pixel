@@ -28,6 +28,7 @@ Changed on the car: +20 kg, +58% torque, +24% at high revs, tires with grip 1.12
 > **Kevin:** WHAT? I can't hear you! Let me turn it down!
 > **Kevin:** ...No. I don't want to.
 > **Kevin:** Nineteen years old, number forty on the Board. You know how many followers that is?
+> **Mia:** Five hundred. Most of them live in this building.
 > **Mia:** Quarter mile. Clean start. Loser turns the music off.
 > **Kevin:** WHAT?
 
@@ -42,6 +43,7 @@ Changed on the car: +20 kg, +58% torque, +24% at high revs, tires with grip 1.12
 ## When you lose
 
 > **Kevin:** DROP! THE! BASS!
+> **Kevin:** That one's going online. The whole district will see you lose. In slow motion.
 > **Mia:** You can try again whenever you like. Please do. I live here.
 
 Before: [[Toni]]. Next: [[Jana]]. After this, The Blocks is yours. See [[Story]].

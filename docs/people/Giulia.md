@@ -25,6 +25,7 @@ Changed on the car: +2% torque, tires with grip 0.86. Looks: BBQ mesh wheels, 17
 
 ## Before the race
 
+> **Giulia:** I came here for one semester. Six years ago. Nobody gets me back to Italy.
 > **Giulia:** Quick, before it changes its mind.
 > **Giulia:** If a warning light comes on, that's normal. If it goes off, we run.
 

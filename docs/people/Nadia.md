@@ -35,6 +35,7 @@ Changed on the car: -40 kg, +4% torque, tires with grip 0.86, engine: Volkswerk 
 ## When you lose
 
 > **Nadia:** Come to the shop on Monday. Somebody has to help that car.
+> **Nadia:** On the motorway I only flash my lights. Blink, blink. Everybody moves over.
 
 Before: [[Uwe]]. Next: [[Lars]].
 

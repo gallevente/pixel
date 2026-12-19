@@ -42,6 +42,9 @@
 		"steel": {"name": "Steel wheels", "price": 55, "mass": 4, "inertia": 0.04, "style": 0, "max": 16, "text": "Black, heavy, honest."},
 		"replica": {"name": "Chinese replicas", "price": 90, "mass": 9, "inertia": 0.08, "style": 7, "max": 18, "text": "From ten metres nobody knows."},
 		"original": {"name": "Original alloys", "price": 240, "mass": -8, "inertia": -0.05, "style": 10, "max": 18, "text": "The real thing, with papers."},
-		"mesh": {"name": "BBQ mesh wheels", "price": 420, "mass": -14, "inertia": -0.10, "style": 15, "max": 18, "text": "Forged, light, and cleaned with a toothbrush every Sunday."}
+		"mesh": {"name": "BBQ mesh wheels", "price": 420, "mass": -14, "inertia": -0.10, "style": 15, "max": 18, "text": "Forged, light, and cleaned with a toothbrush every Sunday."},
+		"ten": {"name": "Ten-spoke alloys", "price": 300, "mass": -9, "inertia": -0.06, "style": 11, "max": 18, "from": 21, "text": "Thin spokes, lots of them. Every Japanese car's favourite."},
+		"holes": {"name": "Flat disc wheels", "price": 200, "mass": -4, "inertia": -0.02, "style": 8, "max": 16, "from": 21, "text": "A flat face full of holes. Cools the brakes, ruins your cleaning brush."},
+		"deep5": {"name": "Deep dish fives", "price": 560, "mass": -6, "inertia": -0.03, "style": 18, "max": 17, "from": 21, "text": "Five spokes set deep, a polished lip with rivets. Brown runs a set. Now you can too."}
 	}
 }

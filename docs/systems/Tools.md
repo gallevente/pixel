@@ -12,7 +12,7 @@ Bought once, kept forever. You buy them on the page of the job that needs them.
 | Spring compressor | €25 | coilovers |
 | Torque wrench | €40 | timing belt, refresh the engine, nitrous kit |
 | Laptop and cable | €120 | ecu tune |
-| Workshop press | €900 | adjustable final drive |
+| Workshop press | €900 | adjustable final drive, race gearbox |
 | Butterfly two-post lift | €900 | a third off every job under the car, see [[Two-post lift]] |
 | Engine hoist | €200, or €25 a day | engine swap |
 

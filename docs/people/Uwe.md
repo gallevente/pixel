@@ -25,7 +25,9 @@ Changed on the car: tires with grip 0.74. Looks: body kit: wing, skirts.
 
 ## Before the race
 
+> **Uwe:** I drive a businessman to the airport every morning. On time. No questions. No smiling.
 > **Uwe:** Four driven wheels. Two hundred eighty five newton metres. There is nothing to discuss.
+> **Mia:** He thinks he's in a film. The one with the bald driver.
 
 ## When you win
 

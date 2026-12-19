@@ -26,14 +26,29 @@ Funny with a heart. Told in short scenes of one face and one line at a time, alw
 | After 9 | The airfield? Ferdi hears a kettle |
 | After [[Frau Diesel]] | She writes your name herself, in truck paint. Ferdi says one sentence |
 
+## Chapter three: what is it worth?
+
+| When | Scene |
+|---|---|
+| The morning after Frau Diesel | Nobody says hello in the Harbour. [[Mia]] explains the crate: two keys, one goes home with both |
+| After 2 | The first containers on the quay. Ferdi gives advice over the phone, but won't come. *Not since.* See [[Containers]] |
+| After 4 | [[Dominik]] turns up in his father's Junior, washed, with his father's gloves. The next morning he comes on foot: [[Kostas]] has a new key on his belt |
+| After [[Dino]] | Race him for cars and win, and he drives off with his own key. The next morning his name has a line through it |
+| After [[Kostas]] | Won for money: Dominik says it's your money, not your car. Won the Junior for cars: Dominik waits at the end of the quay. Give it back, or keep it |
+| After 8 | [[Linh]] shows you a delivery note: one crate a month to the old airfield, signed like the trophy in the canteen photo |
+| After [[Noor]] | Ferdi comes to the harbour after all. [[Brown]] takes off his hat: *Ferdinand.* *You still drive that thing.* *You still walk.* |
+| After [[Brown]] | The keys and real papers on the crate. *A man who doesn't pay is nobody. Ferdi paid. That night he walked home.* The car number one drives was Ferdi's |
+
+Who they all are comes from the user's own lore document, "The Board - backstories": [[Lucille]] is [[Ondra]]'s big sister, and Brown is the boss, with the golden '89 Civic from the user's photos.
+
 Every racer also has lines before the race, when you beat them and when they win. They are in the note of each racer, see [[The Board]]. The climbs are drawn in [[The Blocks.canvas|The Blocks]] and [[The Industrial zone.canvas|The Industrial zone]].
 
 ## Loose threads for later
 
-- Who was cut out of the photo? *My best friend, and he's still number one.*
-- Why does nobody talk about the airfield?
-- Dominik wants to belong somewhere.
-- In the Harbour they don't race for money. They race for cars.
+- Who was cut out of the photo? *My best friend, and he's still number one.* And he drives Ferdi's old car.
+- Why did Ferdi and the GOAT race for that car, and what happened at the airfield that night? Rudi offered him a lift, and Ferdi walked.
+- Who signs for the crate that goes to the airfield every month?
+- The Ring Road is next: roll races, rain, and the police.
 
 ## Lines that know your car
 

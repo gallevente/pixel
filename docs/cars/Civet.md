@@ -67,7 +67,7 @@ More in [[Body kits]].
 
 ## Who drives one
 
-- [[Ondra]], number 45: Hondo Civet 1.6, borrowed from his sister
+- [[Ondra]], number 45: Hondo Civet 1.6, borrowed from her big sister. Purple, of course
 
 ## Behind the scenes
 

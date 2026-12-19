@@ -1,7 +1,7 @@
 # Game Design Document
 
 Working title: **Project Pixel** (placeholder)
-Version 4, 17 December 2026. New in this version: chapter three, the Harbour (sections 2, 4, 5, 6, 8, 11, 12 and 14). Built so far: step 3a and the place itself
+Version 5, 20 December 2026. New in this version: chapter three is finished, with the backstories from the user's own lore document "The Board - backstories" (sections 2, 5, 6, 8, 10, 11, 12, 14 and 16), and a first iPhone build (sections 2 and 13)
 
 **How to read this:** section 2 holds the decisions you made. Everything else is a proposal built on them, so change anything you don't like. All numbers are starting values to be tuned by playing. Open questions are in section 16.
 
@@ -36,7 +36,7 @@ You live in a grey European city with no money, no garage and the worst hatchbac
 | Look | Live 3D low-poly models shown with a pixel effect |
 | Models | Every 3D model is made in Blender |
 | Engine | Godot 4 |
-| Platforms | Android and iOS. The game is finished on the PC first and then ported. Android first, since there is no Mac; a rented cloud Mac handles iOS later |
+| Platforms | Android and iOS. The game is finished on the PC first and then ported. Test builds for both exist: Android straight from this PC, iPhone through GitHub's cloud Mac (section 13) |
 | Cars | Styled closely after real cars, with no badges or logos and changed names |
 | Controls | Throttle and shift. Optional expert mode with clutch and gear lever |
 | Race types | Classic drag, roll racing, surface and weather, pink slips |
@@ -73,6 +73,10 @@ You live in a grey European city with no money, no garage and the worst hatchbac
 | New in chapter three | Nitrous, sealed containers, carbon parts and a race gearbox. The equipped workshop is not part of it, so four cars stay the limit |
 | Cars of chapter three | Toyota Corolla AE86 and E110, Mitsubishi GTO, Nissan Silvia S14, 350Z, 370Z and Skyline R34, Toyota Supra A80, Mazda RX-7 FD, Mercedes 190E W201, all under changed names |
 | Dominik's car | You can give it back or keep it. Keeping it costs reputation and a friend, until you return it |
+| Lore | The user's document "The Board - backstories" decides who the racers are. Ondra and Lucille are sisters, "the racer sisters": older Japanese cars, pink and purple |
+| Boss of chapter three | **Brown**, not the Importer: a Honda street racer with a golden 1989 Civic sedan, a 1.5 with a turbo that he converted to four driven wheels himself. Overly brave, loves the limiter, unknown past, allegedly built the Gyáli dam. Modelled on the user's own photos |
+| Number 29 | **Lucille**, Ondra's big sister, in a pink Karolla with the Japanese twin cam and a turbo. Ines the customs officer is gone |
+| iPhone test build | A real app, not a web page, so it works in the countryside. GitHub's cloud Mac builds it, Sideloadly installs it with the player's own Apple ID. A free Apple ID means installing it again every 7 days |
 
 **Assumed, please confirm:**
 
@@ -141,7 +145,7 @@ From the Harbour on. Pink slips, as the Americans say. Here it is simply keys on
 3. **You win:** the car is yours, with the parts that are on it. Take it home, or sell it on the quay for half of what it is worth, because everybody knows whose it was. With a full garage, selling is the only choice.
 4. **You lose,** and choose:
    - **Hand over the keys.** The car is gone, with everything on it. People respect that, so your reputation goes up a little. The racer drives your car from now on, and you can win it back.
-   - **Refuse.** You keep the car and lose a lot of reputation. That racer never races you for cars again. Only Kostas and the Importer do.
+   - **Refuse.** You keep the car and lose a lot of reputation. That racer never races you for cars again. Only Kostas and Brown do.
 
 **Safety:** you can never bet your only car. Every racer bets a car once, so nobody can be milked. A race for cars counts for the Board as well, but pays no money.
 
@@ -256,7 +260,7 @@ The Volta turns up on Makobook once the Industrial zone is open. The Loganov is 
 - **What they are for:** around Viktor, and after him. An Evo, an M Coupe or a 335 with the usual bolt-on parts beats him. A cheap car with a big engine does it too.
 - The Evo comes with its wing. In the Bokster the new engine goes in from behind.
 
-**New in chapter three: ten cars off the ship**
+**New in chapter three: eleven cars, ten of them off the ship**
 
 | Working name | Looks like | Real counterpart | On Makobook | Drive | Base and strongest type | In good condition |
 |---|---|---|---|---|---|---|
@@ -270,6 +274,7 @@ The Volta turns up on Makobook once the Industrial zone is open. The Loganov is 
 | **Nizzan 370 Zett** | The same idea with sharper teeth | 370Z | After Linh | Rear | 331 hp, up to the 344 hp Nizmo | €15,000 |
 | **Nizzan Skyliner** | Square coupe with four round tail lights | Skyline R34 coupe | After Balti | Rear or all | 155 hp, up to the GT-R with 280 hp on paper | €14,000, a GT-R two and a half times that |
 | **Toyama Suprema** | Long nose, round back, the hoop wing | Supra A80 | After Noor | Rear | 220 hp, up to 330 hp with two turbos | €18,000 |
+| **Hondo Civet '89** | The four-door everybody's uncle had: long low hood, thin pillars, black rubber bands round both ends | Civic sedan, 4th generation (ED) | From the start | Front, or all as the 1.6i 4WD | 75 hp, up to 109 hp | €1,400 |
 
 - **Built, with 48 factory types and 36 new engines.** The figures come from German and English Wikipedia (section 17). Where a page gave no torque or rpm, they are from memory, and section 17 says which.
 - **Only engines sold in that body.** The Japanese 165 hp twin cam was never in the Karolla hatch, so it is a swap that bolts in, not a type. Versions that appeared only in summaries and never on a page, such as the Japanese 280 hp Suprema, were left out.
@@ -277,6 +282,7 @@ The Volta turns up on Makobook once the Industrial zone is open. The Loganov is 
 - Each car opens just before you meet the racer who drives one, so you see what it can do and what it costs at the same time.
 - The Karolla and the Junior belong on every street from the first day, so they also turn up in The Blocks. The bot has to play chapter one again after that (section 14).
 - **The rotary** gets its own engine sound, and wears twice as fast as other engines.
+- **The Civet '89 is Brown's car.** Built from the user's own photos of a Hungarian one: 4.20 m, champagne gold, a sunroof, rain visors and mud flaps. The factory sold a 4WD sedan with the 1.6 in Japan, the Alps and Scandinavia, so that type exists too. Brown's own is one of one: his 1.5 turbo makes 430 hp and is in no other car. Whoever wins it gets that engine and his deep-dish wheels.
 - The Toyama 3.0 six that is already sold for the Volta is the engine of the Suprema. It needs mounts in the Sylvie.
 - The RZ-7 takes no other engine. The rotary is the point of the car, and the swaps people do were hardly quicker in the game.
 
@@ -362,6 +368,8 @@ From the Harbour on. Containers nobody picked up are auctioned on the quay, ever
 - **The clues are always true.** Who reads them and stops in time makes money in the long run, who bids blind loses some. The bot checks that.
 - Once Dominik is your friend again, he works on the quay and gives you a second clue.
 - **Only for in-game money, for ever.** Selling sealed boxes for real money would be gambling, and this game doesn't do that.
+
+**How it is built.** Every third day from the second win in the Harbour, on the phone app *Quay Auctions*. The form is made from what is really inside: junk has an honest sentence, a car or an engine may hide behind "Garden tools" or "Household goods", but weight, country and port never lie. The scrap dealer pays 30 cents a kilo, the flipper €200 to €800 (and nearly what parts are worth), the collector bids on three in four cars and engines, at 55 to 85% of their value. The bids go up by a tenth. A car with no room at home goes to the scrap dealer for half. Over 1,500 containers, reading the form earns about €167 each, bidding blind up to €900 loses about €4 each (`test_harbour.gd`).
 
 ---
 
@@ -540,6 +548,7 @@ Arrives in chapter two, when bolt-on parts stop being enough.
 | Sylvie | | Nizzan 2.5 six Turbo, 280 hp. Toyama 3.0 six, 220 hp |
 | 350 Zett | | Nizzan 3.7 V6, 331 hp |
 | Junior | | Merkedis 3.2 24V, 220 hp |
+| Civet '89 | | Hondo 1.6 VTi, 160 hp. Hondo 2.0 Type K, 200 hp |
 
 ### Turbos
 
@@ -575,6 +584,8 @@ The expensive way to get faster, when the cheap way is used up.
 | **Bucket seat** | €220 | −13 kg | Nobody over forty gets out alone |
 
 Carbon stays black unless you paint it, and gives style either way. A bad fit leaves gaps, like every panel.
+
+**Built:** all six, from Tunershop and out of containers. The carbon hood and doors show as black weave on the car, plastic windows go milky. The race gearbox needs Mechanics 6 and the press, keeps its place when you swap the engine, and puts a slider under every gear. *Not yet:* the tram whine, and gaps for a bad carbon fit.
 
 ### Weight saving
 
@@ -671,6 +682,7 @@ Sliders like Forza, each with a one-line explanation and a live preview of the e
 | Alba | Autodelirio | Opens round the shield grille |
 | Bayern | B-Paket | Splitter, canards, deep skirts, double wing |
 | Audax | S-Lime | Understated, with a ducktail |
+| Civet '89 | Kanjo Line | Black chin, plain skirts and a small lip on the boot, Osaka loop style |
 
 **Nothing may clip.** `art/build_kits.py` checks every piece against every wheel that fits, from slammed to raised, and against the ground and the exhaust. Wider tires grow inwards, so they never poke out of the arches.
 
@@ -698,6 +710,8 @@ Rims and tires must match. New rims in another size need a set of tires in that 
 | Toya | Semi-slicks for the street |
 | Pirello | Most grip, gone in no time |
 
+**New wheels from the Harbour on:** ten-spoke alloys, flat disc wheels, and Brown's deep dish fives with a polished, riveted lip.
+
 **Style and the crowd.** Rims, kit pieces, a good paint job and a low car give style. The crowd tips up to 30% on top of the prize, so looks pay without making the car faster.
 
 **Original or Chinese wheels**
@@ -724,7 +738,7 @@ You climb **the Board**, a ranking of 50 street racers sprayed on a wall under t
 |---|---|---|---|---|
 | 1 | **The Blocks**, apartment parking lots (playable) | E | 1/8 and 1/4 mile, cold and damp roads | **Kevin**, 19, whose car is mostly subwoofer |
 | 2 | **Industrial zone** | D | Engine swaps, turbos, 1/2 mile, four kinds of road, weather that turns | **Frau Diesel**, a trucker who rolls coal |
-| 3 | **The Harbour** (place and races for cars built, its own racers not yet) | C | Races for cars, reputation, nitrous, containers, carbon | **The Importer**, whose cars arrive "without paperwork" |
+| 3 | **The Harbour** (playable) | C | Races for cars, reputation, nitrous, containers, carbon | **Brown**, golden '89 Civic, four driven wheels he put there himself |
 | 4 | **The Ring Road** | B | Roll racing | **Dr. Novak**, a surgeon with too much money |
 | 5 | **The Old Airfield** | A | Prepped strip, all race types | **The GOAT**, number 1 for eleven years |
 
@@ -737,7 +751,7 @@ You climb **the Board**, a ranking of 50 street racers sprayed on a wall under t
 | 48 | Petra | Swallow | 1/8 | €170 |
 | 47 | Big Steve | Corsetta, fully built | 1/8 | €230 |
 | 46 | Giulia | Alba on good tires | 1/8 | €290 |
-| 45 | Ondra | His sister's Civet | 1/4 | €350 |
+| 45 | Ondra | Her big sister's purple Civet. Lucille's sister | 1/4 | €350 |
 | 44 | Uwe | Audax | 1/8 | €420 |
 | 43 | Nadia | Oktavia 1.8 Turbo, chipped by herself | 1/8 | €500 |
 | 42 | Lars | Trabent with a supercharged 1.3 and nothing left inside | 1/4 | €600 |
@@ -791,20 +805,22 @@ Container stacks, cranes, a ferry that is always late, and black water right nex
 
 | Number | Racer | Who | Car | Race | Flawless, dry | First win |
 |---|---|---|---|---|---|---|
-| 29 | Ines | Customs officer, off duty. She didn't see anything | Karolla, the Japanese twin cam with a turbo | 1/4, asphalt | 14.3 s | €3,200 |
+| 29 | Lucille | Ondra's big sister. Blond, and she knows where third gear is | Karolla, the Japanese twin cam with a turbo, pink | 1/4, asphalt | 14.3 s | €3,200 |
 | 28 | Captain Piet | Drives the ferry. That is why it is late | Hachi, nothing left inside | 1/8, cobbles | 10.4 s | €3,600 |
 | 27 | Kasia | Tattoos sailors | Sylvie turbo, the paint is her own work | 1/4, concrete | 14.0 s | €4,000 |
 | 26 | Yusuf | Fish market, awake since three | GT-Zero with two turbos, smells of work | 1/2, asphalt | 21.4 s | €4,500 |
 | 25 | Dino | Sells watches that are almost original | 350 Zett, nitrous, wrong badges | 1/4, asphalt | 13.6 s | €5,000 |
-| 24 | Kostas | Collects other people's keys on his belt | Junior 2.5-16. It was Dominik's father's | 1/8, concrete | 9.1 s | €5,600 |
+| 24 | Kostas | Collects other people's keys on his belt | Junior 2.5-16. It was Dominik's father's | 1/8, concrete | 9.3 s | €5,600 |
 | 23 | Linh | Scans the containers, knows what is in all of them | RZ-7, nitrous | 1/2, concrete | 20.6 s | €6,300 |
 | 22 | Balti | Ship's cook. Leaves on Thursday, every Thursday | 370 Zett, nitrous | 1/4, asphalt | 13.1 s | €7,000 |
-| 21 | Noor | Does the Importer's papers | Skyliner GT-R | 1/4, cobbles | 13.3 s | €8,000 |
-| **20** | **The Importer** | Nobody knows his name. It isn't on any form | Suprema with two turbos, nitrous and no number plate | 1/2, concrete | 19.6 s | His car |
+| 21 | Noor | Does Brown's papers | Skyliner GT-R | 1/4, cobbles | 13.6 s | €8,000 |
+| **20** | **Brown** | Racing since the day he got his licence, tunes and fixes everything himself. Unknown past. Allegedly built the Gyáli dam | Civet '89, golden, 1.5 turbo, four driven wheels, lowered, deep dish wheels | 1/2, concrete | 19.6 s | His car |
 
 - **The times are targets.** Frau Diesel's truck does the half mile in 22.2 s, so the Harbour starts about there and ends 2.5 seconds quicker.
 - **What it takes at the end:** about 400 hp with all-wheel drive, or 500 with rear-wheel drive, plus nitrous and a light car. Not one certain car.
-- **The Importer races anybody,** whatever their reputation: "I don't care what they say about you. I care what you drive." You only need a second car at home, and any Trabent will do.
+- **Brown races anybody,** whatever their reputation: "I don't care what they say about you. I care what you drive." You only need a second car at home, and any Trabent will do.
+- **Built and measured.** Every racer's flawless dry time is within 0.05 s of the table (`test_harbour.gd` checks it). The quick ones need grip as much as power: from Lucille on they run what semi-slicks give a player.
+- **Who can win.** Fully built, a four-wheel drive car (Evo, Imprezza STI, Skyliner GT-R, Gulf R32) beats everybody, Brown by a hair. A fully built rear-drive car (Neo, Suprema, RZ-7) gets as far as Noor: cobbles and Brown's four driven wheels are where it ends. Kostas was 9.1 s and Noor 13.3 s on paper; that was a wall for rear-drive cars, so they are 9.3 and 13.6 s now.
 - Races for money can be restarted as always. So can every race in the first two districts.
 
 ### Street reputation
@@ -838,8 +854,8 @@ A number from 0 to 100, shown on the Board as a word. It starts at 50 when the H
 5. **Kostas** has the Junior. Race him for money to climb, or for the car. He stays there until you do, and he is the one racer who forgives a refusal: as soon as you are Known again, he puts the Junior back on the crate. So the car is never out of reach.
 6. **The Junior is yours,** and Dominik is standing at the end of the quay. **Give it back,** and you have a friend for the rest of the game. **Keep it,** and he nods and walks home. You can still return it later, as long as you own it. If you sell it, he finds out on Makobook.
 7. **After 8.** Linh shows you a delivery note. Every month, one crate for the old airfield. The signature is the same as the one on Ferdi's trophy in the canteen photo.
-8. **After Noor.** Ferdi comes to the harbour after all, in his work jacket. The Importer takes off his hat. They know each other.
-9. **After the Importer.** He puts the keys on the crate without a word, with papers, the first real ones of his life. "A man who doesn't pay is nobody. Ferdi paid. That night he walked home." The car that number one drives was Ferdi's.
+8. **After Noor.** Ferdi comes to the harbour after all, in his work jacket. Brown takes off his hat. "Ferdinand." "Brown. You still drive that thing." "You still walk." They know each other.
+9. **After Brown.** He puts the keys on the crate without a word, with papers, the first real ones that car ever had. "A man who doesn't pay is nobody. Ferdi paid. That night he walked home." The car that number one drives was Ferdi's.
 
 Why they raced for it, and what happened that night, stays secret until the Airfield.
 
@@ -879,9 +895,9 @@ Dialogue is short: a few chat bubbles before and after a race, always skippable.
 | Regular jobs, two a day | About €8 an hour, €60 a day together |
 | Upkeep | 10 to 20% of race income |
 | Payout growth per class | About ×3 |
-| The Harbour | €3,200 to €8,000 a win, €47,200 together, plus the Importer's car |
+| The Harbour | €3,200 to €8,000 a win, €47,200 together, plus Brown's car |
 | A car won in a race | Yours, or half its value on the spot |
-| Container | Usually €300 to €3,000, worth slightly more than that on average if you read the paper |
+| Container | Usually €300 to €3,000. Read the form and they earn about €170 each, bid blind and you lose a little |
 
 **Goals:** something affordable every 2 to 3 races, and a big purchase (car, garage or engine) every 15 to 35 races.
 
@@ -1015,13 +1031,14 @@ Checked on 15 December 2026. **Installed:** Blender 5.3, Node, Godot 4.8 (in `to
 | Play | `tools\godot\Godot_v4.8-stable_win64.exe --path game` |
 | Look at chapter two straight away, without saving | `tools\godot\Godot_v4.8-stable_win64.exe --path game -- chapter2` |
 | Look at the Harbour, without saving | `tools\godot\Godot_v4.8-stable_win64.exe --path game -- chapter3` |
-| Check nitrous, reputation and races for cars | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_harbour.gd` |
+| Check chapter three: nitrous, reputation, races for cars, Dino, Kostas and Dominik, Brown, containers, carbon, race gearbox | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_harbour.gd` |
 | Check the physics | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://race/test_physics.gd` |
 | Check jobs, wear and tuning | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --quit-after 3 --script res://test_garage.gd` |
 | Refresh the Obsidian notes in `docs` | `D:\5.3\python\bin\python.exe tools\build_vault.py`, with `--facts` for new times and pictures |
 | Play a second game with its own save, from the first day | `tools\godot\Godot_v4.8-stable_win64.exe --path game -- newgame` |
 | Check the first day | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_start.gd` |
-| Let a bot play the whole game | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_play.gd -- car=0 seed=1 days=150` |
+| Let a bot play the whole game, all three chapters | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_play.gd -- car=0 seed=1 days=220 until=31` |
+| Build the iPhone app | Push to GitHub, or on github.com/gallevente/pixel: Actions, "iPhone build", "Run workflow". The .ipa is under the finished run, for 14 days. Install it with Sideloadly (section 13, iPhone) |
 | Check the pause menu | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_pause.gd` |
 | Rebuild a model | `D:\blender.exe --background --factory-startup --python art\build_cars.py -- gulf` (or `build_kits.py`, `build_wheels.py`, `build_blocks.py`, `build_industrial.py`, `build_harbour.py`, `build_truck.py`, `build_home.py`, `build_warehouse.py`, `build_parts.py`). Trees, people, windows and signs are shared in `scenery.py` |
 | Change tire sizes, brands or rims | Edit `game\data\tires.json`. New sizes also need `build_wheels.py` |
@@ -1038,13 +1055,19 @@ Checked on 15 December 2026. **Installed:** Blender 5.3, Node, Godot 4.8 (in `to
 
 Models are built by scripts in `art/`. Rebuilding overwrites the `.blend` file, so save hand edits under another name.
 
+### iPhone
+
+There is no Mac here, and only Xcode on a Mac can build an iPhone app. So `.github/workflows/ios.yml` lets GitHub's cloud Mac do it: it downloads Godot 4.8 and its iOS template, exports the Xcode project (preset "iOS" in `game/export_presets.cfg`, bundle `com.projectpixel.game`, iPhone only) and builds it without signing.
+
+To put it on the phone: download the .ipa from the run, open **Sideloadly** on this PC (it needs iTunes from apple.com), plug in the iPhone, sign in with your Apple ID, and drop the .ipa in. On the iPhone: Settings, Privacy & Security, Developer Mode on, then trust your Apple ID under General, VPN & Device Management. With a free Apple ID the app stops after 7 days: install it again the same way. A paid developer account (€99 a year) would allow TestFlight instead.
+
 ---
 
 ## 14. Roadmap
 
 Each step ends in something playable. Don't start the next one until its test is passed.
 
-**Status, 17 December 2026:** the Harbour is designed, and its first two steps are built: races for cars, reputation, nitrous, the place itself, modelled on the Szabadkikötő, and its ten cars. It can be tried with `-- chapter3` and is not part of the normal game until its own cars and racers are in. Step 1 is approved. Steps 2 and 3 are playable: driveway, jobs, skills, wear, tuning, Makobook, Tunershop, ShitboxForum, seven cars with their own body kits, tires in real sizes from nine brands. Step 4 is playable and polished once: the Board with ten racers and Kevin, story scenes, weather, the warehouse with its lift, a title screen with settings, coached first races, hints that lead somewhere, our own pixel font, sky, rain and sounds, a pause menu, and a detailed street, driveway and warehouse. Step 5 has started: the Industrial zone is playable with ten racers and Frau Diesel, realistic engine swaps, turbos, four kinds of road, weather that turns during the night, half mile races and two new cars. **Still open in step 4:** wraps, real sound recordings, and the real test, strangers finishing the district without help. Not in yet: nasty surprises during jobs, saved tune presets, burnout, nitro and expert mode. The phone port waits for step 6.
+**Status, 20 December 2026:** chapter three is finished and part of the normal game: the Harbour opens the morning after Frau Diesel. Ten racers with faces and backstories from the user's lore document, Brown and his golden Civic, the story of Dominik's father's car, containers, carbon, plastic windows, the bucket seat and the race gearbox. Test builds run on Android and on the iPhone. Step 1 is approved. Steps 2 and 3 are playable: driveway, jobs, skills, wear, tuning, Makobook, Tunershop, ShitboxForum, seven cars with their own body kits, tires in real sizes from nine brands. Step 4 is playable and polished once: the Board with ten racers and Kevin, story scenes, weather, the warehouse with its lift, a title screen with settings, coached first races, hints that lead somewhere, our own pixel font, sky, rain and sounds, a pause menu, and a detailed street, driveway and warehouse. Step 5 has started: the Industrial zone is playable with ten racers and Frau Diesel, realistic engine swaps, turbos, four kinds of road, weather that turns during the night, half mile races and two new cars. **Still open in step 4:** wraps, real sound recordings, and the real test, strangers finishing the district without help. Not in yet: nasty surprises during jobs, saved tune presets, burnout, nitro and expert mode. The phone port waits for step 6.
 
 | Step | Build | Done when |
 |---|---|---|
@@ -1063,9 +1086,9 @@ Each step ends in something playable. Don't start the next one until its test is
 |---|---|---|
 | **3a** (built) | Races for cars, reputation, nitrous, and the place. Tried out with four guests from the Industrial zone | Losing a car hurts, refusing hurts differently, and nobody gets stuck |
 | **3b** (built) | The ten cars, with body kits and all factory types | Every car passes the clipping check and has a checked engine list |
-| **3c** | Ten faces, the racers and the story. Then the Harbour opens in the normal game | You can play from Ines to the Importer |
-| **3d** | Containers, carbon, plastic windows, race gearbox | Reading the paper pays off, bidding blind doesn't |
-| **3e** | The bot plays all three chapters, then fixes and notes | It finishes every time, and chapters one and two are as hard as before |
+| **3c** (built) | Ten faces, the racers and the story. Then the Harbour opens in the normal game | You can play from Lucille to Brown |
+| **3d** (built) | Containers, carbon, plastic windows, race gearbox | Reading the paper pays off, bidding blind doesn't |
+| **3e** (built) | The bot plays all three chapters, then fixes and notes | It finishes every time, and chapters one and two are as hard as before |
 
 **First version contains:** 7 cars, 2 places (driveway and warehouse), about 40 parts, the Mechanics, Engines and Body skills up to level 5 (Ferdi does the rest), 1 direct-fit engine swap, 10 racers, 1 boss, and dry, cold and damp roads.
 
@@ -1098,7 +1121,8 @@ Each step ends in something playable. Don't start the next one until its test is
 4. **Swearing:** does the game literally say "shitbox"? It can raise the age rating.
 5. **City, characters and bosses:** keep the proposals in section 11, or do you have your own?
 6. **Music style:** for example Eurodance, techno, phonk or hip-hop.
-7. **Test phone:** which Android phone will you use? It sets the performance target.
+7. **Test phone:** which Android phone will you use? It sets the performance target. The iPhone is an iPhone 11.
+8. **Ideas from the lore document, not built yet:** Pavel runs the yard at night and could hand out better paying races. Miro buys your old parts by the kilo, for more than makobook, and once beaten sells better used parts. A few free shifts at Zofia's paint shop could give a better finish than Ferdi's (and maybe more: "love interest??"). Olli and Ulli: one is quick off the line, the other shifts like a killer, so which twin drives changes the race. Say which of these you want.
 
 ---
 
@@ -1176,6 +1200,14 @@ Looked up on 15 December 2026. **Read** means the page itself was opened. **Summ
 | Junior | Mercedes-Benz W201 | Read: [Wikipedia](https://de.wikipedia.org/wiki/Mercedes-Benz_W_201) | Tire size and track. The 190 D, 190 E, 2.3, 2.6 and 2.5 Turbo share their engines with the Klassik, as the real cars did |
 | Loganov | Dacia Logan, first generation | Read: [Wikipedia](https://de.wikipedia.org/wiki/Dacia_Logan), [torque](https://en.wikipedia.org/wiki/Dacia_Logan) |
 | Volta | Volvo 940 estate | Read: [Wikipedia](https://de.wikipedia.org/wiki/Volvo_940), [torque](https://en.wikipedia.org/wiki/Volvo_900_Series) |
+
+**The Civet '89,** looked up on 20 December 2026.
+
+| What | Source | From memory |
+|---|---|---|
+| Sedan engines: 1.3 (75 PS), 1.4 (90 PS), 1.5 (90 PS, from 1989), 1.6 (109 PS), and the 4WD sedan with the 1.6 only, sold in Japan, the Alps and Scandinavia | Read: [Wikipedia](https://de.wikipedia.org/wiki/Honda_Civic_4._Generation), section Viertürer | All rpm and torque except the 1.6 |
+| Wheelbase 2,500 mm, US sedan 4,229 mm long, 1,674 mm wide, 1,359 mm high, 136 Nm for the 1.6 | Read: [Wikipedia](https://en.wikipedia.org/wiki/Honda_Civic_(fourth_generation)) | Track. The game's car is 4.20 m, between the European and the American bumpers |
+| Shape, colour, details | The user's own photos of a champagne gold Hungarian sedan | |
 
 **The Harbour,** looked up on 17 December 2026.
 

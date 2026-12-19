@@ -3,20 +3,20 @@ tags: [code]
 ---
 # Code files
 
-22 scripts, 8227 lines. How they fit together: [[Architecture]] and [[Code map.canvas|Code map]].
+22 scripts, 8953 lines. How they fit together: [[Architecture]] and [[Code map.canvas|Code map]].
 
 | Script | Lines | What it is |
 |---|---|---|
-| [[Code - game.gd]] | 1734 | Everything that happens outside a race: money, clock, skills, jobs, wear and saving. |
+| [[Code - game.gd]] | 1837 | Everything that happens outside a race: money, clock, skills, jobs, wear and saving. |
 | [[Code - test_garage.gd]] | 995 | Run: godot --headless --path game --script res://test_garage.gd Checks jobs, skills, wear, tuning and saving. |
-| [[Code - garage.gd]] | 1032 | The driveway: your car on the left, what you can do with it on the right. |
-| [[Code - test_play.gd]] | 554 | A bot that plays the whole game with the real screens: it buys a car, follows the hints, works, races and sleeps. |
-| [[Code - phone.gd]] | 472 | Your phone: Makobook, Tunershop, ShitboxForum and your own parts. |
-| [[Code - market.gd]] | 486 | Buying and selling: Makobook ads, haggling, visits, Tunershop orders and the forum. |
+| [[Code - garage.gd]] | 1095 | The driveway: your car on the left, what you can do with it on the right. |
+| [[Code - market.gd]] | 640 | Buying and selling: Makobook ads, haggling, visits, Tunershop orders and the forum. |
+| [[Code - test_play.gd]] | 639 | A bot that plays the whole game with the real screens: it buys a car, follows the hints, works, races and sleeps. |
+| [[Code - test_harbour.gd]] | 564 | Run: godot --headless --path game --script res://test_harbour.gd Chapter three: nitrous, reputation, races for cars, Dino, Kostas and Dominik, Brown, containers, carbon and the race gearbox. |
+| [[Code - phone.gd]] | 555 | Your phone: Makobook, Tunershop, ShitboxForum and your own parts. |
 | [[Code - race.gd]] | 417 | One drag race: the lights, the two cars, the weather and the time slip. |
-| [[Code - test_harbour.gd]] | 338 | Run: godot --headless --path game --script res://test_harbour.gd Chapter three so far: nitrous, reputation and races for cars. |
+| [[Code - car_view.gd]] | 325 | Shows a CarSim: model, wheels, body movement, smoke and sound. |
 | [[Code - street.gd]] | 275 | Puts a street together from the models of a district: road, buildings, props, lamps and the crowd. |
-| [[Code - car_view.gd]] | 314 | Shows a CarSim: model, wheels, body movement, smoke and sound. |
 | [[Code - hud.gd]] | 227 | Dials, lights, touch controls and the time slip. |
 | [[Code - photo_booth.gd]] | 197 | Takes pixel photos of parts, cars and people with a tiny camera of its own. |
 | [[Code - pixel_view.gd]] | 191 | A 3D world drawn at about 360 lines and scaled up with hard pixels. |
@@ -27,7 +27,7 @@ tags: [code]
 | [[Code - test_pause.gd]] | 146 | Run: godot --headless --path game --script res://test_pause.gd Checks the pause menu in a race with real keys, touches and clicks. |
 | [[Code - talk.gd]] | 103 | A short scene: one face and one line at a time. |
 | [[Code - sounds.gd]] | 66 | Placeholder sounds made in code. |
-| [[Code - car_spec.gd]] | 51 | Everything the physics needs to know about one car. |
+| [[Code - car_spec.gd]] | 52 | Everything the physics needs to know about one car. |
 | [[Code - ai_driver.gd]] | 42 | Drives a CarSim with human mistakes. |
 
 ## Shaders

@@ -61,7 +61,7 @@ More in [[Body kits]].
 
 ## Who drives one
 
-Nobody on [[The Board]] yet.
+- [[Yusuf]], number 26: Mitsubashi GT-Zero with two turbos. Smells of work
 
 ## Behind the scenes
 

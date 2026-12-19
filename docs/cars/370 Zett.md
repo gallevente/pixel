@@ -58,7 +58,7 @@ More in [[Body kits]].
 
 ## Who drives one
 
-Nobody on [[The Board]] yet.
+- [[Balti]], number 22: Nizzan 370 Zett with nitrous. Leaves on Thursday, every Thursday
 
 ## Behind the scenes
 
