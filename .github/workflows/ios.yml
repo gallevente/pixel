@@ -1,0 +1,65 @@
+# Builds an unsigned iPhone app (.ipa) on GitHub's Mac. Install it with Sideloadly and your own Apple ID.
+# Runs when main is pushed, or by hand: Actions, "iPhone build", "Run workflow".
+name: iPhone build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "**.md", "art/**"]
+
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      GODOT: "4.8"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Keep the export templates between runs
+        id: templates
+        uses: actions/cache@v4
+        with:
+          path: ~/Library/Application Support/Godot/export_templates
+          key: godot-templates-${{ env.GODOT }}
+
+      - name: Get Godot
+        run: |
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT}-stable/Godot_v${GODOT}-stable_macos.universal.zip"
+          unzip -q godot.zip
+
+      - name: Get the iOS export template
+        if: steps.templates.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL -o templates.tpz "https://github.com/godotengine/godot/releases/download/${GODOT}-stable/Godot_v${GODOT}-stable_export_templates.tpz"
+          unzip -q templates.tpz "templates/ios.zip" "templates/version.txt"
+          dest="$HOME/Library/Application Support/Godot/export_templates/${GODOT}.stable"
+          mkdir -p "$dest"
+          mv templates/* "$dest/"
+
+      - name: Export the Xcode project
+        run: |
+          mkdir -p builds/ios
+          ./Godot.app/Contents/MacOS/Godot --headless --path game --import || true
+          ./Godot.app/Contents/MacOS/Godot --headless --path game --export-release "iOS" ../builds/ios/pixel.ipa
+          ls -la builds/ios
+
+      - name: Build it without signing
+        run: |
+          cd builds/ios
+          project=$(ls -d *.xcodeproj | head -1)
+          scheme="${project%.xcodeproj}"
+          xcodebuild -project "$project" -scheme "$scheme" -configuration Release -sdk iphoneos \
+            -destination "generic/platform=iOS" -derivedDataPath dd \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" build | tail -40
+          mkdir -p Payload
+          cp -R dd/Build/Products/Release-iphoneos/*.app Payload/
+          zip -qry ProjectPixel.ipa Payload
+          ls -la ProjectPixel.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ProjectPixel-iPhone
+          path: builds/ios/ProjectPixel.ipa
+          retention-days: 14
