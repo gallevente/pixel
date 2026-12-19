@@ -60,7 +60,7 @@ jobs:
           xcodebuild -project "$project" -scheme "$scheme" -configuration Release -sdk iphoneos \
             -destination "generic/platform=iOS" -derivedDataPath dd \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" build > xcode.log 2>&1 \
-            || { grep -E "error:" xcode.log | head -8 | while read -r line; do echo "::error title=Xcode::$line"; done; exit 1; }
+            || { grep -E "error:|ld: |Undefined symbol|not found|_OBJC_|duplicate symbol" xcode.log | grep -v "^ *export " | head -10 | while read -r line; do echo "::error title=Xcode::$line"; done; grep -A4 "Undefined symbols" xcode.log | head -10 | while read -r line; do echo "::warning title=Xcode undefined::$line"; done; ls "$(dirname "$project")" | tr '\n' ' ' | sed 's/^/::notice title=Folder::/'; echo; exit 1; }
           tail -3 xcode.log
           mkdir -p Payload
           cp -R dd/Build/Products/Release-iphoneos/*.app Payload/
