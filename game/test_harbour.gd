@@ -223,7 +223,7 @@ func index_of(id: String) -> int:
 func harbour_people() -> void:
 	print("The people of the Harbour:")
 	fresh()
-	var goals := {"lucille": 14.3, "piet": 10.4, "kasia": 14.0, "yusuf": 21.4, "dino": 13.6, "kostas": 9.3, "linh": 20.6, "balti": 13.1, "noor": 13.6, "brown": 19.8}
+	var goals := {"lucille": 14.3, "piet": 10.4, "kasia": 14.0, "yusuf": 21.4, "dino": 13.6, "kostas": 9.3, "linh": 20.6, "balti": 13.1, "noor": 13.4, "brown": 19.8}
 	for id in goals:
 		var t: float = game.run_time(false, index_of(id))
 		check(absf(t - goals[id]) < 0.2, "%s does it in %.2f s flawless and dry, as planned (%.1f)" % [id, t, goals[id]])

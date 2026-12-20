@@ -739,6 +739,14 @@ func _idea() -> String:
 	if data.tune.pressure > 1.9:
 		hint_to = "tune"
 		return "Try softer tires on the TUNE page."
+	var spin := _spin(next_rival())
+	if spin > 0.8 and data.progress >= districts[2].from and spec().drive != CarSpec.Drive.ALL: # power the road can't take
+		if grip < 1.0:
+			return _find("tires", "The wheels spin for %.1f s on this road. Semi-slicks first, more power won't help." % spin, 1.0)
+		hint_ad = _faster_car()
+		if hint_ad:
+			hint_to = "ad"
+			return "The wheels spin for %.1f s on this road, and more power won't fix that. %s sells a %s for €%d." % [spin, hint_ad.who, hint_ad.item.name, hint_ad.price]
 	for slot in ["intake", "exhaust"]:
 		if not has(slot):
 			return _find(slot, "Get a sport %s." % slot)
@@ -776,6 +784,11 @@ func _idea() -> String:
 		return "This car can't do more, but %s sells a %s for €%d." % [hint_ad.who, hint_ad.item.name, hint_ad.price]
 	hint_to = "makobook"
 	return "This car can't do more. Save up for a stronger one on makobook."
+
+## Seconds of wheelspin in a flawless run against racer i, dry.
+func _spin(i: int) -> float:
+	var tire: Dictionary = data.parts.tires.get("effects", {})
+	return flawless(on_road(spec(), i), distance(i), grip_on(road(i), tire, 0.0, "dry"), {}, 1.0 / 35.0).spin
 
 ## The best car in today's ads that you can pay for and that is clearly better than yours, or {}.
 ## In The Blocks both count as they left the factory. Later it has to beat what you built, on the road of your next rival.
