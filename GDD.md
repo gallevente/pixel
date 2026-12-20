@@ -814,13 +814,13 @@ Container stacks, cranes, a ferry that is always late, and black water right nex
 | 23 | Linh | Scans the containers, knows what is in all of them | RZ-7, nitrous | 1/2, concrete | 20.6 s | €6,300 |
 | 22 | Balti | Ship's cook. Leaves on Thursday, every Thursday | 370 Zett, nitrous | 1/4, asphalt | 13.1 s | €7,000 |
 | 21 | Noor | Does Brown's papers | Skyliner GT-R | 1/4, cobbles | 13.6 s | €8,000 |
-| **20** | **Brown** | Racing since the day he got his licence, tunes and fixes everything himself. Unknown past. Allegedly built the Gyáli dam | Civet '89, golden, 1.5 turbo, four driven wheels, lowered, deep dish wheels | 1/2, concrete | 19.6 s | His car |
+| **20** | **Brown** | Racing since the day he got his licence, tunes and fixes everything himself. Unknown past. Allegedly built the Gyáli dam | Civet '89, golden, 1.5 turbo, four driven wheels, lowered, deep dish wheels | 1/2, concrete | 19.8 s | His car |
 
-- **The times are targets.** Frau Diesel's truck does the half mile in 22.2 s, so the Harbour starts about there and ends 2.5 seconds quicker.
+- **The times are targets.** Frau Diesel's truck does the half mile in 22.2 s, so the Harbour starts about there and ends 2.4 seconds quicker.
 - **What it takes at the end:** about 400 hp with all-wheel drive, or 500 with rear-wheel drive, plus nitrous and a light car. Not one certain car.
 - **Brown races anybody,** whatever their reputation: "I don't care what they say about you. I care what you drive." You only need a second car at home, and any Trabent will do.
 - **Built and measured.** Every racer's flawless dry time is within 0.05 s of the table (`test_harbour.gd` checks it). The quick ones need grip as much as power: from Lucille on they run what semi-slicks give a player.
-- **Who can win.** Fully built, a four-wheel drive car (Evo, Imprezza STI, Skyliner GT-R, Gulf R32) beats everybody, Brown by a hair. A fully built rear-drive car (Neo, Suprema, RZ-7) gets as far as Noor: cobbles and Brown's four driven wheels are where it ends. Kostas was 9.1 s and Noor 13.3 s on paper; that was a wall for rear-drive cars, so they are 9.3 and 13.6 s now.
+- **Who can win.** Fully built, a four-wheel drive car (Evo, Imprezza STI, Skyliner GT-R, Gulf R32) beats everybody, Brown by a hair. A fully built rear-drive car (Neo, Suprema, RZ-7) gets as far as Noor easily; Brown takes a rear-drive car with more power, like the bot's turbo 370 Zett. Kostas was 9.1 s, Noor 13.3 s and Brown 19.6 s on paper. Bots that drive like a good player got stuck for months, so they are 9.3, 13.6 and 19.8 s now.
 - Races for money can be restarted as always. So can every race in the first two districts.
 
 ### Street reputation
