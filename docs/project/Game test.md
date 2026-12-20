@@ -3,6 +3,16 @@ tags: [project]
 ---
 # Game test
 
+**20 December 2026: all three chapters.** The bot now plays from the empty driveway to [[Brown]]: it keeps a spare car for him, races him for cars only when it is clearly quicker with the cars really on the crate, hands over the keys when it loses, gives Dominik's car back, and bids on [[Containers]] it can read.
+
+| Run | Result |
+|---|---|
+| Corsetta start, the first Harbour balance | Finished on day 189 in a turbo 370 Zett, after losing two cars to Brown. 90 days in front of him |
+| Gulf start, Brown 19.8 s | Finished on day 218 in a Fiver M with a turbo V8: Noor and Brown on the same night, one try at Brown |
+| Three more runs | Stopped after 240 to 260 days in front of Noor or Brown, in heavy rear-drive V8 sedans that only spun their wheels on cobbles |
+
+What changed because of it: Kostas 9.1 → 9.3 s, Noor on concrete in 13.4 s instead of cobbles in 13.3 s, Brown 19.6 → 19.8 s. The bot no longer bets on Brown when it is only a little quicker on paper. Hints that said "turn it down" when turning down wasn't enough now ask for a stronger part, and in the Harbour a hint says when the wheels spin and more power won't help. No run found a crash or a broken text. A last round with all of this was stopped before the end, so the new balance has not been played through by the bot yet.
+
 **16 December 2026.** Everything new since chapter two, tested as a player would use it.
 
 ## How

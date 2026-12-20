@@ -3,11 +3,11 @@ tags: [code]
 ---
 # Code files
 
-22 scripts, 8953 lines. How they fit together: [[Architecture]] and [[Code map.canvas|Code map]].
+22 scripts, 8966 lines. How they fit together: [[Architecture]] and [[Code map.canvas|Code map]].
 
 | Script | Lines | What it is |
 |---|---|---|
-| [[Code - game.gd]] | 1837 | Everything that happens outside a race: money, clock, skills, jobs, wear and saving. |
+| [[Code - game.gd]] | 1850 | Everything that happens outside a race: money, clock, skills, jobs, wear and saving. |
 | [[Code - test_garage.gd]] | 995 | Run: godot --headless --path game --script res://test_garage.gd Checks jobs, skills, wear, tuning and saving. |
 | [[Code - garage.gd]] | 1095 | The driveway: your car on the left, what you can do with it on the right. |
 | [[Code - market.gd]] | 640 | Buying and selling: Makobook ads, haggling, visits, Tunershop orders and the forum. |

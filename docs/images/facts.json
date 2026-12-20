@@ -1827,12 +1827,12 @@
 			"time": 24.2333333333326
 		},
 		"brown": {
-			"hp": 344,
+			"hp": 333,
 			"length": "1/2",
 			"mass": 985.0,
 			"rank": 20,
 			"road": "Concrete slabs",
-			"time": 19.6083333333329
+			"time": 19.8249999999995
 		},
 		"diesel": {
 			"hp": 1347,
@@ -1951,8 +1951,8 @@
 			"length": "1/4",
 			"mass": 1406.2,
 			"rank": 21,
-			"road": "Cobblestones",
-			"time": 13.5999999999999
+			"road": "Concrete slabs",
+			"time": 13.3999999999999
 		},
 		"olli": {
 			"hp": 225,

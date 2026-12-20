@@ -3,7 +3,7 @@ tags: [person, racer]
 rank: 21
 prize: 8000
 race: "1/4"
-flawless_s: 13.6
+flawless_s: 13.4
 ---
 # Noor
 
@@ -14,11 +14,11 @@ flawless_s: 13.6
 |  |  |
 |---|---|
 | Car | [[Skyliner]] |
-| Race | 1/4 mile on cobblestones |
+| Race | 1/4 mile on concrete slabs |
 | First win | €8000 |
 | Rematch | €4000 |
 | Power and weight | 357 hp, 1406 kg |
-| Flawless in this car | 13.60 s |
+| Flawless in this car | 13.40 s |
 | Driving skill | 90% |
 
 Changed on the car: -60 kg, +8% torque, tires with grip 1.00, engine: Nizzan 2.6 six Twin Turbo, turbo at 0.6 bar. Looks: ten-spoke alloys, 18 inch, body kit: lip, skirts, diffuser, wing, sport exhaust.

@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 1837
+lines: 1850
 ---
 # game.gd
 
-`game/game.gd`, 1837 lines
+`game/game.gd`, 1850 lines
 
 Everything that happens outside a race: money, clock, skills, jobs, wear and saving. Loaded once as the global "Game". No graphics here, so it can be tested on its own.
 
@@ -62,6 +62,7 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | The Board | `fill()` | Puts the name of your car into a line of dialogue. |
 | The Board | `hint()` | One sentence on what to do next, so nobody has to guess. Also sets hint_to, the place to do it. |
 | The Board | `_idea()` | The cheapest thing that still helps. Looks at today's ads first, because used is cheaper. |
+| The Board | `_spin()` | Seconds of wheelspin in a flawless run against racer i, dry. |
 | The Board | `_faster_car()` | The best car in today's ads that you can pay for and that is clearly better than yours, or {}. In The Blocks both count as they left the factory. Later it has to beat what you built, on the road of your next rival. |
 | The Board | `_find()` | Points at the best affordable ad for this job, or at the job itself when there is none. |
 | Skills | `learn()` | Returns how many levels were gained. |
