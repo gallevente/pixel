@@ -14,6 +14,8 @@ gdd: "4"
 | **Gears** | Shift when the needle is in the green | Early loses power, late sits on the limiter |
 | **Finish** | 1/8, 1/4 or 1/2 mile | A worn part can let go on the way. See [[Wear and risk]] |
 
+**The dashboard:** revs on the left, speed on the right, the gear between them. The arrow over the gear and the ring of the SHIFT button turn green when it is time and red when it is late. An orange arrow below the gear means the lower gear would pull harder. Cars with a turbo have a small boost gauge on top, see [[Turbos]].
+
 The 1/8 mile is 201 m, the 1/4 mile 402 m and the 1/2 mile 805 m. In The Blocks [[Ondra]], [[Lars]] and [[Kevin]] race the quarter. In the Industrial zone everybody has their own distance and their own road, see [[Roads]].
 
 Afterwards the [[Time slip]] shows where you lost time, and the winner takes the place on [[The Board]].

@@ -75,14 +75,13 @@ func read(node: Node, where: String) -> void:
 		if l.is_visible_in_tree() and not l.is_queued_for_deletion() and l.text:
 			look_at_text(l.text, where)
 
-func button(start: String) -> Button:
-	for b: Button in current_scene.find_children("*", "Button", true, false):
-		if b.is_visible_in_tree() and not b.is_queued_for_deletion() and not b.disabled and b.text.begins_with(start):
-			return b
-	return null
+func button(start: String, last := false) -> Button:
+	var all := current_scene.find_children("*", "Button", true, false).filter(func(b: Button) -> bool:
+		return b.is_visible_in_tree() and not b.is_queued_for_deletion() and not b.disabled and b.text.begins_with(start))
+	return null if all.is_empty() else all[-1 if last else 0]
 
-func press(start: String) -> bool:
-	var b := button(start)
+func press(start: String, last := false) -> bool:
+	var b := button(start, last)
 	if not b:
 		return false
 	b.pressed.emit()
@@ -272,11 +271,11 @@ func shop_for_car(this := {}) -> bool:
 		return false
 	count.cars += 1
 	await tab(2)
-	await press("SWITCH TO THIS CAR")
+	await press("SWITCH TO THIS CAR", true) # the one that came in last
 	milestones.append("day %d: bought a %s for €%d%s" % [game.data.day, game.car_name(), best.price, ", with a fault" if best.item.fault else ""])
 	print("  " + milestones[-1])
 	await tab(2)
-	await press("FAIR") # and the old one goes
+	await press("FAIR", true) # and the old one goes, not the spare
 	return true
 
 ## What keeps the car alive.
@@ -524,7 +523,7 @@ func night() -> void:
 		var i: int = game.next_rival()
 		if game.can_race() or i != int(game.data.progress) or gap(i) > (0.9 if game.mile(i) == "1/2" else 0.45):
 			break
-		if game.info.rivals[i].get("only_cars", false) and (game.no_bet(i) or game.bet_gap(i) > -0.3): # with the cars that would really be on the crate, and clearly quicker
+		if game.info.rivals[i].get("only_cars", false) and (game.no_bet(i) or game.bet_gap(i) > -game.edge()): # with the cars that would really be on the crate, and clearly quicker
 			break
 		if not await race(i) and races - start >= 3:
 			break

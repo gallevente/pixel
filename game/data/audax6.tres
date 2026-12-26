@@ -24,3 +24,4 @@ wheel_radius = 0.31595
 tire_grip = 0.72
 cylinders = 6
 diesel = true
+boost = 1.0

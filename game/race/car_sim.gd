@@ -27,6 +27,7 @@ var limiter_time := 0.0
 var shift_loss := 0.0
 var launched_at := 0.0 ## rpm at launch
 var last_shift := "" ## "perfect", "good", "early" or "late"
+var over_rev := 0.0 ## how far downshifts threw the engine past its limiter, as a share. Adds up
 var nitro_used := 0.0
 var backfire := 0.0 ## seconds of nitrous at revs that were too low for it
 
@@ -70,6 +71,28 @@ func spraying() -> bool:
 ## The second gas key. Every car wants different revs on the line, so there it holds exactly those.
 func half_gas() -> float:
 	return inverse_lerp(spec.idle, spec.limiter, spec.launch_rpm) if gear == 0 else 0.5
+
+## What the boost gauge shows: bar from the turbo, or vacuum when the throttle closes. Diesels have no throttle to close.
+func boost() -> float:
+	var gas_now := 0.0 if shifting() or on_limiter() else throttle
+	if gear == 0 and throttle > 0.05: # on the line the thumb picks the revs, not the load
+		gas_now = 1.0
+	return spec.boost_at(rpm()) * gas_now - (0.0 if spec.diesel else 0.7 * (1.0 - gas_now))
+
+## Engine speed one gear down, at the speed the car has now.
+func down_rpm() -> float:
+	return v / spec.wheel_radius * spec.gears[maxi(gear - 1, 1) - 1] * spec.final_drive * RPM
+
+## One gear down. Nobody stops you when you are too fast for it: then the wheels drag the engine past its limiter.
+func shift_down() -> void:
+	if gear < 2 or shifting():
+		return
+	var over := down_rpm() / spec.limiter - 1.0
+	if over > 0.03:
+		over_rev += over
+	_shift_left = 0.22 * spec.quick_shift
+	shift_loss += _shift_left # a flawless run never needs one
+	gear -= 1
 
 ## Launches when staged, otherwise goes one gear up.
 func shift_up() -> void:

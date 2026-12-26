@@ -25,3 +25,4 @@ tire_grip = 0.72
 cylinders = 2
 diesel = false
 rotary = true
+boost = 0.7

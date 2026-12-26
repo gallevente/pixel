@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 185
+lines: 208
 ---
 # car_sim.gd
 
-`game/race/car_sim.gd`, 185 lines
+`game/race/car_sim.gd`, 208 lines
 
 Straight-line car physics. The player and the AI use exactly the same code. Call step() at a fixed rate; it never looks at the frame rate.
 
@@ -22,6 +22,9 @@ Straight-line car physics. The player and the AI use exactly the same code. Call
 |  | `wheel_speed()` | Driven wheels, rad/s |
 |  | `nitro_floor()` | Nitrous below these revs explodes where it shouldn't. Diesels never rev high, so theirs is lower. |
 |  | `half_gas()` | The second gas key. Every car wants different revs on the line, so there it holds exactly those. |
+|  | `boost()` | What the boost gauge shows: bar from the turbo, or vacuum when the throttle closes. Diesels have no throttle to close. |
+|  | `down_rpm()` | Engine speed one gear down, at the speed the car has now. |
+|  | `shift_down()` | One gear down. Nobody stops you when you are too fast for it: then the wheels drag the engine past its limiter. |
 |  | `shift_up()` | Launches when staged, otherwise goes one gear up. |
 
 Back to [[Architecture]] or [[Code files]].

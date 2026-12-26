@@ -2,7 +2,8 @@
 Run: blender --background --factory-startup --python art/build_wheels.py
 
 The axle is X and the pretty side faces +X. Tires are in metres, centred on x = 0.
-Rims are one unit wide with a radius of one; the game stretches them to fit the tire."""
+Rims are one unit wide with a radius of one; the game stretches them to fit the tire.
+The white writing of the premium brands is made for a tire with a radius of one, and lies flat at x = 0."""
 import json
 import math
 import os
@@ -12,9 +13,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
 import kit
 from kit import Batch, mat, mesh
+from build_font import glyphs
 
 DATA = json.load(open(os.path.join(kit.ROOT, "game", "data", "tires.json"), encoding="utf-8"))
 SIDES = 26
+PREMIUM = ("Mochalen", "Badyear", "Toya", "Pirello")  # brands with white writing, all others are plain black
 
 
 def dims(size):
@@ -44,16 +47,23 @@ def tire(name, size, parent=None):
     h, wall = w / 2, r - rim
     side = [(h * 0.86, rim), (h * 0.97, rim + wall * 0.30), (h, rim + wall * 0.55), (h * 0.96, r - min(0.012, wall * 0.2)), (h * 0.84, r)]
     ob = spin(name, side + [(-x, rr) for x, rr in reversed(side)], rubber, parent)
-    # raised letters on the side that shows: two words of five
-    b, r0, r1 = Batch(), rim + wall * 0.42, rim + wall * 0.74
-    print_ = mat("tire_text", (112, 112, 116), 0.9)
-    for word in (0.0, math.pi):
-        for k in range(5):
-            t0 = word + (k - 2.5) * 0.13
-            pts = [(h + 0.002, math.cos(t) * rr, math.sin(t) * rr) for t, rr in ((t0, r0), (t0, r1), (t0 + 0.085, r1), (t0 + 0.085, r0))]
-            b.quad(pts, print_)
-    words = b.build(name + "_text", ob)
     return ob
+
+
+def writing(brand):
+    """The name twice round the sidewall, in the letters of our own font. Fits the lowest tire there is."""
+    white, art = mat("tire_writing", (236, 236, 230), 0.9), glyphs()
+    rows = [".".join(art[c][k] for c in brand.upper()) for k in range(7)]
+    top, dot = 0.945, 0.022
+    wide = dot * 1.35 / 0.87
+    b = Batch()
+    for turn in (0.0, math.pi):
+        for k, row in enumerate(rows):
+            for run in re.finditer("#+", row):
+                t0, t1 = (turn + (c - len(row) / 2) * wide for c in run.span())
+                r0, r1 = top - dot * k, top - dot * (k + 1)
+                b.quad([(0, math.sin(t) * r, math.cos(t) * r) for t, r in ((t0, r0), (t1, r0), (t1, r1), (t0, r1))], white)
+    return b.build("writing_" + brand)
 
 
 def rim(name, style, parent=None):
@@ -205,6 +215,9 @@ if __name__ == "__main__":
         tire("tire_" + re.sub(r"\D+", "_", s), s)
     for s in STYLES:
         rim("rim_" + s, s)
+    for s in PREMIUM:
+        assert any(l["brand"] == s for l in DATA["lines"]), s
+        writing(s)
     for ob in bpy.data.objects:
         ob.data.shade_smooth()
         ob.data.set_sharp_from_angle(angle=math.radians(40))

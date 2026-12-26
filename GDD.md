@@ -76,6 +76,9 @@ You live in a grey European city with no money, no garage and the worst hatchbac
 | Lore | The user's document "The Board - backstories" decides who the racers are. Ondra and Lucille are sisters, "the racer sisters": older Japanese cars, pink and purple |
 | Boss of chapter three | **Brown**, not the Importer: a Honda street racer with a golden 1989 Civic sedan, a 1.5 with a turbo that he converted to four driven wheels himself. Overly brave, loves the limiter, unknown past, allegedly built the Gyáli dam. Modelled on the user's own photos |
 | Number 29 | **Lucille**, Ondra's big sister, in a pink Karolla with the Japanese twin cam and a turbo. Ines the customs officer is gone |
+| Gauges | A factory dashboard: two equal round dials like in an old hatchback, revs left and speed right, the gear between them, and a small boost gauge on top in cars with a turbo |
+| Shifting down | A button of its own. Too fast for the lower gear is a **money shift**: it goes in, and the engine pays for it |
+| Trying out chapters | A clean start for every chapter from the title menu, each with its own save |
 | iPhone test build | A real app, not a web page, so it works in the countryside. GitHub's cloud Mac builds it, Sideloadly installs it with the player's own Apple ID. A free Apple ID means installing it again every 7 days |
 
 **Assumed, please confirm:**
@@ -111,10 +114,22 @@ Long jobs carry over to the next day, but a car in pieces can't race that night.
 |---|---|---|
 | Right thumb | Hold throttle | Hold throttle |
 | Left thumb | Tap to shift up | Hold clutch and move the gear lever |
+| Going down a gear | Small DOWN button next to SHIFT, from second gear on. Left arrow or A on a keyboard | With the lever |
 | Extra | Nitro button above SHIFT, if fitted. Right arrow or D on a keyboard | The same |
 | Reward | Normal payout | Faster possible shifts, plus a 15% cash bonus |
 
 Throttle is analog: sliding the thumb up gives more gas. This is how the player controls wheelspin.
+
+**Shifting down** saves a run after shifting too early: it takes 0.22 s, as long as a perfect shift up. Do it while the car is too fast for that gear and it is a **money shift**. The wheels drag the engine past its limiter, and it loses half a percent of condition for every percent of revs too many: third to second at full revs costs about 25%. A restart can't undo that.
+
+### Gauges
+
+- **Rev counter** (left): red from the limiter on, green where to launch and where to shift.
+- **Speedometer** (right): ends where top gear ends, at 300 km/h at most.
+- **Gear** (middle): the arrow above it turns green when it is time to shift and red when it is late, and so does the ring of the SHIFT button. The arrow below turns orange when the lower gear would pull harder.
+- **Boost gauge** (on top): only in cars with a turbo, from the factory or from a kit. The blue band ends at the most this turbo makes. Closing the throttle shows vacuum, except in a diesel, which has no throttle.
+
+The boost of factory turbos is worked out from their torque per litre, for the gauge only. It changes nothing about how a car drives.
 
 ### Anatomy of a drag race
 
@@ -146,6 +161,8 @@ From the Harbour on. Pink slips, as the Americans say. Here it is simply keys on
 4. **You lose,** and choose:
    - **Hand over the keys.** The car is gone, with everything on it. People respect that, so your reputation goes up a little. The racer drives your car from now on, and you can win it back.
    - **Refuse.** You keep the car and lose a lot of reputation. That racer never races you for cars again. Only Kostas and Brown do.
+
+**The hint wants a margin.** Being just as quick is enough for money, but not for a race you get one try at. For Brown it only says "Your car can do it" from 0.3 s quicker with four driven wheels and 0.9 s with two. Measured on his half mile: rear-wheel drive costs a very good driver 0.4 s on a perfect run and a good one 1.1 s, four driven wheels cost hardly anything. Below that it names the next upgrade, or a car for sale that would be the safer bet with the same parts on it.
 
 **Safety:** you can never bet your only car. Every racer bets a car once, so nobody can be milked. A race for cars counts for the Board as well, but pays no money.
 
@@ -710,6 +727,8 @@ Rims and tires must match. New rims in another size need a set of tires in that 
 | Toya | Semi-slicks for the street |
 | Pirello | Most grip, gone in no time |
 
+**Only the premium brands show it:** Mochalen, Badyear, Toya and Pirello have their name on the sidewall in white, on the car and in the shop. All other tires are plain black.
+
 **New wheels from the Harbour on:** ten-spoke alloys, flat disc wheels, and Brown's deep dish fives with a polished, riveted lip.
 
 **Style and the crowd.** Rims, kit pieces, a good paint job and a low car give style. The crowd tips up to 30% on top of the prize, so looks pay without making the car faster.
@@ -814,13 +833,13 @@ Container stacks, cranes, a ferry that is always late, and black water right nex
 | 23 | Linh | Scans the containers, knows what is in all of them | RZ-7, nitrous | 1/2, concrete | 20.6 s | €6,300 |
 | 22 | Balti | Ship's cook. Leaves on Thursday, every Thursday | 370 Zett, nitrous | 1/4, asphalt | 13.1 s | €7,000 |
 | 21 | Noor | Does Brown's papers | Skyliner GT-R | 1/4, concrete | 13.4 s | €8,000 |
-| **20** | **Brown** | Racing since the day he got his licence, tunes and fixes everything himself. Unknown past. Allegedly built the Gyáli dam | Civet '89, golden, 1.5 turbo, four driven wheels, lowered, deep dish wheels | 1/2, concrete | 19.8 s | His car |
+| **20** | **Brown** | Racing since the day he got his licence, tunes and fixes everything himself. Unknown past. Allegedly built the Gyáli dam | Civet '89, golden, 1.5 turbo, four driven wheels, lowered, deep dish wheels | 1/2, concrete | 20.3 s | His car |
 
-- **The times are targets.** Frau Diesel's truck does the half mile in 22.2 s, so the Harbour starts about there and ends 2.4 seconds quicker.
+- **The times are targets.** Frau Diesel's truck does the half mile in 22.2 s, so the Harbour starts about there and ends 1.9 seconds quicker.
 - **What it takes at the end:** about 400 hp with all-wheel drive, or 500 with rear-wheel drive, plus nitrous and a light car. Not one certain car.
 - **Brown races anybody,** whatever their reputation: "I don't care what they say about you. I care what you drive." You only need a second car at home, and any Trabent will do.
 - **Built and measured.** Every racer's flawless dry time is within 0.05 s of the table (`test_harbour.gd` checks it). The quick ones need grip as much as power: from Lucille on they run what semi-slicks give a player.
-- **Who can win.** Fully built, a four-wheel drive car (Evo, Imprezza STI, Skyliner GT-R, Gulf R32) beats everybody, Brown by a hair. A fully built rear-drive car (Neo, Suprema, RZ-7) gets as far as Noor easily; Brown takes a rear-drive car with more power, like the bot's turbo 370 Zett. Kostas was 9.1 s, Noor 13.3 s on cobbles and Brown 19.6 s on paper. Bots that drive like a good player got stuck for months, so Kostas does 9.3 s, Noor races on concrete in 13.4 s, and Brown does 19.8 s. When the wheels spin for more than 0.8 s, the hint says so and points at grip or a car that suits the road, instead of more power.
+- **Who can win.** Fully built, a four-wheel drive car (Evo, Imprezza STI, Skyliner GT-R, Gulf R32) beats everybody, Brown by 0.4 to 0.9 s. A fully built rear-drive car (Neo, Suprema, RZ-7) gets as far as Noor easily; Brown takes a rear-drive car with more power, like the bot's turbo 370 Zett. Kostas was 9.1 s, Noor 13.3 s on cobbles and Brown 19.6 s on paper. Bots that drive like a good player got stuck for months, so Kostas does 9.3 s, Noor races on concrete in 13.4 s, and Brown went to 19.8 s and then to 20.3 s: at 19.8 s only the best Evo had a real chance. When the wheels spin for more than 0.8 s, the hint says so and points at grip or a car that suits the road, instead of more power.
 - Races for money can be restarted as always. So can every race in the first two districts.
 
 ### Street reputation
@@ -1029,6 +1048,7 @@ Checked on 15 December 2026. **Installed:** Blender 5.3, Node, Godot 4.8 (in `to
 | To do this | Run this in `D:\pixel` |
 |---|---|
 | Play | `tools\godot\Godot_v4.8-stable_win64.exe --path game` |
+| Start any chapter clean, with its own save | Play, then MENU, CHAPTERS. Also works on the phone. Hidden when `TESTING` in `game\game.gd` is false: do that before a store release |
 | Look at chapter two straight away, without saving | `tools\godot\Godot_v4.8-stable_win64.exe --path game -- chapter2` |
 | Look at the Harbour, without saving | `tools\godot\Godot_v4.8-stable_win64.exe --path game -- chapter3` |
 | Check chapter three: nitrous, reputation, races for cars, Dino, Kostas and Dominik, Brown, containers, carbon, race gearbox | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_harbour.gd` |
@@ -1059,7 +1079,7 @@ Models are built by scripts in `art/`. Rebuilding overwrites the `.blend` file, 
 
 There is no Mac here, and only Xcode on a Mac can build an iPhone app. So `.github/workflows/ios.yml` lets GitHub's cloud Mac do it: it downloads Godot 4.8 and its iOS template, exports the Xcode project (preset "iOS" in `game/export_presets.cfg`, bundle `com.projectpixel.game`, iPhone only) and builds it without signing.
 
-To put it on the phone: download the .ipa from the run, open **Sideloadly** on this PC (it needs iTunes from apple.com), plug in the iPhone, sign in with your Apple ID, and drop the .ipa in. On the iPhone: Settings, Privacy & Security, Developer Mode on, then trust your Apple ID under General, VPN & Device Management. With a free Apple ID the app stops after 7 days: install it again the same way. A paid developer account (€99 a year) would allow TestFlight instead.
+To put it on the phone: download the .ipa from the run, open **Sideloadly** on this PC (it needs iTunes and iCloud from apple.com, not the Microsoft Store versions), plug in the iPhone, sign in with your Apple ID, and drop the .ipa in. On the iPhone: Settings, Privacy & Security, Developer Mode on, then trust your Apple ID under General, VPN & Device Management. With a free Apple ID the app stops after 7 days: install it again the same way. A paid developer account (€99 a year) would allow TestFlight instead.
 
 ---
 

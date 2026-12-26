@@ -58,7 +58,7 @@ func photo(what: Dictionary, style: String, size: Vector2) -> TextureRect:
 	frame.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	frame.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var key := "%s %s %s %d %d" % [what.photo, what.get("uid", 0), style, what.condition, what.get("car", {}).hash()] # uids start again in a new game
+	var key := "%s %s %s %s %d %d" % [what.photo, what.get("line", ""), what.get("uid", 0), style, what.condition, what.get("car", {}).hash()] # uids start again in a new game
 	if _film.has(key):
 		frame.texture = _film[key]
 	else:
@@ -90,7 +90,7 @@ func _develop() -> void:
 				if is_instance_valid(shot[0]):
 					shot[0].texture = _film.get(shot[3])
 				continue
-			var model := _model_for(what.photo, _parts)
+			var model := _model_for(what.photo, _parts, what.get("line", ""))
 			_stage.add_child(model)
 			for mesh: MeshInstance3D in [model] + model.find_children("*", "MeshInstance3D", true, false) if model is MeshInstance3D else model.find_children("*", "MeshInstance3D", true, false):
 				_dress(mesh, 1.0 if style == "stock" else clampf(what.condition / 100.0 - (0.25 if what.get("fault", "") else 0.0), 0.0, 1.0), int(what.get("uid", 0)))
@@ -124,15 +124,16 @@ func _exit_tree() -> void:
 		_parts = null
 
 ## "tire:195/55 R16", "rim:mesh:17", "kit:gulf:lip" or the name of something in parts.glb.
-func _model_for(name: String, parts: Node) -> Node3D:
+func _model_for(name: String, parts: Node, line := "") -> Node3D:
 	var bits := name.split(":")
 	var source := parts
 	var part := name
 	var stretch := Vector3.ONE
 	if bits[0] == "tire":
-		var s: Dictionary = Game.size_of(bits[1])
 		source = WHEELS.instantiate()
-		part = "tire_%d_%d_%d" % [s.w, s.a, s.inch]
+		var tire := CarView.tire_model(source, Game.size_of(bits[1]), line)
+		source.free()
+		return tire
 	elif bits[0] == "rim":
 		source = WHEELS.instantiate()
 		part = "rim_" + {"steel": "steel_black"}.get(bits[1], bits[1])

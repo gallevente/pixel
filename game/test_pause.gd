@@ -120,6 +120,38 @@ func _run() -> void:
 	check(not paused and race.player.x == 0.0 and race.player.gear == 0 and race.state == race.State.STAGING and not race.foul, "back on the start line")
 	check(JSON.stringify(game.data) == before, "a restart costs nothing and wears nothing")
 
+	print("Going down a gear:")
+	race._shift()
+	race.player.throttle = 1.0
+	race.player.gear = 3
+	race.player.v = 9.0
+	await touch(race._hud._down_button())
+	await touch(race._hud._down_button(), false)
+	check(race.player.gear == 2 and race.player.over_rev == 0.0, "the small button goes from third to second")
+	await frames(60)
+	race.player.gear = 3
+	await key(KEY_LEFT)
+	await key(KEY_LEFT, false)
+	check(race.player.gear == 2, "so does the left arrow")
+	await frames(60)
+	race.player.gear = 1
+	await touch(race._hud._down_button())
+	await touch(race._hud._down_button(), false)
+	check(race.player.gear == 2, "in first gear there is no such button, and that spot shifts up like the rest")
+	await frames(60)
+	race.player.gear = 3
+	race.player.v = 40.0
+	await key(KEY_A)
+	await key(KEY_A, false)
+	check(race.player.over_rev > 0.0 and "MONEY SHIFT" in race._hud.message, "far too fast: %s" % race._hud.message)
+	await picture("z_money_shift")
+	race._pause()
+	await frames(2)
+	check(button("RESTART RACE") == null, "no restart to dodge the damage")
+	race.player.over_rev = 0.0 # forget it, the rest is about a race without damage
+	race._menu.close()
+	await frames(2)
+
 	print("Going home:")
 	race._pause()
 	await frames(2)

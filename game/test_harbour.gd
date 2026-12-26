@@ -22,6 +22,7 @@ func fresh() -> void:
 	game.rng.seed = 5
 	game.new_game()
 	game.rng.seed = 5
+	game.at_title = false
 	game._try_chapter_three()
 	here = int(game.districts[2].from)
 
@@ -223,7 +224,7 @@ func index_of(id: String) -> int:
 func harbour_people() -> void:
 	print("The people of the Harbour:")
 	fresh()
-	var goals := {"lucille": 14.3, "piet": 10.4, "kasia": 14.0, "yusuf": 21.4, "dino": 13.6, "kostas": 9.3, "linh": 20.6, "balti": 13.1, "noor": 13.4, "brown": 19.8}
+	var goals := {"lucille": 14.3, "piet": 10.4, "kasia": 14.0, "yusuf": 21.4, "dino": 13.6, "kostas": 9.3, "linh": 20.6, "balti": 13.1, "noor": 13.4, "brown": 20.3}
 	for id in goals:
 		var t: float = game.run_time(false, index_of(id))
 		check(absf(t - goals[id]) < 0.2, "%s does it in %.2f s flawless and dry, as planned (%.1f)" % [id, t, goals[id]])
@@ -280,6 +281,28 @@ func harbour_people() -> void:
 	check(game.power(game.spec_of(golden)) > 400, "and it makes %d hp once it's yours" % game.power(game.spec_of(golden)))
 	game.data.progress = index_of("noor") + 1
 	check(game.hint().contains("only races for cars") or game.hint().contains("Brown"), "the hint knows about him: %s" % game.hint())
+	# one try and your car is on the crate: only "can do it" with a margin, and otherwise a way to get one
+	for c in [["evo", "mitsu8m", 0.3], ["zett370", "nizzan37n", 0.9]]:
+		fresh()
+		game.data.progress = boss
+		game.data.merge(game.make_car(c[0], "", 90.0, c[1]), true)
+		game.data.removed = ["seats", "spare", "carpet"]
+		for make in [{job = "tires", line = "pir_semi", size = game.tire_size()}, {job = "intake", product = 0}, {job = "exhaust", product = 0}, {job = "ecu", product = 0}, {job = "turbo", product = 1}, {job = "nitrous", product = 1},
+				{job = "clutch", product = 2}, {job = "shafts", product = 1}, {job = "coilovers", product = 0}, {job = "final", product = 0}, {job = "bucket", product = 0}, {job = "plexi", product = 0}, {job = "carbon_hood", product = 0}, {job = "carbon_lid", product = 0}, {job = "carbon_doors", product = 0}, {job = "racebox", product = 0}]:
+			game.data.parts[make.job] = game.market.build(make, 90.0)
+		game.auto_tune()
+		game.data.weather = ["dry", "dry"]
+		game.data.turns = [[], []]
+		game.data.ads = []
+		var ahead: float = -game.bet_gap(boss, false)
+		var told: String = game.hint()
+		check(is_equal_approx(game.edge(), c[2]) and told.contains("Your car can do it") == (ahead > c[2]), "%s, %.2f s quicker than Brown and %.1f needed: %s" % [game.car_name(), ahead, c[2], told])
+	var offer: Dictionary = game.make_car("evo", "", 80.0, "mitsu8m")
+	game.data.cash = 20000
+	game.data.ads = [{who = "Sofia", item = game.market.car_item(offer), price = 9000, found = false, seen = false, blocked = false, claim = 80.0}]
+	check(game.hint().contains("Sofia sells a Mitsubashi") and game.hint_to == "ad", "and points at a car with four driven wheels: %s" % game.hint())
+	game.data.ads = []
+
 	game.data.progress = index_of("kostas")
 	game.sleep()
 	check(game.data.news.any(func(n: String) -> bool: return "on foot" in n), "after four wins Dominik comes on foot the next morning")

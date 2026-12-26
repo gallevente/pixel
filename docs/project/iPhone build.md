@@ -11,12 +11,12 @@ There is no Mac here, and only Xcode on a Mac can build an iPhone app. So GitHub
 
 **Install** (on this PC):
 
-1. Install **iTunes** from apple.com (not the Store version) and **Sideloadly** from sideloadly.io.
+1. Install **iTunes** and **iCloud** from apple.com (not the Microsoft Store versions) and **Sideloadly** from sideloadly.io.
 2. Download the .ipa from the finished run (you have to be signed in to GitHub).
-3. Plug in the iPhone, open Sideloadly, enter your Apple ID, drop the .ipa in, Start.
+3. Plug in the iPhone, open Sideloadly, enter your Apple ID, drop the .ipa in, Start. The first time needs a cable that carries data; there is no way around it.
 4. On the iPhone: Settings, Privacy & Security, **Developer Mode** on, restart. Then General, VPN & Device Management, trust your Apple ID.
 
-**Seven days:** with a free Apple ID the app stops working after a week. Plug in and install it again the same way. It works offline in between. A paid Apple developer account (€99 a year) would allow TestFlight instead.
+**Seven days:** with a free Apple ID the app stops working after a week. Install it again the same way. After the first install over a cable, Sideloadly also finds the iPhone over Wi-Fi when both are on the same network. It works offline in between. A paid Apple developer account (€99 a year) would allow TestFlight instead.
 
 **Public or private:** a public repository builds for free without limit, but anybody can see the game. A private one gets about 200 Mac minutes a month on a free account, roughly fifteen builds.
 

@@ -341,7 +341,7 @@ func _page_tires() -> void:
 		if l.type != _type:
 			continue
 		var price := _market.tire_price(l, _size)
-		_row(booth.photo({photo = "tire:" + _size, condition = 100.0, uid = 7}, "stock", Vector2(96, 72)), "%s %s" % [l.brand, l.name],
+		_row(booth.photo({photo = "tire:" + _size, line = l.id, condition = 100.0, uid = 7}, "stock", Vector2(96, 72)), "%s %s" % [l.brand, l.name],
 			"Grip %d   Life %d   Forgiving %d" % [_score(l.grip, 0.70, 1.10), _score(1.0 / l.wear, 0.35, 1.85), _score(l.slide, -0.10, 0.10)] if not Game.unlocked(Game.districts[1]) else "Dry %d   Wet %d   Gravel %d" % [_score(l.grip, 0.70, 1.10), _score(l.grip * l.get("wet", 1.0), 0.70, 1.28), _score(l.grip * l.get("loose", 1.0), 0.70, 1.28)], "€%d" % price, func() -> void:
 				_chosen = {} if _chosen.get("line", "") == l.id else {job = "tires", line = l.id, size = _size}
 				g.refresh())

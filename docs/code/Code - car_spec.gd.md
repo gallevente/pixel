@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 52
+lines: 67
 ---
 # car_spec.gd
 
-`game/race/car_spec.gd`, 52 lines
+`game/race/car_spec.gd`, 67 lines
 
 Everything the physics needs to know about one car. SI units unless noted.
 
@@ -18,6 +18,7 @@ Stands on its own.
 
 | Part | Function | What it does |
 |---|---|---|
+|  | `boost_at()` | Bar at these revs on full gas. |
 |  | `shift_rpm()` | Best rpm to leave gear g (1-based): where the next gear starts pulling harder. |
 
 Back to [[Architecture]] or [[Code files]].

@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 115
+lines: 161
 ---
 # test_physics.gd
 
-`game/race/test_physics.gd`, 115 lines
+`game/race/test_physics.gd`, 161 lines
 
 Run: godot --headless --path game --script res://race/test_physics.gd Checks the physics against the targets in GDD.md section 4.
 
@@ -12,7 +12,7 @@ Run: godot --headless --path game --script res://race/test_physics.gd Checks the
 
 Nothing else uses it.
 
-**Reads:** `data/<car>.tres`, `data/corsetta.tres`, see [[Data files]]
+**Reads:** `data/<car>.tres`, `data/corsetta.tres`, `data/evo.tres`, see [[Data files]]
 
 ## What is in it
 

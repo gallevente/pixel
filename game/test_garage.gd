@@ -960,6 +960,19 @@ func _init() -> void:
 	game.hint()
 	check(game.hint_to == "money", "and when you cannot pay for it, the hint is about money")
 
+	print("The money shift:")
+	fresh()
+	var healthy: float = game.data.parts.engine.condition
+	game.after_race(CarSim.new(game.spec()), false, 14.0)
+	var usual: float = healthy - game.data.parts.engine.condition
+	fresh()
+	var hurt := CarSim.new(game.spec())
+	hurt.over_rev = 0.5
+	game.after_race(hurt, false, 14.0)
+	check(absf(healthy - game.data.parts.engine.condition - usual - 25.0) < 0.5, "revs half past the limit cost the engine 25%% (%.0f%% to %.0f%%)" % [healthy, game.data.parts.engine.condition])
+	var turbos: Array = game.engines.values().filter(func(e: Dictionary) -> bool: return e.turbo)
+	check(turbos.all(func(e: Dictionary) -> bool: return e.boost >= 0.3 and e.boost <= 2.5) and game.engines.values().all(func(e: Dictionary) -> bool: return e.turbo or e.boost == 0.0), "all %d turbo engines show boost, the others none" % turbos.size())
+
 	print("Saving:")
 	var text := JSON.stringify(game.data)
 	var copy = JSON.parse_string(text)
@@ -987,7 +1000,27 @@ func _init() -> void:
 	game.new_game()
 	game.load_game()
 	check(game.data.cash == 4321, "and has its own backup")
+	print("Chapters:")
+	game.own_slot = "selftest"
+	game.save_game()
+	for n in [1, 2, 3]:
+		check(game.chapter_day(n) == 0, "chapter %d has no test game yet" % n)
+		game.play_chapter(n, true)
+		check(game.in_chapter() and game.district_of(game.rival).id == game.DISTRICTS[n - 1] and game.data.choosing == (n == 1) and game.data.cash != 4321, "a clean start in %s, day %d, €%d" % [game.DISTRICTS[n - 1], game.data.day, game.data.cash])
+		check(n == 1 or not game.story().is_empty(), "which begins with its opening scene")
+	game.data.day = 77
+	game.play_chapter(2, true) # leaving saves
+	game.play_chapter(3, false)
+	check(game.data.day == 77 and game.chapter_day(3) == 77 and game.data.progress == game.districts[2].from, "chapter three goes on where you left it")
+	game.play_chapter(3, true)
+	check(game.data.day == 60, "or starts clean again")
+	game.back_to_own_game()
+	check(not game.in_chapter() and game.data.cash == 4321, "and your own game is as you left it")
 	game.can_save = false
+	for n in [1, 2, 3]:
+		for ending in [".json", ".bak"]:
+			dir.remove("selftest_chapter%d%s" % [n, ending])
+	dir.remove("selftest.json")
 	dir.remove("selftest.bak")
 	check(FileAccess.get_file_as_string("user://save.json") == mine_before and not dir.file_exists("selftest.json"), "the real save is not touched by it")
 	game.free()

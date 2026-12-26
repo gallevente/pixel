@@ -11,6 +11,8 @@ In PowerShell.
 & D:\pixel\tools\godot\Godot_v4.8-stable_win64.exe --path D:\pixel\game
 ```
 
+**Start any chapter clean:** in the game, MENU, then **CHAPTERS**. CLEAN START begins that chapter from its first morning, GO ON continues where you left it. Every chapter has its own save, your real game stays as it is, and BACK TO MY OWN GAME returns to it. Works on the phone too.
+
 **Look at chapter two straight away.** Starts the morning after Kevin with a decent Bayern and €3,500. It never saves, so your own game is safe.
 
 ```powershell

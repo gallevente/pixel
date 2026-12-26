@@ -30,6 +30,9 @@ enum Drive { FRONT, REAR, ALL }
 @export var nitro := 0.0 ## horsepower of the nitrous shot, 0 = none
 @export var nitro_time := 0.0 ## seconds of gas in the bottle
 @export var quick_shift := 1.0 ## how long a shift takes, 0.5 with a race gearbox
+@export var boost := 0.0 ## bar the turbo makes, 0 = no turbo. Only for the gauge: the torque curve already has it in it
+@export var wakes := 0.0 ## share of the limiter where a turbo kit starts to push...
+@export var awake := 0.0 ## ...and where all of it is there. 0 = a factory turbo, which is there when the torque peaks
 
 func torque_at(rpm: float) -> float:
 	for i in range(1, torque.size()):
@@ -38,6 +41,18 @@ func torque_at(rpm: float) -> float:
 			var b := torque[i]
 			return lerpf(a.y, b.y, clampf((rpm - a.x) / (b.x - a.x), 0.0, 1.0))
 	return torque[-1].y
+
+## Bar at these revs on full gas.
+func boost_at(rpm: float) -> float:
+	var most := 0.0
+	var peak := 0.0
+	for p in torque:
+		if p.y > most * 1.02:
+			most = p.y
+			peak = p.x / limiter
+	if most == 0.0: # a broken engine blows nothing
+		return 0.0
+	return boost * smoothstep(wakes if awake else peak * 0.35, awake if awake else peak, rpm / limiter)
 
 ## Best rpm to leave gear g (1-based): where the next gear starts pulling harder.
 func shift_rpm(g: int) -> float:

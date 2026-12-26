@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 128
+lines: 143
 ---
 # test_start.gd
 
-`game/test_start.gd`, 128 lines
+`game/test_start.gd`, 143 lines
 
 Run: godot --headless --path game --script res://test_start.gd Plays the first day by pressing the real buttons: no car, three ads, haggling, the first race. Never touches the real save.
 

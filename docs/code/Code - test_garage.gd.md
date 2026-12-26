@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 995
+lines: 1028
 ---
 # test_garage.gd
 
-`game/test_garage.gd`, 995 lines
+`game/test_garage.gd`, 1028 lines
 
 Run: godot --headless --path game --script res://test_garage.gd Checks jobs, skills, wear, tuning and saving. Never touches the real save.
 

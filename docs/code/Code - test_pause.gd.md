@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 146
+lines: 178
 ---
 # test_pause.gd
 
-`game/test_pause.gd`, 146 lines
+`game/test_pause.gd`, 178 lines
 
 Run: godot --headless --path game --script res://test_pause.gd Checks the pause menu in a race with real keys, touches and clicks. Never touches the real save.
 

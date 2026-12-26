@@ -56,12 +56,13 @@ func _clear() -> void:
 		_list.remove_child(c)
 		c.queue_free()
 
-func _button(text: String, action: Callable) -> void:
+func _button(text: String, action: Callable, to: Container = _list) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.pressed.connect(action)
 	b.custom_minimum_size.y = 64
-	_list.add_child(b)
+	to.add_child(b)
+	return b
 
 func _text(text: String, size: int, color: Color) -> Label:
 	var l := Label.new()
@@ -87,12 +88,37 @@ func _main() -> void:
 		_button("START", close)
 	else:
 		_button("CONTINUE   day %d%s" % [d.day, ", number %d" % Game.my_rank() if Game.my_rank() else ""], close)
-		_button("START OVER", _ask)
+		if Game.in_chapter():
+			_button("BACK TO MY OWN GAME", _switch.bind(Game.back_to_own_game))
+		else:
+			_button("START OVER", _ask)
+	if Game.TESTING and Game.can_save: # a game that never saves has nothing to come back to
+		_button("CHAPTERS", _chapters)
 	_sound_and_screen(_main)
 	if not OS.has_feature("mobile"):
 		_button("QUIT", func() -> void:
 			Game.save_game()
 			get_tree().quit())
+
+## For testing: every chapter from a clean start, or on from where you left it.
+func _chapters() -> void:
+	_clear()
+	_text("Chapters", 30, Hud.ORANGE)
+	_text("For testing. Each one is a game of its own with its own save. Your real game waits for you.", 20, Hud.PAPER)
+	for i in Game.districts.size():
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 12)
+		_list.add_child(row)
+		var clean := _button("%d. %s: CLEAN START" % [i + 1, Game.districts[i].name.to_upper()], _switch.bind(Game.play_chapter.bind(i + 1, true)), row)
+		clean.size_flags_horizontal = SIZE_EXPAND_FILL
+		var day: int = Game.chapter_day(i + 1)
+		if day:
+			_button("GO ON: DAY %d" % day, _switch.bind(Game.play_chapter.bind(i + 1, false)), row)
+	_button("BACK", _main)
+
+func _switch(to: Callable) -> void:
+	to.call()
+	get_tree().reload_current_scene()
 
 func _settings() -> void:
 	_clear()

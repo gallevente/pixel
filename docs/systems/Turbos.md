@@ -17,6 +17,8 @@ Free power, they said. Available from the Industrial zone on, see [[Jobs]].
 - The **clutch** has to hold it too, or it slips. A racing clutch holds 220 Nm more.
 - A car that came with a turbo gains less, because the kit replaces the old one.
 
+The **boost gauge** in the race shows what the turbo really makes. If the blue band ends below the bar you set in [[Tuning]], the turbo is worn or has a fault. Factory turbos have the gauge too.
+
 Often it makes more sense to do [[Engine swaps]] first: a bigger engine also holds more boost.
 
 Design: [[GDD#Turbos]]

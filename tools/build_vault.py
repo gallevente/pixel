@@ -346,6 +346,8 @@ Prices are for a 175 wide tire on a 14 inch rim. Wider and bigger costs more. Ra
 
 {chr(10).join("- **%s:** %s" % b for b in tires["brands"].items())}
 
+Mochalen, Badyear, Toya and Pirello have their name on the side in white, on the car and in the shop. The others are plain black. `PREMIUM` in `build_wheels.py` says which.
+
 ## Reading the size
 
 **195/55 R16:** 195 mm wide, the side is 55% of that, on a 16 inch rim.

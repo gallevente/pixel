@@ -2,6 +2,7 @@ class_name Hud extends Control
 ## Dials, lights, touch controls and the time slip. Draws at full screen resolution.
 
 signal shift_pressed
+signal down_pressed
 signal again_pressed
 signal home_pressed
 signal pause_pressed
@@ -14,6 +15,11 @@ const RED := Color("e0403a")
 const GREEN := Color("58c060")
 const BLUE := Color("6c98d8")
 const DIM := Color(1, 1, 1, 0.28)
+const FACE := Color("1c1d26") ## of a dial
+const BEZEL := Color("6a6c7a")
+const DIAL := 96.0 ## radius of the two big ones
+const FROM := TAU * 5.0 / 12.0 ## where every needle rests, lower left...
+const SWEEP := TAU * 2.0 / 3.0 ## ...and how far it can go
 
 var sim: CarSim
 var rival: CarSim
@@ -34,12 +40,21 @@ var point := "" ## "gas" or "go": a pulsing ring shows beginners where to press
 
 var _throttle_finger := -1
 var _font := ThemeDB.fallback_font
+var _housing := StyleBoxFlat.new()
+var _bar := 0.0 ## where the needle of the boost gauge is. It needs a moment, like a turbo
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_IGNORE
+	_housing.bg_color = PANEL
+	_housing.set_corner_radius_all(int(DIAL) + 10)
+	_housing.corner_radius_bottom_left = 0
+	_housing.corner_radius_bottom_right = 0
 
-func _process(_dt: float) -> void:
+func _process(dt: float) -> void:
+	if sim:
+		var bar := sim.boost()
+		_bar = lerpf(_bar, bar, minf(dt * (7.0 if bar > _bar else 14.0), 1.0))
 	queue_redraw()
 
 func _pad() -> Rect2:
@@ -47,6 +62,10 @@ func _pad() -> Rect2:
 
 func _shift_button() -> Vector2:
 	return Vector2(135, size.y - 135)
+
+## Next to SHIFT, small and only there from second gear on: a slip of the thumb is expensive.
+func _down_button() -> Vector2:
+	return Vector2(296, size.y - 76)
 
 ## Next to the gas, above the dials, so the thumb that shifts can reach it too.
 func _nitro_button() -> Vector2:
@@ -77,6 +96,8 @@ func _input(event: InputEvent) -> void:
 		elif event.index == _nitro_finger and not event.pressed:
 			_nitro_finger = -1
 			nitro = false
+		elif event.pressed and sim and sim.gear > 1 and event.position.distance_to(_down_button()) < 52.0:
+			down_pressed.emit()
 		elif event.pressed and event.position.x > size.x * 0.6:
 			_throttle_finger = event.index
 			_set_thumb(event.position.y)
@@ -109,7 +130,7 @@ func _draw() -> void:
 	_draw_progress()
 	if slip.is_empty():
 		_draw_lights()
-		_draw_tacho()
+		_draw_dash()
 		_draw_controls()
 		if message:
 			var wide := _font.get_string_size(message, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x + 36.0
@@ -143,33 +164,95 @@ func _draw_lights() -> void:
 			color = RED
 		draw_circle(c + Vector2(-108 + i * 72, 0), 22, color if on else color.darkened(0.78))
 
-func _draw_tacho() -> void:
-	var c := Vector2(size.x / 2, size.y - 92)
-	var r := 118.0
-	var top := sim.spec.limiter + 600.0
-	var from := deg_to_rad(150)
-	var sweep := deg_to_rad(240)
-	var at := func(rpm: float) -> float: return from + sweep * clampf(rpm / top, 0.0, 1.0)
+## Where a needle points for a share of the whole scale.
+func _angle(share: float) -> float:
+	return FROM + SWEEP * clampf(share, 0.0, 1.0)
+
+## A coloured band on the scale, between two shares.
+func _zone(c: Vector2, r: float, from: float, to: float, color: Color) -> void:
+	draw_arc(c, r - 12, _angle(from), _angle(to), 24, color, 8)
+
+## The marks of one dial: `steps` in all, every `big`th one longer, with a number that goes up by `each`.
+func _marks(c: Vector2, r: float, steps: int, big: int, each: int) -> void:
+	for i in steps + 1:
+		var dir := Vector2.from_angle(_angle(float(i) / steps))
+		var main := i % big == 0
+		draw_line(c + dir * (r - (22 if main else 15)), c + dir * (r - 7), PAPER if main else Color("9a9ca8"), 3 if main else 2)
+		if main:
+			draw_string(_font, c + dir * (r - 37) + Vector2(-30, 7), str(i / big * each), HORIZONTAL_ALIGNMENT_CENTER, 60, 20, PAPER)
+
+func _face(c: Vector2, r: float) -> void:
+	draw_circle(c, r, INK)
+	draw_circle(c, r - 2, BEZEL)
+	draw_circle(c, r - 5, FACE)
+
+func _needle(c: Vector2, r: float, share: float) -> void:
+	var dir := Vector2.from_angle(_angle(share))
+	draw_line(c, c + dir * (r - 10), ORANGE, 5 if r > 60.0 else 4)
+	draw_circle(c, r * 0.13, BEZEL)
+	draw_circle(c, r * 0.13 - 2, INK)
+
+func _triangle(c: Vector2, wide: float, high: float, color: Color) -> void:
+	draw_colored_polygon(PackedVector2Array([c + Vector2(-wide, high), c + Vector2(wide, high), c + Vector2(0, -high)]), color)
+
+## Green when it is time for the next gear, red when it is late.
+func _up_light(off: Color) -> Color:
 	var best := sim.spec.shift_rpm(maxi(sim.gear, 1))
-	draw_circle(c, r + 14, PANEL)
-	draw_arc(c, r, from, from + sweep, 48, DIM, 8)
-	draw_arc(c, r, at.call(sim.spec.limiter), from + sweep, 12, RED, 8)
+	if sim.gear == 0 or sim.gear >= sim.spec.gears.size() or sim.shifting() or sim.rpm() < best - 350.0:
+		return off
+	return RED if sim.rpm() > best + 150.0 else GREEN
+
+## Orange when the engine is far below its power and the gear below would pull harder.
+func _down_light(off: Color) -> Color:
+	var lazy := sim.gear > 1 and sim.throttle > 0.5 and not sim.shifting() and sim.down_rpm() < sim.spec.shift_rpm(sim.gear - 1) * 0.75
+	return ORANGE if lazy else off
+
+## Two round dials like in an old hatchback, the gear between them, and a boost gauge on top if there is a turbo.
+func _draw_dash() -> void:
+	var spec := sim.spec
+	var middle := Vector2(size.x / 2, size.y - 100)
+	draw_style_box(_housing, Rect2(middle - Vector2(DIAL + 130, DIAL + 10), Vector2(2.0 * DIAL + 260, DIAL + 110)))
+
+	var revs := middle - Vector2(120, 0)
+	var thousands := ceili((spec.limiter + 300.0) / 1000.0)
+	var top := thousands * 1000.0
+	var best := spec.shift_rpm(maxi(sim.gear, 1))
+	_face(revs, DIAL)
+	_zone(revs, DIAL, spec.limiter / top, 1.0, RED)
 	if sim.gear == 0: # where a good launch happens
-		draw_arc(c, r, at.call(sim.spec.launch_rpm - 700), at.call(sim.spec.launch_rpm + 700), 12, GREEN, 8)
-	elif sim.gear < sim.spec.gears.size():
-		draw_arc(c, r, at.call(best - 150), at.call(best + 150), 8, GREEN, 8)
-	for k in range(0, int(top / 1000) + 1):
-		var dir := Vector2.from_angle(at.call(k * 1000.0))
-		draw_line(c + dir * (r - 14), c + dir * (r - 4), PAPER, 3)
-		_text(c + dir * (r - 30) + Vector2(0, 6), str(k), 20)
-	var needle := Vector2.from_angle(at.call(sim.rpm()))
-	draw_line(c - needle * 14, c + needle * (r - 8), RED, 5)
-	draw_circle(c, 36, INK)
-	_text(c + Vector2(0, 15), "N" if sim.gear == 0 else str(sim.gear), 40)
-	_text(c + Vector2(0, 74), "%d km/h" % (sim.v * 3.6), 20)
-	var flash := sim.gear > 0 and sim.gear < sim.spec.gears.size() and sim.rpm() > best - 350 and not sim.shifting()
-	draw_circle(c + Vector2(0, -r - 2), 13, INK)
-	draw_circle(c + Vector2(0, -r - 2), 10, (RED if sim.rpm() > best + 150 else GREEN) if flash else Color("2a2c36"))
+		_zone(revs, DIAL, (spec.launch_rpm - 700.0) / top, (spec.launch_rpm + 700.0) / top, GREEN)
+	elif sim.gear < spec.gears.size():
+		_zone(revs, DIAL, (best - 150.0) / top, (best + 150.0) / top, GREEN)
+	_marks(revs, DIAL, thousands * 2, 2, 1)
+	draw_string(_font, revs + Vector2(-50, 52), "x1000", HORIZONTAL_ALIGNMENT_CENTER, 100, 20, Color("9a9ca8"))
+	_needle(revs, DIAL, sim.rpm() / top)
+
+	# The speedometer ends where top gear does. Nobody gets past 300 on half a mile
+	var speed := middle + Vector2(120, 0)
+	var fastest := minf(spec.limiter / CarSim.RPM / (spec.gears[-1] * spec.final_drive) * spec.wheel_radius * 3.6, 300.0)
+	var each := 40 if fastest <= 240.0 else 60
+	var steps := ceili(fastest / each) * each / 20
+	_face(speed, DIAL)
+	_marks(speed, DIAL, steps, each / 20, each)
+	draw_string(_font, speed + Vector2(-50, 52), "km/h", HORIZONTAL_ALIGNMENT_CENTER, 100, 20, Color("9a9ca8"))
+	_needle(speed, DIAL, sim.v * 3.6 / (steps * 20.0))
+
+	# The gear, with an arrow when it is time for another one
+	var plate := middle + Vector2(0, 40)
+	_triangle(plate - Vector2(0, 42), 18, 11, _up_light(Color("33353f")))
+	_triangle(plate + Vector2(0, 40), 18, -11, _down_light(Color("33353f")))
+	_text(plate + Vector2(0, 14), "N" if sim.gear == 0 else str(sim.gear), 40)
+
+	if spec.boost > 0.0:
+		var pod := middle - Vector2(0, 66)
+		var most := ceilf(spec.boost + 0.1)
+		_face(pod, 40)
+		for i in int(most) + 2:
+			var dir := Vector2.from_angle(_angle(i / (most + 1.0)))
+			draw_line(pod + dir * 24, pod + dir * 34, PAPER, 3)
+		draw_arc(pod, 31, _angle(1.0 / (most + 1.0)), _angle((spec.boost + 1.0) / (most + 1.0)), 16, BLUE, 5)
+		_needle(pod, 40, (_bar + 1.0) / (most + 1.0))
+		draw_string(_font, pod + Vector2(-30, 32), "%.1f" % maxf(_bar, 0.0), HORIZONTAL_ALIGNMENT_CENTER, 60, 20, PAPER)
 
 func _draw_controls() -> void:
 	var stop := _pause_button()
@@ -180,8 +263,14 @@ func _draw_controls() -> void:
 	var b := _shift_button()
 	var label := "GO" if sim.gear == 0 else "SHIFT"
 	draw_circle(b, 88, PANEL)
-	draw_arc(b, 88, 0, TAU, 40, PAPER, 5)
+	draw_arc(b, 88, 0, TAU, 40, _up_light(PAPER), 5 if _up_light(PAPER) == PAPER else 9)
 	_text(b + Vector2(0, 11), label, 30)
+	if sim.gear > 1:
+		var d := _down_button()
+		draw_circle(d, 48, PANEL)
+		draw_arc(d, 48, 0, TAU, 32, _down_light(PAPER), 4)
+		_triangle(d - Vector2(0, 14), 16, -10, PAPER)
+		_text(d + Vector2(0, 24), "DOWN", 20)
 	if sim.spec.nitro > 0.0: # the ring is what is left in the bottle
 		var n := _nitro_button()
 		var full: float = clampf(sim.gas / maxf(sim.spec.nitro_time, 0.01), 0.0, 1.0) if sim.spec.nitro_time > 0.0 else 0.0

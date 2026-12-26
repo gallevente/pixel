@@ -81,7 +81,7 @@
 			"takes": [["noor", "Thank you. I'll give it a nicer history."]],
 			"cheated": [["noor", "I'll file that under: never again."]]}
 	],
-	"boss": {"id": "brown", "name": "Brown", "model": "civic89", "variant": "brown", "car": "Hondo Civet '89, golden. A 1.5 with a turbo, and he moved the power to all four wheels himself", "skill": 0.92, "prize": 9000, "mile": "1/2", "road": "concrete", "paint": "c4a874", "engine": "hondo15brown", "only_cars": true, "forgives": true, "anyone": true, "low": -40, "rims": {"style": "deep5", "inch": 15}, "looks": ["exhaust"], "effects": {"grip": 1.04, "mass": -60, "torque": -0.225},
+	"boss": {"id": "brown", "name": "Brown", "model": "civic89", "variant": "brown", "car": "Hondo Civet '89, golden. A 1.5 with a turbo, and he moved the power to all four wheels himself", "skill": 0.92, "prize": 9000, "mile": "1/2", "road": "concrete", "paint": "c4a874", "engine": "hondo15brown", "only_cars": true, "forgives": true, "anyone": true, "low": -40, "rims": {"style": "deep5", "inch": 15}, "looks": ["exhaust"], "effects": {"grip": 1.04, "mass": -60, "torque": -0.275},
 		"before": [["brown", "I don't care what they say about you. I care what you drive."], ["brown", "Eighty-nine. One and a half litres, a turbo, all four wheels. I put every part in there myself."], ["mia", "They say he built the Gyáli dam."], ["brown", "They say a lot of things. Keys on the crate."]],
 		"beaten": [["brown", "..."], ["brown", "Nobody has seen the back of this car since it was new."]],
 		"wins": [["brown", "Every gear to the limiter. That's how you thank an engine."]],

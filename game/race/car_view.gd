@@ -86,6 +86,17 @@ func _init(id: String, colors := {}, volume := 1.0, state := {}) -> void:
 	_squeal.stream = _voices.squeal
 	_engine.set_meta("gain", volume)
 
+## One tire out of wheels.glb. The premium brands have their name on it in white, all others are plain black.
+static func tire_model(kit: Node, d: Dictionary, line: String) -> Node3D:
+	var tire: Node3D = kit.find_child("tire_%d_%d_%d" % [d.w, d.a, d.inch], true, false).duplicate()
+	var writing := kit.find_child("writing_" + Game.market.line(line).get("brand", ""), true, false)
+	if writing:
+		writing = writing.duplicate()
+		writing.scale = Vector3(1.0, d.radius, d.radius)
+		writing.position.x = d.w / 2000.0 + 0.002
+		tire.add_child(writing)
+	return tire
+
 ## Puts the right tires on the right rims at their real size. The outside stays flush with the bodywork,
 ## so wider tires grow inwards and never stick out of the arches.
 func _fit_wheels(id: String, state: Dictionary) -> void:
@@ -101,7 +112,7 @@ func _fit_wheels(id: String, state: Dictionary) -> void:
 		var style: String = info.rim if own else car.parts.wheels.style
 		if own:
 			style = info.get("odd", {}).get(["fl", "fr", "rl", "rr"][i], style)
-		var tire: Node3D = kit.find_child("tire_%d_%d_%d" % [d.w, d.a, d.inch], true, false).duplicate()
+		var tire := tire_model(kit, d, car.parts.get("tires", {}).get("line", ""))
 		var rim: Node3D = kit.find_child("rim_" + {"steel": "steel_black"}.get(style, style) if not own else "rim_" + style, true, false).duplicate()
 		rim.scale = Vector3(d.w * 0.00096, d.inch * 0.0127, d.inch * 0.0127)
 		for part in [tire, rim]:

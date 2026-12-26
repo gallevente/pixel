@@ -1,7 +1,7 @@
 extends Node
 ## One drag race: the lights, the two cars, the weather and the time slip. The street comes from street.gd.
-## Touch: right thumb = gas (slide up for more), left thumb = GO / shift.
-## Keyboard: Up or W = full gas, Down or S = launch revs on the line and half gas after that, Space = GO / shift, Right or D = nitrous, Enter = again, Escape = pause.
+## Touch: right thumb = gas (slide up for more), left thumb = GO / shift, and the small button next to it = one gear down.
+## Keyboard: Up or W = full gas, Down or S = launch revs on the line and half gas after that, Space = GO / shift, Left or A = one gear down, Right or D = nitrous, Enter = again, Escape = pause.
 
 const LANE := 2.0
 const PITCH := 16.0 ## low enough to see the buildings, high enough to see roofs and hoods
@@ -74,6 +74,7 @@ func _ready() -> void:
 
 	_hud.distance = distance
 	_hud.shift_pressed.connect(_shift)
+	_hud.down_pressed.connect(_shift_down)
 	_hud.again_pressed.connect(restart)
 	_hud.home_pressed.connect(_go_home)
 	_hud.pause_pressed.connect(_pause)
@@ -93,12 +94,12 @@ func _pause() -> void:
 		return
 	_hud.release()
 	_hud.hide()
-	_menu.choices = [["GIVE UP: THE CAR IS LOST", _give_up]] if _keys else [["GIVE UP AND GO HOME", _give_up]] if _broken else [["RESTART RACE", restart], ["BACK TO GARAGE", _go_home]]
+	_menu.choices = [["GIVE UP: THE CAR IS LOST", _give_up]] if _keys else [["GIVE UP AND GO HOME", _give_up]] if _broken or player.over_rev > 0.0 else [["RESTART RACE", restart], ["BACK TO GARAGE", _go_home]]
 	get_tree().paused = true
 	_menu.open()
 
 func _give_up() -> void:
-	Game.after_race(player, false, 0.0, _failure)
+	Game.after_race(player, false, 0.0, _failure if _broken else {})
 	_go_home()
 
 func _go_home() -> void:
@@ -298,11 +299,26 @@ func _shift() -> void:
 		_shifts.append(player.last_shift)
 		_say(player.last_shift.to_upper() + (" SHIFT" if player.last_shift != "good" else " shift"), 0.9)
 
+## Saves a run after shifting too early. At the wrong speed it is a money shift, and the engine pays for it.
+func _shift_down() -> void:
+	if state == State.DONE or _me.has("finish") or player.gear < 2 or player.shifting():
+		return
+	var before := player.over_rev
+	player.shift_down()
+	if player.over_rev > before:
+		Game.play("bang")
+		_say("MONEY SHIFT! The engine felt that", 2.5)
+	else:
+		Game.play("shift")
+		_say("Down to %d" % player.gear, 0.9)
+
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event.pressed or event.echo:
 		return
 	if event.physical_keycode == KEY_SPACE:
 		_shift()
+	elif event.physical_keycode in [KEY_LEFT, KEY_A]:
+		_shift_down()
 	elif event.physical_keycode == KEY_ENTER and state == State.DONE and _hud.can_repeat:
 		restart()
 	elif event.physical_keycode == KEY_ESCAPE:
@@ -373,6 +389,8 @@ func _after_words(won: bool) -> void:
 		await _talk.play(lines)
 
 func _advice(launch: float, shifts: float, rest: float) -> String:
+	if player.over_rev > 0.0:
+		return "Money shift: you went down a gear while too fast for it. That cost the engine %d%% of its condition." % ceili(player.over_rev * Game.MONEY_SHIFT)
 	if foul:
 		return "You left before the green light. Wait for it, then tap GO."
 	if _broken:
@@ -391,7 +409,7 @@ func _advice(launch: float, shifts: float, rest: float) -> String:
 		return "Slow off the line. Launch with the needle in the green and give it more gas."
 	if worst == shifts:
 		if player.limiter_time > 0.3:
-			return "You sat on the rev limiter. Shift when the light turns green."
+			return "You sat on the rev limiter. Shift when the arrow turns green."
 		return "Your shifts cost you the most. Wait for the green mark on the dial."
 	return "Slow reaction. Watch the third amber, green comes half a second later."
 

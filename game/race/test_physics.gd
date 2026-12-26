@@ -109,6 +109,52 @@ func _init() -> void:
 			staged.step(DT)
 		check(absf(staged.rpm() - s.launch_rpm) < 300.0, "the launch key holds %.0f rpm, wanted %.0f" % [staged.rpm(), s.launch_rpm])
 
+	print("Going down a gear:")
+	var times := []
+	for rescue in [false, true]: # third gear far too early
+		var sim := CarSim.new(car)
+		sim.throttle = 0.5
+		for i in 240: sim.step(DT)
+		sim.shift_up()
+		sim.throttle = 0.6
+		var t := 0.0
+		while sim.x < 201.2:
+			if sim.gear == 1 and sim.v > 6.0: sim.shift_up()
+			elif sim.gear == 2 and sim.v > 7.0 and t < 6.0: sim.shift_up()
+			elif rescue and sim.gear == 3 and t > 6.0 and sim.v < 12.0: sim.shift_down()
+			elif sim.gear == 2 and t > 6.0 and sim.rpm() > car.shift_rpm(2): sim.shift_up()
+			if t > 3.0: sim.throttle = 1.0
+			sim.step(DT)
+			t += DT
+		times.append(t)
+		check(sim.over_rev == 0.0, "nothing gets hurt")
+	check(times[1] < times[0] - 0.2, "it saves a run after shifting too early (%.2f instead of %.2f)" % [times[1], times[0]])
+	var quick := CarSim.new(car)
+	quick.gear = 3
+	quick.v = 28.0
+	quick._ww = 28.0 / car.wheel_radius
+	quick._we = quick._ww * car.gears[2] * car.final_drive
+	quick.throttle = 1.0
+	quick.shift_down()
+	quick.shift_down() # still busy with the first one
+	check(quick.gear == 2 and quick.over_rev > 0.1, "at 100 km/h second gear is %.0f%% too much" % (quick.over_rev * 100.0))
+	var most := 0.0
+	for i in 120:
+		quick.step(DT)
+		most = maxf(most, quick.rpm())
+	check(most > car.limiter * 1.08 and quick.v < 28.0, "the wheels drag the engine to %.0f rpm, and the car slows down" % most)
+
+	print("Boost:")
+	var evo := CarSim.new(load("res://data/evo.tres"))
+	evo.gear = 3
+	evo.throttle = 1.0
+	evo._we = 1200.0 / CarSim.RPM
+	var low := evo.boost()
+	evo._we = 4500.0 / CarSim.RPM
+	check(low < 0.2 and absf(evo.boost() - evo.spec.boost) < 0.01, "%.1f bar at 1200 rpm, %.1f at 4500" % [low, evo.boost()])
+	evo.throttle = 0.0
+	check(evo.boost() < -0.5 and CarSim.new(car).spec.boost == 0.0, "vacuum with a closed throttle, and no gauge without a turbo")
+
 	var fine := run(car, 1.0, 1, 0.0, DT / 2.0)
 	check(absf(fine.t402 - best.t402) < 0.05, "half the time step gives the same result (%.3f vs %.3f)" % [fine.t402, best.t402])
 	print("FAILED: %d" % failed if failed else "ALL OK")

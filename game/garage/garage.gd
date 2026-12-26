@@ -933,7 +933,7 @@ func _offer_keys() -> void:
 	say("Two keys on a crate", [
 		"You put up:  %s" % _car_text(mine),
 		"%s:  %s%s" % [foe.name, _car_text(Game.stake()), ". That used to be yours" if Game.data.lost.get(foe.id, []) else ""],
-		"If both of you drive well, %s" % ("it's too close to call." if absf(gap) < 0.15 else "you are about %.1f s %s." % [absf(gap), "quicker" if gap < 0.0 else "too slow"]),
+		"If both of you drive well, %s" % ("it's too close to call." if absf(gap) < 0.15 else "you are about %.1f s %s.%s" % [absf(gap), "quicker" if gap < 0.0 else "too slow", " Not much, for one try." if gap < 0.0 and gap > -Game.edge() else ""]),
 		"Risk: %s." % Game.risk().word.to_lower()],
 		INK, [["PUT YOUR KEYS DOWN", _really], ["NOT TONIGHT", func() -> void: pass]])
 

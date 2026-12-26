@@ -124,5 +124,20 @@ func _run() -> void:
 	game.market.visit(bought)
 	check(game.market.buy(bought) and game.data.model == "loganov", "and can still be bought")
 
+	print("Tires on the car:")
+	var white := []
+	for line in [""] + game.tires.lines.map(func(l: Dictionary) -> String: return l.id): # "" is what it stood on when you bought it
+		var car: Dictionary = game.make_car("neo", "", 90.0)
+		if line:
+			car.parts.tires = game.market.build({job = "tires", line = line, size = game.tire_size(car)}, 90.0)
+		var view: Node3D = load("res://race/car_view.gd").new("neo", game.colors(car.color), 0.0, car)
+		var written: int = view.find_children("writing_*", "", true, false).size()
+		view.free()
+		if written == 4:
+			white.append(line)
+		elif written:
+			check(false, "%s has writing on %d wheels" % [line, written])
+	check(white == ["moc_season", "bad_sport", "moc_sport", "toy_semi", "pir_semi", "bad_rain", "moc_loose"], "white writing on all four of the premium brands, everything else is plain black: %s" % ", ".join(white))
+
 	print("FAILED: %d" % failed if failed else "ALL OK")
 	quit(1 if failed else 0)

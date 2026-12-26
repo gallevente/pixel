@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 197
+lines: 198
 ---
 # photo_booth.gd
 
-`game/garage/photo_booth.gd`, 197 lines
+`game/garage/photo_booth.gd`, 198 lines
 
 Takes pixel photos of parts, cars and people with a tiny camera of its own.
 

@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 1850
+lines: 1918
 ---
 # game.gd
 
-`game/game.gd`, 1850 lines
+`game/game.gd`, 1918 lines
 
 Everything that happens outside a race: money, clock, skills, jobs, wear and saving. Loaded once as the global "Game". No graphics here, so it can be tested on its own.
 
@@ -22,7 +22,9 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | Sound and settings | `play()` | Plays one of the sounds in game/sounds. |
 | Sound and settings | `first_car()` | The car you picked becomes yours, and makobook opens for real. |
 | Sound and settings | `skip_choice()` | For tests and for trying things out: the tired Corsetta that everything was tuned with, and €300. |
-| Sound and settings | `_try_chapter_two()` | For trying things out: starts the morning after Kevin, with a decent car. Never saves, so your own game is safe. |
+| Sound and settings | `play_chapter()` | Leaves this game as it is and goes to the test game of a chapter, 1 to 3: a clean start, or where you left it. Each chapter has a file of its own, so your own game is never touched. |
+| Sound and settings | `chapter_day()` | The day a chapter's test game is on, 0 if there is none. |
+| Sound and settings | `_try_chapter_two()` | The morning after Kevin, with a decent car. Goes on top of a new game. |
 | Sound and settings | `_try_chapter_three()` | The same for the Harbour: the morning after Frau Diesel, with a good car and a second one to bet. |
 | Sound and settings | `is_fresh()` | Nothing has happened in this game yet. |
 | Sound and settings | `start_over()` | A new game. The old one is kept as a copy, under a name that is never used twice. |
@@ -81,6 +83,7 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | Races for cars, and what people think of you | `_car_of()` | The car of a racer as a real one, with everything that is on it, ready to change hands. |
 | Races for cars, and what people think of you | `spec_of()` | Everything a car of yours can do, also while you are in another one. |
 | Races for cars, and what people think of you | `bet_gap()` | How many seconds you are behind when both drive well, in the cars that would be on the line. Less than zero is good. |
+| Races for cars, and what people think of you | `edge()` | Being just as quick won't do when you get one try and your car is gone if you lose. Measured on Brown's half mile: a good driver loses 1.1 s on a perfect run with rear-wheel drive, a very good one 0.4 s, and with four driven wheels hardly anything. |
 | Races for cars, and what people think of you | `put_keys_down()` | Both keys are on the crate. From here on there is no way back, not even by closing the game. |
 | Races for cars, and what people think of you | `take_prize()` | You won: the car comes home, or is sold on the quay for half of what it is worth. Returns the money. |
 | Races for cars, and what people think of you | `settle()` | You lost: hand over the car you raced in, or keep it and lose your name. |

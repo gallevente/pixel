@@ -3,6 +3,16 @@ tags: [project]
 ---
 # Game test
 
+**26 December 2026: Brown is no longer a wall.** Two bots had stood in front of [[Brown]] for about 145 days. The hint told them "Your car can do it" while their car was only just as quick, which is no reason to bet it, and it named no upgrade any more. Now the hint asks for a safe margin, names what helps, and compares cars for sale with your own parts on them. Brown does 20.3 s instead of 19.8. The bot itself also had a mistake: with a spare car at home it switched to the spare instead of the car it had just bought.
+
+| First car | Finished | Beat Brown with |
+|---|---|---|
+| [[Corsetta]] | day 66, 91 races | [[Audax 6A]] 4.2 V8 with a turbo, first try |
+| [[Swallow]] | day 107, 124 races | [[Evo]] VIII with a turbo, first try |
+| [[Loganov]] | day 88, 136 races | [[Audax 6A]] with the RS 4.2 biturbo, first try |
+
+No errors in any of them. All three won with four driven wheels. With rear-wheel drive he is still hard: in tries that started right in front of him, a [[Neo]] won one of two, and a 370 Zett had to wait until a car with four driven wheels was for sale.
+
 **20 December 2026: all three chapters.** The bot now plays from the empty driveway to [[Brown]]: it keeps a spare car for him, races him for cars only when it is clearly quicker with the cars really on the crate, hands over the keys when it loses, gives Dominik's car back, and bids on [[Containers]] it can read.
 
 | Run | Result |

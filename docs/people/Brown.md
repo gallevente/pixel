@@ -3,7 +3,7 @@ tags: [person, boss]
 rank: 20
 prize: 9000
 race: "1/2"
-flawless_s: 19.82
+flawless_s: 20.29
 ---
 # Brown
 
@@ -17,11 +17,11 @@ flawless_s: 19.82
 | Race | 1/2 mile on concrete slabs |
 | First win | only for cars: the car itself |
 | Rematch | none, only for cars |
-| Power and weight | 333 hp, 985 kg |
-| Flawless in this car | 19.82 s |
+| Power and weight | 312 hp, 985 kg |
+| Flawless in this car | 20.29 s |
 | Driving skill | 92% |
 
-Changed on the car: -60 kg, -22% torque, tires with grip 1.04, engine: Hondo 1.5 16V Turbo, Brown's. Looks: deep dish fives with a polished lip, 15 inch, lowered 40 mm, sport exhaust.
+Changed on the car: -60 kg, -28% torque, tires with grip 1.04, engine: Hondo 1.5 16V Turbo, Brown's. Looks: deep dish fives with a polished lip, 15 inch, lowered 40 mm, sport exhaust.
 
 ## Before the race
 

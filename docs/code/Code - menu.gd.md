@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 159
+lines: 185
 ---
 # menu.gd
 
-`game/garage/menu.gd`, 159 lines
+`game/garage/menu.gd`, 185 lines
 
 Title screen, settings and the pause menu during a race. Keeps working while the game is paused.
 
@@ -18,6 +18,7 @@ Title screen, settings and the pause menu during a race. Keeps working while the
 
 | Part | Function | What it does |
 |---|---|---|
+|  | `_chapters()` | For testing: every chapter from a clean start, or on from where you left it. |
 |  | `_sound_and_screen()` | redraw: the page to build again after a change. |
 
 Back to [[Architecture]] or [[Code files]].

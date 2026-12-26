@@ -53,7 +53,7 @@ Fifty names, sprayed on the wall under the ring road bridge. [[Mia]] keeps it. B
 | 23 | [[Linh]] | [[RZ-7]] | 1/2 | Concrete slabs | €6300 | 20.60 s |
 | 22 | [[Balti]] | [[370 Zett]] | 1/4 | Asphalt | €7000 | 13.06 s |
 | 21 | [[Noor]] | [[Skyliner]] | 1/4 | Concrete slabs | €8000 | 13.40 s |
-| 20 | [[Brown]] (boss) | [[Civet '89]] | 1/2 | Concrete slabs | €9000 | 19.82 s |
+| 20 | [[Brown]] (boss) | [[Civet '89]] | 1/2 | Concrete slabs | €9000 | 20.29 s |
 
 *Flawless* is what that car could do in perfect hands. The racers make mistakes, so you can win with a slightly slower car.
 

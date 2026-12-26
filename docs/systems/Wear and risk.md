@@ -14,9 +14,12 @@ Every part has a **condition** from 0 to 100%. Racing lowers it, and how you dri
 | Timing belt | 0.5% | |
 | Driveshafts | 0.5% | Very grippy tires |
 | Gearbox | 0.4% | Bad shifts |
-| Engine | 0.4% | The limiter, aggressive ignition, old oil (twice as fast) |
+| Engine | 0.4% | The limiter, aggressive ignition, old oil (twice as fast), and a money shift |
 
 Badly fitted parts wear up to twice as fast, and so do parts with a [[Hidden faults|hidden fault]].
+
+> [!danger] The money shift
+> Going down a gear while too fast for it throws the engine past its limiter. Every percent of revs too many costs it half a percent of condition, so third to second at full revs is about 25% gone.
 
 ## What it costs
 
