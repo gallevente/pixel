@@ -21,7 +21,7 @@ flawless_s: 22.43
 | Flawless in this car | 22.43 s |
 | Driving skill | 90% |
 
-Changed on the car: -40 kg, -12% torque, tires with grip 0.96, engine: Bayern M 4.9 V8. Looks: BBQ mesh wheels, 18 inch, body kit: lip, skirts, diffuser, sport exhaust.
+Changed on the car: -40 kg, -12% torque, tires with grip 0.96, engine: Bayern M 4.9 V8. Looks: BBQ mesh wheels, 18 inch, body kit: B-Technik front lip, B-Technik side skirts, B-Technik diffuser, sport exhaust.
 
 ## Before the race
 

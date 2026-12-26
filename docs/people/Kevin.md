@@ -21,7 +21,7 @@ flawless_s: 16.93
 | Flawless in this car | 16.93 s |
 | Driving skill | 85% |
 
-Changed on the car: +20 kg, +58% torque, +24% at high revs, tires with grip 1.12. Looks: Chinese replicas, 18 inch, body kit: lip, skirts, diffuser, wing, sport exhaust, purple underglow and a wall of bass.
+Changed on the car: +20 kg, +58% torque, +24% at high revs, tires with grip 1.12. Looks: Chinese replicas, 18 inch, body kit: Rocket Rabbit front bumper, Rocket Rabbit rear bumper, Rocket Rabbit front lip, Rocket Rabbit side skirts, Rocket Rabbit diffuser, Rocket Rabbit wing, sport exhaust, purple underglow and a wall of bass.
 
 ## Before the race
 

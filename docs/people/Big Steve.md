@@ -21,7 +21,7 @@ flawless_s: 12.85
 | Flawless in this car | 12.85 s |
 | Driving skill | 68% |
 
-Changed on the car: -70 kg, +9% torque, +5% at high revs, tires with grip 0.91. Looks: original alloys, 16 inch, body kit: lip, skirts, diffuser, wing, sport exhaust.
+Changed on the car: -70 kg, +9% torque, +5% at high revs, tires with grip 0.91. Looks: original alloys, 16 inch, body kit: Riegel front bumper, Riegel rear bumper, Riegel front lip, Riegel side skirts, GSY Dream diffuser, Gruppe R wing, sport exhaust.
 
 ## Before the race
 

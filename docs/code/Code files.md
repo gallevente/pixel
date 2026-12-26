@@ -3,19 +3,19 @@ tags: [code]
 ---
 # Code files
 
-22 scripts, 9365 lines. How they fit together: [[Architecture]] and [[Code map.canvas|Code map]].
+22 scripts, 9549 lines. How they fit together: [[Architecture]] and [[Code map.canvas|Code map]].
 
 | Script | Lines | What it is |
 |---|---|---|
-| [[Code - game.gd]] | 1918 | Everything that happens outside a race: money, clock, skills, jobs, wear and saving. |
-| [[Code - test_garage.gd]] | 1028 | Run: godot --headless --path game --script res://test_garage.gd Checks jobs, skills, wear, tuning and saving. |
+| [[Code - game.gd]] | 1946 | Everything that happens outside a race: money, clock, skills, jobs, wear and saving. |
+| [[Code - test_garage.gd]] | 1097 | Run: godot --headless --path game --script res://test_garage.gd In three parts at the same time, half a minute each: add -- basics, -- types or -- later Checks jobs, skills, wear, tuning and saving. |
 | [[Code - garage.gd]] | 1095 | The driveway: your car on the left, what you can do with it on the right. |
-| [[Code - market.gd]] | 640 | Buying and selling: Makobook ads, haggling, visits, Tunershop orders and the forum. |
-| [[Code - test_harbour.gd]] | 587 | Run: godot --headless --path game --script res://test_harbour.gd Chapter three: nitrous, reputation, races for cars, Dino, Kostas and Dominik, Brown, containers, carbon and the race gearbox. |
+| [[Code - market.gd]] | 675 | Buying and selling: Makobook ads, haggling, visits, Tunershop orders and the forum. |
+| [[Code - test_harbour.gd]] | 607 | Run: godot --headless --path game --script res://test_harbour.gd Chapter three: nitrous, reputation, races for cars, Dino, Kostas and Dominik, Brown, containers, carbon and the race gearbox. |
+| [[Code - phone.gd]] | 584 | Your phone: Makobook, Tunershop, ShitboxForum and your own parts. |
 | [[Code - test_play.gd]] | 638 | A bot that plays the whole game with the real screens: it buys a car, follows the hints, works, races and sleeps. |
-| [[Code - phone.gd]] | 555 | Your phone: Makobook, Tunershop, ShitboxForum and your own parts. |
 | [[Code - race.gd]] | 435 | One drag race: the lights, the two cars, the weather and the time slip. |
-| [[Code - car_view.gd]] | 336 | Shows a CarSim: model, wheels, body movement, smoke and sound. |
+| [[Code - car_view.gd]] | 339 | Shows a CarSim: model, wheels, body movement, smoke and sound. |
 | [[Code - hud.gd]] | 316 | Dials, lights, touch controls and the time slip. |
 | [[Code - street.gd]] | 275 | Puts a street together from the models of a district: road, buildings, props, lamps and the crowd. |
 | [[Code - photo_booth.gd]] | 198 | Takes pixel photos of parts, cars and people with a tiny camera of its own. |

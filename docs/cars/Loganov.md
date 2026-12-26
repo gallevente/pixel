@@ -27,7 +27,7 @@ quarter_s: 20.09
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+All of them look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -52,14 +52,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **185/65 R15**. These sizes fit: 185/65 R15, 195/60 R15, 185/55 R15, 205/55 R15, 195/55 R16, 205/50 R16, 195/45 R16, 205/45 R17. See [[Tires]] and [[Wheels]].
 
-## Body kit: Cupa
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €60 |
-| Side skirts | €75 |
-| Diffuser | €65 |
-| Wing | €85 |
+| Piece | Cupa | Sport | Garazs Design | Gruppe R |
+|---|---|---|---|---|
+| Front bumper | - | €190 | €130 | €170 |
+| Rear bumper | - | €210 | €145 | €180 |
+| Front lip | €60 | - | €65 | €85 |
+| Side skirts | €75 | €120 | €85 | €105 |
+| Diffuser | €65 | - | - | €90 |
+| Wing | €85 | €135 | €95 | €120 |
 
 More in [[Body kits]].
 

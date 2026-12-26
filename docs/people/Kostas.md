@@ -21,7 +21,7 @@ flawless_s: 9.28
 | Flawless in this car | 9.28 s |
 | Driving skill | 88% |
 
-Changed on the car: -60 kg, +48% torque, tires with grip 1.21, engine: Merkedis 2.5-16. Looks: flat disc wheels, 15 inch, body kit: lip, skirts, sport exhaust.
+Changed on the car: -60 kg, +48% torque, tires with grip 1.21, engine: Merkedis 2.5-16. Looks: flat disc wheels, 15 inch, body kit: Evo Zwei front lip, Evo Zwei side skirts, sport exhaust.
 
 ## Before the race
 

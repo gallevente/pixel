@@ -155,7 +155,7 @@ func new_game() -> void:
 		rep = 50, bet = {}, # street reputation, and the race for cars that is going on: {i, foe, state = racing, won or lost}
 		stakes = {}, lost = {}, bet_done = [], refused = [], # racer -> the car they put up, the cars of yours they drive, who has lost theirs, whom you didn't pay
 		shunned = [], dominik = "", lots = {}, # who didn't pay you, what you did with Dominik's car (friend, kept or sold), today's containers
-		stash = [], ads = [], orders = [], selling = [], threads = [], news = [], next_uid = 0,
+		stash = [], ads = [], orders = [], selling = [], threads = [], news = [], next_uid = 0, trims = true,
 	}
 	var car := make_car("corsetta", "") # nobody sees this one. The rules always need a car, until you buy yours
 	car.parts = {
@@ -305,6 +305,9 @@ func load_game() -> void:
 			for car in [data] + data.garage:
 				car.merge({best_quarter = 0.0, best_half = 0.0, variant = "", fathers = false})
 			_for_each_car(_modernize)
+			if not loaded.get("trims", false): # from before the sport models had their own bumpers
+				_for_each_car(_add_trim)
+				data.trims = true
 			rival = next_rival()
 			market.modernize()
 			return
@@ -331,6 +334,10 @@ func make_car(id: String, color: String, condition := 50.0, variant := "") -> Di
 		tune.final = engines[engine].final
 	for slot in cars[id].get("comes_with", []): # a wing from the factory
 		parts[slot] = market.build({job = slot, model = id}, parts.engine.condition)
+	for make in market.kit_makes(id, trim_of(id, variant)): # the figures of this type were measured with its trim on, so it changes none of them
+		var piece := market.build(make, parts.engine.condition)
+		piece.effects = parts.get(make.job, {}).get("effects", {})
+		parts[make.job] = piece
 	return {model = id, variant = variant, color = color, parts = parts, paint = {}, removed = [], tune = tune, working = {}, best = 0.0, best_quarter = 0.0, best_half = 0.0, fathers = false}
 
 ## Saves from before tire sizes and fitted body kits.
@@ -344,7 +351,17 @@ func _modernize() -> void:
 	if p.has("wheels") and not p.wheels.has("style"):
 		p.wheels.merge({style = "original" if p.wheels.get("look", "") == "wheel_original" else "replica", inch = size_of(cars[data.model].tire).inch})
 
+func _add_trim() -> void:
+	var new: Dictionary = make_car(data.model, "", data.parts.engine.condition, data.variant).parts
+	for slot in Market.KIT_NAMES:
+		if new.has(slot) and not data.parts.has(slot):
+			data.parts[slot] = new[slot]
+
 # --- Types ------------------------------------------------------------------
+
+## The body kit pieces this type left the factory with, see kit_makes() in market.gd.
+func trim_of(id: String, variant: String) -> Array:
+	return variants[id].types.get(variant, {}).get("comes_with", [])
 
 func type_of(car: Dictionary = data) -> Dictionary:
 	return variants[car.model].types.get(car.get("variant", ""), variants[car.model].types[""])
@@ -1088,18 +1105,22 @@ func stake(i := rival) -> Dictionary:
 		data.stakes[who.id] = _car_of(who)
 	return data.stakes[who.id]
 
+func _type_of_racer(who: Dictionary) -> String:
+	var type: String = who.get("variant", "")
+	for t in variants[who.model].get("types", {}):
+		if not type and who.get("engine", "") and engine_id(who.model, t) == who.engine and not variants[who.model].types[t].has("drive"):
+			type = t
+	return type
+
 ## The car of a racer as a real one, with everything that is on it, ready to change hands.
 func _car_of(who: Dictionary) -> Dictionary:
 	var engine: String = who.get("engine", "")
-	var type: String = who.get("variant", "")
-	for t in variants[who.model].types:
-		if not type and engine and engine_id(who.model, t) == engine and not variants[who.model].types[t].has("drive"):
-			type = t
+	var type := _type_of_racer(who)
 	var car := make_car(who.model, who.paint, 78.0, type)
 	if engine and engine != engine_id(who.model, type): # it wasn't born with this one
 		car.parts.engine.merge({name = engines[engine].name, engine = engine}, true)
 		car.tune.final = engines[engine].final
-	var makes: Array = who.get("kit", []).map(func(slot: String) -> Dictionary: return {job = slot, model = who.model})
+	var makes := market.kit_makes(who.model, who.get("kit", []))
 	makes.append_array([{job = "intake", product = 0}, {job = "ecu", product = 0}, {job = "clutch", product = 2}, {job = "shafts", product = 1}]) # a car worth betting is built to last
 	if "exhaust" in who.get("looks", []):
 		makes.append({job = "exhaust", product = 0})
@@ -1215,7 +1236,9 @@ func options(j: Dictionary) -> Array:
 		var good := func(i: Dictionary) -> bool: return misfit(i) == "" and i.get("condition", 100.0) >= 40.0
 		var out: Array = mine.filter(good)
 		if j.get("kit", false):
-			out.append(_new({job = j.id, model = data.model}))
+			for kit in Market.KITS:
+				if j.id in Market.KITS[kit].pieces:
+					out.append(_new({job = j.id, model = data.model, kit = kit}))
 		for i in j.get("products", []).size():
 			if unlocked(j.products[i]):
 				out.append(_new({job = j.id, product = i}))
@@ -1284,15 +1307,17 @@ func misfit(item: Dictionary) -> String:
 func rim(design: String) -> Dictionary:
 	return tires.rims.get(design, {name = "Original wheels", style = 0})
 
+const KIT_STYLE := {"fbumper": 6.0, "rbumper": 6.0, "lip": 9.0, "skirts": 9.0, "diffuser": 9.0, "wing": 9.0}
+
 ## How much people turn their heads, from 0 to about 100. The crowd tips for it.
 func style(car: Dictionary = data) -> int:
 	var p: Dictionary = car.parts
 	var points := maxf(rim_inch(car) - size_of(cars[car.model].tire).inch, 0.0) * 6.0
 	if p.has("wheels"):
 		points += rim(p.wheels.style).style
-	for slot in ["lip", "skirts", "diffuser", "wing"]:
+	for slot in KIT_STYLE:
 		if p.has(slot):
-			points += 9.0 * p[slot].fit / 100.0
+			points += KIT_STYLE[slot] * p[slot].fit / 100.0
 	if p.has("exhaust"):
 		points += 3.0
 	for slot in ["carbon_hood", "carbon_lid", "carbon_doors"]: # carbon is carbon, painted or not
@@ -1310,8 +1335,11 @@ func rival_state(who: Dictionary) -> Dictionary:
 	if who.has("yours"):
 		return who.yours
 	var parts := {engine = {engine = who.get("engine", "")}}
-	for look in who.get("looks", []) + who.get("kit", []) + cars[who.model].get("comes_with", []):
+	for look in who.get("looks", []):
 		parts[look] = {look = look, fit = 100.0}
+	if who.model in variants: # what it came with, and what they put on instead
+		for make in market.kit_makes(who.model, cars[who.model].get("comes_with", []) + trim_of(who.model, _type_of_racer(who)) + who.get("kit", [])):
+			parts[make.job] = {look = make.kit + "_" + make.job if make.kit else make.job, fit = 100.0}
 	if who.has("rims"):
 		parts.wheels = who.rims
 		for s in cars[who.model].sizes:

@@ -21,7 +21,7 @@ flawless_s: 22.86
 | Flawless in this car | 22.86 s |
 | Driving skill | 85% |
 
-Changed on the car: -60 kg, -4% torque, tires with grip 0.98, engine: Porsha S 3.2 flat six 260. Looks: BBQ mesh wheels, 18 inch, body kit: lip, skirts, diffuser, wing, sport exhaust.
+Changed on the car: -60 kg, -4% torque, tires with grip 0.98, engine: Porsha S 3.2 flat six 260. Looks: BBQ mesh wheels, 18 inch, body kit: Aerokit front lip, Aerokit side skirts, Aerokit diffuser, Aerokit wing, sport exhaust.
 
 ## Before the race
 

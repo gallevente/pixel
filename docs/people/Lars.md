@@ -21,7 +21,7 @@ flawless_s: 16.98
 | Flawless in this car | 16.98 s |
 | Driving skill | 80% |
 
-Changed on the car: -80 kg, -12% torque, tires with grip 0.94, engine: Volkswerk 1.3 G. Looks: BBQ mesh wheels, 15 inch, body kit: lip, wing, sport exhaust.
+Changed on the car: -80 kg, -12% torque, tires with grip 0.94, engine: Volkswerk 1.3 G. Looks: BBQ mesh wheels, 15 inch, body kit: Pappe Sport front lip, Pappe Sport wing, sport exhaust.
 
 ## Before the race
 

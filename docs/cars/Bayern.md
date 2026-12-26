@@ -27,7 +27,7 @@ quarter_s: 18.25
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+These come with the M trim: M Coupe 3.0, M Coupe 3.2, M Coupe GT. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -54,14 +54,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **205/60 R15**. These sizes fit: 195/60 R15, 205/55 R15, 205/60 R15, 195/55 R16, 205/50 R16, 205/55 R16, 225/50 R16, 205/45 R17, 215/45 R17, 225/45 R17, 215/35 R18, 225/35 R18, 225/40 R18. See [[Tires]] and [[Wheels]].
 
-## Body kit: B-Paket
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €130 |
-| Side skirts | €170 |
-| Diffuser | €130 |
-| Wing | €220 |
+| Piece | B-Paket | M | Riegel | Rocket Rabbit |
+|---|---|---|---|---|
+| Front bumper | - | €415 | €285 | €365 |
+| Rear bumper | - | €415 | €285 | €365 |
+| Front lip | €130 | - | €145 | €180 |
+| Side skirts | €170 | €270 | €185 | €240 |
+| Diffuser | €130 | - | - | €180 |
+| Wing | €220 | €350 | €240 | €310 |
 
 More in [[Body kits]].
 

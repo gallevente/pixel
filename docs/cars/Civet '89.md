@@ -27,7 +27,7 @@ quarter_s: 19.17
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+All of them look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -51,14 +51,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **175/70 R13**. These sizes fit: 175/70 R13, 165/65 R14, 175/60 R14, 175/65 R14, 185/60 R14, 175/55 R15, 185/55 R15, 195/50 R15, 185/45 R16, 195/45 R16, 195/40 R17, 205/40 R17. See [[Tires]] and [[Wheels]].
 
-## Body kit: Kanjo Line
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €75 |
-| Side skirts | €95 |
-| Diffuser | €80 |
-| Wing | €90 |
+| Piece | Kanjo Line | SiX | BM Sports | Gruppe R |
+|---|---|---|---|---|
+| Front bumper | - | €240 | €165 | €210 |
+| Rear bumper | - | €255 | €175 | €225 |
+| Front lip | €75 | - | €85 | €105 |
+| Side skirts | €95 | €150 | €105 | €135 |
+| Diffuser | €80 | - | - | €110 |
+| Wing | €90 | €145 | €100 | €125 |
 
 More in [[Body kits]].
 

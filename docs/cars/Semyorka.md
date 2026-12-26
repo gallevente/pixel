@@ -27,7 +27,7 @@ quarter_s: 21.25
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+All of them look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -51,14 +51,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **175/70 R13**. These sizes fit: 175/70 R13, 165/65 R13, 175/60 R14, 185/60 R14, 185/55 R14, 195/50 R15, 185/55 R15, 195/45 R16, 195/40 R17. See [[Tires]] and [[Wheels]].
 
-## Body kit: Boyevoy
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €55 |
-| Side skirts | €70 |
-| Diffuser | €60 |
-| Wing | €80 |
+| Piece | Boyevoy | VFTZ | Garazs Design | Gruppe R |
+|---|---|---|---|---|
+| Front bumper | - | €175 | €120 | €155 |
+| Rear bumper | - | €190 | €130 | €170 |
+| Front lip | €55 | - | €60 | €75 |
+| Side skirts | €70 | €110 | €75 | €100 |
+| Diffuser | €60 | - | - | €85 |
+| Wing | €80 | €130 | €90 | €110 |
 
 More in [[Body kits]].
 

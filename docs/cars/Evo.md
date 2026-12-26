@@ -27,7 +27,7 @@ quarter_s: 14.97
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+These come with the MR trim: VIII MR. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -48,14 +48,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **235/45 R17**. These sizes fit: 225/50 R16, 225/45 R17, 235/45 R17, 235/40 R18, 225/40 R18, 245/40 R18. See [[Tires]] and [[Wheels]].
 
-## Body kit: Ralliwerk
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €300 |
-| Side skirts | €340 |
-| Diffuser | €300 |
-| Wing | €420 |
+| Piece | Ralliwerk | MR | BM Sports | Gruppe R |
+|---|---|---|---|---|
+| Front bumper | - | €960 | €660 | €840 |
+| Rear bumper | - | €960 | €660 | €840 |
+| Front lip | €300 | - | €330 | €420 |
+| Side skirts | €340 | €545 | €375 | €475 |
+| Diffuser | €300 | - | - | €420 |
+| Wing | €420 | €670 | €460 | €590 |
 
 More in [[Body kits]].
 

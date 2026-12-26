@@ -27,7 +27,7 @@ quarter_s: 18.42
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+All of them look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -61,14 +61,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **205/55 R16**. These sizes fit: 195/60 R15, 205/55 R15, 205/60 R15, 195/55 R16, 205/50 R16, 205/55 R16, 225/50 R16, 205/45 R17, 215/45 R17, 225/45 R17, 215/35 R18, 225/35 R18, 225/40 R18. See [[Tires]] and [[Wheels]].
 
-## Body kit: S-Lime
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €120 |
-| Side skirts | €150 |
-| Diffuser | €125 |
-| Wing | €90 |
+| Piece | S-Lime | RS | Riegel | DTW Cup |
+|---|---|---|---|---|
+| Front bumper | - | €385 | €265 | €335 |
+| Rear bumper | - | €400 | €275 | €350 |
+| Front lip | €120 | - | €130 | €170 |
+| Side skirts | €150 | €240 | €165 | €210 |
+| Diffuser | €125 | - | - | €175 |
+| Wing | €90 | €145 | €100 | €125 |
 
 More in [[Body kits]].
 

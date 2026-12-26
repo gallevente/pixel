@@ -21,7 +21,7 @@ flawless_s: 14.3
 | Flawless in this car | 14.30 s |
 | Driving skill | 86% |
 
-Changed on the car: -80 kg, +58% torque, tires with grip 1.16, engine: Toyama 1.6 20V Blacktop, turbo at 0.8 bar. Looks: original alloys, 16 inch, body kit: lip, skirts, wing, sport exhaust.
+Changed on the car: -80 kg, +58% torque, tires with grip 1.16, engine: Toyama 1.6 20V Blacktop, turbo at 0.8 bar. Looks: original alloys, 16 inch, body kit: G6R front bumper, G6R rear bumper, TTO Rally front lip, TTO Rally side skirts, TTO Rally wing, sport exhaust.
 
 ## Before the race
 

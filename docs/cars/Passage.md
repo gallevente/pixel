@@ -27,7 +27,7 @@ quarter_s: 18.55
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+All of them look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -59,14 +59,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **195/65 R15**. These sizes fit: 195/65 R15, 205/60 R15, 205/55 R16, 225/50 R16, 215/45 R17, 225/45 R17, 235/40 R18, 225/40 R18. See [[Tires]] and [[Wheels]].
 
-## Body kit: Highline
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €95 |
-| Side skirts | €125 |
-| Diffuser | €100 |
-| Wing | €95 |
+| Piece | Highline | R-Lime | Riegel | DTW Cup |
+|---|---|---|---|---|
+| Front bumper | - | €305 | €210 | €265 |
+| Rear bumper | - | €320 | €220 | €280 |
+| Front lip | €95 | - | €105 | €135 |
+| Side skirts | €125 | €200 | €140 | €175 |
+| Diffuser | €100 | - | - | €140 |
+| Wing | €95 | €150 | €105 | €135 |
 
 More in [[Body kits]].
 

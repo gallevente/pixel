@@ -27,7 +27,7 @@ quarter_s: 18.23
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+These come with the GT-R trim: GT-R. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -48,14 +48,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **225/45 R17**. These sizes fit: 195/55 R16, 205/55 R16, 225/50 R16, 225/55 R16, 205/45 R17, 215/45 R17, 225/45 R17, 235/45 R17, 245/45 R17, 225/35 R18, 225/40 R18, 235/40 R18, 245/40 R18, 245/35 R18. See [[Tires]] and [[Wheels]].
 
-## Body kit: Zet-Tune
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €380 |
-| Side skirts | €420 |
-| Diffuser | €360 |
-| Wing | €400 |
+| Piece | Zet-Tune | GT-R | BM Sports | Rocket Rabbit |
+|---|---|---|---|---|
+| Front bumper | - | €1215 | €835 | €1065 |
+| Rear bumper | - | €1150 | €790 | €1010 |
+| Front lip | €380 | - | €420 | €530 |
+| Side skirts | €420 | €670 | €460 | €590 |
+| Diffuser | €360 | - | - | €505 |
+| Wing | €400 | €640 | €440 | €560 |
 
 More in [[Body kits]].
 

@@ -1,16 +1,16 @@
 ---
 tags: [code]
-lines: 640
+lines: 675
 ---
 # market.gd
 
-`game/market.gd`, 640 lines
+`game/market.gd`, 675 lines
 
 Buying and selling: Makobook ads, haggling, visits, Tunershop orders and the forum. Works on the save game in Game.data. No graphics here. 
 
 **Uses:** [[Code - game.gd]]
 
-**Used by:** [[Code - game.gd]] · [[Code - garage.gd]] · [[Code - phone.gd]]
+**Used by:** [[Code - game.gd]] · [[Code - garage.gd]] · [[Code - phone.gd]] · [[Code - test_garage.gd]] · [[Code - test_harbour.gd]]
 
 **Reads:** `data/makobook.json`, see [[Data files]]
 
@@ -19,6 +19,9 @@ Buying and selling: Makobook ads, haggling, visits, Tunershop orders and the for
 | Part | Function | What it does |
 |---|---|---|
 | Items | `build()` | Makes a part from a short description: {job, line, size}, {job, style, inch}, {job, model}, {job, engine} or {job, product}. |
+| Items | `kit_price()` | Bumpers cost twice what goes under them. |
+| Items | `kit_makes()` | "wing" or "street_wing", as in the kit's model, to what build() needs. "sport" alone is every piece of it. |
+| Items | `_any_kit()` | Any kit that has this piece. The plain ones are everywhere, the wild ones are rare. |
 | Items | `tire_price()` | Bigger and wider costs more, as everywhere. |
 | Items | `modernize()` | Saves from before tire sizes and fitted body kits: old style parts are swapped for what they would be now. |
 | Items | `value()` | What an honest person would pay for it used. |

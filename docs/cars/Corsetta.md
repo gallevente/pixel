@@ -27,7 +27,7 @@ quarter_s: 21.03
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+These come with the GSX trim: 1.8 GSX. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -56,14 +56,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **165/65 R14**. These sizes fit: 155/70 R13, 165/65 R13, 155/65 R14, 165/65 R14, 175/60 R14, 185/55 R14, 185/60 R14, 165/55 R15, 175/55 R15, 185/55 R15, 195/50 R15, 185/45 R16, 195/45 R16, 195/40 R17, 205/40 R17. See [[Tires]] and [[Wheels]].
 
-## Body kit: GSY Dream
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €55 |
-| Side skirts | €70 |
-| Diffuser | €60 |
-| Wing | €95 |
+| Piece | GSY Dream | GSX | Riegel | Gruppe R |
+|---|---|---|---|---|
+| Front bumper | - | €175 | €120 | €155 |
+| Rear bumper | - | €190 | €130 | €170 |
+| Front lip | €55 | - | €60 | €75 |
+| Side skirts | €70 | €110 | €75 | €100 |
+| Diffuser | €60 | - | - | €85 |
+| Wing | €95 | €150 | €105 | €135 |
 
 More in [[Body kits]].
 

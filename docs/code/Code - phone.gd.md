@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 555
+lines: 584
 ---
 # phone.gd
 
-`game/garage/phone.gd`, 555 lines
+`game/garage/phone.gd`, 584 lines
 
 Your phone: Makobook, Tunershop, ShitboxForum and your own parts. Fills the garage's side panel. The rules are in market.gd.
 
@@ -20,7 +20,7 @@ Your phone: Makobook, Tunershop, ShitboxForum and your own parts. Fills the gara
 |---|---|---|
 | Building blocks | `_row()` | A list row with a photo, two lines of text and something on the right. |
 | Building blocks | `go()` | Opens Makobook or Tunershop from a job. |
-| Pages | `_choices()` | One toggle button per choice, three to a row. |
+| Pages | `_choices()` | One toggle button per choice. |
 
 Back to [[Architecture]] or [[Code files]].
 

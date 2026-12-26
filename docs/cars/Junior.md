@@ -27,7 +27,7 @@ quarter_s: 18.66
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+These come with the 16V trim: 190 E 2.3-16, 190 E 2.5-16, 190 E 3.2 AMG, 2.5-16 Evolution II. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -56,14 +56,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **185/65 R15**. These sizes fit: 185/65 R15, 195/60 R15, 195/65 R15, 205/55 R15, 205/60 R15, 195/55 R16, 205/50 R16, 205/55 R16, 225/50 R16, 205/45 R17, 215/45 R17, 225/45 R17, 215/35 R18, 225/35 R18, 225/40 R18. See [[Tires]] and [[Wheels]].
 
-## Body kit: Evo Zwei
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €160 |
-| Side skirts | €190 |
-| Diffuser | €150 |
-| Wing | €260 |
+| Piece | Evo Zwei | 16V | Riegel | DTW Cup |
+|---|---|---|---|---|
+| Front bumper | - | €510 | €350 | €450 |
+| Rear bumper | - | €480 | €330 | €420 |
+| Front lip | €160 | - | €175 | €225 |
+| Side skirts | €190 | €305 | €210 | €265 |
+| Diffuser | €150 | - | - | €210 |
+| Wing | €260 | €415 | €285 | €365 |
 
 More in [[Body kits]].
 

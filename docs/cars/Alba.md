@@ -27,7 +27,7 @@ quarter_s: 19.27
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+These come with the TI trim: GTX 3.2 V6. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -56,14 +56,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **195/60 R15**. These sizes fit: 195/60 R15, 205/55 R15, 205/60 R15, 195/55 R16, 205/50 R16, 205/55 R16, 225/50 R16, 205/40 R17, 205/45 R17, 215/45 R17, 225/45 R17, 215/35 R18, 225/35 R18, 225/40 R18. See [[Tires]] and [[Wheels]].
 
-## Body kit: Autodelirio
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €110 |
-| Side skirts | €130 |
-| Diffuser | €105 |
-| Wing | €120 |
+| Piece | Autodelirio | TI | Riegel | DTW Cup |
+|---|---|---|---|---|
+| Front bumper | - | €350 | €240 | €310 |
+| Rear bumper | - | €335 | €230 | €295 |
+| Front lip | €110 | - | €120 | €155 |
+| Side skirts | €130 | €210 | €145 | €180 |
+| Diffuser | €105 | - | - | €145 |
+| Wing | €120 | €190 | €130 | €170 |
 
 More in [[Body kits]].
 

@@ -92,6 +92,8 @@
 		"intake": {"name": "the pipe is cracked and taped up", "clue": "Includes some high quality tape."},
 		"exhaust": {"name": "it's rusted through at the weld", "clue": "Even louder than when it was new."},
 		"coilovers": {"name": "two of the dampers leak oil", "clue": "Very well lubricated."},
+		"fbumper": {"name": "half the clips are gone and the rest is glue", "clue": "Comes off in seconds, sometimes by itself."},
+		"rbumper": {"name": "it was cut for a much bigger exhaust and filled again", "clue": "Has been adapted by a previous artist."},
 		"wing": {"name": "it's cracked and glued together", "clue": "Extra strong, it has been reinforced."},
 		"lip": {"name": "it's cracked and glued together", "clue": "Has seen one parking curb, maybe two."},
 		"skirts": {"name": "one side is cracked and glued together", "clue": "One side is a bit more special than the other."},

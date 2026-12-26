@@ -27,7 +27,7 @@ quarter_s: 17.56
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+These come with the K's Aero trim: 2.0 Turbo K's. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -49,14 +49,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **205/55 R16**. These sizes fit: 185/65 R15, 195/60 R15, 195/65 R15, 205/60 R15, 205/65 R15, 225/60 R15, 195/55 R16, 205/50 R16, 205/55 R16, 225/50 R16, 225/55 R16, 205/45 R17, 215/45 R17, 225/45 R17, 235/45 R17, 245/45 R17, 225/35 R18, 225/40 R18, 235/40 R18, 245/40 R18, 245/35 R18. See [[Tires]] and [[Wheels]].
 
-## Body kit: Vertix
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €220 |
-| Side skirts | €250 |
-| Diffuser | €210 |
-| Wing | €230 |
+| Piece | Vertix | K's Aero | BM Sports | Rocket Rabbit |
+|---|---|---|---|---|
+| Front bumper | - | €705 | €485 | €615 |
+| Rear bumper | - | €670 | €460 | €590 |
+| Front lip | €220 | - | €240 | €310 |
+| Side skirts | €250 | €400 | €275 | €350 |
+| Diffuser | €210 | - | - | €295 |
+| Wing | €230 | €370 | €255 | €320 |
 
 More in [[Body kits]].
 

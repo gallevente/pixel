@@ -27,7 +27,7 @@ quarter_s: 16.9
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+These come with the S trim: S 3.2, S 3.2 260. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -49,14 +49,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **205/55 R16**. These sizes fit: 205/55 R16, 225/50 R16, 215/45 R17, 225/45 R17, 225/40 R18, 245/35 R18. See [[Tires]] and [[Wheels]].
 
-## Body kit: Aerokit
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €320 |
-| Side skirts | €360 |
-| Diffuser | €300 |
-| Wing | €380 |
+| Piece | Aerokit | S | Riegel | Rocket Rabbit |
+|---|---|---|---|---|
+| Front bumper | - | €1025 | €705 | €895 |
+| Rear bumper | - | €960 | €660 | €840 |
+| Front lip | €320 | - | €350 | €450 |
+| Side skirts | €360 | €575 | €395 | €505 |
+| Diffuser | €300 | - | - | €420 |
+| Wing | €380 | €610 | €420 | €530 |
 
 More in [[Body kits]].
 

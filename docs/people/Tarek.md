@@ -21,7 +21,7 @@ flawless_s: 15.78
 | Flawless in this car | 15.78 s |
 | Driving skill | 83% |
 
-Changed on the car: -90 kg, +14% torque, tires with grip 1.14, engine: Volkswerk 1.9 TD Sport, turbo at 0.6 bar. Looks: plain steel wheels, 16 inch, body kit: lip, skirts, sport exhaust.
+Changed on the car: -90 kg, +14% torque, tires with grip 1.14, engine: Volkswerk 1.9 TD Sport, turbo at 0.6 bar. Looks: plain steel wheels, 16 inch, body kit: Votek R front lip, Votek R side skirts, sport exhaust.
 
 ## Before the race
 

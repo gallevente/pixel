@@ -27,7 +27,7 @@ quarter_s: 17.12
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+These come with the RZ trim: 3.0 Twin Turbo. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -45,14 +45,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **235/45 R17**. These sizes fit: 205/55 R16, 225/50 R16, 225/55 R16, 215/45 R17, 225/45 R17, 235/45 R17, 245/45 R17, 225/40 R18, 235/40 R18, 245/40 R18, 245/35 R18. See [[Tires]] and [[Wheels]].
 
-## Body kit: TDR 3000
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €400 |
-| Side skirts | €440 |
-| Diffuser | €380 |
-| Wing | €520 |
+| Piece | TDR 3000 | RZ | BM Sports | Rocket Rabbit |
+|---|---|---|---|---|
+| Front bumper | - | €1280 | €880 | €1120 |
+| Rear bumper | - | €1215 | €835 | €1065 |
+| Front lip | €400 | - | €440 | €560 |
+| Side skirts | €440 | €705 | €485 | €615 |
+| Diffuser | €380 | - | - | €530 |
+| Wing | €520 | €830 | €570 | €730 |
 
 More in [[Body kits]].
 

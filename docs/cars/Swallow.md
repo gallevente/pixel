@@ -27,7 +27,7 @@ quarter_s: 19.33
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+These come with the GTy trim: GTy. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -50,14 +50,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **155/70 R13**. These sizes fit: 145/70 R13, 155/70 R13, 165/65 R13, 175/60 R13, 155/65 R14, 165/65 R14, 175/60 R14, 185/55 R14, 165/55 R15, 185/45 R16. See [[Tires]] and [[Wheels]].
 
-## Body kit: GTy
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €50 |
-| Side skirts | €60 |
-| Diffuser | €50 |
-| Wing | €65 |
+| Piece | Suzi Sport | GTy | BM Sports | Gruppe R |
+|---|---|---|---|---|
+| Front bumper | - | €160 | €110 | €140 |
+| Rear bumper | - | €160 | €110 | €140 |
+| Front lip | €50 | - | €55 | €70 |
+| Side skirts | €60 | €95 | €65 | €85 |
+| Diffuser | €50 | - | - | €70 |
+| Wing | €65 | €105 | €70 | €90 |
 
 More in [[Body kits]].
 

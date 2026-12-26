@@ -21,7 +21,7 @@ flawless_s: 11.32
 | Flawless in this car | 11.32 s |
 | Driving skill | 78% |
 
-Changed on the car: -40 kg, +4% torque, tires with grip 0.86, engine: Volkswerk 1.8 Turbo 150. Looks: original alloys, 17 inch, body kit: lip, wing, sport exhaust.
+Changed on the car: -40 kg, +4% torque, tires with grip 0.86, engine: Volkswerk 1.8 Turbo 150. Looks: original alloys, 17 inch, body kit: RS Look front lip, RS Look wing, sport exhaust.
 
 ## Before the race
 

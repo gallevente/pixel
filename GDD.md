@@ -78,6 +78,7 @@ You live in a grey European city with no money, no garage and the worst hatchbac
 | Number 29 | **Lucille**, Ondra's big sister, in a pink Karolla with the Japanese twin cam and a turbo. Ines the customs officer is gone |
 | Gauges | A factory dashboard: two equal round dials like in an old hatchback, revs left and speed right, the gear between them, and a small boost gauge on top in cars with a turbo |
 | Shifting down | A button of its own. Too fast for the lower gear is a **money shift**: it goes in, and the engine pays for it |
+| Body kits | The real sport trim of every car plus two aftermarket lines, all with their own bumpers. Pieces mix freely, and sport models come with their trim (section 10). How they look, what they cost and who wears them was filled in without asking: change it freely |
 | Trying out chapters | A clean start for every chapter from the title menu, each with its own save |
 | iPhone test build | A real app, not a web page, so it works in the countryside. GitHub's cloud Mac builds it, Sideloadly installs it with the player's own Apple ID. A free Apple ID means installing it again every 7 days |
 
@@ -240,6 +241,7 @@ Style rule: keep the overall look of the real car, leave off every badge and log
 
 - **Rare is rare.** How often each type turns up is an estimate of what you would see in a European parking lot, not a count. Over 30 days in The Blocks there is about a 40% chance of seeing anything with 200 hp or more.
 - **The price follows the engine,** but sellers have moods. Nearly one time in five, one of those can be had for under €2,500. Finding it is the hunt from section 1.
+- **Looks differ too:** the real sport models have their own bumpers, skirts and wing (section 10). The rest look the same.
 - **Drive differs too:** a plain Audax has front-wheel drive, the R version of the Gulf has four.
 - **Real figures.** Horsepower, torque and revs are those of the real engines (section 17). Types that differ by one or two horsepower are counted once. Only types sold with this body count, so no diesel Bayern Coupe.
 - All types look the same for now.
@@ -688,18 +690,54 @@ Sliders like Forza, each with a one-line explanation and a live preview of the e
 | **Interior** | Seats, steering wheel, shift knob, gauges, roll cage, dashboard junk such as air fresheners and a bobblehead dog |
 | **Extras** | Number plate text, exhaust tips, underglow, exhaust flame colour |
 
-**Body kits.** Every car has its own kit with a front lip, side skirts, diffuser and wing, built from that car's bodywork. Pieces fit only their own car, and share its paint.
+**Body kits.** Every car has four kits, built from that car's own bodywork: 19 pieces per car, 627 in total. Pieces fit only their own car and share its paint, and every piece fits with every other, so people mix them.
 
-| Car | Kit | Character |
-|---|---|---|
-| Corsetta | GSY Dream | Flared corners and a wing from a much faster car |
-| Swallow | GTy | Slim, with a split roof spoiler |
-| Gulf | Votek R | Straight and serious, with a splitter |
-| Civet | Mugel | Pointed chin and a tall wing |
-| Alba | Autodelirio | Opens round the shield grille |
-| Bayern | B-Paket | Splitter, canards, deep skirts, double wing |
-| Audax | S-Lime | Understated, with a ducktail |
-| Civet '89 | Kanjo Line | Black chin, plain skirts and a small lip on the boot, Osaka loop style |
+| Kit | Pieces | Price next to its own kit | What it is |
+|---|---|---|---|
+| Its own | Lip, skirts, diffuser, wing | 1 | One tuner per car. Bolts onto the bumpers it has |
+| **Sport trim** | Front and rear bumper, skirts, wing | 1.6 | What the real fast version looks like: M, RS, TI and so on |
+| Street | Front and rear bumper, lip, skirts, wing | 1.1 | The aftermarket of 2003: Riegel for European cars, BM Sports for Japanese ones, Garazs Design for whatever was built behind the Iron Curtain, and the Volta |
+| Race | All six | 1.4 | Rocket Rabbit (riveted wide arches), Gruppe R (rally, with spare lamps and mud flaps) or DTW Cup (touring car) |
+
+A bumper costs twice what the lip or the diffuser under it costs. Fitting one is a job for Body 1 and 3 hours. It counts 6 points of style, the other pieces 9.
+
+**Sport models come with their trim.** An M Coupe has the M bumper, a 316 does not, on Makobook, on the Board and in your garage. The figures of those types were measured on the real cars with that trim on, so it changes nothing about how they drive. Fast types that never had it (the S-type Audaxes, a Civet VTi, the W8) look like the rest.
+
+| Car | Its own kit | Sport trim | After the real | How you recognise it | Types that have it | Street and race |
+|---|---|---|---|---|---|---|
+| Corsetta | GSY Dream | **GSX** | Corsa GSi | Wide mouth, round fog lamps | 1.8 GSX | Riegel, Gruppe R |
+| Swallow | Suzi Sport | **GTy** | Swift GTi | Deeper bumpers with red lines | GTy | BM Sports, Gruppe R |
+| Romera | Autodelirio | **TI** | 147 Ti, with the wing of the GTA | Square intakes beside the shield, roof wing | GTX 3.2 V6 | Riegel, DTW Cup |
+| Gulf | Votek R | **R** | Golf R32 | Three intakes side by side | R 3.2 | Riegel, Rocket Rabbit |
+| Civet | Mugel | **Tipe R** | Civic Type R | One open mouth, a hoop on the boot | - | BM Sports, DTW Cup |
+| Audax | S-Lime | **RS** | A4 RS4 | Honeycombs in a bright frame, wider arches | - | Riegel, DTW Cup |
+| Bayern | B-Paket | **M** | E36 M3 | Wide mouth, fog lamps in the ducts, a thin lip on the boot | M Coupe 3.0, M Coupe 3.2, M Coupe GT | Riegel, Rocket Rabbit |
+| Loganov | Cupa | **Sport** | Dacia Sport, and the Logan cup cars | No black belt, one honest hole, a blue line | - | Garazs Design, Gruppe R |
+| Volta | R-Elk | **R** | 850 T-5R and R, no 940 was ever a real R | Low chin with three square holes | - | Garazs Design, DTW Cup |
+| Trabent | Pappe Sport | **RS** | P 800 RS, the rally car from Zwickau | Spare lamps and wide arches | - | Garazs Design, Gruppe R |
+| Lado | Boyevoy | **VFTZ** | Lada VFTS from Vilnius | An air dam, and arches you can sit on | - | Garazs Design, Gruppe R |
+| Merkedis | Lorinzer | **AMX** | W124 AMG, with the arches of the 500 E | Square, deep and in one colour | 500 E | Riegel, DTW Cup |
+| Oktavia | RS Look | **RS** | Octavia RS | Slatted mouth, a small wing | RS 1.8 Turbo | Riegel, Gruppe R |
+| Passage | Highline | **R-Lime** | Passat R-Line | Low and wide, with a bright line | - | Riegel, DTW Cup |
+| Fiver | B-Technik | **M** | E39 M5 | A mouth right across, oval lamps, fins at the back | M 4.9 V8 | Riegel, DTW Cup |
+| 6A | S-Lime Plus | **RS** | C5 RS6 | Two huge honeycombs, a sharp edge on the boot, wide arches | RS Biturbo quattra | Riegel, Rocket Rabbit |
+| Avantgard | AMX Line | **AMX** | W211 E 55 AMG | Wide mouth, round lamps | 55 AMX Kompressor, 63 AMX | Riegel, Rocket Rabbit |
+| Julietta | Novitek | **Quadri** | Giulietta Quadrifoglio Verde | Satin blades under both ends | Quadri 1.75 Turbo | Riegel, DTW Cup |
+| Imprezza | Prodrift | **STX** | WRX STI | Covers where the fog lamps were, the tall wing | WRX STX 2.0, WRX STX 2.5 | BM Sports, Gruppe R |
+| Bokster | Aerokit | **S** | Boxster S | The third intake in the middle | S 3.2, S 3.2 260 | Riegel, Rocket Rabbit |
+| Neo | Performanz | **M** | E92 M3 | Three great holes, no fog lamps | M 4.0 V8 | Riegel, Rocket Rabbit |
+| Evo | Ralliwerk | **MR** | Evo VIII MR | Everything open, everything cooled | VIII MR | BM Sports, Gruppe R |
+| Karolla | TTO Rally | **G6R** | Corolla G6R | A lip and fog lamps | - | BM Sports, Gruppe R |
+| Hachi | Tofu Works | **GT-Apex** | AE86 GT-Apex | Black plastic, square | GT-Apex (Japan) | BM Sports, Rocket Rabbit |
+| Sylvie | Vertix | **K's Aero** | Silvia K's Aero | Deeper all round, a wing on two posts | 2.0 Turbo K's | BM Sports, Rocket Rabbit |
+| GT-Zero | Aero Active | **VR-Four** | 3000GT VR-4 | A black air dam and the arched wing | Twin Turbo, Twin Turbo (Japan), Twin Turbo (America) | BM Sports, Rocket Rabbit |
+| 350 Zett | Nizmo Look | **Nizmo** | 350Z Nismo | Longer nose, a red line round it | - | BM Sports, Rocket Rabbit |
+| 370 Zett | Version N | **Nizmo** | 370Z Nismo | The same with teeth | Nizmo | BM Sports, Rocket Rabbit |
+| RZ-7 | RE Ameyama | **Ghost R** | RX-7 Spirit R | Small chin, big cooling holes, adjustable wing | Type RS | BM Sports, Rocket Rabbit |
+| Skyliner | Zet-Tune | **GT-R** | R34 GT-R | A mouth as wide as the car, wide arches | GT-R | BM Sports, Rocket Rabbit |
+| Suprema | TDR 3000 | **RZ** | Supra RZ | Round holes, and the hoop | 3.0 Twin Turbo | BM Sports, Rocket Rabbit |
+| Junior | Evo Zwei | **16V** | 190 E 2.3-16 | Skirts, arches and a small wing in one colour | 190 E 2.3-16, 190 E 2.5-16, 190 E 3.2 AMG, 2.5-16 Evolution II | Riegel, DTW Cup |
+| Civet '89 | Kanjo Line | **SiX** | Civic SiR | Black below, red letters, nothing else | - | BM Sports, Gruppe R |
 
 **Nothing may clip.** `art/build_kits.py` checks every piece against every wheel that fits, from slammed to raised, and against the ground and the exhaust. Wider tires grow inwards, so they never poke out of the arches.
 
@@ -1053,7 +1091,7 @@ Checked on 15 December 2026. **Installed:** Blender 5.3, Node, Godot 4.8 (in `to
 | Look at the Harbour, without saving | `tools\godot\Godot_v4.8-stable_win64.exe --path game -- chapter3` |
 | Check chapter three: nitrous, reputation, races for cars, Dino, Kostas and Dominik, Brown, containers, carbon, race gearbox | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_harbour.gd` |
 | Check the physics | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://race/test_physics.gd` |
-| Check jobs, wear and tuning | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --quit-after 3 --script res://test_garage.gd` |
+| Check jobs, wear and tuning | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --quit-after 3 --script res://test_garage.gd`. In a hurry: run it three times at once, with `-- basics`, `-- types` and `-- later` at the end |
 | Refresh the Obsidian notes in `docs` | `D:\5.3\python\bin\python.exe tools\build_vault.py`, with `--facts` for new times and pictures |
 | Play a second game with its own save, from the first day | `tools\godot\Godot_v4.8-stable_win64.exe --path game -- newgame` |
 | Check the first day | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_start.gd` |
@@ -1238,6 +1276,22 @@ Looked up on 15 December 2026. **Read** means the page itself was opened. **Summ
 | Road 6 runs between the Danube and the railway to Murakeresztúr | The order of things on the other side | Read: [Wikipedia](https://hu.wikipedia.org/wiki/6-os_f%C5%91%C3%BAt_(Magyarorsz%C3%A1g)) |
 
 No photo of Buda as seen from the quay was found, so which house stands where on the other side is made up. Company names on containers, shops and the granary are changed like everywhere else. Only the name over the gate is real.
+
+**Sport trims, looked up on 26 December 2026.** All from summaries of search results, so treat them as rough.
+
+| Trim | What was used | Source |
+|---|---|---|
+| E36 M | The M package has its own bumpers, skirts and boot lip | [M-Flight](https://m-flight-europe.com/en/all-about-the-bmw-e36/bmw-e36-m-aerodynamics-package-worth-knowing-what-are-the-differences) |
+| E39 M5, E92 M3 | One wide mouth with oval lamps, and three big holes without lamps | [Hagerty](https://hagerty.com/media/?p=6362), [JL Motoring](https://www.jl-motoring.com/blogs/news/bmw-e92-front-bumper-options) |
+| RS4, RS6 | Honeycombs in a frame, wider arches, a sharp edge on the boot of the sedan | [AudiWorld](https://www.audiworld.com/forums/a4-b7-platform-discussion-69/exterior-differences-between-rs4-a4sline-2671444/), [Audi](https://www.audi-mediacenter.com/en/press-releases/for-me-the-current-rs-6-is-the-crowning-achievement-of-two-decades-of-rs-history-14760) |
+| 147 GTA and Ti, Giulietta QV | Deeper bumpers and a roof wing, satin details | [Supercar Nostalgia](https://supercarnostalgia.com/blog/alfa-romeo-147-gta), [Alfa Club Victoria](https://alfaclubvic.org.au/forum/index.php?msg=111272), [Stellantis](https://www.media.stellantis.com/nl-nl/alfa-romeo/press/alfa-romeo-mito-en-giulietta-met-pack-qv-sportiva-hebben-de-looks-zonder-de-lasten) |
+| Golf R32, Octavia RS | Three intakes with bars, a slatted mouth and a small wing | [Mecatechnic](https://www.mecatechnic.com/en-GB/p/front-bumper-r32-look-for-volkswagen-golf-4-honeycomb_GK44214), [Auto Express](https://www.autoexpress.co.uk/skoda/octavia/359578/skoda-octavia-vrs-mk1-2000-2006-icon-review) |
+| W124, W211 and 190 E | AMG bumpers, the arches of the 500 E, the Evo II kit | [500Eboard](https://www.500eboard.co/forums/goto/post?id=124389), [MBWorld](https://mbworld.org/forums/e-class-w211/147638-given-choice-4-rear-bumper-amg-4-pipes-amg-sport-2-pipes.html), [Evo](https://www.evo.co.uk/features/202841/the-art-of-speed-the-great-performance-car-design-details/the-mercedes-190e-25-16-evo-iis-bodykit-art-of-speed) |
+| Swift GTi, Civic Type R, Corolla G6R | Bumpers and spoiler, a hoop and red badges, a lip and fog lamps | [CarExpert](https://www.carexpert.com.au/suzuki/swift/1996/gti/exterior-and-dimensions), [Wikipedia](https://www.Wikipedia.org/wiki/EK9), [Car Throttle](https://www.carthrottle.com/post/m8mdk7k) |
+| Silvia K's Aero, 3000GT VR-4, R34 GT-R, Supra | Deeper all round, active air dam, wide arches, the widebody of TRD | [Car Throttle](https://www.carthrottle.com/news/ultimate-s14-guide-everything-you-will-ever-need-distinguishing-models-lot-text-and-pictures), [3SWiki](https://www.3swiki.org/Mitsubishi_3000GT/Dodge_Stealth), [Project Auto](https://medium.com/project-auto/the-difference-between-the-r34-gt-r-z-tune-and-other-r34-gt-rs-439df3aed65b), [Speedhunters](https://www.speedhunters.com/?p=393298) |
+| Boxster, Lada VFTS, Volvo 940 | The aerokit, an air dam with wide arches, a Sports Edition | [Suncoast](https://www.suncoastparts.com/product/SKU9862AEROKIT.html), [Rising Tuning](https://risingtuning.com/tuning-parts-for-ussr-lada-cars/exterior/product-526), [Car & Classic](https://www.carandclassic.com/car/C905925) |
+
+From memory, no source found: the Trabant P 800 RS, Passat R-Line, Dacia Sport, the details of the Corsa GSi, 350Z and 370Z Nismo, AE86 GT-Apex, RX-7 Spirit R, WRX STI, Evo VIII MR and Civic SiR.
 
 **One exception:** games started before 16 December 2026 have a Corsetta 1.2 with 59 hp, which never existed. New games sell you the real 1.0.
 

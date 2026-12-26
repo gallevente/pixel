@@ -18,6 +18,8 @@ gdd: "6"
 | Sport intake | the pipe is cracked and taped up | *Includes some high quality tape.* | Intakes: tape is not a repair |
 | Bolt-on exhaust | it's rusted through at the weld | *Even louder than when it was new.* | Rusty exhausts, where to poke them |
 | Coilovers | two of the dampers leak oil | *Very well lubricated.* | Leaking coilovers, photo guide |
+| Front bumper | half the clips are gone and the rest is glue | *Comes off in seconds, sometimes by itself.* | Curb victims support group |
+| Rear bumper | it was cut for a much bigger exhaust and filled again | *Has been adapted by a previous artist.* | Curb victims support group |
 | Rear wing | it's cracked and glued together | *Extra strong, it has been reinforced.* | Post your worst glued wings here |
 | Front lip | it's cracked and glued together | *Has seen one parking curb, maybe two.* | Curb victims support group |
 | Side skirts | one side is cracked and glued together | *One side is a bit more special than the other.* | Curb victims support group |

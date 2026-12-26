@@ -94,7 +94,7 @@ func _develop() -> void:
 			_stage.add_child(model)
 			for mesh: MeshInstance3D in [model] + model.find_children("*", "MeshInstance3D", true, false) if model is MeshInstance3D else model.find_children("*", "MeshInstance3D", true, false):
 				_dress(mesh, 1.0 if style == "stock" else clampf(what.condition / 100.0 - (0.25 if what.get("fault", "") else 0.0), 0.0, 1.0), int(what.get("uid", 0)))
-			model.rotation_degrees = Vector3(0, TURN.get(what.photo.get_slice(":", 0), 0) + int(what.get("uid", 0)) * 37 % 30 - 15, 0)
+			model.rotation_degrees = Vector3(0, TURN.get(what.photo.get_slice(":", 0), 0) + (180 if what.photo.ends_with("rbumper") or what.photo.ends_with("diffuser") else 0) + int(what.get("uid", 0)) * 37 % 30 - 15, 0)
 			var box := _bounds(model)
 			var reach := box.size.length() * 0.5
 			_booth.get_node("ground").position.y = box.position.y - 0.01
@@ -123,7 +123,7 @@ func _exit_tree() -> void:
 		_parts.queue_free()
 		_parts = null
 
-## "tire:195/55 R16", "rim:mesh:17", "kit:gulf:lip" or the name of something in parts.glb.
+## "tire:195/55 R16", "rim:mesh:17", "kit:gulf:street_lip" or the name of something in parts.glb.
 func _model_for(name: String, parts: Node, line := "") -> Node3D:
 	var bits := name.split(":")
 	var source := parts
@@ -177,7 +177,7 @@ func _shoot_face(who: String, key: String) -> void:
 func _shoot_car(car: Dictionary, style: String, key: String) -> void:
 	var view := CarView.new(car.model, Game.colors(car.color), 0.0, car)
 	_stage.add_child(view)
-	view.rotation_degrees.y = -38.0 # front and the side with the story
+	view.rotation_degrees.y = 142.0 if car.get("behind", false) else -38.0 # front and the side with the story
 	_booth.get_node("ground").position.y = 0.0
 	_backdrop.albedo_color = Color(BACKDROPS[style])
 	_sky.background_color = Color(BACKDROPS[style])

@@ -15,7 +15,7 @@
 		"brown": {"name": "Brown", "skin": "d8a888", "hair": "6a4a30", "cut": "hat", "top": "8a5a2c", "extra": ["moustache"]}
 	},
 	"racers": [
-		{"id": "lucille", "name": "Lucille", "model": "karolla", "car": "Toyama Karolla with the Japanese twin cam and a turbo. Even more pink than her sister's", "skill": 0.86, "prize": 3200, "mile": "1/4", "road": "asphalt", "paint": "e070a8", "engine": "toyama16bz", "boost": 0.8, "rims": {"style": "original", "inch": 16}, "kit": ["lip", "skirts", "wing"], "looks": ["exhaust"], "effects": {"grip": 1.16, "mass": -80, "torque": 0.58},
+		{"id": "lucille", "name": "Lucille", "model": "karolla", "car": "Toyama Karolla with the Japanese twin cam and a turbo. Even more pink than her sister's", "skill": 0.86, "prize": 3200, "mile": "1/4", "road": "asphalt", "paint": "e070a8", "engine": "toyama16bz", "boost": 0.8, "rims": {"style": "original", "inch": 16}, "kit": ["sport_fbumper", "sport_rbumper", "lip", "skirts", "wing"], "looks": ["exhaust"], "effects": {"grip": 1.16, "mass": -80, "torque": 0.58},
 			"before": [["lucille", "So you're the one who beat my little sister. In her own car. On her own tires."], ["ondra", "I said I was sorry!"], ["lucille", "Yes, blond. And yes, I know where third gear is. Do you?"]],
 			"beaten": [["lucille", "Hm. You shift like you mean it."], ["ondra", "See? It wasn't the tires!"]],
 			"wins": [["lucille", "Blond, pink, and in front of you. Get used to all three."]],
@@ -29,7 +29,7 @@
 			"pays": [["piet", "Take her. She pulls a little to port. So do I."]],
 			"takes": [["piet", "Welcome aboard. I'll take the seats out tomorrow."]],
 			"cheated": [["piet", "On the river we call that mutiny. Here they just remember it."]]},
-		{"id": "kasia", "name": "Kasia", "model": "sylvie", "variant": "nizzan20t", "car": "Nizzan Sylvie Turbo. The flames are her own work, freehand", "skill": 0.87, "prize": 4000, "mile": "1/4", "road": "concrete", "paint": "1c1c22", "engine": "nizzan20t", "boost": 0.6, "rims": {"style": "replica", "inch": 17}, "kit": ["lip", "skirts", "diffuser", "wing"], "looks": ["exhaust"], "effects": {"grip": 1.13, "mass": -60, "torque": 0.28},
+		{"id": "kasia", "name": "Kasia", "model": "sylvie", "variant": "nizzan20t", "car": "Nizzan Sylvie Turbo. The flames are her own work, freehand", "skill": 0.87, "prize": 4000, "mile": "1/4", "road": "concrete", "paint": "1c1c22", "engine": "nizzan20t", "boost": 0.6, "rims": {"style": "replica", "inch": 17}, "kit": ["street_fbumper", "street_rbumper", "street_lip", "street_skirts", "diffuser", "street_wing"], "looks": ["exhaust"], "effects": {"grip": 1.13, "mass": -60, "torque": 0.28},
 			"before": [["kasia", "I tattoo sailors. They sit still for six hours and cry at the end."], ["kasia", "The flames on the side? Freehand. Like everything I do."]],
 			"special": {"nice paint": {"before": [["kasia", "Somebody painted that properly. I'd put that on a sailor."], ["kasia", "My flames are freehand. Like everything I do."]]}},
 			"beaten": [["kasia", "Okay. That one goes on my arm. Small, where nobody sees it."]],
@@ -44,7 +44,7 @@
 			"pays": [["yusuf", "Take it. Leave the windows open for a week. Maybe two."]],
 			"takes": [["yusuf", "Good. I needed a second car for the ice."]],
 			"cheated": [["yusuf", "Four o'clock tomorrow I'm at the market, telling everyone. Everyone."]]},
-		{"id": "dino", "name": "Dino", "model": "zett350", "variant": "nizzan35h", "car": "Nizzan 350 Zett with nitrous. The badges say 370", "skill": 0.88, "prize": 5000, "mile": "1/4", "road": "asphalt", "paint": "d89828", "engine": "nizzan35h", "nitro": 75, "welsher": true, "rims": {"style": "replica", "inch": 18}, "kit": ["lip"], "looks": ["exhaust"], "effects": {"grip": 1.04, "mass": -60, "torque": 0.54},
+		{"id": "dino", "name": "Dino", "model": "zett350", "variant": "nizzan35h", "car": "Nizzan 350 Zett with nitrous. The badges say 370", "skill": 0.88, "prize": 5000, "mile": "1/4", "road": "asphalt", "paint": "d89828", "engine": "nizzan35h", "nitro": 75, "welsher": true, "rims": {"style": "replica", "inch": 18}, "kit": ["sport_fbumper", "sport_rbumper", "lip"], "looks": ["exhaust"], "effects": {"grip": 1.04, "mass": -60, "torque": 0.54},
 			"before": [["dino", "Nice car. Want a watch for it? Swiss. Well. Swiss-ish."], ["dino", "Keys on the crate? Any time. I always pay. Ask anybody. No, don't ask anybody."]],
 			"beaten": [["dino", "Warm-up. Here, take a watch, on me. It stops on Tuesdays."]],
 			"wins": [["dino", "Read the badge. Three seven zero. Faster than it looks."], ["mia", "It's a 350, Dino."]],

@@ -21,7 +21,7 @@ flawless_s: 11.94
 | Flawless in this car | 11.94 s |
 | Driving skill | 75% |
 
-Changed on the car: tires with grip 0.74. Looks: body kit: wing, skirts.
+Changed on the car: tires with grip 0.74. Looks: body kit: S-Lime wing, S-Lime side skirts.
 
 ## Before the race
 

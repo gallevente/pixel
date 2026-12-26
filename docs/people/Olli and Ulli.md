@@ -21,7 +21,7 @@ flawless_s: 16.23
 | Flawless in this car | 16.23 s |
 | Driving skill | 84% |
 
-Changed on the car: -20 kg, -15% torque, tires with grip 0.90, engine: Mitsubashi 2.0 Turbo 265. Looks: Chinese replicas, 18 inch, body kit: lip, skirts, sport exhaust.
+Changed on the car: -20 kg, -15% torque, tires with grip 0.90, engine: Mitsubashi 2.0 Turbo 265. Looks: Chinese replicas, 18 inch, body kit: Ralliwerk front lip, Ralliwerk side skirts, sport exhaust.
 
 ## Before the race
 

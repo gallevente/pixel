@@ -18,6 +18,7 @@ var item := {}
 var _size := "" ## tire size on the shop page
 var _type := "season"
 var _inch := 0
+var _kit := "sport"
 var _chosen := {} ## what the order button buys
 var _lot := 0 ## which container on the quay
 
@@ -119,6 +120,7 @@ func build() -> void:
 		"tunershop": _page_tunershop()
 		"tires": _page_tires()
 		"rims": _page_rims()
+		"kits": _page_kits()
 		"place": _page_place()
 		"work": _page_work()
 		"forum": _page_forum()
@@ -279,13 +281,7 @@ func _page_tunershop() -> void:
 	_header("TUNERSHOP", YELLOW, "If it fits, it ships. If not, it also ships.")
 	for o in Game.data.orders:
 		g.add_text("On its way: %s" % o.item.name, 20, g.GREEN)
-	_button_row([g.make_button("TIRES", open.bind("tires")), g.make_button("WHEELS", open.bind("rims"))])
-	var kit: Dictionary = Game.cars[Game.data.model].kit
-	g.add_text("%s BODY KIT FOR YOUR %s" % [kit.name.to_upper(), Game.variants[Game.data.model].title.to_upper()], 20, g.ORANGE)
-	for slot in ["lip", "skirts", "diffuser", "wing"]:
-		var piece: Dictionary = Game.options(Game.job(slot)).filter(func(o: Dictionary) -> bool: return o.has("make"))[0]
-		_row(booth.photo({photo = "kit:%s:%s" % [Game.data.model, slot], condition = 100.0, uid = slot.hash() % 1000}, "stock", Vector2(96, 72)), piece.name, "Made for this car, arrives tomorrow", "€%d" % piece.price,
-			g.open_job_for.bind({job = slot, make = piece.make}))
+	_button_row([g.make_button("TIRES", open.bind("tires")), g.make_button("WHEELS", open.bind("rims")), g.make_button("BODY KITS", open.bind("kits"))])
 	g.add_text("EVERYTHING ELSE", 20, g.ORANGE)
 	for j in Game.info.jobs:
 		if not Game.unlocked(j):
@@ -297,10 +293,10 @@ func _page_tunershop() -> void:
 			_row(booth.photo({photo = p.photo, condition = 100.0, uid = p.name.hash() % 1000}, "stock", Vector2(96, 72)), p.name, "100%, arrives tomorrow at 08:00", "€%d" % p.price,
 				g.open_job_for.bind({job = j.id, make = {job = j.id, product = i}}))
 
-## One toggle button per choice, three to a row.
-func _choices(all: Array, chosen: Variant, text: Callable, pick: Callable) -> void:
-	for i in range(0, all.size(), 3):
-		_button_row(all.slice(i, i + 3).map(func(c: Variant) -> Button:
+## One toggle button per choice.
+func _choices(all: Array, chosen: Variant, text: Callable, pick: Callable, in_a_row := 3) -> void:
+	for i in range(0, all.size(), in_a_row):
+		_button_row(all.slice(i, i + in_a_row).map(func(c: Variant) -> Button:
 			var b: Button = g.make_button(text.call(c), func() -> void:
 				pick.call(c)
 				_chosen = {}
@@ -374,6 +370,39 @@ func _page_rims() -> void:
 		if _chosen.get("style", "") == id:
 			g.add_text(rim.text, 20, g.GREY)
 			_order_button(_chosen, price)
+
+func _page_kits() -> void:
+	_header("TUNERSHOP", YELLOW, "Body kits", "tunershop")
+	var id: String = Game.data.model
+	g.add_text("Made for your %s. Every piece fits with every other, so mix them as you like." % Game.variants[id].title, 20, g.GREY)
+	_choices(Market.KITS.keys(), _kit, func(k: String) -> String: return _market.kit_name(id, k).to_upper(), func(k: String) -> void: _kit = k, 2)
+	g.add_text(Market.KITS[_kit].text, 20, g.PAPER)
+	var car := {parts = Game.data.parts.duplicate()}
+	for k in ["model", "variant", "color", "paint", "removed", "tune"]:
+		car[k] = Game.data[k]
+	var pieces: Array = Market.KITS[_kit].pieces.map(func(slot: String) -> Dictionary: return _market.build({job = slot, model = id, kit = _kit}))
+	for p in pieces:
+		car.parts[p.job] = {look = p.look, fit = 100.0}
+	var pictures := HBoxContainer.new()
+	pictures.add_theme_constant_override("separation", 14)
+	g.list.add_child(pictures)
+	for behind in [false, true]:
+		pictures.add_child(booth.photo({photo = "car", condition = 100.0, car = car.merged({behind = behind})}, "stock", Vector2(216, 162)))
+	var wanted := []
+	for p in pieces:
+		var same := func(i: Dictionary) -> bool: return i.get("look", "") == p.look and i.get("model", "") == id
+		var state := "On your car" if same.call(Game.data.parts.get(p.job, {})) else "With your parts" if Game.data.stash.any(same) else "On its way" if Game.data.orders.any(func(o: Dictionary) -> bool: return same.call(o.item)) else ""
+		if not state:
+			wanted.append(p)
+		_row(booth.photo({photo = p.photo, condition = 100.0, uid = p.look.hash() % 1000}, "stock", Vector2(96, 72)), p.name, state if state else "Style +%d, arrives tomorrow" % Game.KIT_STYLE[p.job], "€%d" % p.new_price,
+			g.open_job_for.bind({job = p.job, make = {job = p.job, model = id, kit = _kit}}), g.GREEN if state else g.ORANGE)
+	if wanted.size() > 1:
+		var total: int = wanted.reduce(func(sum: int, p: Dictionary) -> int: return sum + p.new_price, 0)
+		g.add_button("ORDER %s   €%d" % ["THE WHOLE KIT" if wanted.size() == pieces.size() else "THE OTHER %d" % wanted.size(), total], func() -> void:
+			for p in wanted:
+				_market.order({job = p.job, model = id, kit = _kit})
+			g.refresh()
+			g.say("Ordered", ["%d parcels, tomorrow at 08:00. Fit them on the CAR page, or let Ferdi do it." % wanted.size()]), Game.data.cash >= total)
 
 func _page_work() -> void:
 	_header("Helping Hands", MOSS, "Honest work. Mostly.")

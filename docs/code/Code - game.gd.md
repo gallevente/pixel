@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 1918
+lines: 1946
 ---
 # game.gd
 
-`game/game.gd`, 1918 lines
+`game/game.gd`, 1946 lines
 
 Everything that happens outside a race: money, clock, skills, jobs, wear and saving. Loaded once as the global "Game". No graphics here, so it can be tested on its own.
 
@@ -30,6 +30,7 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | Sound and settings | `start_over()` | A new game. The old one is kept as a copy, under a name that is never used twice. |
 | Cars | `make_car()` | A used car in about this condition. An empty color means as modelled, an empty variant the type in its .tres file. |
 | Cars | `_modernize()` | Saves from before tire sizes and fitted body kits. |
+| Types | `trim_of()` | The body kit pieces this type left the factory with, see kit_makes() in market.gd. |
 | Types | `engine_id()` | The engine this type left the factory with. "" is the one in the car's own .tres file. |
 | Types | `car_name()` | "Alba Romera 174 GTX 3.2 V6". Keeps its name when you swap the engine, as in real life. |
 | Types | `factory()` | A car of this type as it left the factory. |

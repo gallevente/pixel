@@ -27,7 +27,7 @@ quarter_s: 17.69
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+These come with the M trim: M 4.0 V8. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -55,14 +55,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **205/55 R16**. These sizes fit: 205/55 R16, 225/50 R16, 225/45 R17, 235/40 R18, 225/40 R18, 245/35 R18. See [[Tires]] and [[Wheels]].
 
-## Body kit: Performanz
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €280 |
-| Side skirts | €330 |
-| Diffuser | €290 |
-| Wing | €310 |
+| Piece | Performanz | M | Riegel | Rocket Rabbit |
+|---|---|---|---|---|
+| Front bumper | - | €895 | €615 | €785 |
+| Rear bumper | - | €930 | €640 | €810 |
+| Front lip | €280 | - | €310 | €390 |
+| Side skirts | €330 | €530 | €365 | €460 |
+| Diffuser | €290 | - | - | €405 |
+| Wing | €310 | €495 | €340 | €435 |
 
 More in [[Body kits]].
 

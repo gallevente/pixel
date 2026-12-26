@@ -27,7 +27,7 @@ quarter_s: 17.98
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+These come with the GT-Apex trim: GT-Apex (Japan). The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -50,14 +50,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **185/60 R14**. These sizes fit: 175/70 R13, 165/65 R14, 175/60 R14, 175/65 R14, 185/55 R14, 185/60 R14, 165/55 R15, 175/55 R15, 185/55 R15, 195/50 R15, 185/45 R16, 195/45 R16, 195/40 R17, 205/40 R17. See [[Tires]] and [[Wheels]].
 
-## Body kit: Tofu Works
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €150 |
-| Side skirts | €170 |
-| Diffuser | €140 |
-| Wing | €160 |
+| Piece | Tofu Works | GT-Apex | BM Sports | Rocket Rabbit |
+|---|---|---|---|---|
+| Front bumper | - | €480 | €330 | €420 |
+| Rear bumper | - | €450 | €310 | €390 |
+| Front lip | €150 | - | €165 | €210 |
+| Side skirts | €170 | €270 | €185 | €240 |
+| Diffuser | €140 | - | - | €195 |
+| Wing | €160 | €255 | €175 | €225 |
 
 More in [[Body kits]].
 

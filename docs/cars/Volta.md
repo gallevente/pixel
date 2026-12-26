@@ -27,7 +27,7 @@ quarter_s: 19.52
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+All of them look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -56,14 +56,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **185/65 R15**. These sizes fit: 185/65 R15, 195/60 R15, 205/60 R15, 205/55 R15, 195/55 R16, 205/55 R16, 205/50 R16, 225/50 R16, 205/45 R17, 215/45 R17, 225/45 R17. See [[Tires]] and [[Wheels]].
 
-## Body kit: R-Elk
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €95 |
-| Side skirts | €120 |
-| Diffuser | €100 |
-| Wing | €115 |
+| Piece | R-Elk | R | Garazs Design | DTW Cup |
+|---|---|---|---|---|
+| Front bumper | - | €305 | €210 | €265 |
+| Rear bumper | - | €320 | €220 | €280 |
+| Front lip | €95 | - | €105 | €135 |
+| Side skirts | €120 | €190 | €130 | €170 |
+| Diffuser | €100 | - | - | €140 |
+| Wing | €115 | €185 | €125 | €160 |
 
 More in [[Body kits]].
 

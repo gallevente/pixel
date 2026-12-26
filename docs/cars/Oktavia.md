@@ -27,7 +27,7 @@ quarter_s: 19.88
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+These come with the RS trim: RS 1.8 Turbo. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -59,14 +59,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **195/65 R15**. These sizes fit: 195/65 R15, 205/60 R15, 195/55 R16, 205/55 R16, 205/50 R16, 215/45 R17, 225/45 R17, 225/40 R18. See [[Tires]] and [[Wheels]].
 
-## Body kit: RS Look
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €90 |
-| Side skirts | €115 |
-| Diffuser | €95 |
-| Wing | €120 |
+| Piece | RS Look | RS | Riegel | Gruppe R |
+|---|---|---|---|---|
+| Front bumper | - | €290 | €200 | €250 |
+| Rear bumper | - | €305 | €210 | €265 |
+| Front lip | €90 | - | €100 | €125 |
+| Side skirts | €115 | €185 | €125 | €160 |
+| Diffuser | €95 | - | - | €135 |
+| Wing | €120 | €190 | €130 | €170 |
 
 More in [[Body kits]].
 

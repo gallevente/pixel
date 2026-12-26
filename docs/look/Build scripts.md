@@ -13,7 +13,7 @@ Every model, texture, sound and letter is made by a script in `art`. Run it, and
 | `build_harbour.py` | The Harbour: quay, ships, granary, road 6 and Buda | The Harbour, district 3, modelled on the Szabadkikoto in Csepel, Budapest: quay, cranes, barges, the mole with the |
 | `build_home.py` | The driveway | Where you start: your parents' driveway. |
 | `build_industrial.py` | The Industrial zone, with its four roads | The Industrial zone: four kinds of road, a railway track, factories and props for district 2. |
-| `build_kits.py` | A body kit per car | A fitted body kit for each car: lip, side skirts, diffuser and spoiler. |
+| `build_kits.py` | Four body kits per car, with bumpers.py | A fitted body kit for each car: lip, side skirts, diffuser and spoiler. bumpers.py adds the sport trim and the aftermarket. |
 | `build_parts.py` | Loose parts for shops and ads | The loose parts you can fit, pull out or see in shops and ads. |
 | `build_people.py` | Portraits | Portraits of everyone in the story, built from the descriptions in game/data/blocks.json, industrial.json and harbour.json. |
 | `build_sounds.py` | Short sounds and background noise | Makes every short sound and background noise, and writes them to game/sounds. |
@@ -24,7 +24,7 @@ Every model, texture, sound and letter is made by a script in `art`. Run it, and
 | `harbour_cars.py` | The ten cars of the Harbour and Brown's Civet '89, used by build_cars.py | The ten cars of the Harbour, from a Toyota you never notice to the one on every bedroom wall. Built by build_cars.py. |
 | `more_cars.py` | The thirteen newer ones, used by build_cars.py | Thirteen more cars, from a two-stroke to a rally legend. Built by build_cars.py, like the first nine. |
 
-Shared toolboxes: `carkit.py`, `kit.py`, `scenery.py`.
+Shared toolboxes: `bumpers.py`, `carkit.py`, `kit.py`, `scenery.py`.
 
 ```powershell
 & D:\blender.exe --background --factory-startup --python D:\pixel\art\build_cars.py

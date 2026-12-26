@@ -1,5 +1,6 @@
 extends SceneTree
 ## Run: godot --headless --path game --script res://test_garage.gd
+## In three parts at the same time, half a minute each: add -- basics, -- types or -- later
 ## Checks jobs, skills, wear, tuning and saving. Never touches the real save.
 
 var failed := 0
@@ -60,7 +61,15 @@ func time() -> float:
 func _init() -> void:
 	game = load("res://game.gd").new()
 	game.can_save = false
+	var only := OS.get_cmdline_user_args()
+	for part: Callable in [basics, types, later]:
+		if only.is_empty() or String(part.get_method()) in only:
+			part.call()
+	game.free()
+	print("FAILED: %d" % failed if failed else "ALL OK")
+	quit(1 if failed else 0)
 
+func basics() -> void:
 	print("Jobs and skills:")
 	fresh()
 	var stock := time()
@@ -326,8 +335,10 @@ func _init() -> void:
 			if not wheels.find_child("tire_%d_%d_%d" % [d.w, d.a, d.inch]): missing.append(s)
 		if not wheels.find_child("rim_" + game.cars[id].rim): missing.append(game.cars[id].rim)
 		var kit: Node = load("res://models/%s_kit.glb" % id).instantiate()
-		for slot in ["lip", "skirts", "diffuser", "wing"]:
-			if not kit.find_child(slot) or kit.find_child(slot).get_child_count() == 0: missing.append("%s %s" % [id, slot])
+		for k in Market.KITS:
+			for slot in Market.KITS[k].pieces:
+				var piece: Node = kit.find_child(m.build({job = slot, model = id, kit = k}).look)
+				if not piece or piece.get_child_count() == 0: missing.append("%s %s %s" % [id, k, slot])
 		kit.free()
 	for s in ["steel_black", "replica", "original", "mesh"]:
 		if not wheels.find_child("rim_" + s): missing.append(s)
@@ -396,6 +407,7 @@ func _init() -> void:
 		finish(slot, 0, true)
 		while game.car_away(): game.sleep()
 	check(game.style() > plain + 20, "a full kit turns heads (style %d to %d)" % [plain, game.style()])
+	kits()
 	var sim_done := CarSim.new(game.spec())
 	game.rival = 0
 	check(game.after_race(sim_done, true, 0.0) > 60 and game.crowd > 0, "and the crowd tips €%d on a €90 win" % game.crowd)
@@ -523,6 +535,9 @@ func _init() -> void:
 		kinds[game.data.weather[0]] = kinds.get(game.data.weather[0], 0) + 1
 	check(kinds.size() == 3 and kinds.dry > kinds.damp, "the weather changes: %s" % [kinds])
 
+## The factory types of every car.
+func types() -> void:
+	var m = game.market
 	print("Factory types:")
 	fresh()
 	var count := 0
@@ -576,6 +591,9 @@ func _init() -> void:
 	print("  luckiest finds: %s" % ", ".join(lucky.slice(0, 5)))
 	check(found > games * 0.3 and afford > games * 0.05 and afford < games * 0.5, "luck exists, but you can't count on it")
 
+## Everything from chapter two on, money, hints and saving.
+func later() -> void:
+	var m = game.market
 	print("Chapter two, engines:")
 	fresh()
 	for id in game.engines:
@@ -613,6 +631,7 @@ func _init() -> void:
 	game.data.progress = zone
 	check(steps == [21, 21, 22, 22, 23, 24, 24, 25, 25, 25], "and there is always something new to save for: %s" % [steps])
 	var keep: Dictionary = game.data.duplicate(true)
+	trims()
 	game.data.merge(game.make_car("evo", "", 80.0), true)
 	check(game.has("wing") and game.data.parts.wing.condition > 0.0 and game.rival_state({model = "evo"}).parts.has("wing"), "an Evo comes with its wing")
 	game.data = keep
@@ -664,7 +683,9 @@ func _init() -> void:
 	for k in game.CAR_KEYS: game.data[k] = v6_car[k]
 	game.data.cash = 9999
 	check(game.options(swap).is_empty(), "nobody rebuilds an engine weaker than the V6 you have")
-	for k in game.CAR_KEYS: game.data[k] = plain_alba[k]
+	var swapped: Dictionary = game.make_car("alba", "", 60.0)
+	swapped.parts.engine = m.build({job = "swap", engine = "alba32"})
+	for k in game.CAR_KEYS: game.data[k] = swapped[k]
 	game.data.parts.engine = {name = "Stock engine", condition = 70.0, fit = 100.0}
 	var choice: Array = game.options(swap)
 	check(choice.size() > 5 and choice[0].price < choice[-1].price, "for a 1.6 there are %d, from €%d to €%d" % [choice.size(), choice[0].price, choice[-1].price])
@@ -1023,6 +1044,54 @@ func _init() -> void:
 	dir.remove("selftest.json")
 	dir.remove("selftest.bak")
 	check(FileAccess.get_file_as_string("user://save.json") == mine_before and not dir.file_exists("selftest.json"), "the real save is not touched by it")
-	game.free()
-	print("FAILED: %d" % failed if failed else "ALL OK")
-	quit(1 if failed else 0)
+
+## Two bumpers and three more kits for every car.
+func kits() -> void:
+	var m: Market = game.market
+	var keep: Dictionary = game.data.duplicate(true)
+	var names := {}
+	var odd := []
+	for id in cars():
+		for k in Market.KITS:
+			for slot in Market.KITS[k].pieces:
+				var item: Dictionary = m.build({job = slot, model = id, kit = k})
+				if names.has(item.name) or item.new_price < 40 or item.new_price > 1600: odd.append("%s €%d" % [item.name, item.new_price])
+				names[item.name] = true
+	check(odd.is_empty() and names.size() == cars().size() * 19, "%d kit pieces, each with its own name and a sane price %s" % [names.size(), odd])
+	check(game.options(game.job("wing")).filter(func(o: Dictionary) -> bool: return o.has("order")).size() == 4 and game.options(game.job("diffuser")).filter(func(o: Dictionary) -> bool: return o.has("order")).size() == 2, "four wings and two diffusers to choose from")
+	var before: int = game.style()
+	for slot in ["fbumper", "rbumper", "wing"]:
+		game.data.stash.append(m.build({job = slot, model = game.data.model, kit = "street"}))
+		check(game.start(game.job(slot), game.data.stash[-1], true), "Ferdi fits a %s" % Market.KIT_NAMES[slot])
+		game._complete()
+	check(game.data.parts.wing.look == "street_wing" and game.data.stash.any(func(i: Dictionary) -> bool: return i.get("look", "") == "wing"), "a new wing replaces the old one, which goes to your parts")
+	check(game.style() >= before + 6, "and two new bumpers turn more heads (style %d to %d)" % [before, game.style()])
+	var seen := {}
+	for i in 400:
+		var kit := m._any_kit("wing")
+		seen[kit] = seen.get(kit, 0) + 1
+	check(seen.size() == 4 and seen[""] > seen["race"], "used wings come from all four kits %s" % [seen])
+	game.data = keep
+
+## Sport models come with their trim, and it changes none of their figures.
+func trims() -> void:
+	var wrong := []
+	var count := 0
+	for id in cars():
+		for t in game.variants[id].types:
+			var car: Dictionary = game.make_car(id, "", 80.0, t)
+			for make in game.market.kit_makes(id, game.trim_of(id, t)):
+				var piece: Dictionary = car.parts.get(make.job, {})
+				if piece.get("model", "") != id: wrong.append("%s %s %s" % [id, t, make.job])
+				if piece.get("effects", {}) and make.job not in game.cars[id].get("comes_with", []): wrong.append("%s %s changes with its %s" % [id, t, make.job])
+			count += 1 if game.trim_of(id, t) else 0
+	check(wrong.is_empty() and count > 25, "%d sport models leave the factory with their trim %s" % [count, wrong])
+	var m3: Dictionary = game.make_car("bayern", "", 80.0, "bayernm30")
+	check(m3.parts.fbumper.look == "sport_fbumper" and m3.parts.fbumper.name == "M front bumper (Bayern)" and not game.make_car("bayern", "", 80.0, "bayern16").parts.has("fbumper"), "an M has the M bumper, a 316 does not")
+	check(game.rival_state({model = "fiver", engine = "bayernm50", kit = ["lip"]}).parts.fbumper.look == "sport_fbumper", "so does the one Viktor drives")
+	# an M from before there were bumpers gets them once, and only once
+	game.data.merge(m3, true)
+	for slot in ["fbumper", "rbumper", "skirts"]: game.data.parts.erase(slot)
+	game.data.parts.wing = game.market.build({job = "wing", model = "bayern"})
+	game._add_trim()
+	check(game.data.parts.rbumper.look == "sport_rbumper" and game.data.parts.wing.look == "wing", "an M from an old save gets its trim, and keeps the wing you chose")

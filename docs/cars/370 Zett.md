@@ -27,7 +27,7 @@ quarter_s: 16.32
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+These come with the Nizmo trim: Nizmo. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -45,14 +45,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **245/45 R18**. These sizes fit: 245/40 R18, 225/50 R18, 245/45 R18, 255/40 R18. See [[Tires]] and [[Wheels]].
 
-## Body kit: Version N
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €340 |
-| Side skirts | €380 |
-| Diffuser | €320 |
-| Wing | €360 |
+| Piece | Version N | Nizmo | BM Sports | Rocket Rabbit |
+|---|---|---|---|---|
+| Front bumper | - | €1090 | €750 | €950 |
+| Rear bumper | - | €1025 | €705 | €895 |
+| Front lip | €340 | - | €375 | €475 |
+| Side skirts | €380 | €610 | €420 | €530 |
+| Diffuser | €320 | - | - | €450 |
+| Wing | €360 | €575 | €395 | €505 |
 
 More in [[Body kits]].
 

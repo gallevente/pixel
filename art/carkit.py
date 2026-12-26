@@ -109,6 +109,8 @@ class Car:
         self.blue = mat("plate_blue", (44, 84, 164), 0.7)
         self.root = empty(name, (0, 0, 0))
         self.sheets = {}
+        self.into, self.lift = "details", None  # build_kits.py draws on top of a new bumper: which sheet, and how far that bumper stands out at (u, z)
+        self.seen, self.bumpers = [], {}  # what lies on nose and tail: (view, low, high, out, material)
 
         self.body_rows = waistline(round_tail(smooth(body, 30)), cabin[0][0] - 0.05, cabin[-1][0] - 0.10)
         rings = []
@@ -182,25 +184,42 @@ class Car:
             return (p, 5, q), (0, -1, 0)
         return (p, q, 4), (0, 0, -1)  # top
 
-    def patch(self, view, top, bottom, material, out=0.008, rows=3, cols=8, part="details"):
-        """Fills the area between two lines and lays it on the bodywork."""
+    def spot(self, view, p, q, out=0.0):
+        """A point this far off the skin, or off the new bumper that covers it."""
+        if not self.lift:
+            hit, n = self._cast(*self._ray(view, p, q))
+            return hit + n * out, n
+        high = max(q, 0.300)
+        hit = self._cast(*self._ray(view, p, high))[0]
+        # the average direction round here: where two faces of the body meet, the skin would tear
+        n = sum((self._cast(*self._ray(view, p + a, max(high + b, 0.300)))[1] for a in (-0.05, -0.025, 0, 0.025, 0.05) for b in (-0.04, 0, 0.04)), Vector())
+        if q < 0.300:  # no bodywork down there: straight down from the lowest edge
+            hit, n.z = Vector((hit.x, hit.y, q)), 0
+        n.normalize()
+        return hit + n * (out + self.lift(p, q)), n
+
+    def patch(self, view, top, bottom, material, out=0.008, rows=3, cols=8, part=None):
+        """Fills the area between two lines and lays it on the bodywork. rows: how many, or where they start and end from 0 to 1."""
+        cuts = rows if isinstance(rows, list) else [r / rows for r in range(rows + 1)]
+        part = part or self.into
+        if part == "details" and view in ("front", "rear"):
+            self.seen.append((view, min(q for _, q in top + bottom), max(q for _, q in top + bottom), out, material.name))
         if view in ("front", "rear"):  # fine enough to follow the corner of a bumper
             wide = max(p for p, _ in top + bottom) - min(p for p, _ in top + bottom)
-            cols = max(cols, int(wide / 0.045) + 2)
+            cols = max(cols, int(wide / (0.022 if self.lift else 0.045)) + 2)
         a, b = spread(top, cols), spread(bottom, cols)
         sheet = self.sheets.setdefault(part, ([], [], []))
         verts, faces, mats = sheet
         o = len(verts)
         normals = []
-        for r in range(rows + 1):
-            f = r / rows
+        for f in cuts:
             for p, q in zip(a, b):
-                hit, n = self._cast(*self._ray(view, p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f))
-                verts.append(hit + n * out)
+                v, n = self.spot(view, p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f, out)
+                verts.append(v)
                 normals.append(n)
         if material not in mats:
             mats.append(material)
-        for r in range(rows):
+        for r in range(len(cuts) - 1):
             for c in range(cols - 1):
                 i = r * cols + c
                 quad = [o + i, o + i + 1, o + i + cols + 1, o + i + cols]
@@ -302,8 +321,11 @@ class Car:
             else:
                 self.rect(view, -0.11, 0.11, z1 - 0.040, z1 - 0.018, self.tail, out=0.018, rows=1, cols=4)  # third brake light
 
-    def plates(self, front=(0.0, 0.40), rear=(0.0, 0.62), out=0.03):
+    def plates(self, front=(0.0, 0.40), rear=(0.0, 0.62), out=0.03, views=("front", "rear")):
+        self.plate_at, seen = {"front": front, "rear": rear, "out": out}, len(self.seen)
         for view, (u, z) in (("front", front), ("rear", rear)):
+            if view not in views:
+                continue
             self.rect(view, u - 0.26, u + 0.26, z - 0.06, z + 0.06, self.dark, out=out - 0.004, rows=1, cols=5)
             self.rect(view, u - 0.245, u + 0.245, z - 0.05, z + 0.05, self.plate, out=out, rows=1, cols=5)
             for k, wide in enumerate((0.030, 0.030, 0, 0.030, 0.014, 0.030, 0.030)):  # letters and numbers, too small to read
@@ -312,6 +334,7 @@ class Car:
                     self.rect(view, x, x + wide, z - 0.030, z + 0.030, self.dark, out=out + 0.003, rows=1, cols=2)
             edge = u + 0.215 if view == "front" else u - 0.245  # the blue band is on the reader's left
             self.rect(view, edge, edge + 0.03, z - 0.05, z + 0.05, self.blue, out=out + 0.003, rows=1, cols=2)
+        del self.seen[seen:]  # a new bumper brings the plate along instead of covering it
 
     def reach(self, view):
         """How far a bumper runs round the corner: up to the wheel arch."""
@@ -327,6 +350,7 @@ class Car:
     def bumper(self, part, view, z0, z1, reach=None, material=None, out=0.022):
         """The bumper skin, wrapped from one wheel arch to the other."""
         reach = self.reach(view)
+        self.bumpers[view] = (z0, z1, out)
         z0 = max(z0, 0.275)  # below that there is no bodywork to lie on
         self.patch(view, [(-reach, z1), (0, z1), (reach, z1)], [(-reach, z0), (0, z0), (reach, z0)], material or self.paint, out=out, rows=4, cols=25, part=part)
 
@@ -437,9 +461,8 @@ class Car:
         b.cyl((exhaust_x, rear + 0.22, ez + 0.02), (exhaust_x, min(rear + 0.52, tail - 0.28), ez + 0.02), 0.058, 0.058, rust, 9)
         b.build("underside", self.root)
 
-    def done(self, wing, lip_z=0.22, exhaust_x=-0.42):
-        self.trimmings()
-        self.underside(exhaust_x)
+    def hang(self, parent):
+        """Turns the patches drawn so far into objects."""
         for part, (verts, faces, mats) in self.sheets.items():
             me = bpy.data.meshes.new(part)
             me.from_pydata(verts, [], [f for f, _ in faces])
@@ -449,7 +472,13 @@ class Car:
                 poly.material_index = i
             ob = bpy.data.objects.new(part, me)
             bpy.context.scene.collection.objects.link(ob)
-            ob.parent = self.root
+            ob.parent = parent
+        self.sheets = {}
+
+    def done(self, wing, lip_z=0.22, exhaust_x=-0.42):
+        self.trimmings()
+        self.underside(exhaust_x)
+        self.hang(self.root)
         for ob in self.root.children_recursive:
             if ob.type == "MESH" and not ob.name.startswith("wheel"):
                 ob.data.shade_smooth()

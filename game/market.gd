@@ -3,7 +3,7 @@ class_name Market extends RefCounted
 ## Works on the save game in Game.data. No graphics here.
 ##
 ## An item (part you own):   {uid, job, product, name, condition, fault, unknown, fit, effects, look, photo}
-##                           tires add {line, size}, wheels {style, inch}, body kit pieces {model}
+##                           tires add {line, size}, wheels {style, inch}, body kit pieces {model} (look: which piece of that kit)
 ##                           or {uid, car, name, condition, fault, unknown} for a whole car
 ## An ad (part of a seller): {id, seller, who, item, claim, text, price, floor, patience, days, chat,
 ##                            seen, asked, visited, found, guess, blocked}
@@ -12,8 +12,15 @@ const AD_COUNT := 9
 const NEW_PER_DAY := 4
 const CAR_SHARE := 0.30 ## how many ads are whole cars
 const CAR_FAULTS := ["engine", "belt", "clutch", "gearbox", "shafts"]
-const USED_WEIGHT := {"tires": 5, "wheels": 4, "clutch": 2, "shafts": 1, "gearbox": 1, "intake": 2, "exhaust": 2, "coilovers": 2, "wing": 1, "lip": 1, "skirts": 1, "diffuser": 1, "swap": 4, "turbo": 2, "nitrous": 2}
-const KIT_NAMES := {"lip": "front lip", "skirts": "side skirts", "diffuser": "diffuser", "wing": "wing"}
+const USED_WEIGHT := {"tires": 5, "wheels": 4, "clutch": 2, "shafts": 1, "gearbox": 1, "intake": 2, "exhaust": 2, "coilovers": 2, "fbumper": 1, "rbumper": 1, "wing": 1, "lip": 1, "skirts": 1, "diffuser": 1, "swap": 4, "turbo": 2, "nitrous": 2}
+const KIT_NAMES := {"fbumper": "front bumper", "rbumper": "rear bumper", "lip": "front lip", "skirts": "side skirts", "diffuser": "diffuser", "wing": "wing"}
+## The four kits of every car: its own, the sport trim from the factory, and two from the aftermarket. cost: next to its own kit. Names are in cars.json.
+const KITS := {
+	"": {cost = 1.0, seen = 3, pieces = ["lip", "skirts", "diffuser", "wing"], text = "Bolts onto the bumpers you have."},
+	"sport": {cost = 1.6, seen = 3, pieces = ["fbumper", "rbumper", "skirts", "wing"], text = "What the fast one left the factory with. Subtle, and everybody who knows will know."},
+	"street": {cost = 1.1, seen = 2, pieces = ["fbumper", "rbumper", "lip", "skirts", "wing"], text = "Straight from a tuning meet in 2003. Not subtle."},
+	"race": {cost = 1.4, seen = 1, pieces = ["fbumper", "rbumper", "lip", "skirts", "diffuser", "wing"], text = "Made for a track, a rally or a poster. Will be driven to the supermarket."},
+}
 
 var info: Dictionary
 var game
@@ -53,11 +60,38 @@ func build(make: Dictionary, condition := 100.0, fault := "") -> Dictionary:
 			item = {name = rim_name(make.style, int(make.inch)), style = real, inch = int(make.inch), photo = "rim:%s:%d" % [real, make.inch], new_price = rim_price(make.style, int(make.inch)),
 				effects = {mass = rim.mass, inertia = rim.inertia}}
 		_: # body kit
-			item = {name = "%s %s (%s)" % [game.cars[make.model].kit.name, KIT_NAMES[make.job], game.variants[make.model].short], model = make.model, look = make.job,
-				photo = "kit:%s:%s" % [make.model, make.job], new_price = int(game.cars[make.model].kit[make.job]), effects = game.job(make.job).effects}
+			var kit: String = make.get("kit", "")
+			var look: String = kit + "_" + make.job if kit else make.job
+			item = {name = "%s %s (%s)" % [kit_name(make.model, kit), KIT_NAMES[make.job], game.variants[make.model].short], model = make.model, look = look,
+				photo = "kit:%s:%s" % [make.model, look], new_price = kit_price(make.model, make.job, kit), effects = game.job(make.job).effects}
 	game.data.next_uid += 1
 	item.merge({uid = game.data.next_uid, job = make.job, condition = condition, fault = fault, unknown = false, fit = 100.0, look = ""})
 	return item
+
+func kit_name(model: String, kit: String) -> String:
+	return game.cars[model].kit[kit if kit else "name"]
+
+## Bumpers cost twice what goes under them.
+func kit_price(model: String, slot: String, kit: String) -> int:
+	var prices: Dictionary = game.cars[model].kit
+	return round_price({"fbumper": prices.lip * 2.0, "rbumper": prices.diffuser * 2.0}.get(slot, prices.get(slot, 0.0)) * KITS[kit].cost)
+
+## "wing" or "street_wing", as in the kit's model, to what build() needs. "sport" alone is every piece of it.
+func kit_makes(model: String, looks: Array) -> Array:
+	var out := []
+	for look: String in looks:
+		var kit := look.get_slice("_", 0) if "_" in look or look in KITS else ""
+		for slot in KITS[kit].pieces if look in KITS else [look.trim_prefix(kit + "_")]:
+			out.append({job = slot, model = model, kit = kit})
+	return out
+
+## Any kit that has this piece. The plain ones are everywhere, the wild ones are rare.
+func _any_kit(slot: String) -> String:
+	var kinds := {}
+	for k in KITS:
+		if slot in KITS[k].pieces:
+			kinds[k] = KITS[k].seen
+	return _weighted(kinds)
 
 func line(id: String) -> Dictionary:
 	for l in game.tires.lines:
@@ -208,7 +242,7 @@ func _random_part(job_id: String, condition: float, faulty: bool, gold: bool) ->
 		"swap":
 			return build({job = "swap", engine = _pick(game.cars[id].swaps.keys().filter(func(e: String) -> bool: return game.engine_power(e, id) > game.engine_power("", id) + 5.0))}, condition, job_id if faulty else "")
 	if game.job(job_id).get("kit", false):
-		return build({job = job_id, model = id}, condition, job_id if faulty else "")
+		return build({job = job_id, model = id, kit = _any_kit(job_id)}, condition, job_id if faulty else "")
 	var products: Array = game.job(job_id).products.filter(game.unlocked)
 	return make_item(job_id, products.size() - 1 if gold else game.rng.randi() % products.size(), condition, job_id if faulty else "")
 
@@ -336,7 +370,7 @@ func offers(ad: Dictionary) -> Array:
 func expert(job_id: String) -> bool:
 	if job_id == "car":
 		return "car" in game.data.threads or (game.level("mechanics") >= 4 and game.level("engines") >= 4)
-	job_id = {"skirts": "lip", "diffuser": "lip"}.get(job_id, job_id) # one thread covers all the plastic
+	job_id = {"skirts": "lip", "diffuser": "lip", "fbumper": "lip", "rbumper": "lip"}.get(job_id, job_id) # one thread covers all the plastic
 	return job_id in game.data.threads or game.level(game.job(job_id).skill) >= 3
 
 ## What you need to know about to judge this ad.
@@ -514,7 +548,8 @@ func _container_part() -> Dictionary:
 		"carbon":
 			return make_item(_pick(["carbon_hood", "carbon_lid", "carbon_doors", "plexi"]), 0, condition)
 		"kit":
-			return build({job = _pick(["lip", "skirts", "diffuser", "wing"]), model = id}, condition)
+			var slot: String = _pick(KIT_NAMES.keys())
+			return build({job = slot, model = id, kit = _any_kit(slot)}, condition)
 		"turbo", "nitrous":
 			return make_item(_pick(["turbo", "nitrous"]), game.rng.randi() % 2, condition)
 		"bucket": return make_item("bucket", 0, condition)

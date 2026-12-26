@@ -27,7 +27,7 @@ quarter_s: 18.75
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+These come with the M trim: M 4.9 V8. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -57,14 +57,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **205/65 R15**. These sizes fit: 205/65 R15, 225/60 R15, 225/55 R16, 235/45 R17, 245/45 R17, 235/40 R18, 245/40 R18. See [[Tires]] and [[Wheels]].
 
-## Body kit: B-Technik
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €160 |
-| Side skirts | €200 |
-| Diffuser | €160 |
-| Wing | €170 |
+| Piece | B-Technik | M | Riegel | DTW Cup |
+|---|---|---|---|---|
+| Front bumper | - | €510 | €350 | €450 |
+| Rear bumper | - | €510 | €350 | €450 |
+| Front lip | €160 | - | €175 | €225 |
+| Side skirts | €200 | €320 | €220 | €280 |
+| Diffuser | €160 | - | - | €225 |
+| Wing | €170 | €270 | €185 | €240 |
 
 More in [[Body kits]].
 

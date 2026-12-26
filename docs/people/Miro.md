@@ -21,7 +21,7 @@ flawless_s: 11.78
 | Flawless in this car | 11.78 s |
 | Driving skill | 80% |
 
-Changed on the car: -90 kg, -12% torque, tires with grip 1.02, engine: Alba 2.0 Twin Flame. Looks: Chinese replicas, 14 inch, body kit: lip, sport exhaust.
+Changed on the car: -90 kg, -12% torque, tires with grip 1.02, engine: Alba 2.0 Twin Flame. Looks: Chinese replicas, 14 inch, body kit: Boyevoy front lip, sport exhaust.
 
 ## Before the race
 

@@ -21,7 +21,7 @@ flawless_s: 13.6
 | Flawless in this car | 13.60 s |
 | Driving skill | 88% |
 
-Changed on the car: -60 kg, +54% torque, tires with grip 1.04, engine: Nizzan 3.5 V6 HR. Looks: Chinese replicas, 18 inch, nitrous, 75 hp, body kit: lip, sport exhaust.
+Changed on the car: -60 kg, +54% torque, tires with grip 1.04, engine: Nizzan 3.5 V6 HR. Looks: Chinese replicas, 18 inch, nitrous, 75 hp, body kit: Nizmo front bumper, Nizmo rear bumper, Nizmo Look front lip, sport exhaust.
 
 ## Before the race
 

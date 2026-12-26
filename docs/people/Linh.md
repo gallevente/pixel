@@ -21,7 +21,7 @@ flawless_s: 20.6
 | Flawless in this car | 20.60 s |
 | Driving skill | 89% |
 
-Changed on the car: -60 kg, +62% torque, tires with grip 1.04, engine: Mazdo 1.3 Twin Rotor 280. Looks: ten-spoke alloys, 17 inch, nitrous, 100 hp, body kit: lip, skirts, diffuser, wing, sport exhaust.
+Changed on the car: -60 kg, +62% torque, tires with grip 1.04, engine: Mazdo 1.3 Twin Rotor 280. Looks: ten-spoke alloys, 17 inch, nitrous, 100 hp, body kit: RE Ameyama front lip, RE Ameyama side skirts, RE Ameyama diffuser, RE Ameyama wing, sport exhaust.
 
 ## Before the race
 

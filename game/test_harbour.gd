@@ -380,6 +380,13 @@ func lighter_and_quicker() -> void:
 	var hood: MeshInstance3D = view.find_child("hood", true, false)
 	check(hood and (hood.get_surface_override_material(0) as StandardMaterial3D) != null, "and the car on screen shows it black")
 	view.free()
+	for look in ["street_fbumper", "race_rbumper", "lip"]:
+		var make: Dictionary = game.market.kit_makes(game.data.model, [look])[0]
+		game.data.parts[make.job] = game.market.build(make)
+	game.data.parts.lip.erase("look") # as in the oldest saves
+	view = load("res://race/car_view.gd").new(game.data.model, {}, 0.0, game.data)
+	check(view.find_child("fbumper", true, false) and not view.find_child("bumper_f", true, false).visible and view.find_child("rbumper", true, false) and view.find_child("lip", true, false), "new bumpers go over the old ones, with the lip from an old save under them")
+	view.free()
 	var slow: Dictionary = game.flawless(game.spec(), game.QUARTER)
 	var strong: float = game.strength("gearbox")
 	var box: Dictionary = game.job("racebox")
@@ -559,6 +566,19 @@ func screens() -> void:
 	current_scene.open_tab(4)
 	await frames(3)
 	check("line through it" in texts(), "and the Board shows what that's worth")
+
+	fresh()
+	game.data.cash = 20000
+	await to_garage()
+	current_scene._phone.go("tunershop")
+	await frames(3)
+	await press("BODY KITS")
+	for k in Market.KITS:
+		await press(game.market.kit_name(game.data.model, k).to_upper())
+		check(button("ORDER THE WHOLE KIT") != null and "Style +9" in texts(), "the shop shows the %s kit" % game.market.kit_name(game.data.model, k))
+	await press("ORDER THE WHOLE KIT")
+	await hush()
+	check(game.data.orders.size() == 6 and button("ORDER THE") == null and "On its way" in texts(), "one button orders all six pieces, once")
 
 	fresh()
 	game.data.progress = here + 2

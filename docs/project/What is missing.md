@@ -6,7 +6,8 @@ tags: [project]
 ## To finish the first version
 
 - [ ] Wraps and stickers, see [[Paint jobs]]
-- [ ] Strong types that also look the part: wide arches, bigger wheels, see [[Factory types]]
+- [x] Strong types that also look the part: their own bumpers, skirts and wing, see [[Body kits]]
+- [ ] Their own factory wheels, see [[Factory types]]
 - [ ] Real sound recordings, see [[Sounds and music]]
 - [ ] A stranger plays from START to [[Kevin]] without help
 
@@ -32,6 +33,7 @@ tags: [project]
 - [ ] [[The Harbour]] on a phone: the far side is heavy
 - [ ] Is it fun to bet a car you like? Only a person can tell
 - [ ] The ten Harbour cars next to photos of the real ones, by somebody who knows them
+- [ ] The 33 sport trims next to photos of the real ones, by somebody who knows them. See [[Body kits]]
 - [ ] Sound, by ear. New: the turbo, the factory at night and Frau Diesel's horn
 - [ ] The Industrial zone played from start to finish by a person. Is it fun, and is the money right?
 - [ ] Engine swaps for the Gulf and the Corsetta: not confirmed by a good source, see [[GDD#17. Real-life examples behind the jobs]]

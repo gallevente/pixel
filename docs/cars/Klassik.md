@@ -27,7 +27,7 @@ quarter_s: 20.88
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+These come with the AMX trim: 500 E. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -59,14 +59,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **195/65 R15**. These sizes fit: 195/65 R15, 205/60 R15, 205/55 R16, 225/50 R16, 215/45 R17, 225/45 R17, 225/40 R18. See [[Tires]] and [[Wheels]].
 
-## Body kit: AMX
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €120 |
-| Side skirts | €150 |
-| Diffuser | €120 |
-| Wing | €130 |
+| Piece | Lorinzer | AMX | Riegel | DTW Cup |
+|---|---|---|---|---|
+| Front bumper | - | €385 | €265 | €335 |
+| Rear bumper | - | €385 | €265 | €335 |
+| Front lip | €120 | - | €130 | €170 |
+| Side skirts | €150 | €240 | €165 | €210 |
+| Diffuser | €120 | - | - | €170 |
+| Wing | €130 | €210 | €145 | €180 |
 
 More in [[Body kits]].
 

@@ -27,7 +27,7 @@ quarter_s: 18.69
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+These come with the Quadri trim: Quadri 1.75 Turbo. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -50,14 +50,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **205/55 R16**. These sizes fit: 205/55 R16, 225/50 R16, 225/45 R17, 225/40 R18, 235/40 R18. See [[Tires]] and [[Wheels]].
 
-## Body kit: Quadri
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €180 |
-| Side skirts | €210 |
-| Diffuser | €170 |
-| Wing | €160 |
+| Piece | Novitek | Quadri | Riegel | DTW Cup |
+|---|---|---|---|---|
+| Front bumper | - | €575 | €395 | €505 |
+| Rear bumper | - | €545 | €375 | €475 |
+| Front lip | €180 | - | €200 | €250 |
+| Side skirts | €210 | €335 | €230 | €295 |
+| Diffuser | €170 | - | - | €240 |
+| Wing | €160 | €255 | €175 | €225 |
 
 More in [[Body kits]].
 

@@ -27,7 +27,7 @@ quarter_s: 18.53
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+These come with the AMX trim: 55 AMX Kompressor, 63 AMX. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -59,14 +59,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **225/55 R16**. These sizes fit: 205/65 R15, 225/55 R16, 235/45 R17, 245/45 R17, 235/40 R18, 245/40 R18. See [[Tires]] and [[Wheels]].
 
-## Body kit: AMX Line
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €210 |
-| Side skirts | €260 |
-| Diffuser | €210 |
-| Wing | €180 |
+| Piece | AMX Line | AMX | Riegel | Rocket Rabbit |
+|---|---|---|---|---|
+| Front bumper | - | €670 | €460 | €590 |
+| Rear bumper | - | €670 | €460 | €590 |
+| Front lip | €210 | - | €230 | €295 |
+| Side skirts | €260 | €415 | €285 | €365 |
+| Diffuser | €210 | - | - | €295 |
+| Wing | €180 | €290 | €200 | €250 |
 
 More in [[Body kits]].
 

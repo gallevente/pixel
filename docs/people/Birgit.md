@@ -21,7 +21,7 @@ flawless_s: 24.23
 | Flawless in this car | 24.23 s |
 | Driving skill | 82% |
 
-Changed on the car: -40 kg, +9% torque, tires with grip 0.96, engine: Merkedis 3.0 V6 CDT. Looks: original alloys, 17 inch, body kit: lip.
+Changed on the car: -40 kg, +9% torque, tires with grip 0.96, engine: Merkedis 3.0 V6 CDT. Looks: original alloys, 17 inch, body kit: AMX Line front lip.
 
 ## Before the race
 

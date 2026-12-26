@@ -4,7 +4,7 @@ gdd: "7"
 ---
 # Jobs
 
-35 things you can do to a car. Every job needs a skill level, hours of daylight and sometimes a tool. You do it yourself, or [[Uncle Ferdi]] does it for money.
+37 things you can do to a car. Every job needs a skill level, hours of daylight and sometimes a tool. You do it yourself, or [[Uncle Ferdi]] does it for money.
 
 ![[jobs.png]]
 
@@ -70,6 +70,8 @@ gdd: "7"
 
 | Job | Needs | Time | Tool | Video | Part or price | Does |
 |---|---|---|---|---|---|---|
+| **Front bumper**<br>*Goes over the old one, and any lip for this car fits under it. Four clips, eight screws, one of them missing.* | Body and paint 1 | 3 h | - | Yes | see [[Body kits]] | -1% drag, +2 kg |
+| **Rear bumper**<br>*What the others get to look at. Leaves room for the exhaust and for any diffuser made for this car.* | Body and paint 1 | 3 h | - | Yes | see [[Body kits]] | -1% drag, +2 kg |
 | **Front lip**<br>*Made for this car only. Every parking curb is now your enemy.* | Body and paint 1 | 2 h | - | Yes | see [[Body kits]] | -2% drag, +2 kg |
 | **Side skirts**<br>*Closes the gap between the wheels. Getting out takes practice.* | Body and paint 1 | 3 h | - | Yes | see [[Body kits]] | -1% drag, +5 kg |
 | **Rear diffuser**<br>*Cut out for the exhaust. Diffuses mostly rainwater.* | Body and paint 2 | 3 h | - | Yes | see [[Body kits]] | -1% drag, +3 kg |

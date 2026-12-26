@@ -135,6 +135,23 @@ REAL = {
 rare = lambda id, t: "never for sale" if not variants[id]["types"][t]["weight"] else "%.1g in 100" % (100 * variants[id]["types"][t]["weight"] / sum(v["weight"] for v in variants[id]["types"].values())) if variants[id]["types"][t]["weight"] < 5 else "%d in 100" % round(100 * variants[id]["types"][t]["weight"] / sum(v["weight"] for v in variants[id]["types"].values()))
 
 
+PIECES = {"fbumper": "Front bumper", "rbumper": "Rear bumper", "lip": "Front lip", "skirts": "Side skirts", "diffuser": "Diffuser", "wing": "Wing"}
+KITS = {k: (float(cost), re.findall(r'"(\w+)"', pieces)) for k, cost, pieces in re.findall(r'^\t"(\w*)": \{cost = ([\d.]+), seen = \d+, pieces = \[(.*?)\]', read(GAME, "market.gd"), re.M)}
+assert list(KITS) == ["", "sport", "street", "race"], "KITS in market.gd looks different now"
+
+
+def kit_price(c, piece, kit):
+    """As in market.gd."""
+    k, (cost, pieces) = cars[c]["kit"], KITS[kit]
+    p = {"fbumper": k["lip"] * 2, "rbumper": k["diffuser"] * 2}.get(piece, k.get(piece, 0)) * cost
+    return "€%d" % (int(p / 5 + 0.5) * 5 if p >= 40 else round(p)) if piece in pieces else "-"
+
+
+def trimmed(c):
+    """The types that left the factory with a sport trim."""
+    return [t["label"] for t in variants[c]["types"].values() if t.get("comes_with")]
+
+
 def type_table(c):
     rows = sorted(facts["types"][c].items(), key=lambda t: t[1]["hp"])
     return table(["Type", "Really", "Power", "Torque", "Drive", "Good condition", "1/4 mile", "Of all these cars"], [["**%s**" % f["name"].replace(variants[c]["title"] + " ", "", 1), REAL[c][t], "%d hp" % f["hp"], "%d Nm" % f["torque"], f["drive"], "€%d" % f["price"], "%.1f s" % f["quarter"], rare(c, t)] for t, f in rows])
@@ -159,7 +176,7 @@ for c in cars:
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+{"These come with the %s trim: %s. The rest look" % (i["kit"]["sport"], ", ".join(trimmed(c))) if trimmed(c) else "All of them look"} the same from the outside. See [[Factory types]] and [[Body kits]].
 
 {type_table(c)}
 
@@ -173,9 +190,9 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **{i['tire']}**. These sizes fit: {", ".join(i['sizes'])}. See [[Tires]] and [[Wheels]].
 
-## Body kit: {i['kit']['name']}
+## Body kits
 
-{table(["Piece", "Price"], [[p, "€%d" % i["kit"][k]] for k, p in (("lip", "Front lip"), ("skirts", "Side skirts"), ("diffuser", "Diffuser"), ("wing", "Wing"))])}
+{table(["Piece"] + [i["kit"][k or "name"] for k in KITS], [[p] + [kit_price(c, s, k) for k in KITS] for s, p in PIECES.items()])}
 
 More in [[Body kits]].
 
@@ -225,7 +242,7 @@ def special(r):
 for n, r in enumerate(racers):
     f, boss, where = facts["racers"][r["id"]], r["id"] in bosses, home[r["id"]]
     changes = effects(r.get("effects", {})) + (["engine: " + engines[r["engine"]]["name"]] if "engine" in r else []) + (["turbo at %.1f bar" % r["boost"]] if "boost" in r else [])
-    looks = ([RIMS[r["rims"]["style"]] + ", %d inch" % r["rims"]["inch"]] if "rims" in r else []) + (["lowered %d mm" % -r["low"]] if "low" in r else []) + (["nitrous, %d hp" % r["nitro"]] if "nitro" in r else []) + (["body kit: " + ", ".join(r["kit"])] if r.get("kit") else []) + (["sport exhaust"] if r.get("looks") else []) + (["purple underglow and a wall of bass"] if r.get("show") else [])
+    looks = ([RIMS[r["rims"]["style"]] + ", %d inch" % r["rims"]["inch"]] if "rims" in r else []) + (["lowered %d mm" % -r["low"]] if "low" in r else []) + (["nitrous, %d hp" % r["nitro"]] if "nitro" in r else []) + (["body kit: " + ", ".join(cars[r["model"]]["kit"][p.split("_")[0] if "_" in p else "name"] + " " + PIECES[p.split("_")[-1]].lower() for p in r["kit"])] if r.get("kit") else []) + (["sport exhaust"] if r.get("looks") else []) + (["purple underglow and a wall of bass"] if r.get("show") else [])
     note("people/" + r["name"], ["person", "boss" if boss else "racer"], f"""
 # {r['name']}
 
@@ -434,7 +451,7 @@ Every car was sold with several engines, and the ones on [[Makobook]] are no dif
 - In 30 days of looking in The Blocks there is a **40% chance** of seeing a car with 200 hp or more, and **18%** that a healthy one can be had for under €2,500.
 - A cheap fast car often has a reason to be cheap. See [[Hidden faults]].
 - A swapped engine does not make it a rare type, and a rare type without its own engine is worth no more than an ordinary one.
-- **Bodies look the same** for now. A GTX has no wide arches yet.
+- **Only the real sport models look different:** an M Coupe has the M bumper, a 316 does not. See [[Body kits]].
 
 ![[types-ad.png]]
 
@@ -459,14 +476,20 @@ Original or Chinese? From ten metres nobody knows.
 note("systems/Body kits", ["system", "looks"], f"""
 # Body kits
 
-Every car has its own kit, modelled on its own bodywork. Nothing floats, and nothing touches a wheel, the exhaust or the road. That is tested at every ride height and with every tire size.
+Every car has four kits, modelled on its own bodywork: its own, **the sport trim of the real fast version**, and two from the aftermarket. Nothing floats, and nothing touches a wheel, the exhaust or the road. That is tested at every ride height and with every tire size. Every piece fits with every other, so mix them.
 
 ![[kits.png]]
 
-{table(["Car", "Kit", "Front lip", "Side skirts", "Diffuser", "Wing"], [["[[%s]]" % NOTE[c], cars[c]["kit"]["name"]] + ["€%d" % cars[c]["kit"][k] for k in ("lip", "skirts", "diffuser", "wing")] for c in by_price])}
+*From left to right: its own kit, the sport trim, street, race.*
 
-Lip, skirts and diffuser save a little drag. The wing costs some and *does nothing at these speeds, except everything*. How straight a piece sits depends on your skill, see [[Skills]]. Each piece counts for [[Style and crowd]].
-""", "`cars.json`", {"gdd": '"10"'})
+{table(["Kit", "Pieces", "Price"], [[{"": "Its own", "sport": "Sport trim", "street": "Street", "race": "Race"}[k], ", ".join(PIECES[p].lower() for p in pieces), "%d%%" % round(cost * 100)] for k, (cost, pieces) in KITS.items()])}
+
+{table(["Car", "Its own", "Sport trim", "Types that come with it", "Street", "Race"], [["[[%s]]" % NOTE[c], cars[c]["kit"]["name"], "**%s**" % cars[c]["kit"]["sport"], ", ".join(trimmed(c)) or "-", cars[c]["kit"]["street"], cars[c]["kit"]["race"]] for c in by_price])}
+
+The prices are in the note of each car. A bumper costs twice what the lip or diffuser under it costs. What the real trims look like, and where that was found: [[GDD#10. Customization]] and [[GDD#17. Real-life examples behind the jobs]].
+
+Bumpers, lip, skirts and diffuser save a little drag. The wing costs some and *does nothing at these speeds, except everything*. How straight a piece sits depends on your skill, see [[Skills]]. Each piece counts for [[Style and crowd]].
+""", "`cars.json`, `variants.json` and `market.gd`", {"gdd": '"10"'})
 
 words = {"grandpa": "Grandpa", "flipper": "Flipper", "student": "Student", "carguy": "Car guy", "mystery": "Mystery man"}
 note("systems/Sellers", ["system", "trading"], f"""
@@ -494,7 +517,7 @@ note("systems/Hidden faults", ["system", "trading"], f"""
 > [!tip] Every bad ad contains an honest clue
 > The seller always gives it away somewhere in the text. This is the list. Reading it here is cheating.
 
-{table(["Part", "What is wrong", "The clue in the ad", "Thread on [[ShitboxForum]]"], [[part.get(k, k), f["name"], "*%s*" % f["clue"], shop["threads"].get({"fake": "wheels", "skirts": "lip", "diffuser": "lip", "engine": "car", "belt": "car"}.get(k, k), "-")] for k, f in shop["faults"].items()])}
+{table(["Part", "What is wrong", "The clue in the ad", "Thread on [[ShitboxForum]]"], [[part.get(k, k), f["name"], "*%s*" % f["clue"], shop["threads"].get({"fake": "wheels", "skirts": "lip", "diffuser": "lip", "fbumper": "lip", "rbumper": "lip", "engine": "car", "belt": "car"}.get(k, k), "-")] for k, f in shop["faults"].items()])}
 
 A part with a fault is worth 40% of its price, wears twice as fast and can fail during a race. Buying blind? The truth comes out on the road. See [[Wear and risk]].
 
@@ -586,7 +609,7 @@ note("code/Code files", ["code"], f"""
 See [[Textures and light]].
 """, "the scripts in `game`")
 
-makes = {"build_industrial.py": "The Industrial zone, with its four roads", "build_harbour.py": "The Harbour: quay, ships, granary, road 6 and Buda", "harbour_cars.py": "The ten cars of the Harbour and Brown's Civet '89, used by build_cars.py", "build_truck.py": "Frau Diesel's truck", "build_cars.py": "All cars you can own", "more_cars.py": "The thirteen newer ones, used by build_cars.py", "build_kits.py": "A body kit per car", "build_wheels.py": "Tires and rims", "build_parts.py": "Loose parts for shops and ads", "build_blocks.py": "The street of The Blocks", "build_home.py": "The driveway", "build_warehouse.py": "The warehouse and the lift", "build_people.py": "Portraits", "build_textures.py": "Surface textures", "build_sounds.py": "Short sounds and background noise", "build_font.py": "The pixel font"}
+makes = {"build_industrial.py": "The Industrial zone, with its four roads", "build_harbour.py": "The Harbour: quay, ships, granary, road 6 and Buda", "harbour_cars.py": "The ten cars of the Harbour and Brown's Civet '89, used by build_cars.py", "build_truck.py": "Frau Diesel's truck", "build_cars.py": "All cars you can own", "more_cars.py": "The thirteen newer ones, used by build_cars.py", "build_kits.py": "Four body kits per car, with bumpers.py", "build_wheels.py": "Tires and rims", "build_parts.py": "Loose parts for shops and ads", "build_blocks.py": "The street of The Blocks", "build_home.py": "The driveway", "build_warehouse.py": "The warehouse and the lift", "build_people.py": "Portraits", "build_textures.py": "Surface textures", "build_sounds.py": "Short sounds and background noise", "build_font.py": "The pixel font"}
 arts = {f: read(ART, f) for f in sorted(os.listdir(ART)) if f.endswith(".py")}
 note("look/Build scripts", ["look", "code"], f"""
 # Build scripts
@@ -667,7 +690,7 @@ cards(m, [("Jobs", "%d things to do to a car" % len(garage["jobs"])), ("Skills",
 m.group("YOUR PHONE", 620, 60, 1100, 400, GREEN)
 cards(m, [("Makobook", "Used parts and cars. Haggle"), ("Sellers", "Five kinds of people"), ("Hidden faults", "Every bad ad has a clue"), ("Tunershop", "New, here tomorrow"), ("ShitboxForum", "Learn what to look for")], 660, 120, 3)
 m.group("LOOKS", 1960, -780, 760, 400, YELLOW)
-cards(m, [("Paint jobs", "Spray cans and confidence"), ("Body kits", "One per car, always fits"), ("Style and crowd", "The crowd tips up to 30% extra"), ("Car shapes", "Measured, not guessed")], 2000, -720)
+cards(m, [("Paint jobs", "Spray cans and confidence"), ("Body kits", "Four per car, always fit"), ("Style and crowd", "The crowd tips up to 30% extra"), ("Car shapes", "Measured, not guessed")], 2000, -720)
 m.group("GETTING AHEAD", -380, 60, 760, 560, ORANGE)
 cards(m, [("Core loop", "Earn, find, fit, tune, race"), ("Economy", "Where money comes from and goes"), ("Hints", "One line that takes you there"), ("First five minutes", "Coached until it clicks"), ("Mia", "Keeps the Board"), ("Kevin", "Boss of The Blocks")], -340, 120)
 m.edge("group YOUR GARAGE", "group RACE NIGHT", "a faster car", "left", "right", BLUE)  # a circle: race, earn, buy, build

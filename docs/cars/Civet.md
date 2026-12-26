@@ -27,7 +27,7 @@ quarter_s: 18.42
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+All of them look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -54,14 +54,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **185/60 R14**. These sizes fit: 175/60 R14, 185/55 R14, 185/60 R14, 175/55 R15, 185/55 R15, 195/50 R15, 185/45 R16, 195/45 R16, 195/40 R17, 205/40 R17. See [[Tires]] and [[Wheels]].
 
-## Body kit: Mugel
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €85 |
-| Side skirts | €110 |
-| Diffuser | €90 |
-| Wing | €160 |
+| Piece | Mugel | Tipe R | BM Sports | DTW Cup |
+|---|---|---|---|---|
+| Front bumper | - | €270 | €185 | €240 |
+| Rear bumper | - | €290 | €200 | €250 |
+| Front lip | €85 | - | €95 | €120 |
+| Side skirts | €110 | €175 | €120 | €155 |
+| Diffuser | €90 | - | - | €125 |
+| Wing | €160 | €255 | €175 | €225 |
 
 More in [[Body kits]].
 

@@ -1,4 +1,4 @@
-"""A fitted body kit for each car: lip, side skirts, diffuser and spoiler.
+"""A fitted body kit for each car: lip, side skirts, diffuser and spoiler. bumpers.py adds the sport trim and the aftermarket.
 Run: blender --background --factory-startup --python art/build_kits.py
 
 Every piece is measured from the car's own bodywork, so it can't float or sink in.
@@ -12,6 +12,7 @@ import bpy
 from mathutils import Vector
 import kit
 from kit import Batch, empty, loft
+import bumpers
 from build_cars import CARS
 from build_wheels import DATA, dims
 
@@ -33,6 +34,7 @@ class Kit:
         self.car = car
         self.root = empty(car.name + "_kit", (0, 0, 0))
         self.pieces = {p: empty(p, (0, 0, 0), self.root) for p in ("lip", "skirts", "diffuser", "wing")}
+        self.was = {}  # where the car's own kit sits, for the other kits
 
     def _edge(self, view, p, z=0.300):
         hit, n = self.car._cast(*self.car._ray(view, p, z))
@@ -54,6 +56,7 @@ class Kit:
     def lip(self, reach, out, bottom, material=None, splitter=0.0, canards=0):
         c = self.car
         m = material or c.plastic
+        self.was.setdefault("lip", {"reach": reach, "low": min(bottom(i / 20) for i in range(21))})
         self._strip("lip", "front", line(-reach, reach, 33), out, bottom, m)
         if splitter:
             rings = []
@@ -78,6 +81,7 @@ class Kit:
 
     def skirts(self, out, bottom, material=None, fin=0.0):
         c = self.car
+        self.was.setdefault("skirts", {"low": min(bottom(i / 20) for i in range(21))})
         y0, y1 = c.axles[0] + c.arch_r + 0.035, c.axles[1] - c.arch_r - 0.035
         for view in ("left", "right"):
             self._strip("skirts", view, line(y0, y1, 22), out, bottom, material or c.plastic)
@@ -96,6 +100,7 @@ class Kit:
     def diffuser(self, reach, out, bottom, fins=4, material=None, width=0.27):
         c = self.car
         m = material or c.plastic
+        self.was.setdefault("diffuser", {"reach": reach, "low": min(bottom(i / 20) for i in range(21)), "width": width})
 
         def low(f):
             u = abs(2 * f - 1) * reach
@@ -113,6 +118,7 @@ class Kit:
     def roof_spoiler(self, y, length, lift, w, material=None, gap=0.0, sweep=0.04):
         """Continues the roof over the rear window."""
         c = self.car
+        self.was.setdefault("roof", (y, length, w))
         sides = ((-w, -gap), (gap, w)) if gap else ((-w, w),)
         for a, b in sides:
             rings = []
@@ -128,6 +134,7 @@ class Kit:
         """A proper wing on two posts."""
         c = self.car
         m = material or c.plastic
+        self.was.setdefault("wing", (y, w, post))
         base, _ = c._cast((post, y, 4), (0, 0, -1))
         b = Batch()
         for s in (-1, 1):
@@ -176,10 +183,10 @@ class Kit:
                             problems.append(f"{ob.parent.name} touches a wheel ({d:.3f})")
         # The big sport exhaust hangs free
         ex, ey, ez = c.exhaust
-        for ob in self.pieces["diffuser"].children_recursive:
-            for v in ob.data.vertices if ob.type == "MESH" else ():
+        for ob in self.root.children_recursive:
+            for v in ob.data.vertices if ob.type == "MESH" and ob.parent.name.endswith(("diffuser", "rbumper")) else ():
                 if ey - 0.36 < v.co.y < ey + 0.21 and math.hypot(v.co.x - ex, v.co.z - ez) < 0.067:
-                    problems.append("diffuser touches the exhaust")
+                    problems.append(f"{ob.parent.name} touches the exhaust")
         if ez - 0.064 + (short - c.radius) - 0.08 < 0.005:
             problems.append("exhaust drags")
         # The tire must stay inside the arch, even slammed
@@ -547,6 +554,7 @@ if __name__ == "__main__":
         kit.reset()
         c = CARS[name]()
         k = KITS[name](c)
+        bumpers.dress(k)
         good = k.done().check() and good
         for ob in [c.root, *c.root.children_recursive]:
             bpy.data.objects.remove(ob)

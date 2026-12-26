@@ -21,7 +21,7 @@ flawless_s: 13.4
 | Flawless in this car | 13.40 s |
 | Driving skill | 90% |
 
-Changed on the car: -60 kg, +8% torque, tires with grip 1.00, engine: Nizzan 2.6 six Twin Turbo, turbo at 0.6 bar. Looks: ten-spoke alloys, 18 inch, body kit: lip, skirts, diffuser, wing, sport exhaust.
+Changed on the car: -60 kg, +8% torque, tires with grip 1.00, engine: Nizzan 2.6 six Twin Turbo, turbo at 0.6 bar. Looks: ten-spoke alloys, 18 inch, body kit: Zet-Tune front lip, Zet-Tune side skirts, Zet-Tune diffuser, Zet-Tune wing, sport exhaust.
 
 ## Before the race
 

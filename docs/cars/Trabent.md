@@ -27,7 +27,7 @@ quarter_s: 24.63
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+All of them look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -48,14 +48,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **145/80 R13**. These sizes fit: 145/80 R13, 155/70 R13, 165/65 R13, 175/60 R13, 155/65 R14, 165/65 R14, 185/55 R14, 165/55 R15, 185/45 R16. See [[Tires]] and [[Wheels]].
 
-## Body kit: Pappe Sport
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €45 |
-| Side skirts | €55 |
-| Diffuser | €45 |
-| Wing | €60 |
+| Piece | Pappe Sport | RS | Garazs Design | Gruppe R |
+|---|---|---|---|---|
+| Front bumper | - | €145 | €100 | €125 |
+| Rear bumper | - | €145 | €100 | €125 |
+| Front lip | €45 | - | €50 | €65 |
+| Side skirts | €55 | €90 | €60 | €75 |
+| Diffuser | €45 | - | - | €65 |
+| Wing | €60 | €95 | €65 | €85 |
 
 More in [[Body kits]].
 

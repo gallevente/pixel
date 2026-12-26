@@ -27,7 +27,7 @@ quarter_s: 19.89
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+These come with the R trim: R 3.2. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -65,14 +65,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **195/60 R15**. These sizes fit: 195/60 R15, 205/55 R15, 205/60 R15, 195/55 R16, 205/50 R16, 205/55 R16, 225/50 R16, 205/40 R17, 205/45 R17, 215/45 R17, 225/45 R17, 215/35 R18, 225/35 R18, 225/40 R18. See [[Tires]] and [[Wheels]].
 
-## Body kit: Votek R
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €90 |
-| Side skirts | €120 |
-| Diffuser | €95 |
-| Wing | €110 |
+| Piece | Votek R | R | Riegel | Rocket Rabbit |
+|---|---|---|---|---|
+| Front bumper | - | €290 | €200 | €250 |
+| Rear bumper | - | €305 | €210 | €265 |
+| Front lip | €90 | - | €100 | €125 |
+| Side skirts | €120 | €190 | €130 | €170 |
+| Diffuser | €95 | - | - | €135 |
+| Wing | €110 | €175 | €120 | €155 |
 
 More in [[Body kits]].
 

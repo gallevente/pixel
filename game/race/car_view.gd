@@ -13,8 +13,7 @@ var lift := 0.0 ## on jack stands, for the garage
 
 const PARTS := preload("res://models/parts.glb")
 const WHEELS := preload("res://models/wheels.glb")
-const KIT := ["lip", "skirts", "diffuser", "wing"]
-const KIT_PANEL := {"lip": "bumper_f", "skirts": "body", "diffuser": "bumper_r", "wing": "cabin"} ## whose paint a piece shares
+const KIT := {"fbumper": "bumper_f", "rbumper": "bumper_r", "lip": "bumper_f", "skirts": "body", "diffuser": "bumper_r", "wing": "cabin"} ## whose paint a piece shares
 static var _voices := {} ## finished sounds, one per engine type
 var _nose := 2.0 ## model centre to front bumper, so sim.x is the nose
 var _radius := 0.3 ## of the tires that are on it
@@ -146,11 +145,15 @@ func _show_off(show: Dictionary, volume: float) -> void:
 ## Body kit and exhaust. Every kit is made for its car and shares the car's origin.
 func _fit_parts(id: String, state: Dictionary) -> void:
 	var fitted: Dictionary = state.get("parts", {})
-	if KIT.any(func(p: String) -> bool: return fitted.has(p)):
+	if KIT.keys().any(func(p: String) -> bool: return fitted.has(p)):
 		var kit: Node = load("res://models/%s_kit.glb" % id).instantiate()
 		for slot in KIT:
 			if fitted.has(slot):
-				var piece: Node3D = kit.find_child(slot, true, false).duplicate()
+				var look: String = fitted[slot].get("look", "")
+				var piece: Node3D = kit.find_child(look if look else slot, true, false).duplicate()
+				piece.name = slot
+				if slot in ["fbumper", "rbumper"]: # it goes over the old one, whose outline would show
+					_chassis.find_child(KIT[slot], true, false).hide()
 				var off: float = 1.0 - fitted[slot].fit / 100.0 # a bad fit sits a little crooked
 				piece.rotation.z = off * 0.045
 				piece.position.y = off * -0.012
@@ -176,7 +179,7 @@ func _paint(colors: Dictionary, jobs: Dictionary, parked: bool) -> void:
 		var panel := part_name
 		var above := part.get_parent()
 		if String(above.name) in KIT: # kit pieces are small groups of meshes
-			panel = KIT_PANEL[String(above.name)]
+			panel = KIT[String(above.name)]
 		var outlined := part_name in ["body", "cabin", "bumper_f", "bumper_r"] or part_name.begins_with("tire") or String(above.name) in KIT
 		for i in part.mesh.get_surface_count():
 			var source: StandardMaterial3D = part.mesh.surface_get_material(i)

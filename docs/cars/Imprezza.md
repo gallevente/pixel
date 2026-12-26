@@ -27,7 +27,7 @@ quarter_s: 18.54
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+These come with the STX trim: WRX STX 2.0, WRX STX 2.5. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -51,14 +51,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **205/55 R16**. These sizes fit: 205/55 R16, 205/50 R16, 225/50 R16, 215/45 R17, 225/45 R17, 225/40 R18, 235/40 R18. See [[Tires]] and [[Wheels]].
 
-## Body kit: Prodrift
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €190 |
-| Side skirts | €220 |
-| Diffuser | €180 |
-| Wing | €320 |
+| Piece | Prodrift | STX | BM Sports | Gruppe R |
+|---|---|---|---|---|
+| Front bumper | - | €610 | €420 | €530 |
+| Rear bumper | - | €575 | €395 | €505 |
+| Front lip | €190 | - | €210 | €265 |
+| Side skirts | €220 | €350 | €240 | €310 |
+| Diffuser | €180 | - | - | €250 |
+| Wing | €320 | €510 | €350 | €450 |
 
 More in [[Body kits]].
 

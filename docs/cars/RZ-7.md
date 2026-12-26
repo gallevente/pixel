@@ -27,7 +27,7 @@ quarter_s: 16.63
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+These come with the Ghost R trim: Type RS. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -47,14 +47,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **225/50 R16**. These sizes fit: 195/60 R15, 195/65 R15, 205/60 R15, 205/65 R15, 225/60 R15, 195/55 R16, 205/50 R16, 205/55 R16, 225/50 R16, 205/45 R17, 215/45 R17, 225/45 R17, 235/45 R17, 245/45 R17, 225/35 R18, 225/40 R18, 235/40 R18, 245/40 R18, 245/35 R18. See [[Tires]] and [[Wheels]].
 
-## Body kit: RE Ameyama
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €360 |
-| Side skirts | €400 |
-| Diffuser | €340 |
-| Wing | €380 |
+| Piece | RE Ameyama | Ghost R | BM Sports | Rocket Rabbit |
+|---|---|---|---|---|
+| Front bumper | - | €1150 | €790 | €1010 |
+| Rear bumper | - | €1090 | €750 | €950 |
+| Front lip | €360 | - | €395 | €505 |
+| Side skirts | €400 | €640 | €440 | €560 |
+| Diffuser | €340 | - | - | €475 |
+| Wing | €380 | €610 | €420 | €530 |
 
 More in [[Body kits]].
 

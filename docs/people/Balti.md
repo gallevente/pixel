@@ -21,7 +21,7 @@ flawless_s: 13.06
 | Flawless in this car | 13.06 s |
 | Driving skill | 89% |
 
-Changed on the car: -60 kg, +60% torque, tires with grip 1.10, engine: Nizzan 3.7 V6 Nizmo. Looks: ten-spoke alloys, 18 inch, nitrous, 100 hp, body kit: lip, skirts, sport exhaust.
+Changed on the car: -60 kg, +60% torque, tires with grip 1.10, engine: Nizzan 3.7 V6 Nizmo. Looks: ten-spoke alloys, 18 inch, nitrous, 100 hp, body kit: Version N front lip, Version N side skirts, sport exhaust.
 
 ## Before the race
 

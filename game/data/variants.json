@@ -10,20 +10,20 @@
 		"opal17di": {"label": "1.7 DI", "weight": 3},
 		"opal17dt": {"label": "1.7 DT", "weight": 3},
 		"opal17cdt": {"label": "1.7 CDT", "weight": 2},
-		"opal18": {"label": "1.8 GSX", "weight": 3}
+		"opal18": {"label": "1.8 GSX", "weight": 3, "comes_with": ["sport"]}
 	}},
 	"swallow": {"title": "Suzumi Swallow", "short": "Swallow", "types": {
 		"": {"label": "1.3", "weight": 24},
 		"suzumi10": {"label": "1.0", "weight": 13},
 		"suzumi13v": {"label": "1.3 16V", "weight": 8},
 		"4x4": {"label": "1.3 4x4", "weight": 2, "engine": "suzumi13v", "drive": "all"},
-		"suzumi13": {"label": "GTy", "weight": 3}
+		"suzumi13": {"label": "GTy", "weight": 3, "comes_with": ["sport"]}
 	}},
 	"alba": {"title": "Alba Romera 174", "short": "Romera", "types": {
 		"": {"label": "1.6", "weight": 13},
 		"alba16": {"label": "1.6 120", "weight": 11},
 		"alba20": {"label": "2.0 Twin Flame", "weight": 7},
-		"alba32": {"label": "GTX 3.2 V6", "weight": 3},
+		"alba32": {"label": "GTX 3.2 V6", "weight": 3, "comes_with": ["sport"]},
 		"alba19a": {"label": "1.9 JTX 101", "weight": 2},
 		"alba19b": {"label": "1.9 JTX 110", "weight": 2},
 		"alba19c": {"label": "1.9 JTX 116", "weight": 4},
@@ -45,7 +45,7 @@
 		"volk23": {"label": "2.3 V5 150", "weight": 1},
 		"volk23v": {"label": "2.3 V5 170", "weight": 1},
 		"volk28": {"label": "2.8 V6 4Moving", "weight": 1, "drive": "all"},
-		"volk32": {"label": "R 3.2", "weight": 1, "drive": "all"},
+		"volk32": {"label": "R 3.2", "weight": 1, "drive": "all", "comes_with": ["sport"]},
 		"volk19s": {"label": "1.9 SD", "weight": 3},
 		"volk19a": {"label": "1.9 TD 101", "weight": 4},
 		"volk19b": {"label": "1.9 TD 110", "weight": 2},
@@ -89,9 +89,9 @@
 		"bayern23": {"label": "323 Coupe", "weight": 6},
 		"bayern25": {"label": "325 Coupe", "weight": 5},
 		"bayern28": {"label": "328 Coupe", "weight": 4},
-		"bayernm30": {"label": "M Coupe 3.0", "weight": 1},
-		"bayernm32": {"label": "M Coupe 3.2", "weight": 1},
-		"bayernmgt": {"label": "M Coupe GT", "weight": 0.3}
+		"bayernm30": {"label": "M Coupe 3.0", "weight": 1, "comes_with": ["sport"]},
+		"bayernm32": {"label": "M Coupe 3.2", "weight": 1, "comes_with": ["sport"]},
+		"bayernmgt": {"label": "M Coupe GT", "weight": 0.3, "comes_with": ["sport"]}
 	}},
 	"loganov": {"title": "Dacha Loganov", "short": "Loganov", "types": {
 		"": {"label": "1.4", "weight": 17},
@@ -143,7 +143,7 @@
 		"merk30e24": {"label": "300 E 24V", "weight": 0.3},
 		"merk32e": {"label": "320 E", "weight": 0.3},
 		"merk42e": {"label": "400 E", "weight": 0.2},
-		"merk50e": {"label": "500 E", "weight": 0.2}
+		"merk50e": {"label": "500 E", "weight": 0.2, "comes_with": ["sport_fbumper", "sport_rbumper", "sport_skirts"]}
 	}},
 	"oktavia": {"title": "Skado Oktavia", "short": "Oktavia", "types": {
 		"": {"label": "1.9 TD 90", "weight": 9},
@@ -153,7 +153,7 @@
 		"volk18": {"label": "1.8", "weight": 2.5},
 		"volk20": {"label": "2.0", "weight": 2.5},
 		"volk18a": {"label": "1.8 Turbo 150", "weight": 2.5},
-		"volk18t": {"label": "RS 1.8 Turbo", "weight": 1.5},
+		"volk18t": {"label": "RS 1.8 Turbo", "weight": 1.5, "comes_with": ["sport"]},
 		"volk19s": {"label": "1.9 SD", "weight": 4},
 		"volk19a": {"label": "1.9 TD 101", "weight": 6},
 		"volk19b": {"label": "1.9 TD 110", "weight": 5},
@@ -187,7 +187,7 @@
 		"bayern30e": {"label": "530", "weight": 4},
 		"bayern35e": {"label": "535 V8", "weight": 0.3},
 		"bayern44": {"label": "540 V8", "weight": 1.5},
-		"bayernm50": {"label": "M 4.9 V8", "weight": 0.3},
+		"bayernm50": {"label": "M 4.9 V8", "weight": 0.3, "comes_with": ["sport"]},
 		"bayern20de": {"label": "520 D", "weight": 3},
 		"bayern25tds": {"label": "525 TDS", "weight": 4},
 		"bayern25de": {"label": "525 D", "weight": 6},
@@ -207,7 +207,7 @@
 		"audax27": {"label": "2.7 Biturbo quattra", "weight": 1.5, "drive": "all"},
 		"audax42a": {"label": "4.2 V8 quattra", "weight": 1, "drive": "all"},
 		"audax42s": {"label": "S 4.2 V8 quattra", "weight": 0.3, "drive": "all"},
-		"audax42r": {"label": "RS Biturbo quattra", "weight": 0.2, "drive": "all"},
+		"audax42r": {"label": "RS Biturbo quattra", "weight": 0.2, "drive": "all", "comes_with": ["sport"]},
 		"audax25b": {"label": "2.5 V6 TD 163", "weight": 4},
 		"audax25c": {"label": "2.5 V6 TD 180 quattra", "weight": 4, "drive": "all"}
 	}},
@@ -226,14 +226,14 @@
 		"4wheels": {"label": "320 4-Wheels", "weight": 1, "engine": "merk32v", "drive": "all"},
 		"merk35v": {"label": "350", "weight": 2},
 		"merk50v": {"label": "500", "weight": 1.5},
-		"merk55k": {"label": "55 AMX Kompressor", "weight": 0.3},
-		"merk63v": {"label": "63 AMX", "weight": 0.2}
+		"merk55k": {"label": "55 AMX Kompressor", "weight": 0.3, "comes_with": ["sport"]},
+		"merk63v": {"label": "63 AMX", "weight": 0.2, "comes_with": ["sport"]}
 	}},
 	"julietta": {"title": "Alba Julietta", "short": "Julietta", "types": {
 		"": {"label": "1.4 Turbo 120", "weight": 12},
 		"alba14a": {"label": "1.4 Turbo 105", "weight": 5},
 		"alba14m": {"label": "1.4 MultiFlame 170", "weight": 7},
-		"alba17t": {"label": "Quadri 1.75 Turbo", "weight": 2},
+		"alba17t": {"label": "Quadri 1.75 Turbo", "weight": 2, "comes_with": ["sport"]},
 		"alba16d": {"label": "1.6 JTX 105", "weight": 11},
 		"alba20d": {"label": "2.0 JTX 140", "weight": 6},
 		"alba20e": {"label": "2.0 JTX 170", "weight": 6}
@@ -245,15 +245,15 @@
 		"subu20r": {"label": "2.0 R", "weight": 5},
 		"subu20t": {"label": "WRX 2.0", "weight": 5},
 		"subu25t": {"label": "WRX 2.5", "weight": 2.5},
-		"subu20s": {"label": "WRX STX 2.0", "weight": 1},
-		"subu25s": {"label": "WRX STX 2.5", "weight": 0.3}
+		"subu20s": {"label": "WRX STX 2.0", "weight": 1, "comes_with": ["sport"]},
+		"subu25s": {"label": "WRX STX 2.5", "weight": 0.3, "comes_with": ["sport"]}
 	}},
 	"bokster": {"title": "Porsha Bokster", "short": "Bokster", "types": {
 		"": {"label": "2.5", "weight": 15},
 		"porsha27": {"label": "2.7", "weight": 13},
 		"porsha27b": {"label": "2.7 228", "weight": 9},
-		"porsha32": {"label": "S 3.2", "weight": 7},
-		"porsha32b": {"label": "S 3.2 260", "weight": 6}
+		"porsha32": {"label": "S 3.2", "weight": 7, "comes_with": ["sport"]},
+		"porsha32b": {"label": "S 3.2 260", "weight": 6, "comes_with": ["sport"]}
 	}},
 	"neo": {"title": "Bayern Neo", "short": "Neo", "types": {
 		"": {"label": "320", "weight": 9},
@@ -262,7 +262,7 @@
 		"bayern30n": {"label": "330", "weight": 4},
 		"bayern35n": {"label": "335", "weight": 2.5},
 		"xwheels": {"label": "335 X", "weight": 1, "engine": "bayern35n", "drive": "all"},
-		"bayernm40": {"label": "M 4.0 V8", "weight": 0.3},
+		"bayernm40": {"label": "M 4.0 V8", "weight": 0.3, "comes_with": ["sport"]},
 		"bayern20dn": {"label": "320 D", "weight": 11},
 		"bayern25dn": {"label": "325 D", "weight": 4},
 		"bayern30dn": {"label": "330 D", "weight": 5},
@@ -273,7 +273,7 @@
 		"": {"label": "VII", "weight": 17},
 		"mitsu7a": {"label": "VII GT-X", "weight": 3},
 		"mitsu8": {"label": "VIII", "weight": 17},
-		"mitsu8m": {"label": "VIII MR", "weight": 6},
+		"mitsu8m": {"label": "VIII MR", "weight": 6, "comes_with": ["sport"]},
 		"mitsu9": {"label": "IX", "weight": 8}
 	}},
 	"karolla": {"title": "Toyama Karolla", "short": "Karolla", "types": {
@@ -288,21 +288,21 @@
 		"": {"label": "GT 1.6", "weight": 15.62},
 		"toyama16gk": {"label": "GT 1.6 Kat", "weight": 12.5},
 		"toyama15h": {"label": "1.5", "weight": 9.38},
-		"toyama16j": {"label": "GT-Apex (Japan)", "weight": 6.25},
+		"toyama16j": {"label": "GT-Apex (Japan)", "weight": 6.25, "comes_with": ["sport"]},
 		"toyama16c": {"label": "SR5", "weight": 6.25}
 	}},
 	"sylvie": {"title": "Nizzan Sylvie", "short": "Sylvie", "types": {
 		"": {"label": "2.0", "weight": 21.43},
 		"nizzan20t": {"label": "2.0 Turbo", "weight": 14.29},
-		"nizzan20tk": {"label": "2.0 Turbo K's", "weight": 7.14},
+		"nizzan20tk": {"label": "2.0 Turbo K's", "weight": 7.14, "comes_with": ["sport"]},
 		"nizzan24": {"label": "2.4", "weight": 7.14}
 	}},
 	"gtzero": {"title": "Mitsubashi GT-Zero", "short": "GT-Zero", "types": {
 		"": {"label": "3.0 V6 24V", "weight": 19.08},
 		"mitsu30s": {"label": "3.0 V6", "weight": 15.27},
-		"mitsu30tt": {"label": "Twin Turbo", "weight": 7.63, "drive": "all"},
-		"mitsu30tj": {"label": "Twin Turbo (Japan)", "weight": 5.73, "drive": "all"},
-		"mitsu30tu": {"label": "Twin Turbo (America)", "weight": 2.29, "drive": "all"}
+		"mitsu30tt": {"label": "Twin Turbo", "weight": 7.63, "drive": "all", "comes_with": ["sport"]},
+		"mitsu30tj": {"label": "Twin Turbo (Japan)", "weight": 5.73, "drive": "all", "comes_with": ["sport"]},
+		"mitsu30tu": {"label": "Twin Turbo (America)", "weight": 2.29, "drive": "all", "comes_with": ["sport"]}
 	}},
 	"zett350": {"title": "Nizzan 350 Zett", "short": "350 Zett", "types": {
 		"": {"label": "3.5 V6", "weight": 23.53},
@@ -311,24 +311,24 @@
 	}},
 	"zett370": {"title": "Nizzan 370 Zett", "short": "370 Zett", "types": {
 		"": {"label": "3.7 V6", "weight": 44.44},
-		"nizzan37n": {"label": "Nizmo", "weight": 5.56}
+		"nizzan37n": {"label": "Nizmo", "weight": 5.56, "comes_with": ["sport"]}
 	}},
 	"rz7": {"title": "Mazdo RZ-7", "short": "RZ-7", "types": {
 		"": {"label": "Twin Turbo", "weight": 17.39},
 		"mazdo13": {"label": "Type R", "weight": 17.39},
 		"mazdo13b": {"label": "Type RB", "weight": 8.7},
-		"mazdo13r": {"label": "Type RS", "weight": 6.52}
+		"mazdo13r": {"label": "Type RS", "weight": 6.52, "comes_with": ["sport"]}
 	}},
 	"skyliner": {"title": "Nizzan Skyliner", "short": "Skyliner", "types": {
 		"": {"label": "GT", "weight": 16.67},
 		"nizzan25": {"label": "25GT", "weight": 19.44},
 		"nizzan25t": {"label": "25GT-T", "weight": 8.33},
 		"four": {"label": "25GT Four", "weight": 4.17, "drive": "all", "engine": "nizzan25"},
-		"gtr": {"label": "GT-R", "weight": 1.39, "drive": "all", "engine": "nizzan26", "value": 2.5}
+		"gtr": {"label": "GT-R", "weight": 1.39, "drive": "all", "engine": "nizzan26", "value": 2.5, "comes_with": ["sport"]}
 	}},
 	"suprema": {"title": "Toyama Suprema", "short": "Suprema", "types": {
 		"": {"label": "3.0", "weight": 33.33},
-		"toyama30tt": {"label": "3.0 Twin Turbo", "weight": 16.67, "value": 1.6}
+		"toyama30tt": {"label": "3.0 Twin Turbo", "weight": 16.67, "value": 1.6, "comes_with": ["sport"]}
 	}},
 	"junior": {"title": "Merkedis Junior", "short": "Junior", "types": {
 		"": {"label": "190 E", "weight": 10.98},
@@ -339,10 +339,10 @@
 		"merk18e": {"label": "190 E 1.8", "weight": 4.57},
 		"merk23e": {"label": "190 E 2.3", "weight": 3.66},
 		"merk26e": {"label": "190 E 2.6", "weight": 1.83},
-		"merk23e16": {"label": "190 E 2.3-16", "weight": 0.91, "value": 1.4},
-		"merk25e16": {"label": "190 E 2.5-16", "weight": 0.46, "value": 1.5},
-		"merk32amg": {"label": "190 E 3.2 AMG", "weight": 0.09, "value": 1.6},
-		"merk25evo": {"label": "2.5-16 Evolution II", "weight": 0.05, "value": 4.0}
+		"merk23e16": {"label": "190 E 2.3-16", "weight": 0.91, "value": 1.4, "comes_with": ["sport"]},
+		"merk25e16": {"label": "190 E 2.5-16", "weight": 0.46, "value": 1.5, "comes_with": ["sport"]},
+		"merk32amg": {"label": "190 E 3.2 AMG", "weight": 0.09, "value": 1.6, "comes_with": ["sport"]},
+		"merk25evo": {"label": "2.5-16 Evolution II", "weight": 0.05, "value": 4.0, "comes_with": ["sport", "lip", "skirts", "diffuser", "wing"]}
 	}},
 	"civic89": {"title": "Hondo Civet '89", "short": "Civet '89", "types": {
 		"": {"label": "1.4 GL", "weight": 16},

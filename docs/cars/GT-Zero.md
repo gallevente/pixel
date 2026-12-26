@@ -27,7 +27,7 @@ quarter_s: 17.34
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+These come with the VR-Four trim: Twin Turbo, Twin Turbo (Japan), Twin Turbo (America). The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -48,14 +48,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **225/55 R16**. These sizes fit: 195/65 R15, 205/65 R15, 225/60 R15, 205/55 R16, 225/50 R16, 225/55 R16, 225/45 R17, 235/45 R17, 245/45 R17, 225/40 R18, 235/40 R18, 245/40 R18. See [[Tires]] and [[Wheels]].
 
-## Body kit: Aero Active
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €240 |
-| Side skirts | €280 |
-| Diffuser | €230 |
-| Wing | €260 |
+| Piece | Aero Active | VR-Four | BM Sports | Rocket Rabbit |
+|---|---|---|---|---|
+| Front bumper | - | €770 | €530 | €670 |
+| Rear bumper | - | €735 | €505 | €645 |
+| Front lip | €240 | - | €265 | €335 |
+| Side skirts | €280 | €450 | €310 | €390 |
+| Diffuser | €230 | - | - | €320 |
+| Wing | €260 | €415 | €285 | €365 |
 
 More in [[Body kits]].
 

@@ -27,7 +27,7 @@ quarter_s: 18.32
 
 ## Types
 
-All of them look the same from the outside. See [[Factory types]].
+These come with the RS trim: RS Biturbo quattra. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -59,14 +59,16 @@ And every engine from the list above. More in [[Engine swaps]].
 
 Comes on **205/55 R16**. These sizes fit: 195/65 R15, 205/55 R16, 225/50 R16, 215/45 R17, 225/45 R17, 235/40 R18, 225/40 R18. See [[Tires]] and [[Wheels]].
 
-## Body kit: S-Lime Plus
+## Body kits
 
-| Piece | Price |
-|---|---|
-| Front lip | €150 |
-| Side skirts | €180 |
-| Diffuser | €150 |
-| Wing | €120 |
+| Piece | S-Lime Plus | RS | Riegel | Rocket Rabbit |
+|---|---|---|---|---|
+| Front bumper | - | €480 | €330 | €420 |
+| Rear bumper | - | €480 | €330 | €420 |
+| Front lip | €150 | - | €165 | €210 |
+| Side skirts | €180 | €290 | €200 | €250 |
+| Diffuser | €150 | - | - | €210 |
+| Wing | €120 | €190 | €130 | €170 |
 
 More in [[Body kits]].
 

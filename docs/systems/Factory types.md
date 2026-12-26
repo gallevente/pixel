@@ -13,7 +13,7 @@ Every car was sold with several engines, and the ones on [[Makobook]] are no dif
 - In 30 days of looking in The Blocks there is a **40% chance** of seeing a car with 200 hp or more, and **18%** that a healthy one can be had for under €2,500.
 - A cheap fast car often has a reason to be cheap. See [[Hidden faults]].
 - A swapped engine does not make it a rare type, and a rare type without its own engine is worth no more than an ordinary one.
-- **Bodies look the same** for now. A GTX has no wide arches yet.
+- **Only the real sport models look different:** an M Coupe has the M bumper, a 316 does not. See [[Body kits]].
 
 ![[types-ad.png]]
 

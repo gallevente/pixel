@@ -21,7 +21,7 @@ flawless_s: 11.22
 | Flawless in this car | 11.22 s |
 | Driving skill | 80% |
 
-Changed on the car: -70 kg, +11% torque, tires with grip 1.00. Looks: BBQ mesh wheels, 18 inch, body kit: lip, skirts, diffuser, wing.
+Changed on the car: -70 kg, +11% torque, tires with grip 1.00. Looks: BBQ mesh wheels, 18 inch, body kit: M front bumper, M rear bumper, B-Paket front lip, B-Paket side skirts, B-Paket diffuser, B-Paket wing.
 
 ## Before the race
 
