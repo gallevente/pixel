@@ -14,6 +14,7 @@ const ORANGE := Color("f0a03c")
 const RED := Color("e0403a")
 const GREEN := Color("58c060")
 const GREY := Color("9a98a0")
+const AT_THE_BACK := ["exhaust", "rbumper", "diffuser", "wing", "carbon_lid"] ## jobs you want to see from behind
 
 var _view := PixelView.new()
 var _car: CarView
@@ -28,6 +29,7 @@ var _goal := 0.0
 var _rise: Tween
 var _look_under := false ## you put the car up yourself, to look at it
 var _yaw := 38.0
+var _backwards := false ## the car is parked with its boot towards you
 var _height := 17.0
 var _tab := 0
 var _job := {} ## job opened in the list
@@ -47,6 +49,9 @@ var _ui := Control.new()
 var _status := Label.new()
 var _tab_row := HBoxContainer.new()
 var _scroll := ScrollContainer.new()
+var _page := "" ## what the panel shows now
+var _left_at := {} ## page -> how far down you were when you left it
+var _from := "" ## the shop page that opened this job
 var list := VBoxContainer.new()
 var _sleep_button: Button
 var _popup := PanelContainer.new()
@@ -77,8 +82,7 @@ func _ready() -> void:
 		Game.at_title = false
 	if Game.data.bet: # the cars come before anything else
 		return _after_bet()
-	await _talk.play(Game.story())
-	_show_news()
+	_morning()
 
 # --- World ------------------------------------------------------------------
 
@@ -214,6 +218,7 @@ func _rebuild_car() -> void:
 		_car.free()
 	_car = CarView.new(Game.data.model, Game.colors(Game.data.color), 0.0, Game.data)
 	_view.world.add_child(_car)
+	_car.rotation.y = _facing()
 	_height_shown = Game.data.tune.height / 1000.0
 	var inside: bool = Game.data.place == "warehouse"
 	_car.position.y = 0.0 if inside else 0.06
@@ -239,6 +244,16 @@ func _rebuild_car() -> void:
 	_set_lift(Game.job(Game.data.working.id).get("lift", false) if not Game.data.working.is_empty() else false)
 	_show_hoist()
 
+## The nose points along +X like in a race, or the other way.
+func _facing() -> float:
+	return -PI / 2.0 if _backwards else PI / 2.0
+
+## The camera only sees one side of the car, there are walls on the other. So the car turns.
+func _turn_car() -> void:
+	_backwards = not _backwards
+	_car.create_tween().tween_property(_car, "rotation:y", _facing(), 0.6).set_trans(Tween.TRANS_SINE)
+	_show_hoist()
+
 ## The hoist stands at the nose while an engine is being swapped. Returns the engine that hangs on it.
 func _show_hoist() -> Node3D:
 	for c in _hoist.get_children():
@@ -248,7 +263,7 @@ func _show_hoist() -> Node3D:
 	_hoist.visible = w.get("id", "") == "swap" and not w.ferdi
 	if not _hoist.visible:
 		return null
-	var side := -1.0 if Game.cars[Game.data.model].get("mid", false) else 1.0 # where the engine sits
+	var side := -1.0 if Game.cars[Game.data.model].get("mid", false) != _backwards else 1.0 # where the engine sits
 	_hoist.position = Vector3(side * (_car._nose - 0.35), _car.position.y, 0.0)
 	_hoist.rotation.y = 0.0 if side > 0.0 else PI
 	var parts := PARTS.instantiate()
@@ -336,7 +351,7 @@ func _build_ui() -> void:
 	_phone_button = make_button("PHONE", func() -> void:
 		_phone.page = "home"
 		open_tab(PHONE_TAB))
-	for b: Button in [_sleep_button, _phone_button, make_button("MENU", _open_menu)]:
+	for b: Button in [_sleep_button, _phone_button, make_button("TURN CAR", _turn_car), make_button("MENU", _open_menu)]:
 		_buttons.add_child(b)
 	_menu.closed.connect(_show_left.bind(true))
 	_clock.add_theme_font_size_override("font_size", 60)
@@ -430,7 +445,31 @@ func say(title: String, lines: Array, color := INK, choices := []) -> void:
 
 # --- Pages ------------------------------------------------------------------
 
+## A name for what the panel shows, so every list can remember its place.
+func _page_name() -> String:
+	if _tab == PHONE_TAB:
+		return "phone " + _phone.page
+	return "%d %s" % [_tab, "" if _tab != 0 else "working" if not Game.data.working.is_empty() else _job.get("id", "")]
+
+## Back where you were on a list. One job, ad, part or container always starts at the top.
+func _turn_page(was_at: int) -> void:
+	var now := _page_name()
+	if now == _page:
+		return
+	_left_at[_page] = was_at
+	_page = now
+	var to: int = 0 if (_tab == 0 and not _job.is_empty()) or now in ["phone ad", "phone item", "phone lot"] else _left_at.get(now, 0)
+	var bar := _scroll.get_v_scroll_bar()
+	bar.max_value = maxf(bar.max_value, to + _scroll.size.y) # the new list has no height yet
+	_scroll.scroll_vertical = to
+	for i in 2: # long texts only know their height a moment later
+		await get_tree().process_frame
+		if not is_inside_tree() or _page != now:
+			return
+		_scroll.scroll_vertical = to
+
 func refresh(car := false) -> void:
+	var was_at := _scroll.scroll_vertical
 	if car:
 		_rebuild_car()
 		_hint.text = Game.hint() + "  ▶"
@@ -451,9 +490,11 @@ func refresh(car := false) -> void:
 		list.remove_child(c)
 		c.queue_free()
 	[_page_jobs, _page_tune, _page_car, _page_skills, _page_race, _phone.build][_tab].call()
+	_turn_page(was_at)
 	var fresh: bool = d.ads_day < d.day
-	_phone_button.text = "PHONE: NEW ADS" if fresh else "PHONE"
-	_phone_button.add_theme_color_override("font_color", ORANGE if fresh else PAPER)
+	var tip := Game.market.tip()
+	_phone_button.text = "PHONE: FERDI'S TIP" if tip else "PHONE: NEW ADS" if fresh else "PHONE"
+	_phone_button.add_theme_color_override("font_color", GREEN if tip else ORANGE if fresh else PAPER)
 
 ## Goes to the place the hint talks about.
 func _follow_hint() -> void:
@@ -462,7 +503,7 @@ func _follow_hint() -> void:
 		"tune": open_tab(1)
 		"car": open_tab(2)
 		"race", "money": open_tab(4)
-		"makobook": _phone.go("makobook")
+		"makobook": _phone.go("makobook", "ALL" if Game.data.choosing else "CARS")
 		"sleep": _sleep()
 		"ad":
 			_phone.ad = Game.hint_ad
@@ -472,13 +513,11 @@ func _follow_hint() -> void:
 			_open_job(Game.job(Game.hint_to))
 
 func open_tab(i: int) -> void:
+	if i == _tab and _job.is_empty(): # the page you are on: back to the top
+		_scroll.scroll_vertical = 0
 	_tab = i
 	_job = {}
-	_scroll.scroll_vertical = 0
 	refresh()
-
-func to_top() -> void:
-	_scroll.scroll_vertical = 0
 
 func to_bottom() -> void:
 	await get_tree().process_frame # the new messages need a size first
@@ -498,23 +537,44 @@ func welcome(ad: Dictionary) -> void:
 
 ## Opens the job that fits this part, with the part already picked. Works for parts you own and new ones.
 func open_job_for(item: Dictionary) -> void:
+	var shop: String = _phone.page if _tab == PHONE_TAB else ""
 	_tab = 0
 	_open_job(Game.job(item.job))
+	_from = shop
 	var all := Game.options(_job)
 	for i in all.size():
 		if all[i].get("uid", -1) == item.get("uid", -2) or (item.has("make") and all[i].get("make", {}) == item.make):
 			_option = i
 	refresh()
 
-func _show_news() -> void:
-	if Game.data.news:
-		say("Day %d" % Game.data.day, Game.data.news.slice(0, 6))
+## Can this part go on the car now? In words, and in a color: green now, orange not yet, red never.
+func fit_text(item: Dictionary) -> Array:
+	var never := Game.misfit(item)
+	if never:
+		return [never, RED.lightened(0.25)]
+	var why := Game.blocked(Game.job(item.job))
+	return ["Fits. " + why, ORANGE] if why else ["Fits, %s of work" % _hours(Game.my_hours(Game.job(item.job), item)), GREEN]
+
+## What people have to say, and what happened overnight. When Ferdi has found something, he comes first.
+func _morning() -> void:
+	await _talk.play(Game.story()) # also the first morning in a new district
+	var tip: Dictionary = Game.market.tip()
+	var words := Game.tell("tip %d" % tip.id, Game.info.rivals[Game.next_rival()].get("tip_words", [])) if tip else []
+	await _talk.play(words.map(func(w: Array) -> Array: return [w[0], w[1].format({who = tip.who, what = tip.item.name})]))
+	if Game.data.news or words:
+		say("Day %d" % Game.data.day, Game.data.news.slice(0, 6), INK, [["SHOW ME THE CAR", _show_tip], ["LATER", func() -> void: pass]] if words else [])
 		Game.data.news = []
+
+func _show_tip() -> void:
+	_phone.ad = Game.market.tip()
+	_phone.go("ad")
 
 func _open_job(j: Dictionary) -> void:
 	_job = j
+	if j.get("id", "") in AT_THE_BACK and (_yaw > 0.0) != _backwards: # unless you are looking at the back already
+		_turn_car()
+	_from = ""
 	_option = 0
-	_scroll.scroll_vertical = 0
 	refresh()
 
 func _hours(h: float) -> String:
@@ -536,6 +596,16 @@ func _page_jobs() -> void:
 		return
 	if not _job.is_empty():
 		return _page_job()
+	var here := {} # job -> parts of yours that fit this car, without what came off it
+	for i in Game.data.stash:
+		if i.has("job") and i.get("product", 0) != -1 and Game.misfit(i) == "":
+			here[i.job] = here.get(i.job, 0) + 1
+	var coming := {}
+	for o in Game.data.orders:
+		coming[o.item.job] = coming.get(o.item.job, 0) + 1
+	if here or coming:
+		var sum := func(all: Dictionary) -> int: return all.values().reduce(func(a: int, b: int) -> int: return a + b, 0)
+		add_button("YOUR PARTS:  %d to fit,  %d on the way  ▶" % [sum.call(here), sum.call(coming)], _phone.go.bind("parts")).add_theme_color_override("font_color", GREEN if here else PAPER)
 	var group := ""
 	for j in Game.info.jobs:
 		if not Game.unlocked(j):
@@ -549,7 +619,9 @@ func _page_jobs() -> void:
 		var b := add_button("%s%s" % [mark, j.name], _open_job.bind(j), not Game.is_done(j))
 		var side := Label.new()
 		side.text = need if short else _hours(Game.hours_at(j, Game.level(j.skill)))
-		side.add_theme_color_override("font_color", RED.lightened(0.25) if short > Game.VIDEO_REACH[j.get("video", "none")] else ORANGE if short else GREY)
+		if here.has(j.id) or coming.has(j.id):
+			side.text = ("PART HERE   " if here.has(j.id) else "COMING TOMORROW   ") + side.text
+		side.add_theme_color_override("font_color", GREEN if here.has(j.id) and not short else RED.lightened(0.25) if short > Game.VIDEO_REACH[j.get("video", "none")] else ORANGE if short else GREY)
 		side.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		side.offset_right = -14
 		side.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -558,7 +630,10 @@ func _page_jobs() -> void:
 
 func _page_job() -> void:
 	var j := _job
-	add_button("◀  ALL JOBS", _open_job.bind({}))
+	if _from:
+		_phone._button_row([make_button("◀  BACK TO YOUR PHONE", _phone.go.bind(_from)), make_button("ALL JOBS", _open_job.bind({}))])
+	else:
+		add_button("◀  ALL JOBS", _open_job.bind({}))
 	add_text(j.name, 30, ORANGE)
 	add_text(j.text, 20, GREY)
 	var have := Game.level(j.skill)
@@ -578,7 +653,7 @@ func _page_job() -> void:
 	if options.is_empty(): # tires and wheels come from their own shop page
 		add_text("You have none lying around.", 20)
 		add_button("NEW AT TUNERSHOP", _phone.go.bind(j.shop))
-		add_button("LOOK FOR A USED SET", _phone.go.bind("makobook"))
+		add_button("LOOK FOR A USED SET", _phone.go.bind("makobook", Phone.shelf_of({job = j.id})))
 		return
 	if options.size() > 1:
 		for i in options.size():
@@ -640,7 +715,7 @@ func _page_job() -> void:
 			Game.market.order(option.make)
 			refresh(), not coming and Game.data.cash >= price)
 		if not j.get("fresh", false):
-			add_button("LOOK FOR A USED ONE", _phone.go.bind("makobook"))
+			add_button("LOOK FOR A USED ONE", _phone.go.bind("makobook", Phone.shelf_of({job = j.id})))
 	else:
 		add_button(mine, _start.bind(j, option, false), why == "" and Game.data.cash >= price + extra and not _busy)
 	if why:
@@ -892,7 +967,7 @@ func _stranger_row(k: int) -> void:
 			say(who.name, ["Went home without the money. Somebody new comes tomorrow."])
 		else:
 			Game.rival = -1 - k
-			to_top()
+			_scroll.scroll_vertical = 0 # the race itself is at the top
 			refresh(), GREY if who.done else ORANGE)
 
 func _prize_text(i: int) -> String:
@@ -910,7 +985,7 @@ func _board_row(i: int, heading: String) -> void:
 	_phone._row(_phone.booth.photo({photo = "face:" + foe.id, condition = 100.0}, "stock", Vector2(96, 72)), "%s#%d  %s%s" % [mark, Game.rank_of(i), foe.name, "  BOSS" if foe.get("boss", false) else ""], about, _prize_text(i), func() -> void:
 		if open:
 			Game.rival = i
-			to_top()
+			_scroll.scroll_vertical = 0 # the race itself is at the top
 			refresh()
 		else:
 			say(foe.name, ["Beat %s first." % Game.info.rivals[Game.next_rival()].name if i > Game.data.progress or Game.next_rival() == Game.data.progress else "Tomorrow. Get some sleep first."]), ORANGE if open else GREY)
@@ -1016,8 +1091,7 @@ func _settled() -> void:
 	Game.climbed = false
 	Game.rival = Game.next_rival()
 	refresh(true)
-	await _talk.play(Game.story())
-	_show_news()
+	_morning()
 
 func _go_racing() -> void:
 	var foe := Game.foe()
@@ -1029,9 +1103,9 @@ func _go_racing() -> void:
 
 func _sleep() -> void:
 	Game.sleep()
+	_left_at.clear() # new day, new ads
 	refresh(true)
-	await _talk.play(Game.story()) # the first morning in a new district
-	_show_news()
+	await _morning()
 
 func _start(j: Dictionary, option: Dictionary, ferdi: bool) -> void:
 	if not Game.start(j, option, ferdi):

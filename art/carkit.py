@@ -397,6 +397,9 @@ class Car:
 
     def gate(self, u0, u1, z0, z1, deck=None):
         """Seams of the tailgate or boot lid: u0 wide at height z0, u1 at z1. deck: (y at the glass, y at the edge, half width) on top."""
+        end = deck[0] if deck else self.cabin_rows[-1][0]
+        self.lid = {"low": [round(self.spot("rear", u0, z0)[0].x, 3), z0], "high": [round(self.spot("rear", u1, z1)[0].x, 3), z1],  # the game paints a carbon lid between these
+                    "wide": deck[2] if deck else abs(round(self.spot("rear", u1, z1)[0].x, 3)), "from": round(-end, 3), "hatch": deck is None and self.body_rows[-1][0] - end < 0.25}
         t = 0.007
         self.both("rear", [(u1 - t, z1), (u1 + t, z1)], [(u0 - t, z0), (u0 + t, z0)], self.gap, out=0.009, rows=7, cols=2)
         self.rect("rear", -u0, u0, z0 - t, z0 + t, self.gap, out=0.009, rows=1, cols=13)

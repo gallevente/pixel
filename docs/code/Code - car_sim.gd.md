@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 208
+lines: 223
 ---
 # car_sim.gd
 
-`game/race/car_sim.gd`, 208 lines
+`game/race/car_sim.gd`, 223 lines
 
 Straight-line car physics. The player and the AI use exactly the same code. Call step() at a fixed rate; it never looks at the frame rate.
 
@@ -26,6 +26,7 @@ Straight-line car physics. The player and the AI use exactly the same code. Call
 |  | `down_rpm()` | Engine speed one gear down, at the speed the car has now. |
 |  | `shift_down()` | One gear down. Nobody stops you when you are too fast for it: then the wheels drag the engine past its limiter. |
 |  | `shift_up()` | Launches when staged, otherwise goes one gear up. |
+|  | `park()` | The run is over: handbrake, and the key turned back. |
 
 Back to [[Architecture]] or [[Code files]].
 

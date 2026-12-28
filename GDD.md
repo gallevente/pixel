@@ -140,6 +140,8 @@ The boost of factory turbos is worked out from their torque per litre, for the g
 4. **Shifts.** Power fades near the redline. Shifting late hits the limiter and shifting early drops out of the power.
 5. **Finish.** Time slip with reaction time, 100 m time, finish time, speed, and *where you lost time*.
 
+**After the finish** both cars brake, stop and switch the engine off. There is always road for it: 60 m plus 40% of the race, so 140 m after an eighth, 221 after a quarter and 382 after half a mile. A faster car brakes harder, it never rolls further.
+
 The time slip is the main teaching tool. It turns "I lost" into "I lost 0.4 s to wheelspin, so lower the tire pressure".
 
 ### Race types
@@ -329,11 +331,18 @@ Most used parts sit between 30 and 60% condition, so they are cheap now and need
 
 ### How Makobook works
 
-1. **Browse** ads with a photo, a price and a badly written description.
+1. **Browse** ads with a photo, a price and a badly written description. Filter them by cars, engines, parts, tires, wheels or body. Every button says how many there are, and *look for a used one* on a job opens the right filter.
 2. **Message** the seller: ask about the condition, or make an offer.
 3. **The seller answers** according to personality, or leaves you on seen.
 4. **Meet and inspect.** A visit takes 1 hour. Your tools decide what you can discover.
 5. **Buy, haggle again or walk away.**
+
+**Ferdi's tip.** Brown only races for cars, and a car that can beat him is rare: without help the wait was usually 15 days and up to 99. So when Brown is next and nothing you own can ever win, Ferdi asks around, and **within a week** one is for sale.
+
+- Only cars that were measured to beat Brown fully built: Evo VII, VIII MR and IX, GT-Zero Twin Turbo, Imprezza STX, Audax with the 4.2 V8, RS Biturbo, Skyliner GT-R. The ordinary Evo VIII just misses it. The list is `beaten_by` in `harbour.json`, and `test_harbour.gd` checks every car on it.
+- It costs less than 60% of your money if there is one like that, so something is left for building it up. Ferdi looked under it, so it has no hidden fault.
+- He tells you in the morning, with a button that goes there. The phone button and the hint say it too, and on Makobook it stands on top in a gold frame, whatever the filter says.
+- It waits for you, and the seller always answers. You still haggle, pay and build it up yourself.
 
 **Left on seen.** Some sellers read your message and never reply. The chat shows *Seen ✓✓* and nothing more. You never lose money by it. Next day the ad may be gone, the seller may answer as if nothing happened, or the price may have dropped because nobody else wanted it. Very low offers make it much more likely.
 
@@ -512,6 +521,13 @@ Long jobs can throw up a problem. The player picks an answer, so it is a decisio
 
 Wheel alignment always needs his shop until you own a lift.
 
+### Which part fits, and what is on its way
+
+- **The JOBS page starts with your parts:** how many you can fit, and how many arrive tomorrow. Jobs you have a part for say PART HERE, ordered ones COMING TOMORROW.
+- **Your parts** (phone) is sorted: on the way, fits this car, came off a car, doesn't fit this car, only good for selling, for sale. Each one says *Fits, 2 h of work*, or what is missing (a skill, a tool, another part), or which car it is made for.
+- **Tunershop** says what you already have, and which skill a part needs before you buy it.
+- **Every list keeps its place** when you go back. A single job, ad or part starts at the top. Tap the tab you are on to go to the top. A new day starts at the top.
+
 ### How work looks
 
 Choose the job in a menu, then a 2 to 4 second animation plays and the clock jumps forward. A tap skips it. Engine swaps get a longer one, because they should feel special.
@@ -604,7 +620,7 @@ The expensive way to get faster, when the cheap way is used up.
 
 Carbon stays black unless you paint it, and gives style either way. A bad fit leaves gaps, like every panel.
 
-**Built:** all six, from Tunershop and out of containers. The carbon hood and doors show as black weave on the car, plastic windows go milky. The race gearbox needs Mechanics 6 and the press, keeps its place when you swap the engine, and puts a slider under every gear. *Not yet:* the tram whine, and gaps for a bad carbon fit.
+**Built:** all six, from Tunershop and out of containers. The carbon hood, doors and boot lid show as black weave on the car, plastic windows go milky. The boot is part of the body model, so the paint draws the weave between the lines of the lid, which `build_cars.py` measures into `game\data\lids.json`. On a hatchback that is the whole tailgate. PAINT THE WHOLE CAR covers it. The race gearbox needs Mechanics 6 and the press, keeps its place when you swap the engine, and puts a slider under every gear. *Not yet:* the tram whine, and gaps for a bad carbon fit.
 
 ### Weight saving
 
@@ -864,7 +880,7 @@ Container stacks, cranes, a ferry that is always late, and black water right nex
 |---|---|---|---|---|---|---|
 | 29 | Lucille | Ondra's big sister. Blond, and she knows where third gear is | Karolla, the Japanese twin cam with a turbo, pink | 1/4, asphalt | 14.3 s | €3,200 |
 | 28 | Captain Piet | Drives the ferry. That is why it is late | Hachi, nothing left inside | 1/8, cobbles | 10.4 s | €3,600 |
-| 27 | Kasia | Tattoos sailors | Sylvie turbo, the paint is her own work | 1/4, concrete | 14.0 s | €4,000 |
+| 27 | Kasia | Tattoos sailors | Sylvie turbo, black with flames down the sides, her own work | 1/4, concrete | 14.0 s | €4,000 |
 | 26 | Yusuf | Fish market, awake since three | GT-Zero with two turbos, smells of work | 1/2, asphalt | 21.4 s | €4,500 |
 | 25 | Dino | Sells watches that are almost original | 350 Zett, nitrous, wrong badges | 1/4, asphalt | 13.6 s | €5,000 |
 | 24 | Kostas | Collects other people's keys on his belt | Junior 2.5-16. It was Dominik's father's | 1/8, concrete | 9.3 s | €5,600 |
@@ -877,7 +893,7 @@ Container stacks, cranes, a ferry that is always late, and black water right nex
 - **What it takes at the end:** about 400 hp with all-wheel drive, or 500 with rear-wheel drive, plus nitrous and a light car. Not one certain car.
 - **Brown races anybody,** whatever their reputation: "I don't care what they say about you. I care what you drive." You only need a second car at home, and any Trabent will do.
 - **Built and measured.** Every racer's flawless dry time is within 0.05 s of the table (`test_harbour.gd` checks it). The quick ones need grip as much as power: from Lucille on they run what semi-slicks give a player.
-- **Who can win.** Fully built, a four-wheel drive car (Evo, Imprezza STI, Skyliner GT-R, Gulf R32) beats everybody, Brown by 0.4 to 0.9 s. A fully built rear-drive car (Neo, Suprema, RZ-7) gets as far as Noor easily; Brown takes a rear-drive car with more power, like the bot's turbo 370 Zett. Kostas was 9.1 s, Noor 13.3 s on cobbles and Brown 19.6 s on paper. Bots that drive like a good player got stuck for months, so Kostas does 9.3 s, Noor races on concrete in 13.4 s, and Brown went to 19.8 s and then to 20.3 s: at 19.8 s only the best Evo had a real chance. When the wheels spin for more than 0.8 s, the hint says so and points at grip or a car that suits the road, instead of more power.
+- **Who can win.** Fully built, a four-wheel drive car (Evo VII, VIII MR or IX, GT-Zero Twin Turbo, Imprezza STX, the Audax V8s, Skyliner GT-R) beats everybody, Brown by 0.4 to 1.8 s with parts at 90%. The Evo VIII and the Gulf R32 stay just under the margin the hint asks for. Ferdi finds you one of the good ones (section 6, *Ferdi's tip*). A fully built rear-drive car (Neo, Suprema, RZ-7) gets as far as Noor easily; Brown takes a rear-drive car with more power, like the bot's turbo 370 Zett. Kostas was 9.1 s, Noor 13.3 s on cobbles and Brown 19.6 s on paper. Bots that drive like a good player got stuck for months, so Kostas does 9.3 s, Noor races on concrete in 13.4 s, and Brown went to 19.8 s and then to 20.3 s: at 19.8 s only the best Evo had a real chance. When the wheels spin for more than 0.8 s, the hint says so and points at grip or a car that suits the road, instead of more power.
 - Races for money can be restarted as always. So can every race in the first two districts.
 
 ### Street reputation
@@ -996,7 +1012,7 @@ There are no forced ads. The economy is balanced as if nobody watches any, and n
 
 ### Screen and camera
 
-Landscape only. The race camera follows the player, tilted down about 16°, with slight zoom-out at speed. (25° was tried first, but it hid the buildings.) In the Harbour it is 10°: at 16° the top of the screen is exactly the horizon, so there would be no river and no Buda. Things kilometres away are built half as big and travel along for a part of the way, which makes them look far. The garage camera orbits freely, with separate close-ups for engine bay and interior.
+Landscape only. The race camera follows the player, tilted down about 16°, with slight zoom-out at speed. (25° was tried first, but it hid the buildings.) In the Harbour it is 10°: at 16° the top of the screen is exactly the horizon, so there would be no river and no Buda. Things kilometres away are built half as big and travel along for a part of the way, which makes them look far. The garage camera swings from the nose to the tail along one side of the car, 78° each way; behind the other side there are walls. **TURN CAR** turns the car, so you see that side too, and a job at the back (exhaust, rear bumper, diffuser, wing, boot lid) shows you the back by itself. *Not yet:* close-ups for engine bay and interior.
 
 ### The first five minutes
 
@@ -1051,7 +1067,9 @@ At this resolution the silhouette is everything. Check each model at 360 lines b
 - Engine: short loops at several rev points, blended by revs and load, one set per engine type.
 - Turbo flutter, gear whine, tire squeal, limiter, shift clunk.
 - Phone sounds for Makobook, including a special one for being left on seen.
-- Places have their own background: birds by day, crickets and the ring road at night, rain, humming lamps in the warehouse.
+- Places have their own background: birds by day, crickets and the ring road at night, rain, ticking lamps and a dripping roof in the warehouse.
+- **No background may drone.** A steady low hum sounds like an engine somebody left running, so `build_sounds.py` refuses to build a background that never gets quiet below 400 Hz. Rain is the exception.
+- Engines only run during a race. After the finish they are switched off.
 - **For now everything is made by scripts.** Short sounds are WAV files in `game/sounds`, so a recording with the same name replaces one. Engines, squeal and Kevin's bass come from `game/race/sounds.gd`.
 - Music: original or licensed tracks only.
 
@@ -1089,7 +1107,7 @@ Checked on 15 December 2026. **Installed:** Blender 5.3, Node, Godot 4.8 (in `to
 | Start any chapter clean, with its own save | Play, then MENU, CHAPTERS. Also works on the phone. Hidden when `TESTING` in `game\game.gd` is false: do that before a store release |
 | Look at chapter two straight away, without saving | `tools\godot\Godot_v4.8-stable_win64.exe --path game -- chapter2` |
 | Look at the Harbour, without saving | `tools\godot\Godot_v4.8-stable_win64.exe --path game -- chapter3` |
-| Check chapter three: nitrous, reputation, races for cars, Dino, Kostas and Dominik, Brown, containers, carbon, race gearbox | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_harbour.gd` |
+| Check chapter three: nitrous, reputation, races for cars, Dino, Kostas and Dominik, Brown, containers, carbon, race gearbox, the parts pages, the end of a race. In a hurry: run it four times at once, with `-- rules`, `-- tip`, `-- screens` and `-- finish` | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_harbour.gd` |
 | Check the physics | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://race/test_physics.gd` |
 | Check jobs, wear and tuning | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --quit-after 3 --script res://test_garage.gd`. In a hurry: run it three times at once, with `-- basics`, `-- types` and `-- later` at the end |
 | Refresh the Obsidian notes in `docs` | `D:\5.3\python\bin\python.exe tools\build_vault.py`, with `--facts` for new times and pictures |
@@ -1106,7 +1124,7 @@ Checked on 15 December 2026. **Installed:** Blender 5.3, Node, Godot 4.8 (in `to
 | Change which engine fits where, and how strong it is | Edit `swaps` in `game\data\cars.json` and `game\data\engines.json` |
 | Change which types a car is sold as, and how rare they are | Edit `game\data\variants.json` |
 | Change racers, the boss, dialogue, story or weather | Edit `game\data\blocks.json`, `industrial.json` or `harbour.json`. New faces also need `build_people.py` |
-| Change how a surface looks | Edit `art\build_textures.py` and run it like a model script |
+| Change how a surface looks, or Kasia's flames | Edit `art\build_textures.py` and run it like a model script |
 | Redraw a letter of the font, or add one | Edit `art\build_font.py`, then run it like a model script |
 | Change a short sound | Edit `art\build_sounds.py` and run it the same way, or replace the WAV in `game\sounds` |
 | Change sellers, ad texts, faults or forum threads | Edit `game\data\makobook.json`, then run the check above |

@@ -18,6 +18,8 @@ gdd: "4"
 
 The 1/8 mile is 201 m, the 1/4 mile 402 m and the 1/2 mile 805 m. In The Blocks [[Ondra]], [[Lars]] and [[Kevin]] race the quarter. In the Industrial zone everybody has their own distance and their own road, see [[Roads]].
 
+After the line both cars brake, stop and switch off. There are 140 to 382 m of road for that, depending on the distance.
+
 Afterwards the [[Time slip]] shows where you lost time, and the winner takes the place on [[The Board]].
 
 - You and the rival drive with the same [[Driving physics]]. Rivals only differ in how many mistakes they make: their **skill**, from 0.45 for [[Dominik]] to 0.92 for [[Frau Diesel]].

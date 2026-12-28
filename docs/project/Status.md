@@ -16,6 +16,8 @@ tags: [project]
 | 6. Port and release | Started: test builds for Android and iPhone. Open: thumb, text size and speed checks on real phones, ads, purchases, store pages |
 | 7. Online | Not started |
 
+**28 December 2026:** your six notes from playing are fixed, [[Uncle Ferdi]] finds you a car that beats [[Brown]], and [[Makobook]] has filters. See [[Changelog]].
+
 What is left: [[What is missing]]. How we got here: [[Changelog]].
 
 ![[GDD#14. Roadmap]]

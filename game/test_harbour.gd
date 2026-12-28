@@ -220,6 +220,70 @@ func rules() -> void:
 func index_of(id: String) -> int:
 	return game.info.rivals.map(func(r: Dictionary) -> String: return r.id).find(id)
 
+## Your car becomes this one, with everything on it that money can buy, on a dry night and with no ads.
+func fully_built(id: String, type: String) -> void:
+	game.data.merge(game.make_car(id, "", 90.0, type), true)
+	game.data.removed = ["seats", "spare", "carpet"]
+	for make in [{job = "tires", line = "pir_semi", size = game.tire_size()}, {job = "intake", product = 0}, {job = "exhaust", product = 0}, {job = "ecu", product = 0}, {job = "turbo", product = 1}, {job = "nitrous", product = 1},
+			{job = "clutch", product = 2}, {job = "shafts", product = 1}, {job = "coilovers", product = 0}, {job = "final", product = 0}, {job = "bucket", product = 0}, {job = "plexi", product = 0}, {job = "carbon_hood", product = 0}, {job = "carbon_lid", product = 0}, {job = "carbon_doors", product = 0}, {job = "racebox", product = 0}]:
+		game.data.parts[make.job] = game.market.build(make, 90.0)
+	game.auto_tune()
+	game.data.weather = ["dry", "dry"]
+	game.data.turns = [[], []]
+	game.data.ads = []
+
+## A car that can beat Brown is never more than a week away.
+func ferdis_tip() -> void:
+	print("Ferdi's tip:")
+	fresh()
+	var boss: int = game.info.rivals.size() - 1
+	var types: Dictionary = game.info.rivals[boss].beaten_by
+	for id in types:
+		for type in types[id]:
+			fresh()
+			game.data.progress = boss
+			fully_built(id, type)
+			check(game.variants[id].types.has(type) and "Your car can do it" in game.hint(), "%s, fully built, beats Brown by %.2f s" % [game.car_name(), -game.bet_gap(boss, false)])
+	var late := 0
+	var bad := []
+	for k in 25:
+		fresh()
+		game.rng.seed = k
+		game.data.progress = boss
+		game.data.cash = 4000 + 1500 * k
+		game.data.merge(game.make_car("zett350", "", 80.0, ""), true)
+		var days := 0
+		while game.market.tip().is_empty() and days < 20:
+			game.data.news = []
+			game.sleep()
+			days += 1
+		late = maxi(late, days)
+		var ad: Dictionary = game.market.tip()
+		if not ad or not game.market.can_win(ad.item.car) or ad.item.fault or not "Ferdi found" in game.data.news[0]:
+			bad.append(k)
+	check(late <= 7 and late > 1 and bad.is_empty(), "the tip came within %d days, 25 times out of 25" % late)
+	var tip: Dictionary = game.market.tip()
+	for i in 30:
+		game.sleep()
+	check(game.market.tip().get("id") == tip.id and game.data.ads.filter(func(a: Dictionary) -> bool: return a.has("tip")).size() == 1, "it waits a month if it has to, and there is only one")
+	for i in 3:
+		game.market.offer(tip, int(tip.price * 0.3))
+	check(not tip.seen and not tip.blocked, "and the seller always answers")
+	check(game.hint_to != "" and "Ferdi found a car" in game.hint() and game.hint_to == "ad" and game.hint_ad == tip, "the hint: %s" % game.hint())
+	game.data.cash = 99999
+	game.move_to("warehouse")
+	game.market.visit(tip)
+	check(game.market.buy(tip) and game.market.tip().is_empty(), "bought")
+	check("Switch to it" in game.hint() and game.hint_to == "car", "then: %s" % game.hint())
+	for i in 10:
+		game.sleep()
+	check(game.market.tip().is_empty() and game.data.tip_day == 0, "and Ferdi stops looking")
+	fresh()
+	game.data.progress = boss - 1
+	for i in 10:
+		game.sleep()
+	check(game.market.tip().is_empty() and game.data.tip_day == 0, "no tips before Brown is next")
+
 ## Dino, Kostas, Dominik and Brown.
 func harbour_people() -> void:
 	print("The people of the Harbour:")
@@ -285,15 +349,7 @@ func harbour_people() -> void:
 	for c in [["evo", "mitsu8m", 0.3], ["zett370", "nizzan37n", 0.9]]:
 		fresh()
 		game.data.progress = boss
-		game.data.merge(game.make_car(c[0], "", 90.0, c[1]), true)
-		game.data.removed = ["seats", "spare", "carpet"]
-		for make in [{job = "tires", line = "pir_semi", size = game.tire_size()}, {job = "intake", product = 0}, {job = "exhaust", product = 0}, {job = "ecu", product = 0}, {job = "turbo", product = 1}, {job = "nitrous", product = 1},
-				{job = "clutch", product = 2}, {job = "shafts", product = 1}, {job = "coilovers", product = 0}, {job = "final", product = 0}, {job = "bucket", product = 0}, {job = "plexi", product = 0}, {job = "carbon_hood", product = 0}, {job = "carbon_lid", product = 0}, {job = "carbon_doors", product = 0}, {job = "racebox", product = 0}]:
-			game.data.parts[make.job] = game.market.build(make, 90.0)
-		game.auto_tune()
-		game.data.weather = ["dry", "dry"]
-		game.data.turns = [[], []]
-		game.data.ads = []
+		fully_built(c[0], c[1])
 		var ahead: float = -game.bet_gap(boss, false)
 		var told: String = game.hint()
 		check(is_equal_approx(game.edge(), c[2]) and told.contains("Your car can do it") == (ahead > c[2]), "%s, %.2f s quicker than Brown and %.1f needed: %s" % [game.car_name(), ahead, c[2], told])
@@ -377,9 +433,21 @@ func lighter_and_quicker() -> void:
 	check(absf(game.spec().mass - (before - 73.0)) < 0.6, "73 kg lighter: %.0f to %.0f kg" % [before, game.spec().mass])
 	check(not game.data.paint.has("hood") and game.style() > 0, "the carbon hood is bare weave, and it looks good")
 	var view: Node3D = load("res://race/car_view.gd").new(game.data.model, {}, 0.0, game.data)
-	var hood: MeshInstance3D = view.find_child("hood", true, false)
-	check(hood and (hood.get_surface_override_material(0) as StandardMaterial3D) != null, "and the car on screen shows it black")
+	check(shows(view, "hood", "carbon") == 1.0 and shows(view, "door_l", "carbon") == 1.0, "and the car on screen shows the weave")
+	check(shows(view, "body", "lid") is Vector4 and shows(view, "bumper_r", "lid") == null, "on the boot lid too, which is part of the body")
 	view.free()
+	game.data.cash = 5000
+	game.start(game.job("paint_all"), game.options(game.job("paint_all"))[0], true)
+	game._complete()
+	view = load("res://race/car_view.gd").new(game.data.model, {}, 0.0, game.data)
+	check(shows(view, "body", "lid") == null and shows(view, "hood", "carbon") == null, "until the whole car gets a coat of paint")
+	view.free()
+	check(game.market_cars().all(func(id: String) -> bool: return game.lids.has(id)), "every car knows where its boot lid is")
+	var kasia: Dictionary = game.info.rivals.filter(func(r: Dictionary) -> bool: return r.id == "kasia")[0]
+	view = load("res://race/car_view.gd").new(kasia.model, game.colors(kasia.paint), 0.0, game.rival_state(kasia))
+	check(shows(view, "door_l", "nose") != null and shows(view, "body", "nose") != null and shows(view, "hood", "nose") == null, "Kasia has flames on the sides of her car")
+	view.free()
+	check(game._car_of(kasia).paint.door_r.flames, "and they stay on it when it changes hands")
 	for look in ["street_fbumper", "race_rbumper", "lip"]:
 		var make: Dictionary = game.market.kit_makes(game.data.model, [look])[0]
 		game.data.parts[make.job] = game.market.build(make)
@@ -431,6 +499,15 @@ func hush() -> void:
 		await process_frame
 		if current_scene and current_scene.is_node_ready() and current_scene._talk.visible:
 			current_scene._talk._end()
+
+## What the paint of this part was told, or null.
+func shows(view: Node3D, part: String, what: String) -> Variant:
+	var mesh: MeshInstance3D = view.find_child(part, true, false)
+	for i in mesh.get_surface_override_material_count():
+		var m := mesh.get_surface_override_material(i) as ShaderMaterial
+		if m and m.get_shader_parameter(what) != null:
+			return m.get_shader_parameter(what)
+	return null
 
 func texts() -> String:
 	return "\n".join(current_scene.find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return l.is_visible_in_tree()).map(func(l: Label) -> String: return l.text))
@@ -579,6 +656,42 @@ func screens() -> void:
 	await press("ORDER THE WHOLE KIT")
 	await hush()
 	check(game.data.orders.size() == 6 and button("ORDER THE") == null and "On its way" in texts(), "one button orders all six pieces, once")
+	current_scene.open_tab(0)
+	await frames(3)
+	check(button("0 to fit,  6 on the way") != null and "COMING TOMORROW" in texts(), "the JOBS page says what is on its way")
+	current_scene._sleep()
+	await hush()
+	current_scene.open_tab(0)
+	await frames(3)
+	check(button("6 to fit,  0 on the way") != null and "PART HERE" in texts(), "and the next day what you can fit")
+	var scroll: ScrollContainer = current_scene._scroll
+	scroll.scroll_vertical = 700
+	await frames(2)
+	await press("Side skirts")
+	check(scroll.scroll_vertical == 0, "a job starts at the top")
+	await press("ALL JOBS")
+	await frames(3)
+	check(scroll.scroll_vertical == 700, "and going back returns to the same place on the list: %d" % scroll.scroll_vertical)
+	await press("6 to fit")
+	check("FITS YOUR" in texts() and "of work" in texts(), "your parts say which ones fit")
+	var part: Label = current_scene.find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return "front lip" in l.text and l.is_visible_in_tree())[0]
+	(part.get_parent().get_parent().get_parent() as Button).pressed.emit()
+	await frames(4)
+	await press("FIT IT")
+	check(button("BACK TO YOUR PHONE") != null, "a job opened from the phone leads back to it")
+	var nose := func() -> float: return current_scene._car.global_basis.z.x # models face +Z, the lift and the hoist want the nose at +X
+	check(nose.call() > 0.99, "the car stands along the lift, nose to the hoist")
+	current_scene._open_job(game.job("carbon_lid"))
+	current_scene.refresh(true)
+	await frames(3)
+	check(nose.call() < -0.99, "a job at the back turns the car round")
+	await press("TURN CAR")
+	current_scene.refresh(true)
+	check(nose.call() > 0.99, "and TURN CAR turns it back")
+	current_scene._yaw = -50.0
+	current_scene._open_job(game.job("wing"))
+	current_scene.refresh(true)
+	check(nose.call() > 0.99, "it stays where it is when you are looking at the back already")
 
 	fresh()
 	game.data.progress = here + 2
@@ -599,9 +712,91 @@ func screens() -> void:
 	await press("BID €")
 	check(game.data.lots.list[0].log.any(func(l: String) -> bool: return l.begins_with("You:")), "and a bid")
 
+## Nobody can miss the tip, and Makobook can be filtered.
+func tip_screens() -> void:
+	fresh()
+	game.data.progress = game.info.rivals.size() - 1
+	game.data.boss_day = 1
+	game.data.heard = ["story 30"]
+	game.data.cash = 30000
+	game.data.merge(game.make_car("zett350", "", 80.0, ""), true)
+	await to_garage()
+	game.data.tip_day = game.data.day + 1
+	current_scene._sleep()
+	await frames(3)
+	check(current_scene._talk.visible and "makobook" in current_scene._talk._lines[0][1] and game.market.tip().who in current_scene._talk._lines[1][1], "Ferdi tells you in the morning")
+	await hush()
+	check(button("SHOW ME THE CAR") != null and button("LATER") != null, "with a button that goes there")
+	check(button("PHONE: FERDI'S TIP") != null, "the phone button says it too")
+	await press("SHOW ME THE CAR")
+	check("Ferdi: " in texts() and game.market.tip().item.name in texts(), "the ad, with what he thinks of it")
+	current_scene._phone.go("makobook")
+	await frames(4)
+	var heading: Label = current_scene.list.find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return l.text == "FERDI'S TIP")[0]
+	check(heading.global_position.y < button("ALL ").global_position.y and "waits for you" in texts(), "on top of makobook, over the filter")
+	var phone = current_scene._phone
+	var total := 0
+	for shelf in phone.SHELVES.slice(1):
+		await press(shelf + " ")
+		var shown: Array = game.data.ads.filter(func(a: Dictionary) -> bool: return not a.has("tip") and phone.shelf_of(a.item) == shelf)
+		total += shown.size()
+		check(shown.all(func(a: Dictionary) -> bool: return a.item.name in texts()) and "FERDI'S TIP" in texts() and (not shown.is_empty() or "Nobody sells any today" in texts()), "%s: %d" % [shelf, shown.size()])
+	check(total == game.data.ads.size() - 1, "every ad is on one shelf")
+	current_scene.open_tab(0)
+	current_scene._open_job(game.job("tires"))
+	await frames(2)
+	await press("LOOK FOR A USED SET")
+	check(phone._shelf == "TIRES", "looking for used tires shows only tires")
+
+## Nobody drives off the end of the street, and nobody leaves the engine running.
+func after_the_finish() -> void:
+	print("After the finish:")
+	fresh()
+	await to_garage()
+	game.rival = here
+	change_scene_to_file("res://race/race.tscn")
+	await frames(5)
+	var race := current_scene
+	race.state = race.State.RACING
+	race.clock = 9.0
+	race._me.reaction = 0.2
+	race._him.reaction = 0.2
+	for sim in [race.player, race.rival]: # flat out, just before the line
+		sim.gear = sim.spec.gears.size()
+		sim.x = race.distance - 1.0
+		sim.v = 85.0
+	var ticks := Engine.physics_ticks_per_second
+	Engine.time_scale = 10.0
+	Engine.physics_ticks_per_second = ticks * 10
+	Engine.max_physics_steps_per_frame = 64
+	for i in 3000:
+		await process_frame
+		if race.player.parked and race.rival.parked and race._player_view._alive == 0.0:
+			break
+	Engine.time_scale = 1.0
+	Engine.physics_ticks_per_second = ticks
+	var room: float = load("res://race/street.gd").run_off(race.distance)
+	var stop: float = maxf(race.player.x, race.rival.x) - race.distance
+	check(race.player.parked and race.rival.parked and stop > 40.0 and stop <= room, "after the finish both cars brake and stop: %d m" % stop)
+	var piece: MeshInstance3D = race._world.find_child("road_*", false, false)
+	var road := 0.0
+	for n in race._world.get_children():
+		if n is MeshInstance3D and n.mesh == piece.mesh:
+			road = maxf(road, n.position.x)
+	check(road > race.distance + room + 30.0, "with road left in front of them, up to %d m" % (road - race.distance))
+	check(race._player_view._engine.volume_db < -70.0 and race._rival_view._engine.volume_db < -70.0, "and the engines are switched off")
+
 func _run() -> void:
 	await frames(2)
-	rules()
-	await screens()
+	var only := OS.get_cmdline_user_args() # one part, so they can run side by side
+	if not only or "rules" in only:
+		rules()
+	if not only or "tip" in only:
+		ferdis_tip()
+		await tip_screens()
+	if not only or "screens" in only:
+		await screens()
+	if not only or "finish" in only:
+		await after_the_finish()
 	print("FAILED: %d" % failed if failed else "ALL OK")
 	quit(1 if failed else 0)

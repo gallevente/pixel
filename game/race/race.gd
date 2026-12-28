@@ -152,7 +152,8 @@ func _physics_process(dt: float) -> void:
 	player.throttle = maxf(key, _hud.thumb)
 	var bangs := player.backfire
 	player.nitro = _hud.nitro or Input.is_physical_key_pressed(KEY_RIGHT) or Input.is_physical_key_pressed(KEY_D)
-	_ai.update(dt, clock)
+	if not _him.has("finish"):
+		_ai.update(dt, clock)
 	if state == State.STAGING:
 		_hud.lights = 5 if foul else clampi(int(floor((clock + 2.0) / 0.5)), 0, 3)
 		if clock >= 0.0:
@@ -267,14 +268,17 @@ func _break() -> void:
 
 ## Steps one car and records its splits.
 func _drive(sim: CarSim, splits: Dictionary, dt: float) -> void:
-	if splits.has("finish"):
+	if splits.has("finish") or (_broken and state == State.DONE):
 		sim.throttle = 0.0
-		sim.v = maxf(sim.v - 5.0 * dt, 0.0)
+		sim.v = maxf(sim.v - splits.get("brake", 5.0) * dt, 0.0)
+		if sim.v < 0.3 and not sim.parked:
+			sim.park()
 	sim.step(dt)
 	for mark in [["launch", 20.0], ["hundred", 100.0], ["finish", distance]]:
 		if not splits.has(mark[0]) and sim.x >= mark[1]:
 			splits[mark[0]] = clock - (sim.x - mark[1]) / maxf(sim.v, 0.1)
 			splits["speed"] = sim.v * 3.6
+			splits["brake"] = maxf(5.0, sim.v * sim.v / 2.0 / Street.run_off(distance)) # nobody drives off the end of the street
 
 func _shift() -> void:
 	if state == State.DONE or _me.has("finish"):

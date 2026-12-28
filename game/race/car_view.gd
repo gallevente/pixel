@@ -8,6 +8,7 @@ var _smoke: Array[CPUParticles3D] = []
 var _engine := AudioStreamPlayer.new()
 var _squeal := AudioStreamPlayer.new()
 var _time := 0.0
+var _alive := 1.0 ## 0 once the engine has been switched off
 var _ride := 0.0 ## ride height change in metres
 var lift := 0.0 ## on jack stands, for the garage
 
@@ -16,6 +17,7 @@ const WHEELS := preload("res://models/wheels.glb")
 const KIT := {"fbumper": "bumper_f", "rbumper": "bumper_r", "lip": "bumper_f", "skirts": "body", "diffuser": "bumper_r", "wing": "cabin"} ## whose paint a piece shares
 static var _voices := {} ## finished sounds, one per engine type
 var _nose := 2.0 ## model centre to front bumper, so sim.x is the nose
+var _model := ""
 var _radius := 0.3 ## of the tires that are on it
 var _soot: CPUParticles3D
 var _flame: CPUParticles3D ## blue, from the exhaust
@@ -43,6 +45,7 @@ func _init(id: String, colors := {}, volume := 1.0, state := {}) -> void:
 	for n in ["fl", "fr", "rl", "rr"]:
 		_wheels.append(find_child("mount_wheel_" + n, true, false))
 	_nose = _chassis.find_child("mount_nose", true, false).position.z
+	_model = id
 	_fit_wheels(id, state)
 	_fit_parts(id, state)
 	_parts = state.get("parts", {})
@@ -184,14 +187,7 @@ func _paint(colors: Dictionary, jobs: Dictionary, parked: bool) -> void:
 		for i in part.mesh.get_surface_count():
 			var source: StandardMaterial3D = part.mesh.surface_get_material(i)
 			var m: Material
-			var carbon: bool = not jobs.has(panel) and ((panel == "hood" and _parts.has("carbon_hood")) or (panel in ["door_l", "door_r"] and _parts.has("carbon_doors")))
-			if carbon and source.resource_name in ["paint", "door_paint"]:
-				var weave: StandardMaterial3D = source.duplicate()
-				weave.albedo_color = Color(0.11, 0.115, 0.13)
-				weave.roughness = 0.3
-				weave.metallic = 0.25
-				m = weave
-			elif source.resource_name in ["paint", "door_paint"]:
+			if source.resource_name in ["paint", "door_paint"]:
 				# what the factory or the last owner left, until you paint it yourself
 				var old: Color = colors.get(source.resource_name, source.albedo_color)
 				var job: Dictionary = jobs.get(panel, {color = old, quality = 95.0, seed = 3.0})
@@ -201,6 +197,15 @@ func _paint(colors: Dictionary, jobs: Dictionary, parked: bool) -> void:
 				m.set_shader_parameter("quality", clampf(job.quality / 95.0, 0.0, 1.0))
 				m.set_shader_parameter("seed", fmod(job.seed, 50.0))
 				m.set_shader_parameter("dirt", 0.25 if jobs.has(panel) else 0.6)
+				if not jobs.has(panel) and ((panel == "hood" and _parts.has("carbon_hood")) or (panel in ["door_l", "door_r"] and _parts.has("carbon_doors"))):
+					m.set_shader_parameter("carbon", 1.0)
+				if part_name in ["body", "cabin"] and _parts.has("carbon_lid") and not jobs.has("lid"): # not a panel of its own, so the paint knows where it is
+					var lid: Dictionary = Game.lids[_model]
+					m.set_shader_parameter("lid", Vector4(lid.low[0], lid.low[1], lid.high[0], lid.high[1]))
+					m.set_shader_parameter("deck", Vector3(lid.wide, lid.from, 1.0 if lid.hatch else 0.0))
+				if job.get("flames", false):
+					m.set_shader_parameter("nose", _nose)
+					m.set_shader_parameter("flames", preload("res://textures/flames.png"))
 			else:
 				m = source.duplicate()
 				if m.resource_name == "glass":
@@ -332,7 +337,8 @@ func _process(dt: float) -> void:
 		_purge.global_position = Vector3(position.x + _nose - 1.1, 0.95, position.z)
 		_purge.emitting = sim.gear == 0 and sim.gas > 0.0 and fmod(_time, 1.9) > 1.45 and _time < 6.0
 
-	var gain: float = _engine.get_meta("gain")
+	_alive = move_toward(_alive, 0.0 if sim.parked else 1.0, dt * 2.5)
+	var gain: float = _engine.get_meta("gain") * _alive
 	_engine.pitch_scale = maxf(sim.rpm() / Sounds.ENGINE_RPM, 0.3)
 	_engine.volume_db = linear_to_db(maxf((0.25 + 0.5 * sim.throttle) * (0.3 if sim.shifting() or sim.on_limiter() else 1.0) * gain, 0.0001))
 	var target := clampf(sim.slip * 0.5, 0.0, 0.35) * gain if spinning else 0.0

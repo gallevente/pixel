@@ -246,8 +246,8 @@ func _random_part(job_id: String, condition: float, faulty: bool, gold: bool) ->
 	var products: Array = game.job(job_id).products.filter(game.unlocked)
 	return make_item(job_id, products.size() - 1 if gold else game.rng.randi() % products.size(), condition, job_id if faulty else "")
 
-func make_ad() -> Dictionary:
-	var whole_car: bool = game.rng.randf() < CAR_SHARE
+func make_ad(car := {}) -> Dictionary:
+	var whole_car: bool = game.rng.randf() < CAR_SHARE or not car.is_empty()
 	var kinds := {}
 	for k in info.sellers:
 		kinds[k] = info.sellers[k].weight
@@ -268,7 +268,7 @@ func make_ad() -> Dictionary:
 	elif game.rng.randf() < s.fault:
 		faulty = true
 		condition = maxf(condition - 10.0, 6.0)
-	var item := _make_car_item(condition, faulty) if whole_car else _random_part(job_id, snappedf(condition, 1.0), faulty, gold)
+	var item := car_item(car) if car else _make_car_item(condition, faulty) if whole_car else _random_part(job_id, snappedf(condition, 1.0), faulty, gold)
 	var fault: String = item.fault
 	condition = item.condition
 	var claim := clampf(condition + (s.boast * game.rng.randf_range(0.5, 1.0)), 0.0, 97.0)
@@ -318,7 +318,7 @@ func _line(ad: Dictionary, line: Variant) -> String:
 func _left_on_seen(ad: Dictionary, extra := 0.0) -> bool:
 	if game.rep_counts():
 		extra += -0.08 if game.data.rep >= game.SOLID else 0.15 if game.data.rep < game.TRUST else 0.0
-	if ad.visited or ad.get("scripted", false) or game.rng.randf() >= info.sellers[ad.seller].seen + extra:
+	if ad.visited or ad.has("tip") or game.rng.randf() >= info.sellers[ad.seller].seen + extra:
 		return false
 	ad.seen = true
 	return true
@@ -350,7 +350,7 @@ func offer(ad: Dictionary, amount: int) -> void:
 		_say(ad, false, _line(ad, s.accept))
 		return
 	ad.patience -= 1
-	if low and not ad.get("scripted", false) and (s.touchy or game.rng.randf() < 0.15):
+	if low and not ad.has("tip") and (s.touchy or game.rng.randf() < 0.15):
 		ad.blocked = true
 		_say(ad, false, s.insult)
 		return
@@ -672,4 +672,58 @@ func new_day() -> Array:
 				news.append("Dominik saw his father's car on makobook. He didn't write anything. He didn't have to.")
 		elif game.rng.randf() < 0.6:
 			news.append("%s: \"Is this still available?\" You said yes. Seen ✓✓" % buyer)
-	return news
+	return _look_around() + news
+
+# --- Ferdi's tip ------------------------------------------------------------
+
+## The ad Ferdi found for you, or {}.
+func tip() -> Dictionary:
+	for ad in game.data.ads:
+		if ad.has("tip") and not ad.has("scripted"):
+			return ad
+	return {}
+
+## Can this car, fully built, beat the next one who only races for cars? The list was measured, test_harbour.gd checks it.
+func can_win(car: Dictionary) -> bool:
+	return car.get("variant", "") in game.info.rivals[game.next_rival()].get("beaten_by", {}).get(car.model, [])
+
+## Next is somebody who only races for cars, and nothing you own will ever be quick enough.
+func _stuck() -> bool:
+	var i: int = game.next_rival()
+	return i == int(game.data.progress) and game.info.rivals[i].has("beaten_by") and not can_win(game.data) \
+		and not game.data.garage.any(can_win) and -game.bet_gap(i, false) <= game.edge()
+
+## Without luck a car like that took up to 99 days to turn up. So Ferdi asks around, and within a week there is one.
+## He looked under it: nothing is wrong with it, and it waits for you. Returns the news.
+func _look_around() -> Array:
+	var d: Dictionary = game.data
+	var ad := tip()
+	if not _stuck():
+		d.tip_day = 0
+		if ad: # you have something better now
+			ad.erase("tip")
+			ad.days = 2
+		return []
+	if ad:
+		return []
+	if d.tip_day == 0:
+		d.tip_day = d.day + game.rng.randi_range(2, 5)
+	for a in d.ads:
+		if a.item.has("car") and can_win(a.item.car) and can_message(a) and not a.item.fault and a.price <= d.cash:
+			ad = a
+	if ad.is_empty():
+		if d.day < d.tip_day:
+			return []
+		var types: Dictionary = game.info.rivals[game.next_rival()].beaten_by
+		for i in 12: # leave some money for building it up, or else the cheapest
+			var id: String = _pick(types.keys())
+			var other := make_ad(game.make_car(id, _pick(game.cars[id].colors), game.rng.randf_range(60.0, 85.0), _pick(types[id])))
+			if ad.is_empty() or other.price < ad.price:
+				ad = other
+			if ad.price < d.cash * 0.6:
+				break
+		d.ads.append(ad)
+	ad.tip = game.info.rivals[game.next_rival()].tip
+	ad.days = 99
+	d.tip_day = 0
+	return ["Ferdi found you a car on makobook: %s, €%d." % [ad.item.name, ad.price]]

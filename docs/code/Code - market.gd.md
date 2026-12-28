@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 675
+lines: 729
 ---
 # market.gd
 
-`game/market.gd`, 675 lines
+`game/market.gd`, 729 lines
 
 Buying and selling: Makobook ads, haggling, visits, Tunershop orders and the forum. Works on the save game in Game.data. No graphics here. 
 
@@ -45,6 +45,10 @@ Buying and selling: Makobook ads, haggling, visits, Tunershop orders and the for
 | Sealed containers | `bid()` | You bid. The regulars answer, or it is yours. |
 | Sealed containers | `open_lot()` | Pay, open the doors, and take what is inside. A car with no room at home goes to the scrap dealer for half. Returns what happened. |
 | Overnight | `new_day()` | Moves everything on by a day. Returns the news for the morning. |
+| Ferdi's tip | `tip()` | The ad Ferdi found for you, or {}. |
+| Ferdi's tip | `can_win()` | Can this car, fully built, beat the next one who only races for cars? The list was measured, test_harbour.gd checks it. |
+| Ferdi's tip | `_stuck()` | Next is somebody who only races for cars, and nothing you own will ever be quick enough. |
+| Ferdi's tip | `_look_around()` | Without luck a car like that took up to 99 days to turn up. So Ferdi asks around, and within a week there is one. He looked under it: nothing is wrong with it, and it waits for you. Returns the news. |
 
 Back to [[Architecture]] or [[Code files]].
 

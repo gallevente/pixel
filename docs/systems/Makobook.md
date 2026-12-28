@@ -10,6 +10,14 @@ gdd: "6"
 
 Nine ads at a time, about three in ten are whole cars. New ones appear every night.
 
+**Filters:** cars, engines, parts, tires, wheels and body, each with the number of ads. *Look for a used one* on a job opens the right one.
+
+## Ferdi's tip
+
+![[makobook-tip.png]]
+
+When [[Brown]] is next and none of your cars can ever beat him, [[Uncle Ferdi]] asks around. **Within a week** there is one that can. He tells you in the morning, and it stands on top in a gold frame until you buy it. It has no hidden fault, waits for you, and the seller always answers. Haggling and building it up is still your job.
+
 ## Buying
 
 1. **Read the ad.** Every bad ad has an honest clue hidden in its text. See [[Hidden faults]].

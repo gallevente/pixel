@@ -12,4 +12,8 @@ How it turns out depends on your Body and paint level ([[Skills]]), the weather 
 - Not in the rain, unless you have the [[Warehouse]].
 - A good job counts for [[Style and crowd]].
 
-All car paint goes through one shader, `paint.gdshader`, with sky reflections and road dirt. See [[Textures and light]]. Wraps and stickers are next, see [[What is missing]].
+**[[Kasia]]'s flames** are paint too. They stay on her car when you win it, until you paint over them.
+
+![[kasia-flames.png]]
+
+All car paint goes through one shader, `paint.gdshader`, with sky reflections, road dirt, flames and carbon weave. See [[Textures and light]]. Wraps and stickers are next, see [[What is missing]].

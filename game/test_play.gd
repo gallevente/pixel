@@ -53,6 +53,9 @@ func settle() -> void:
 			for l in s._talk._lines:
 				look_at_text(game.fill(l[1]), "dialogue")
 			s._talk._end()
+		elif "_popup" in s and s._popup.visible and s._popup_shade.visible and button("SHOW ME THE CAR"):
+			count.tips = count.get("tips", 0) + 1
+			button("SHOW ME THE CAR").pressed.emit()
 		elif "_popup" in s and s._popup.visible and s._popup_shade.visible: # a question: whoever asked answers it
 			read(s._popup, "question")
 			return

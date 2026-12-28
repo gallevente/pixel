@@ -49,6 +49,12 @@ def put(out, at, sound):
     np.add.at(out, (int(at * RATE) + np.arange(len(sound))) % len(out), sound)
 
 
+def swell(t, *at, wide=0.8):
+    """From nearly nothing to 1 and back, around these seconds. A noise that never lets up sounds like an engine left running."""
+    long = t[-1] + 1 / RATE
+    return 0.12 + 0.88 * sum(np.exp(-((((t - a + long / 2) % long) - long / 2) / wide) ** 2) for a in at).clip(0, 1)
+
+
 def ratchet():
     out = np.zeros(int(RATE * 2.4))
     for start, clicks, speed in ((0.05, 7, 0.055), (0.65, 8, 0.05), (1.3, 6, 0.06), (1.85, 7, 0.05)):
@@ -81,7 +87,7 @@ def lift():
 
 
 def birds():
-    out = noise(9, 90, 420) * 0.10
+    out = noise(9, 260, 900) * 0.07 * swell(time(9), 2.4, 6.6, wide=1.3)  # wind in the hedge
     for at in (0.8, 1.15, 3.6, 5.2, 5.5, 5.8, 7.9):
         t = time(0.16)
         sweep = rng.uniform(2600, 3600) * (1 + 0.16 * np.sin(2 * np.pi * rng.uniform(5, 9) * t))
@@ -91,7 +97,7 @@ def birds():
 
 def night():
     t = time(8)
-    out = noise(8, 45, 260) * 0.16  # the ring road, far away
+    out = noise(8, 110, 520) * 0.10 * swell(t, 3.1, wide=1.1)  # now and then a car, streets away
     crickets = np.sin(2 * np.pi * 4100 * t) * np.clip(np.sin(2 * np.pi * 14 * t), 0, 1) * (np.sin(2 * np.pi * 0.75 * t) > 0.2)
     return out + crickets * 0.018
 
@@ -104,9 +110,14 @@ def rain():
 
 
 def tubes():
-    """Fluorescent tubes in the rented garage: mains hum and a fridge."""
-    t = time(4)
-    return 0.05 * np.sin(2 * np.pi * 100 * t) + 0.025 * np.sin(2 * np.pi * 200 * t) + 0.012 * np.sin(2 * np.pi * 300 * t) + noise(4, 60, 200) * 0.05
+    """The rented garage: air under a high roof, a starter that ticks, water that drips somewhere."""
+    t = time(16)
+    out = np.tile(noise(4, 300, 1500), 4) * 0.045 * swell(t, 4.0, 11.5, wide=2.2)
+    for at in (2.1, 2.16, 9.4):
+        put(out, at, tones((2900, 0, 0.012, 0.035)))
+    for at, f in ((6.3, 1250), (13.2, 1080)):
+        put(out, at, tones((f, 0, 0.05, 0.03), (f * 1.5, 0.05, 0.09, 0.02)))
+    return out
 
 
 SHORT = {
@@ -136,13 +147,13 @@ def flutter():
 
 
 def factory():
-    """The night shift: a hum, a press that never stops, and something being dropped far away."""
-    t = time(8)
-    out = noise(8, 40, 200) * 0.16 + 0.035 * np.sin(2 * np.pi * 50 * t) + 0.018 * np.sin(2 * np.pi * 100 * t)
+    """The night shift: a press that never stops, steam, and something being dropped far away."""
+    t = time(16)
+    out = np.tile(noise(8, 300, 1600), 2) * 0.05 * swell(t, 5.0, 12.6, wide=1.0)
     for i in range(8):
-        put(out, i * 1.0 + 0.1, hit(0.35, 60, 420, 14) * 0.20)
-        put(out, i * 1.0 + 0.55, hit(0.30, 500, 1800, 26) * 0.045)
-    for at, f in ((2.3, 740), (6.7, 610)):
+        put(out, i * 2.0 + 0.1, hit(0.35, 60, 420, 14) * 0.13)
+        put(out, i * 2.0 + 0.95, hit(0.30, 500, 1800, 26) * 0.045)
+    for at, f in ((2.3, 740), (10.7, 610)):
         put(out, at, tones((f, 0, 0.9, 0.035), (f * 2.76, 0, 0.5, 0.02)))
     return out
 
@@ -163,7 +174,7 @@ def nitro():
 def harbour():
     """Water against stone, road 6 on the other side, a hoist, and now and then a gull that can't sleep."""
     t = time(10)
-    out = noise(10, 50, 240) * 0.13
+    out = noise(10, 110, 480) * 0.09 * swell(t, 7.0, wide=1.2)
     lap = noise(10, 250, 1100)
     out += lap * 0.10 * np.clip(np.sin(2 * np.pi * 0.4 * t), 0, 1) ** 2 + lap * 0.05 * np.clip(np.sin(2 * np.pi * 0.7 * t + 1), 0, 1) ** 3
     for at in (1.2, 1.55, 1.9, 7.4):  # chains
@@ -197,6 +208,10 @@ for name, make in sorted({**SHORT, **LOOPS}.items(), key=lambda s: (s[0] not in 
     else:
         step = abs(sound[0] - sound[-1])
         assert step <= np.abs(np.diff(sound)).max() * 1.05, "%s clicks where it loops" % name
+        low = np.fft.rfft(sound)
+        low[np.fft.rfftfreq(len(sound), 1 / RATE) > 400] = 0
+        still = min(w.std() for w in np.array_split(np.fft.irfft(low, len(sound)), len(sound) // (RATE // 4)))
+        assert still < 0.006 or name == "rain", "%s never gets quiet: %.3f, it sounds like an engine left running" % (name, still)
     with wave.open(os.path.join(OUT, name + ".wav"), "wb") as f:
         f.setnchannels(1)
         f.setsampwidth(2)

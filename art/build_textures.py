@@ -3,7 +3,7 @@
     D:\\blender.exe --background --factory-startup --python D:\\pixel\\art\\build_textures.py
 
 They are grey: the game multiplies them with the color of the material they lie on (see SURFACES in pixel_view.gd).
-Every texture continues without a seam in all directions.
+Every texture continues without a seam in all directions, except the flames for the side of a car.
 """
 import os
 import struct
@@ -167,6 +167,22 @@ def gravel():
     return out
 
 
+def flames():
+    """Kasia's side of the car, freehand: tongues that start round the front wheel and lick back over the door.
+    From left to right is from the nose to the rear, 3.2 m. From 0 at the edge to 1 in the hottest middle. The game picks the colours."""
+    x, y = X / N * 3.2, (1 - Y / N) * 0.8  # metres
+    far = np.full((N, N), 9.0)
+    for x0, y0, long, high, wide, wave in (  # where it starts, how long, how much it climbs, how thick, how it bends
+            (0.10, 0.60, 1.55, 0.03, 0.085, 0.030), (0.20, 0.44, 2.45, 0.10, 0.095, -0.045), (0.15, 0.27, 1.70, 0.10, 0.090, 0.050),
+            (0.10, 0.10, 2.75, 0.13, 0.085, -0.050), (0.30, 0.52, 1.95, -0.07, 0.060, 0.040), (0.30, 0.18, 2.20, -0.04, 0.055, 0.035)):
+        tongue = np.full((N, N), 9.0)
+        for t in np.linspace(0, 1, 300):
+            cx, cy = x0 + long * t, y0 + high * t * t + wave * np.sin(t * 7.5)
+            tongue = np.minimum(tongue, np.hypot(x - cx, y - cy) - wide * (1 - t) ** 0.75)
+        far = -np.logaddexp(-far / 0.012, -tongue / 0.012) * 0.012  # round where two of them part
+    return np.clip(-far / 0.055, 0, 1)
+
+
 def png(path, grey):
     grey = np.clip(grey * 255, 0, 255).astype(np.uint8)
     raw = b"".join(b"\0" + row.tobytes() for row in grey)
@@ -176,7 +192,7 @@ def png(path, grey):
 
 
 os.makedirs(OUT, exist_ok=True)
-for make in (asphalt, concrete, paving, plaster, brick, roof, grass, wood, ribs, leaves, cobbles, gravel):
+for make in (asphalt, concrete, paving, plaster, brick, roof, grass, wood, ribs, leaves, cobbles, gravel, flames):
     name = make.__name__
     picture = make()
     seam = np.abs(picture[:, 0] - picture[:, -1]).mean() / (np.abs(np.diff(picture, axis=1)).mean() + 1e-6)

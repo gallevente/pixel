@@ -21,7 +21,9 @@ flawless_s: 13.97
 | Flawless in this car | 13.97 s |
 | Driving skill | 87% |
 
-Changed on the car: -60 kg, +28% torque, tires with grip 1.13, engine: Nizzan 2.0 Turbo, turbo at 0.6 bar. Looks: Chinese replicas, 17 inch, body kit: BM Sports front bumper, BM Sports rear bumper, BM Sports front lip, BM Sports side skirts, Vertix diffuser, BM Sports wing, sport exhaust.
+Changed on the car: -60 kg, +28% torque, tires with grip 1.13, engine: Nizzan 2.0 Turbo, turbo at 0.6 bar. Looks: Chinese replicas, 17 inch, body kit: BM Sports front bumper, BM Sports rear bumper, BM Sports front lip, BM Sports side skirts, Vertix diffuser, BM Sports wing, sport exhaust, flames down both sides.
+
+![[kasia-flames.png]]
 
 ## Before the race
 

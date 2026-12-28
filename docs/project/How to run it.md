@@ -53,6 +53,8 @@ In PowerShell.
 & D:\pixel\tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path D:\pixel\game --script res://test_harbour.gd
 ```
 
+In a hurry: run the last one four times at once, with `-- rules`, `-- tip`, `-- screens` and `-- finish` behind it.
+
 **Let a bot play the whole game,** all three chapters, Brown included. It has a save of its own, so yours is safe. `car` is the first car, 0 to 2. See [[Game test]].
 
 ```powershell

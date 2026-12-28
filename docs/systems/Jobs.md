@@ -11,6 +11,14 @@ gdd: "7"
 - **Hours** are for a beginner. Every level makes you 6% faster, see [[Skills]].
 - **⬆** means the car has to go up. The [[Two-post lift]] takes a third off these.
 - **Video:** *Yes* lets you try two levels early, *Partly* one level, *No* not at all.
+- **Every list keeps its place** when you go back. Tap the tab you are on to go to the top.
+- A job at the back of the car (exhaust, rear bumper, diffuser, wing, boot lid) turns the car round for you. **TURN CAR** does it any time.
+
+## Which part fits, and what is on its way
+
+![[parts.png]]
+
+The page starts with your parts: how many you can fit, and how many come tomorrow. A tap opens the list, sorted into what is on the way, what fits this car, what came off a car, and what doesn't fit. Each part says *Fits, 2 h of work*, or what is missing. In the list of jobs, **PART HERE** and **COMING TOMORROW** mark the ones you have something for.
 
 ## Lose weight
 

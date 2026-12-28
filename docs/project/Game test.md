@@ -3,6 +3,24 @@ tags: [project]
 ---
 # Game test
 
+**28 December 2026: nobody waits 58 days for a car any more.** Three bots played all three chapters after the six fixes. No errors, but one got stuck.
+
+| First car | Result |
+|---|---|
+| [[Corsetta]] | Finished on day 97, 189 races, in an [[Evo]] IX |
+| [[Swallow]] | Beat 30 of 31, then stood in front of [[Brown]] until day 201 in a turbo 350 Zett, with €41,840. For 58 days nothing better was for sale |
+| [[Loganov]] | Finished on day 107, 140 races, in an [[Evo]] VII |
+
+**Measured over 1,000 days of ads:** with a fully built rear-drive car the usual wait was 15 days, one in ten took more than 71, the longest 99. Now [[Uncle Ferdi]] finds one within a week: 6 days at most in 25 tries. See [[Makobook]].
+
+**And the bots again, with the tip.** No errors.
+
+| First car | Result |
+|---|---|
+| [[Swallow]] | Finished on day 88, 108 races, in a turbo [[GT-Zero]] it had bought long before. It never needed the tip |
+| [[Loganov]] | Beat [[Noor]] on day 94 in a turbo 370 Zett. On day 100 it bought the [[Audax]] 4.2 V8 that Ferdi had found, on day 104 it beat [[Brown]] |
+| [[Corsetta]] | Still playing when this was written: day 110, 28 of 31 beaten |
+
 **26 December 2026: Brown is no longer a wall.** Two bots had stood in front of [[Brown]] for about 145 days. The hint told them "Your car can do it" while their car was only just as quick, which is no reason to bet it, and it named no upgrade any more. Now the hint asks for a safe margin, names what helps, and compares cars for sale with your own parts on them. Brown does 20.3 s instead of 19.8. The bot itself also had a mistake: with a spare car at home it switched to the spare instead of the car it had just bought.
 
 | First car | Finished | Beat Brown with |

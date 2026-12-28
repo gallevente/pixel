@@ -24,7 +24,7 @@ tags: [project]
 - [ ] Interiors
 - [x] [[The Harbour]], step 3a: the place, [[Races for cars]], [[Street reputation]], [[Nitrous]]
 - [x] The Harbour, step 3b: ten [[Cars]] with their factory types and kits
-- [ ] The Harbour, steps 3c to 3e: its own racers and story, containers and carbon, the bot test. See [[GDD#14. Roadmap]]
+- [x] The Harbour, steps 3c to 3e: its own racers and story, containers and carbon, the bot test
 - [ ] Two more districts, roll racing, junkyard, barn finds
 
 ## Never checked
@@ -34,7 +34,7 @@ tags: [project]
 - [ ] Is it fun to bet a car you like? Only a person can tell
 - [ ] The ten Harbour cars next to photos of the real ones, by somebody who knows them
 - [ ] The 33 sport trims next to photos of the real ones, by somebody who knows them. See [[Body kits]]
-- [ ] Sound, by ear. New: the turbo, the factory at night and Frau Diesel's horn
+- [ ] Sound, by ear. New: the quieter backgrounds of every place, the turbo, the factory at night and Frau Diesel's horn
 - [ ] The Industrial zone played from start to finish by a person. Is it fun, and is the money right?
 - [ ] Engine swaps for the Gulf and the Corsetta: not confirmed by a good source, see [[GDD#17. Real-life examples behind the jobs]]
 - [ ] Real Swift, Civic and A4 dimensions, see [[Car shapes]]

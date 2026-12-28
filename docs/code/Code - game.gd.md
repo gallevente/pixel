@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 1946
+lines: 1974
 ---
 # game.gd
 
-`game/game.gd`, 1946 lines
+`game/game.gd`, 1974 lines
 
 Everything that happens outside a race: money, clock, skills, jobs, wear and saving. Loaded once as the global "Game". No graphics here, so it can be tested on its own.
 
@@ -12,7 +12,7 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 
 **Used by:** [[Code - car_view.gd]] · [[Code - garage.gd]] · [[Code - market.gd]] · [[Code - menu.gd]] · [[Code - phone.gd]] · [[Code - photo_booth.gd]] · [[Code - race.gd]] · [[Code - street.gd]] · [[Code - talk.gd]]
 
-**Reads:** `data/<car>.json`, `data/<car>.tres`, `data/cars.json`, `data/engines.json`, `data/garage.json`, `data/tires.json`, `data/variants.json`, see [[Data files]]
+**Reads:** `data/<car>.json`, `data/<car>.tres`, `data/cars.json`, `data/engines.json`, `data/garage.json`, `data/lids.json`, `data/tires.json`, `data/variants.json`, see [[Data files]]
 
 ## What is in it
 
@@ -94,6 +94,7 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | What fits what | `misfit()` | Empty when this part goes on the current car, otherwise why it doesn't. |
 | What fits what | `rim()` | A design from the shop, or the wheels a car was born with. |
 | What fits what | `style()` | How much people turn their heads, from 0 to about 100. The crowd tips for it. |
+| What fits what | `paintwork()` | What racers painted on their own cars. It goes with the car, until you paint over it. |
 | What fits what | `my_hours()` | How long it takes you today. Rain on the driveway adds half, a lift takes a third off. |
 | What fits what | `needs_mounts()` | This engine only goes in with a kit of mounts: extra money, and half as long again. |
 | What fits what | `extra_cost()` | What a job costs on top of the part. |

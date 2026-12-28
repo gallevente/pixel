@@ -11,6 +11,7 @@ const MOSS := Color("8ca05c")
 const QUAY := Color("6c8cb0")
 const ME := Color("2f6f6a")
 const THEM := Color("3a3b48")
+const SHELVES := ["ALL", "CARS", "ENGINES", "PARTS", "TIRES", "WHEELS", "BODY"] ## what you can filter Makobook by
 var g ## the garage screen
 var page := "home"
 var ad := {}
@@ -20,6 +21,7 @@ var _type := "season"
 var _inch := 0
 var _kit := "sport"
 var _chosen := {} ## what the order button buys
+var _shelf := "ALL"
 var _lot := 0 ## which container on the quay
 
 var _market: Market = Game.market
@@ -50,7 +52,7 @@ func _header(title: String, color: Color, slogan: String, back := "home") -> voi
 	g.list.add_child(bar)
 
 ## A list row with a photo, two lines of text and something on the right.
-func _row(picture: TextureRect, title: String, line: String, right: String, action: Callable, right_color := Color("f0a03c")) -> void:
+func _row(picture: TextureRect, title: String, line: String, right: String, action: Callable, right_color := Color("f0a03c"), line_color := Color("9a98a0")) -> Button:
 	var b: Button = g.add_button("", action)
 	b.custom_minimum_size.y = 84
 	var row := HBoxContainer.new()
@@ -65,7 +67,7 @@ func _row(picture: TextureRect, title: String, line: String, right: String, acti
 	texts.alignment = BoxContainer.ALIGNMENT_CENTER
 	texts.add_theme_constant_override("separation", 0)
 	row.add_child(texts)
-	for t in [[title, 20, g.PAPER], [line, 20, g.GREY]]:
+	for t in [[title, 20, g.PAPER], [line, 20, line_color]]:
 		var l := Label.new()
 		l.text = t[0]
 		l.clip_text = true
@@ -78,6 +80,7 @@ func _row(picture: TextureRect, title: String, line: String, right: String, acti
 	r.add_theme_font_size_override("font_size", 20)
 	r.add_theme_color_override("font_color", right_color)
 	row.add_child(r)
+	return b
 
 func _bubble(text: String, me: bool) -> void:
 	var line := HBoxContainer.new()
@@ -105,13 +108,13 @@ func _button_row(buttons: Array) -> void:
 
 func open(where: String) -> void:
 	page = where
-	g.to_top()
 	g.refresh()
 
 ## Opens Makobook or Tunershop from a job.
-func go(where: String) -> void:
+func go(where: String, shelf := "ALL") -> void:
+	page = where
+	_shelf = shelf
 	g.open_tab(g.PHONE_TAB)
-	open(where)
 
 func build() -> void:
 	match page:
@@ -136,11 +139,11 @@ func _page_home() -> void:
 	g.add_text("Your phone", 30, g.ORANGE)
 	g.add_text("Cracked screen, 14% battery", 20, g.GREY)
 	for app in [
-		["makobook", "makobook", "%d ads near you" % Game.data.ads.size(), TEAL],
+		["makobook", "makobook", "Ferdi found you a car!" if _market.tip() else "%d ads near you" % Game.data.ads.size(), TEAL],
 		["tunershop", "TUNERSHOP", "New parts, here tomorrow", YELLOW],
 		["work", "Helping Hands", "%d jobs today, paid in cash" % Game.gigs().filter(func(w: Dictionary) -> bool: return not w.done).size(), MOSS],
 		["forum", "ShitboxForum", "Learn what to look for", FORUM],
-		["parts", "Your parts", "%d lying around, %d for sale" % [Game.data.stash.size(), Game.data.selling.size()], PINK],
+		["parts", "Your parts", "%d here, %d on the way, %d for sale" % [Game.data.stash.size(), Game.data.orders.size(), Game.data.selling.size()], PINK],
 		["place", "Walls & Roofs", "Warehouse to rent, 5 minutes away" if Game.data.place == "driveway" else "Your warehouse" if Game.has_lift() else "Your warehouse. It could use a lift", SLATE],
 	] + ([["quay", "Quay Auctions", "Three containers today!" if _market.next_lots() == 0 else "Next auction in %d day%s" % [_market.next_lots(), "" if _market.next_lots() == 1 else "s"], QUAY]] if Game.unlocked(_market.info.containers) else []):
 		var b: Button = g.add_button("%s\n%s" % [app[1], app[2]], open.bind(app[0]))
@@ -158,16 +161,40 @@ func _page_makobook() -> void:
 	_header("makobook", TEAL, "Buy local. Regret local.")
 	if Game.data.choosing:
 		g.add_text("Ferdi sent you three. Pick your first car.", 20, g.ORANGE)
-	for a in Game.data.ads:
-		var note: String = "%s   •   %s" % [a.who, "last day" if a.days <= 1 else "%d days left" % a.days]
-		if a.get("scripted", false): note = a.who
-		if a.blocked: note = a.who + " blocked you"
-		elif a.seen: note = a.who + "   •   Seen ✓✓"
-		elif a.visited: note = a.who + "   •   you had a look"
-		elif a.chat: note = a.who + "   •   answered"
-		_row(booth.photo(a.item, _market.info.sellers[a.seller].photo, Vector2(96, 72)), a.item.name, note, "€%d" % a.price, func() -> void:
-			ad = a
-			open("ad"), g.GREY if a.seen or a.blocked else g.ORANGE)
+	var tip := _market.tip()
+	if tip: # on top whatever the filter says, in a frame nobody can miss
+		g.add_text("FERDI'S TIP", 20, YELLOW)
+		var b := _ad_row(tip)
+		b.add_theme_stylebox_override("normal", g.box(Color("4c4216"), 4, YELLOW))
+		b.add_theme_stylebox_override("hover", g.box(Color("5e521c"), 4, YELLOW))
+	var ads: Array = Game.data.ads.filter(func(a: Dictionary) -> bool: return a != tip)
+	if not Game.data.choosing:
+		_choices(SHELVES, _shelf, func(s: String) -> String: return "%s %d" % [s, ads.filter(_on_shelf.bind(s)).size()], func(s: String) -> void: _shelf = s, 4)
+		ads = ads.filter(_on_shelf.bind(_shelf))
+	for a in ads:
+		_ad_row(a)
+	if ads.is_empty():
+		g.add_text("Nobody sells any today. New ads every morning.", 20, g.GREY)
+
+static func shelf_of(what: Dictionary) -> String:
+	if what.has("car"):
+		return "CARS"
+	return {swap = "ENGINES", tires = "TIRES", wheels = "WHEELS"}.get(what.job, "BODY" if Game.job(what.job).get("kit", false) else "PARTS")
+
+func _on_shelf(a: Dictionary, shelf: String) -> bool:
+	return shelf == "ALL" or shelf_of(a.item) == shelf
+
+func _ad_row(a: Dictionary) -> Button:
+	var note: String = "%s   •   %s" % [a.who, "last day" if a.days <= 1 else "%d days left" % a.days]
+	if a.get("scripted", false): note = a.who
+	elif a.has("tip"): note = a.who + "   •   waits for you"
+	if a.blocked: note = a.who + " blocked you"
+	elif a.seen: note = a.who + "   •   Seen ✓✓"
+	elif a.visited: note = a.who + "   •   you had a look"
+	elif a.chat: note = a.who + "   •   answered"
+	return _row(booth.photo(a.item, _market.info.sellers[a.seller].photo, Vector2(96, 72)), a.item.name, note, "€%d" % a.price, func() -> void:
+		ad = a
+		open("ad"), g.GREY if a.seen or a.blocked else g.ORANGE)
 
 func _page_ad() -> void:
 	if ad not in Game.data.ads:
@@ -279,8 +306,8 @@ func _after_message() -> void:
 
 func _page_tunershop() -> void:
 	_header("TUNERSHOP", YELLOW, "If it fits, it ships. If not, it also ships.")
-	for o in Game.data.orders:
-		g.add_text("On its way: %s" % o.item.name, 20, g.GREEN)
+	if Game.data.orders:
+		g.add_button("%d ON THE WAY, HERE TOMORROW AT 08:00  ▶" % Game.data.orders.size(), open.bind("parts")).add_theme_color_override("font_color", g.GREEN)
 	_button_row([g.make_button("TIRES", open.bind("tires")), g.make_button("WHEELS", open.bind("rims")), g.make_button("BODY KITS", open.bind("kits"))])
 	g.add_text("EVERYTHING ELSE", 20, g.ORANGE)
 	for j in Game.info.jobs:
@@ -290,8 +317,21 @@ func _page_tunershop() -> void:
 			var p: Dictionary = j.products[i]
 			if not Game.unlocked(p):
 				continue
-			_row(booth.photo({photo = p.photo, condition = 100.0, uid = p.name.hash() % 1000}, "stock", Vector2(96, 72)), p.name, "100%, arrives tomorrow at 08:00", "€%d" % p.price,
-				g.open_job_for.bind({job = j.id, make = {job = j.id, product = i}}))
+			var got := _got(p.name)
+			_row(booth.photo({photo = p.photo, condition = 100.0, uid = p.name.hash() % 1000}, "stock", Vector2(96, 72)), p.name, got if got else "Arrives tomorrow" + _too_hard(j), "€%d" % p.price,
+				g.open_job_for.bind({job = j.id, make = {job = j.id, product = i}}), g.GREEN if got else g.ORANGE)
+
+## Where you already have one of these, or "".
+func _got(its_name: String) -> String:
+	if Game.data.parts.values().any(func(p: Dictionary) -> bool: return p.get("name", "") == its_name):
+		return "On your car"
+	if Game.data.stash.any(func(i: Dictionary) -> bool: return i.name == its_name):
+		return "With your parts"
+	return "On its way" if Game.data.orders.any(func(o: Dictionary) -> bool: return o.item.name == its_name) else ""
+
+## What you still have to learn before you can fit it yourself.
+func _too_hard(j: Dictionary) -> String:
+	return ". To fit: %s %d" % [Game.info.skills[j.skill], j.level] if Game.missing_levels(j) > Game.VIDEO_REACH[j.get("video", "none")] else ""
 
 ## One toggle button per choice.
 func _choices(all: Array, chosen: Variant, text: Callable, pick: Callable, in_a_row := 3) -> void:
@@ -390,11 +430,10 @@ func _page_kits() -> void:
 		pictures.add_child(booth.photo({photo = "car", condition = 100.0, car = car.merged({behind = behind})}, "stock", Vector2(216, 162)))
 	var wanted := []
 	for p in pieces:
-		var same := func(i: Dictionary) -> bool: return i.get("look", "") == p.look and i.get("model", "") == id
-		var state := "On your car" if same.call(Game.data.parts.get(p.job, {})) else "With your parts" if Game.data.stash.any(same) else "On its way" if Game.data.orders.any(func(o: Dictionary) -> bool: return same.call(o.item)) else ""
+		var state := _got(p.name)
 		if not state:
 			wanted.append(p)
-		_row(booth.photo({photo = p.photo, condition = 100.0, uid = p.look.hash() % 1000}, "stock", Vector2(96, 72)), p.name, state if state else "Style +%d, arrives tomorrow" % Game.KIT_STYLE[p.job], "€%d" % p.new_price,
+		_row(booth.photo({photo = p.photo, condition = 100.0, uid = p.look.hash() % 1000}, "stock", Vector2(96, 72)), p.name, state if state else "Style +%d, arrives tomorrow%s" % [Game.KIT_STYLE[p.job], _too_hard(Game.job(p.job))], "€%d" % p.new_price,
 			g.open_job_for.bind({job = p.job, make = {job = p.job, model = id, kit = _kit}}), g.GREEN if state else g.ORANGE)
 	if wanted.size() > 1:
 		var total: int = wanted.reduce(func(sum: int, p: Dictionary) -> int: return sum + p.new_price, 0)
@@ -402,7 +441,7 @@ func _page_kits() -> void:
 			for p in wanted:
 				_market.order({job = p.job, model = id, kit = _kit})
 			g.refresh()
-			g.say("Ordered", ["%d parcels, tomorrow at 08:00. Fit them on the CAR page, or let Ferdi do it." % wanted.size()]), Game.data.cash >= total)
+			g.say("Ordered", ["%d parcels, tomorrow at 08:00. You find them under YOUR PARTS on the JOBS page." % wanted.size()]), Game.data.cash >= total)
 
 func _page_work() -> void:
 	_header("Helping Hands", MOSS, "Honest work. Mostly.")
@@ -466,12 +505,25 @@ func _page_forum() -> void:
 
 func _page_parts() -> void:
 	_header("Your parts", PINK, "It's not junk, it's stock")
-	if Game.data.stash.is_empty() and Game.data.selling.is_empty():
+	if Game.data.stash.is_empty() and Game.data.selling.is_empty() and Game.data.orders.is_empty():
 		g.add_text("Nothing yet. Take something off the car, or buy something.", 20, g.GREY)
+	if Game.data.orders:
+		g.add_text("ON THE WAY", 20, g.ORANGE)
+	for o in Game.data.orders:
+		_row(booth.photo(o.item, "stock", Vector2(96, 72)), o.item.name, "Here tomorrow at 08:00", "", func() -> void: pass)
+	var groups := {"FITS YOUR %s" % Game.variants[Game.data.model].short.to_upper(): [], "CAME OFF A CAR": [], "DOESN'T FIT THIS CAR": [], "ONLY GOOD FOR SELLING": []}
 	for i in Game.data.stash:
-		_row(booth.photo(i, "bench", Vector2(96, 72)), i.name, _state_of(i), "", func() -> void:
-			item = i
-			open("item"))
+		groups.values()[3 if not i.has("job") else 2 if Game.misfit(i) else 1 if i.get("product", 0) == -1 else 0].append(i)
+	for title in groups:
+		if groups[title]:
+			g.add_text(title, 20, g.ORANGE)
+		for i in groups[title]:
+			var fit: Array = g.fit_text(i) if i.has("job") else ["", g.GREY]
+			_row(booth.photo(i, "bench", Vector2(96, 72)), i.name, fit[0] if fit[0] else _state_of(i), ("about %d%%" % snappedi(int(i.condition), 10) if i.get("unknown", false) else "%d%%" % i.condition) if i.has("job") else "", func() -> void:
+				item = i
+				open("item"), g.RED.lightened(0.25) if i.get("fault", "") else g.GREY, fit[1])
+	if Game.data.selling:
+		g.add_text("FOR SALE", 20, g.ORANGE)
 	for s in Game.data.selling:
 		_row(booth.photo(s.item, "bench", Vector2(96, 72)), s.item.name, "For sale. Tap to take it back", "€%d" % s.price, func() -> void:
 			_market.take_back(s)
@@ -495,8 +547,8 @@ func _page_item() -> void:
 	if item.has("job") and not Game.car_away():
 		var why := Game.misfit(item)
 		g.add_button("FIT IT", g.open_job_for.bind(item), why == "")
-		if why:
-			g.add_text(why, 20, g.RED.lightened(0.25))
+		var fit: Array = g.fit_text(item)
+		g.add_text(fit[0], 20, fit[1])
 	g.add_text("Sell it on makobook", 20, g.GREY)
 	_button_row(Market.ASKS.keys().map(func(how: String) -> Button:
 		return g.make_button("%s  €%d" % [how.to_upper(), Market.round_price(_market.value(item) * Market.ASKS[how])], func() -> void:

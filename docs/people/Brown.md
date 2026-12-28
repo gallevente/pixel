@@ -23,6 +23,19 @@ flawless_s: 20.29
 
 Changed on the car: -60 kg, -28% torque, tires with grip 1.04, engine: Hondo 1.5 16V Turbo, Brown's. Looks: deep dish fives with a polished lip, 15 inch, lowered 40 mm, sport exhaust.
 
+## What beats this car
+
+Fully built, each of these was measured to win with room to spare. If you have none of them, [[Uncle Ferdi]] finds you one within a week, see [[Makobook]].
+
+| Car | Types |
+|---|---|
+| [[Evo]] | VII, IX, VIII MR |
+| [[GT-Zero]] | Twin Turbo (Japan), Twin Turbo (America) |
+| [[Imprezza]] | WRX STX 2.5 |
+| [[Audax]] | S 4.2 V8 quattra |
+| [[Audax 6A]] | S 4.2 V8 quattra, RS Biturbo quattra |
+| [[Skyliner]] | GT-R |
+
 ## Before the race
 
 > **Brown:** I don't care what they say about you. I care what you drive.

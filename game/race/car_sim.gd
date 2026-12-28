@@ -31,6 +31,8 @@ var over_rev := 0.0 ## how far downshifts threw the engine past its limiter, as 
 var nitro_used := 0.0
 var backfire := 0.0 ## seconds of nitrous at revs that were too low for it
 
+var parked := false ## stopped for good, with the engine off
+
 var _we: float ## engine speed, rad/s
 var _ww := 0.0 ## driven wheel speed, rad/s
 var _clutch := 0.0
@@ -109,7 +111,20 @@ func shift_up() -> void:
 	shift_loss += _shift_left - 0.22 * spec.quick_shift
 	gear += 1
 
+## The run is over: handbrake, and the key turned back.
+func park() -> void:
+	parked = true
+	gear = 0
+	throttle = 0.0
+	v = 0.0
+	slip = 0.0
+	_we = 0.0
+	_ww = 0.0
+
 func step(dt: float) -> void:
+	if parked:
+		accel = lerpf(accel, 0.0, minf(dt * 8.0, 1.0))
+		return
 	if turn and x > turn.at:
 		surface = move_toward(surface, turn.grip, dt * 0.08)
 	for i in SUBSTEPS:

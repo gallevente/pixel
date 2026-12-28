@@ -41,6 +41,7 @@ var cars: Dictionary ## data/cars.json
 var tires: Dictionary ## data/tires.json
 var engines: Dictionary ## data/engines.json: from the factory or to swap in
 var variants: Dictionary ## data/variants.json: the types every car was sold as, and how rare they are
+var lids: Dictionary ## data/lids.json: where the boot lid of every car is, measured by art/build_cars.py
 var districts := [] ## data/blocks.json and so on: racers, boss, people, story and weather
 var district := {people = {}, weather = {}, story = {}, scenes = {}, morning = {}} ## the same for all districts together
 var crowd := 0 ## what the crowd added to the last prize
@@ -68,6 +69,7 @@ func _init() -> void:
 	for id in engines:
 		_complete_engine(engines[id])
 	variants = JSON.parse_string(FileAccess.get_file_as_string("res://data/variants.json"))
+	lids = JSON.parse_string(FileAccess.get_file_as_string("res://data/lids.json"))
 	for id in variants: # what the factory fitted always bolts in
 		for type in variants[id].types:
 			if type and not cars[id].swaps.has(engine_id(id, type)):
@@ -147,6 +149,7 @@ func new_game() -> void:
 		choosing = true, # no car yet: the driveway is empty and makobook has three ads
 		garage = [], place = "driveway",
 		ads_day = 0, # last day you looked at makobook
+		tip_day = 0, # the day Ferdi finds you a car at the latest, 0 while he isn't looking
 		progress = 0, heard = [], weather = ["dry", "dry"], # beaten so far, scenes seen, today and tomorrow
 		boss_day = 0, minute = 0.0, turns = [[], []], # last boss beaten, minutes since 20:00, when the weather changes
 		rented = {}, # tool -> the day you have it
@@ -779,14 +782,28 @@ func hint() -> String:
 		return target + " Your car can do it, but not on a road like tonight's. Wait for a better one."
 	if gap < enough:
 		return target + " Your car can do it."
+	if for_keys:
+		var tip := market.tip()
+		if tip:
+			hint_to = "ad"
+			hint_ad = tip
+			return "%s Ferdi found a car that can win this: %s, €%d." % [target, tip.item.name, tip.price]
+		for car in [] if market.can_win(data) else data.garage:
+			if market.can_win(car):
+				hint_to = "car"
+				return "%s Your %s at home is the one for this. Switch to it." % [target, variants[car.model].short]
 	var idea := _idea()
 	if gap < 0.12: # good enough for money, but this is for the keys
 		if hint_to == "makobook":
 			idea = "This car can't do more. From here it's down to your driving, or a %s." % ("stronger car" if spec().drive == CarSpec.Drive.ALL else "car with four driven wheels")
+			if data.tip_day > 0:
+				idea += " Ferdi is asking around, give him a few days."
 		return "%s On paper %s, but you get one try and your car is on the crate. %s" % [target, "it's too close to call" if gap > -0.12 else "you are %.1f s quicker" % -gap, idea]
 	if data.cash < 60 and hint_to not in ["seats", "spare", "carpet", "tune", "ad"]: # good advice costs money
 		hint_to = "money"
 		return "%s You are about %.1f s too slow, and short on money. Race for some tonight, or find work on your phone." % [target, gap]
+	if data.tip_day > 0 and hint_to == "makobook":
+		idea = "This car can't do more. Ferdi is asking around for a better one, give him a few days."
 	return "%s You are about %.1f s too slow. %s" % [target, gap, idea]
 
 ## The cheapest thing that still helps. Looks at today's ads first, because used is cheaper.
@@ -1135,6 +1152,7 @@ func _car_of(who: Dictionary) -> Dictionary:
 		makes.append({job = "coilovers", product = 0})
 		car.tune.height = who.low
 	car.fathers = who.get("fathers_car", false)
+	car.paint = paintwork(who)
 	makes.append({job = "tires", line = "han_sport", size = rival_state(who).parts.get("tires", {}).get("size", cars[who.model].tire)})
 	for make in makes:
 		var part := market.build(make, clampf(78.0 + rng.randf_range(-12.0, 12.0), 8.0, 95.0))
@@ -1331,6 +1349,14 @@ func style(car: Dictionary = data) -> int:
 		points += (car.paint[panel].quality - 40.0) / 20.0
 	return maxi(roundi(points), 0)
 
+## What racers painted on their own cars. It goes with the car, until you paint over it.
+func paintwork(who: Dictionary) -> Dictionary:
+	var out := {}
+	if who.get("flames", false):
+		for panel in ["body", "door_l", "door_r", "bumper_f"]:
+			out[panel] = {color = who.paint, quality = 90.0, seed = 3, flames = true}
+	return out
+
 func rival_state(who: Dictionary) -> Dictionary:
 	if who.has("yours"):
 		return who.yours
@@ -1347,7 +1373,7 @@ func rival_state(who: Dictionary) -> Dictionary:
 				parts.tires = {size = s}
 	if who.has("low"): # lowered on coilovers
 		parts.coilovers = {look = "coilovers", fit = 100.0}
-	return {model = who.model, parts = parts, show = who.get("show", {}), tune = {height = who.get("low", 0)}}
+	return {model = who.model, parts = parts, paint = paintwork(who), show = who.get("show", {}), tune = {height = who.get("low", 0)}}
 
 ## How long it takes you today. Rain on the driveway adds half, a lift takes a third off.
 func my_hours(j: Dictionary, option := {}) -> float:
@@ -1535,6 +1561,8 @@ func _complete() -> Dictionary:
 			part.unknown = false
 		"paint":
 			for panel in j.panels:
+				if panel == "lid" and not has("carbon_lid"): # part of the body, unless it is a carbon one
+					continue
 				data.paint[panel] = {color = option.color, quality = fit, seed = rng.randi() % 1000}
 	return {job = j, fit = fit, failed = failed, xp = xp, gained = gained, ferdi = w.ferdi}
 

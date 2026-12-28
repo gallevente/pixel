@@ -5,6 +5,7 @@ Build some: ... --python art/build_cars.py -- gulf civet
 Inspired by the cars you see in any European parking lot. No badges, no logos, no real names.
 Lengths, widths, heights and wheelbases are those of the real cars. The shapes were read off side view photos:
 where the roof starts to drop, how steep the back is, how long the boot lid is."""
+import json
 import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -429,7 +430,11 @@ CARS = {f.__name__: f for f in (corsetta, swallow, gulf, civet, alba, bayern, au
 
 if __name__ == "__main__":
     wanted = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else list(CARS)
+    path = os.path.join(kit.ROOT, "game", "data", "lids.json")  # where the boot lid of every car is
+    lids = json.load(open(path)) if os.path.exists(path) else {}
     for name in wanted:
         kit.reset()
-        CARS[name]()
+        lids[name] = CARS[name]().lid
         kit.save(name, skip="wheel_")
+    with open(path, "w", newline="\n") as f:
+        f.write("{\n" + ",\n".join('\t"%s": %s' % (n, json.dumps(lids[n])) for n in sorted(lids)) + "\n}\n")

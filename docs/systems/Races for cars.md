@@ -17,6 +17,7 @@ Two keys on a crate. From the Harbour on every racer can be raced for money, or 
 ![[harbour-lost.png]]
 
 - **Be clearly quicker.** With rear-wheel drive even a good driver loses about a second on a perfect run, with four driven wheels hardly anything. See [[Hints]].
+- **No car that can beat [[Brown]]?** [[Uncle Ferdi]] finds you one on [[Makobook]] within a week.
 - **Never your only car.** Without a second one nobody lets you bet.
 - **A car you handed over can come back.** Whoever won it brings it to the line when you race them for cars again. For money they still drive their own.
 - Every racer bets their own car **once**. Refuse to pay, and they never race you for cars again, except those who only race for cars at all.

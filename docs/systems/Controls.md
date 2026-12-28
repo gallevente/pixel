@@ -13,6 +13,7 @@ gdd: "4"
 | Again, after the race | RACE AGAIN | **Enter** |
 | [[Pause menu]] | Button at the top left | **Escape** |
 | Look around the garage | Drag | Drag with the mouse |
+| See the other side of your car | TURN CAR | TURN CAR |
 | Next line in a scene | Tap | **Space** or a click |
 
 Going down while too fast for the lower gear is a **money shift**, see [[Wear and risk]].

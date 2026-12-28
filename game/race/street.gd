@@ -16,11 +16,13 @@ var _world: Node3D
 var _kits: Array[Node] = []
 var _rng := RandomNumberGenerator.new()
 var _length: float
+var _end: float ## where the last car has stopped
 
 ## district: "blocks", "industrial" or "harbour". road: asphalt, concrete, cobbles or gravel.
 func _init(world: Node3D, district: String, road: String, length: float) -> void:
 	_world = world
 	_length = length
+	_end = length + run_off(length)
 	_rng.seed = 4
 	for scene in [BLOCKS, ZONE] + ([load("res://models/harbour.glb")] if district == "harbour" else []):
 		_kits.append(scene.instantiate())
@@ -37,6 +39,10 @@ func _init(world: Node3D, district: String, road: String, length: float) -> void
 	for kit in _kits:
 		kit.free()
 
+## Metres to brake in after the finish. The street goes on a little longer than that.
+static func run_off(length: float) -> float:
+	return 60.0 + length * 0.4
+
 func _put(part: String, pos: Vector3, turn := 0.0) -> Node3D:
 	var found: Node3D
 	for kit in _kits:
@@ -48,10 +54,10 @@ func _put(part: String, pos: Vector3, turn := 0.0) -> Node3D:
 	_world.add_child(n)
 	return n
 
-## The same piece again and again, from behind the start to well past the finish.
+## The same piece again and again, from behind the start to well past the last place a car can be.
 func _row(part: String, from: float, step: float, beyond: float, z := 0.0) -> void:
 	var x := from
-	while x < _length + beyond:
+	while x < _end + beyond:
 		_put(part, Vector3(x, 0, z))
 		x += step
 
@@ -76,10 +82,10 @@ func _park(x: float, z: float, turn: float) -> void:
 # --- The Blocks -------------------------------------------------------------
 
 func _blocks() -> void:
-	_row("street", -80.0, 40.0, 160.0)
-	_row("skyline", -60.0, 120.0, 160.0, -58.0)
+	_row("street", -80.0, 40.0, 90.0)
+	_row("skyline", -60.0, 120.0, 100.0, -58.0)
 	var x := -60.0
-	while x < _length + 130.0: # far side: buildings, garages, a kiosk
+	while x < _end + 60.0: # far side: buildings, garages, a kiosk
 		var pick := _rng.randi_range(0, 4)
 		var part: String = ["block_a", "block_b", "block_c", "garages", "kiosk"][pick]
 		var width: float = [33.0, 27.0, 18.0, 18.5, 9.0][pick]
@@ -92,7 +98,7 @@ func _blocks() -> void:
 		_put(["bush", "cabinet", "billboard_tuner", "bush", "billboard_tires"][_rng.randi() % 5], Vector3(x + width + gap / 2.0, 0.05, -14.6))
 		x += width + gap
 	x = -50.0
-	while x < _length + 130.0: # lamps every 20 m give the sense of speed
+	while x < _end + 60.0: # lamps every 20 m give the sense of speed
 		_put("lamp", Vector3(x, 0, -5.4))
 		_glow(Vector3(x, 5.6, -2.6), Color(1.0, 0.66, 0.32), 9.0, 11.0)
 		if _rng.randf() < 0.6:
@@ -107,15 +113,15 @@ func _blocks() -> void:
 # --- The Industrial zone ----------------------------------------------------
 
 func _zone(road: String) -> void:
-	_row("road_" + road, -80.0, 40.0, 160.0)
-	_row("yard", -80.0, 40.0, 160.0)
-	_row("skyline_zone", -60.0, 120.0, 160.0, -62.0)
+	_row("road_" + road, -80.0, 40.0, 90.0)
+	_row("yard", -80.0, 40.0, 90.0)
+	_row("skyline_zone", -60.0, 120.0, 100.0, -62.0)
 	# the canteen is always near the start, because that is where everybody comes from
 	var canteen := _put("canteen", Vector3(1.5, 0.04, -13.2))
 	for x in [-2.6, 2.6]:
 		_glow(Vector3(x, 1.9, 2.0), Color(1.0, 0.82, 0.5), 3.5, 8.0, canteen)
 	var last := ""
-	for side in [[-5.0, -1.0, -70.0], [9.0, 1.0, _length + 130.0]]: # from the canteen outwards, both ways
+	for side in [[-5.0, -1.0, -70.0], [9.0, 1.0, _end + 60.0]]: # from the canteen outwards, both ways
 		var x: float = side[0]
 		while (x - side[2]) * side[1] < 0.0:
 			var all := {"foundry": 37.0, "depot": 32.0, "containers": 26.0, "silos": 19.0, "boilers": 14.0, "crane": 28.0, "scrapyard": 20.0}
@@ -131,7 +137,7 @@ func _zone(road: String) -> void:
 				_put(["scrub", "billboard_jobs", "billboard_rain", "scrub"][_rng.randi() % 4], Vector3(x + side[1] * gap / 2.0, 0.04, -15.5))
 			x += side[1] * (gap + all[part])
 	var x := -50.0
-	while x < _length + 130.0:
+	while x < _end + 60.0:
 		_put("mast", Vector3(x, 0.1, -6.35))
 		_glow(Vector3(x, 5.8, -2.8), Color(1.0, 0.74, 0.44), 9.0, 11.5)
 		if _rng.randf() < 0.45 and absf(x) > 15.0:
@@ -144,7 +150,7 @@ func _zone(road: String) -> void:
 			_park(x + _rng.randf_range(6.0, 14.0), -12.4, PI / 2.0)
 		x += 20.0
 	x = _rng.randf_range(25.0, 60.0) # a goods train that has been waiting for a while
-	while x < _length + 100.0:
+	while x < _end + 40.0:
 		for i in _rng.randi_range(2, 4):
 			_put("wagon", Vector3(x, 0.28, -8.5))
 			x += 13.2
@@ -154,15 +160,15 @@ func _zone(road: String) -> void:
 
 ## The Szabadkikoto in Csepel: quay, basin, the mole with the granary, the Danube, and road 6 on the other side.
 func _harbour(road: String) -> void:
-	_row("road_" + road, -80.0, 40.0, 160.0)
-	_row("quay", -80.0, 40.0, 160.0)
+	_row("road_" + road, -80.0, 40.0, 90.0)
+	_row("quay", -80.0, 40.0, 90.0)
 	_put("gate_sign", Vector3(-7.6, 0.04, 0)) # left of the lights, where you can read it while you wait
 	_glow(Vector3(-7.6, 3.9, -5.4), Color(1.0, 0.78, 0.46), 1.2, 5.0)
 	_put("langos", Vector3(6.4, 0.04, 0))
 	_glow(Vector3(6.0, 2.2, -6.2), Color(1.0, 0.82, 0.5), 1.8, 6.0)
 	_put("key_crate", Vector3(1.9, 0.10, -4.85), 0.2)
 	var last := ""
-	for side in [[-12.0, -1.0, -70.0], [12.0, 1.0, _length + 130.0]]: # outwards, both ways, with the river in between
+	for side in [[-12.0, -1.0, -70.0], [12.0, 1.0, _end + 60.0]]: # outwards, both ways, with the river in between
 		var x: float = side[0]
 		while (x - side[2]) * side[1] < 0.0:
 			var all := {"stack_0": 20.0, "stack_1": 20.0, "stack_2": 13.0, "scrap_0": 19.0, "scrap_1": 13.0, "portal_crane": 10.0, "shed": 27.0, "stacker": 9.0}
@@ -177,7 +183,7 @@ func _harbour(road: String) -> void:
 				_put(["billboard_papers", "billboard_ferry"][_rng.randi() % 2], Vector3(x + side[1] * 8.0, 0.04, -9.6))
 			x += side[1] * (gap + all[part])
 	var x := -50.0
-	while x < _length + 130.0:
+	while x < _end + 60.0:
 		_put("mast", Vector3(x, 0.1, -6.35))
 		_glow(Vector3(x, 5.8, -2.8), Color(1.0, 0.68, 0.36), 9.0, 11.5)
 		var extra: String = ["", "pallets", "barrels", "drum", "barriers", "forklift", ""][_rng.randi() % 7]
@@ -190,24 +196,24 @@ func _harbour(road: String) -> void:
 func _river() -> void:
 	river = MeshInstance3D.new()
 	var plane := PlaneMesh.new()
-	plane.size = Vector2(_length + 900.0, 200.0)
+	plane.size = Vector2(_end + 900.0, 200.0)
 	river.mesh = plane
-	river.position = Vector3(_length / 2.0, WATER, -114.0)
+	river.position = Vector3(_end / 2.0, WATER, -114.0)
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://race/water.gdshader")
 	river.material_override = m
 	river.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_world.add_child(river)
 	var x := -42.0
-	while x < _length + 110.0: # moored at the quay
+	while x < _end + 50.0: # moored at the quay
 		_mirrored(["barge_scrap", "barge_grain"][_rng.randi() % 2], Vector3(x, WATER, -18.4))
 		x += _rng.randf_range(48.0, 84.0)
 	var ship := _mirrored("pusher", Vector3(60.0, WATER, -44.0))
-	_traffic.append([ship, 2.2, -90.0, _length + 160.0])
+	_traffic.append([ship, 2.2, -90.0, _end + 90.0])
 	# one granary, and the mole in pieces, so there is always some Buda to see
 	_far_away("granary", Vector3(34.0, 0, -98.0), 0.45)
 	var row := ["mole_scrap", "mole_boxes", "mole_hall"]
-	for i in int(_length * 0.75 / 105.0) + 3:
+	for i in int(_end * 0.75 / 105.0) + 3:
 		_far_away(row[i % 3], Vector3(-58.0 + i * 108.0 + (22.0 if i else 0.0), 0, -62.0 - 3.0 * (i % 2)), 0.25)
 	var buda := Node3D.new()
 	_world.add_child(buda)
