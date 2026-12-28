@@ -19,7 +19,7 @@ tags: [project]
 |---|---|
 | [[Swallow]] | Finished on day 88, 108 races, in a turbo [[GT-Zero]] it had bought long before. It never needed the tip |
 | [[Loganov]] | Beat [[Noor]] on day 94 in a turbo 370 Zett. On day 100 it bought the [[Audax]] 4.2 V8 that Ferdi had found, on day 104 it beat [[Brown]] |
-| [[Corsetta]] | Still playing when this was written: day 110, 28 of 31 beaten |
+| [[Corsetta]] | Finished on day 129, 136 races. Waited longest in front of [[Dino]], 26 days. Beat [[Brown]] two days after [[Noor]] in a [[Neo]] 330 D X with the M 4.0 V8 and a turbo, without the tip |
 
 **26 December 2026: Brown is no longer a wall.** Two bots had stood in front of [[Brown]] for about 145 days. The hint told them "Your car can do it" while their car was only just as quick, which is no reason to bet it, and it named no upgrade any more. Now the hint asks for a safe margin, names what helps, and compares cars for sale with your own parts on them. Brown does 20.3 s instead of 19.8. The bot itself also had a mistake: with a spare car at home it switched to the spare instead of the car it had just bought.
 

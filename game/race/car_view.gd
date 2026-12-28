@@ -5,17 +5,20 @@ var sim: CarSim
 var _chassis := Node3D.new()
 var _wheels: Array[Node3D] = []
 var _smoke: Array[CPUParticles3D] = []
-var _engine := AudioStreamPlayer.new()
+var _engine: EngineSound
+var _volume := 1.0
 var _squeal := AudioStreamPlayer.new()
 var _time := 0.0
+var _load := 0.0 ## how hard the engine sounds like it works, 0 to 1
 var _alive := 1.0 ## 0 once the engine has been switched off
 var _ride := 0.0 ## ride height change in metres
 var lift := 0.0 ## on jack stands, for the garage
 
+const ENGINE_VOLUME := 2.0 ## the loops are recorded quietly
 const PARTS := preload("res://models/parts.glb")
 const WHEELS := preload("res://models/wheels.glb")
 const KIT := {"fbumper": "bumper_f", "rbumper": "bumper_r", "lip": "bumper_f", "skirts": "body", "diffuser": "bumper_r", "wing": "cabin"} ## whose paint a piece shares
-static var _voices := {} ## finished sounds, one per engine type
+static var _screech: AudioStreamWAV ## finished squeal, shared by all cars
 var _nose := 2.0 ## model centre to front bumper, so sim.x is the nose
 var _model := ""
 var _radius := 0.3 ## of the tires that are on it
@@ -29,10 +32,8 @@ var _parts := {} ## what is fitted, for carbon panels and plastic windows
 ## state: the car from the save game: {parts, paint, tune}. Volume 0 = parked, no sound or lights.
 func _init(id: String, colors := {}, volume := 1.0, state := {}) -> void:
 	var spec: CarSpec = Game.specs[id]
-	var other := Game.engine_of(state) # what was swapped in decides what you hear
-	var cylinders: int = other.get("cylinders", spec.cylinders)
+	var other := Game.engine_of(state) # what was swapped in decides how it smokes
 	var diesel: bool = other.get("diesel", false) if other else spec.diesel
-	var rotary: bool = other.get("rotary", false) if other else spec.rotary
 	rotation.y = PI / 2.0 # the model faces +Z, the road runs along +X
 	var scene := Game.model(id).instantiate()
 	var root := scene.find_child("body").get_parent()
@@ -65,11 +66,8 @@ func _init(id: String, colors := {}, volume := 1.0, state := {}) -> void:
 
 	for side in 2:
 		_smoke.append(_make_smoke())
-	var voice := "%d %s %s" % [cylinders, diesel, rotary]
-	if not _voices.has(voice):
-		_voices[voice] = Sounds.engine(cylinders, diesel, rotary)
-	if not _voices.has("squeal"):
-		_voices.squeal = Sounds.squeal()
+	if not _screech:
+		_screech = Sounds.squeal()
 	if diesel:
 		_soot = _make_smoke()
 		_soot.color = Color(0.02, 0.02, 0.03, 0.95)
@@ -81,12 +79,10 @@ func _init(id: String, colors := {}, volume := 1.0, state := {}) -> void:
 			_soot.amount = 110
 			_soot.lifetime = 1.8
 			_soot.scale_amount_max = 4.5
-	for p in [_engine, _squeal]:
-		p.volume_db = -80.0
-		add_child(p)
-	_engine.stream = _voices[voice]
-	_squeal.stream = _voices.squeal
-	_engine.set_meta("gain", volume)
+	_squeal.volume_db = -80.0
+	_squeal.stream = _screech
+	add_child(_squeal)
+	_volume = volume
 
 ## One tire out of wheels.glb. The premium brands have their name on it in white, all others are plain black.
 static func tire_model(kit: Node, d: Dictionary, line: String) -> Node3D:
@@ -221,8 +217,7 @@ func _paint(colors: Dictionary, jobs: Dictionary, parked: bool) -> void:
 				m.next_pass = outline
 			part.set_surface_override_material(i, m)
 func _ready() -> void:
-	if _engine.stream:
-		_engine.play()
+	if _squeal.stream:
 		_squeal.play()
 
 ## On loose ground the tires throw up dust instead of smoke.
@@ -338,8 +333,13 @@ func _process(dt: float) -> void:
 		_purge.emitting = sim.gear == 0 and sim.gas > 0.0 and fmod(_time, 1.9) > 1.45 and _time < 6.0
 
 	_alive = move_toward(_alive, 0.0 if sim.parked else 1.0, dt * 2.5)
-	var gain: float = _engine.get_meta("gain") * _alive
-	_engine.pitch_scale = maxf(sim.rpm() / Sounds.ENGINE_RPM, 0.3)
-	_engine.volume_db = linear_to_db(maxf((0.25 + 0.5 * sim.throttle) * (0.3 if sim.shifting() or sim.on_limiter() else 1.0) * gain, 0.0001))
+	var gain := _volume * _alive
+	if not _engine: # the car on the road knows what is under the hood
+		_engine = EngineSound.new(sim.spec, _parts.has("exhaust"))
+		add_child(_engine)
+	_load = move_toward(_load, maxf(sim.pull, 0.25 if sim.gear == 0 and sim.throttle > 0.05 else 0.0), dt * 14.0)
+	_engine.rev(sim.rpm(), _load)
+	var dip := lerpf(0.5, 1.0, _load) if sim.gear > 0 else 1.0 # between two gears it goes quiet for a moment
+	_engine.volume_db = linear_to_db(maxf(ENGINE_VOLUME * dip * gain, 0.0001))
 	var target := clampf(sim.slip * 0.5, 0.0, 0.35) * gain if spinning else 0.0
 	_squeal.volume_db = linear_to_db(maxf(lerpf(db_to_linear(_squeal.volume_db), target, minf(dt * 14.0, 1.0)), 0.0001))

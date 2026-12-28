@@ -1,16 +1,16 @@
 ---
 tags: [code]
-lines: 66
+lines: 43
 ---
 # sounds.gd
 
-`game/race/sounds.gd`, 66 lines
+`game/race/sounds.gd`, 43 lines
 
-Placeholder sounds made in code. Real recordings can replace them in roadmap step 4.
+Sounds made in code. Engines have their own file, engine_sound.gd.
 
 Stands on its own.
 
-**Used by:** [[Code - car_view.gd]] · [[Code - test_harbour.gd]]
+**Used by:** [[Code - car_view.gd]]
 
 
 
@@ -18,7 +18,6 @@ Stands on its own.
 
 | Part | Function | What it does |
 |---|---|---|
-|  | `engine()` | Slightly uneven cylinders, as tired engines sound. More cylinders run smoother, diesels clatter. A rotary fires three times as often for its size and has no valves: a smooth, high buzz instead of a beat. |
 |  | `bass()` | Two bars of what Kevin calls music: 126 beats per minute, felt more than heard. |
 
 Back to [[Architecture]] or [[Code files]].

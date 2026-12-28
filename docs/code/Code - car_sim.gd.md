@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 223
+lines: 225
 ---
 # car_sim.gd
 
-`game/race/car_sim.gd`, 223 lines
+`game/race/car_sim.gd`, 225 lines
 
 Straight-line car physics. The player and the AI use exactly the same code. Call step() at a fixed rate; it never looks at the frame rate.
 

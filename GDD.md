@@ -1064,13 +1064,15 @@ At this resolution the silhouette is everything. Check each model at 360 lines b
 
 ### Sound
 
-- Engine: short loops at several rev points, blended by revs and load, one set per engine type.
+- **Engine sounds are calculated, not recorded.** `art/engines/sim.js` works out the pressure in every cylinder and pipe from the real measurements (bore, stroke, firing order, cams, exhaust), so nothing is copied from anybody. `node art/engines/build.js` records it into `game/sounds/engines`: short loops at eight or nine rev points, with the pedal down and up, for the stock and the sport exhaust. The game blends them by revs and load.
+- Eight engines so far: an 8-valve four, a VTi four that switches cams, a straight six, a V8, a turbo boxer, a diesel four, a twin turbo six and a twin rotor. Each of the other engines uses the closest one, at the right beat for its number of cylinders. `EngineSound.voice` decides.
+- The sport exhaust is the same engine with more bite, never a different one.
 - Turbo flutter, gear whine, tire squeal, limiter, shift clunk.
 - Phone sounds for Makobook, including a special one for being left on seen.
 - Places have their own background: birds by day, crickets and the ring road at night, rain, ticking lamps and a dripping roof in the warehouse.
 - **No background may drone.** A steady low hum sounds like an engine somebody left running, so `build_sounds.py` refuses to build a background that never gets quiet below 400 Hz. Rain is the exception.
 - Engines only run during a race. After the finish they are switched off.
-- **For now everything is made by scripts.** Short sounds are WAV files in `game/sounds`, so a recording with the same name replaces one. Engines, squeal and Kevin's bass come from `game/race/sounds.gd`.
+- **For now everything is made by scripts.** Short sounds are WAV files in `game/sounds`, so a recording with the same name replaces one. Squeal and Kevin's bass come from `game/race/sounds.gd`, engines from the simulator above.
 - Music: original or licensed tracks only.
 
 ### Technical base

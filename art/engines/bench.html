@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Engine test bench</title>
+<style>
+:root{--bg:#1b1a22;--box:#33323f;--line:#121117;--ink:#eeeade;--dim:#a4a0aa;--hot:#f0a03c;--go:#6cc46c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 ui-monospace,Consolas,monospace;-webkit-user-select:none;user-select:none}
+main{max-width:860px;margin:0 auto;padding:22px 18px 40px}h1{font-size:24px;margin:0 0 4px}p{margin:0 0 16px;color:var(--dim)}
+button{font:inherit;color:var(--ink);background:var(--box);border:2px solid var(--line);padding:10px 12px;cursor:pointer;text-align:left;border-radius:0}
+button:focus-visible{outline:2px solid var(--hot)}button.on{background:var(--hot);color:#1b1a22}button.on small{color:#3a2a10}small{display:block;color:var(--dim);font-size:13px}
+.cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-bottom:16px}.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.gauge{background:var(--line);padding:14px;margin-bottom:12px}.num{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.num b{font-size:34px;font-variant-numeric:tabular-nums}
+.bar{height:18px;background:var(--box);margin-top:8px;position:relative}.bar i{position:absolute;inset:0 auto 0 0;background:var(--hot);width:0}.bar u{position:absolute;inset:0 0 0 93%;background:#c4343066}
+.vol{display:flex;gap:12px;align-items:center;margin-bottom:12px}.vol input{flex:1;height:32px;accent-color:var(--hot)}
+#gas{width:100%;height:120px;text-align:center;font-size:26px;touch-action:none}#gas.down{background:var(--go);color:#14240f}
+</style></head><body><main>
+<h1>Engine test bench</h1><p>Every sound here is worked out live from the engine's measurements. Pick one, then hold GAS or the space bar. If one sounds too dull or too harsh, move Sharpness until it is right and tell me the number.</p>
+<div class="cars" id="cars"></div>
+<div class="pick" id="opts"></div>
+<div class="gauge"><div class="num"><b id="rpm">0 rpm</b><span id="info"></span></div><div class="bar"><i id="fill"></i><u></u></div></div>
+<label class="vol">Volume <input id="vol" type="range" min="0" max="1.5" step=".05" value=".7"></label>
+<label class="vol"><span id="edgeis">Sharpness 0</span> <input id="edge" type="range" min="-10" max="10" step="1" value="0"></label>
+<button id="gas">GAS</button>
+</main><script id="core">
+/*CORE*/
+class Player { // a gas pedal, a flywheel, a gearbox and a rev limiter round the engine
+  constructor() { this.gain = 1; this.edge = 1; this.lo = 0; this.gas = 0; this.drive = 0; this.set("logan", 0) }
+  set(k, sport) { this.k = k; this.sport = sport; this.e = ENGINES[k]; this.s = new Sim(this.e, !!sport); this.v = new Voice(this.s); const e = this.e; this.pd = 0; this.int = e.diesel ? .05 : .022; this.gear = 1; this.cut = 0; this.shift = 0; this.tq = 0; this.fade = 0 }
+  fill(o) {
+    const s = this.s, e = this.e, J0 = .06 + .035 * e.at.length * s.vd * 1000 * s.turn
+    for (let i = 0; i < o.length; i++) {
+      this.pd += ((this.shift > 0 ? 0 : this.gas) - this.pd) * .0004; const low = Math.max((e.idle - s.rpm) / e.idle, -.3); this.int = Math.min(Math.max(this.int + low * 6e-7, .012), .1)
+      const load = this.pd > .02 ? this.pd : 0; s.thr = Math.max(load, this.int); if (s.rpm > e.lim) this.cut = .05; this.cut -= DT; this.shift -= DT
+      s.fuel = this.cut > 0 || (load < .03 && s.rpm > e.idle * 1.6) ? 0 : load ? 1 : Math.min(Math.max(.75 + low * 5, .1), 1.3); /* idle is held with the spark, that is quicker than the throttle */ const y = this.v.next(); this.tq += .004 * (s.torque - this.tq)
+      const J = this.drive ? J0 + [0, .3, .9, 1.9, 3.2][this.gear] * (e.nm[0] / 250) * (this.gas ? 1 : .3) : J0; s.rpm += (this.tq - s.friction()) / (this.shift > 0 ? J0 * .5 : J) * DT * 60 / TAU; if (s.rpm < 250) s.rpm = 250
+      if (this.shift > 0) { s.rpm += (this.to - s.rpm) * .0006 } else if (this.drive && this.gas && s.rpm > e.lim * .985 && this.gear < 4) { this.shift = .28; this.to = s.rpm * [0, .6, .7, .76][this.gear++] } else if (this.gear > 1 && s.rpm < e.idle * 1.8) this.gear = 1
+      this.fade = Math.min(this.fade + 1e-4, 1)
+      this.lo += .13 * (y - this.lo); o[i] = (this.lo + this.edge * (y - this.lo)) * this.fade * this.gain
+    }
+  }
+  get(d) { if ("k" in d && (d.k != this.k || d.sport != this.sport)) this.set(d.k, d.sport); this.gas = d.gas; this.gain = d.vol ?? 1; this.edge = 10 ** ((d.edge || 0) / 20); this.drive = d.drive; }
+  tell() { return {rpm: this.s.rpm, gear: this.gear, bar: this.s.bst / 1e5} }
+}
+if (typeof registerProcessor != "undefined") registerProcessor("engine", class extends AudioWorkletProcessor {
+  constructor() { super(); this.p = new Player(); this.c = 0; this.port.onmessage = m => this.p.get(m.data) }
+  process(_, [o]) { this.p.fill(o[0]); if (++this.c % 12 == 0) this.port.postMessage(this.p.tell()); return true }
+})
+</script><script>
+const $ = i => document.getElementById(i), st = {k: "logan", sport: 0, drive: 0, gas: 0, vol: .7, edge: 0}; let ctx, send
+const show = d => { $("rpm").textContent = Math.round(d.rpm / 10) * 10 + " rpm"; $("fill").style.width = Math.min(d.rpm / ENGINES[st.k].lim * 93, 100) + "%"; $("info").textContent = (st.drive ? "gear " + d.gear : "neutral") + (ENGINES[st.k].turbo ? "   " + d.bar.toFixed(1) + " bar" : "") }
+async function start() {
+  if (ctx) { ctx.resume(); return } ctx = new AudioContext({sampleRate: 44100})
+  try { const u = URL.createObjectURL(new Blob([$("core").textContent], {type: "text/javascript"})); await ctx.audioWorklet.addModule(u); const n = new AudioWorkletNode(ctx, "engine", {outputChannelCount: [1]}); n.connect(ctx.destination); n.port.onmessage = m => show(m.data); send = d => n.port.postMessage(d); window.how = "worklet" }
+  catch (x) { const p = new Player(), n = ctx.createScriptProcessor(2048, 0, 1); n.onaudioprocess = a => { p.fill(a.outputBuffer.getChannelData(0)); show(p.tell()) }; n.connect(ctx.destination); send = d => p.get(d); window.keep = n; window.how = "script " + x }
+  send(st)
+}
+function push(c) { Object.assign(st, c); start(); if (send) send(st); draw() }
+function draw() {
+  $("cars").replaceChildren(...Object.entries(ENGINES).map(([k, e]) => { const b = document.createElement("button"); b.className = k == st.k ? "on" : ""; b.innerHTML = e.name + "<small>" + e.kind + "</small>"; b.onclick = () => push({k, edge: edges[k] || 0}); return b }))
+  $("opts").replaceChildren(...[["drive", ["In neutral", "Through the gears"]], ["sport", ["Stock exhaust", "Sport exhaust"]]].flatMap(([k, w]) => w.map((t, i) => { const b = document.createElement("button"); b.textContent = t; b.className = st[k] == i ? "on" : ""; b.onclick = () => push({[k]: i}); return b })))
+  $("edge").value = st.edge; $("edgeis").textContent = "Sharpness " + (st.edge > 0 ? "+" : "") + st.edge
+  $("gas").className = st.gas ? "down" : ""
+}
+$("vol").oninput = e => push({vol: e.target.value ** 2 / .7})
+const edges = {}; $("edge").oninput = e => { edges[st.k] = +e.target.value; push({edge: edges[st.k]}) }
+const gas = on => { if (st.gas != on) { push({gas: on}) } }
+$("gas").onpointerdown = () => gas(1); addEventListener("pointerup", () => gas(0)); addEventListener("pointercancel", () => gas(0)); addEventListener("blur", () => gas(0))
+addEventListener("keydown", e => { if (e.code == "Space") { e.preventDefault(); if (!e.repeat) gas(1) } }); addEventListener("keyup", e => { if (e.code == "Space") { e.preventDefault(); gas(0) } })
+draw()
+</script></body></html>

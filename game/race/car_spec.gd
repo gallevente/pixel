@@ -26,6 +26,7 @@ enum Drive { FRONT, REAR, ALL }
 @export var cylinders := 4
 @export var diesel := false
 @export var rotary := false ## no pistons: revs high, buzzes, wears twice as fast
+@export var voice := "" ## one of sounds/engines, when the rule in EngineSound.voice picks the wrong one
 @export var launch_control := 0.0 ## rpm held at the lights on full gas, 0 = off
 @export var nitro := 0.0 ## horsepower of the nitrous shot, 0 = none
 @export var nitro_time := 0.0 ## seconds of gas in the bottle

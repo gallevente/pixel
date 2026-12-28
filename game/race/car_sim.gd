@@ -31,6 +31,7 @@ var over_rev := 0.0 ## how far downshifts threw the engine past its limiter, as 
 var nitro_used := 0.0
 var backfire := 0.0 ## seconds of nitrous at revs that were too low for it
 
+var pull := 0.0 ## share of its torque the engine gives right now, which is what you hear
 var parked := false ## stopped for good, with the engine off
 
 var _we: float ## engine speed, rad/s
@@ -139,6 +140,7 @@ func step(dt: float) -> void:
 
 func _substep(h: float) -> void:
 	var engine := _engine_torque(h)
+	pull = clampf(engine / maxf(spec.torque_at(rpm()), 1.0), 0.0, 1.0)
 	var open := gear == 0 or shifting()
 	_shift_left = maxf(_shift_left - h, 0.0)
 

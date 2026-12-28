@@ -1634,6 +1634,7 @@ func _put_engine(s: CarSpec, e: Dictionary, id: String) -> void:
 	s.cylinders = int(e.cylinders)
 	s.diesel = e.get("diesel", false)
 	s.rotary = e.get("rotary", false)
+	s.voice = e.get("voice", "")
 	s.boost = e.boost
 	s.mass += e.kg - cars[id].engine_kg
 

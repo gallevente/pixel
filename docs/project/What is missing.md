@@ -8,7 +8,8 @@ tags: [project]
 - [ ] Wraps and stickers, see [[Paint jobs]]
 - [x] Strong types that also look the part: their own bumpers, skirts and wing, see [[Body kits]]
 - [ ] Their own factory wheels, see [[Factory types]]
-- [ ] Real sound recordings, see [[Sounds and music]]
+- [x] Engines that sound like engines, see [[Sounds and music]]
+- [ ] Real recordings of the short sounds, and music
 - [ ] A stranger plays from START to [[Kevin]] without help
 
 ## Planned, not built

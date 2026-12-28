@@ -8,7 +8,7 @@ lines: 345
 
 Shows a CarSim: model, wheels, body movement, smoke and sound.
 
-**Uses:** [[Code - car_sim.gd]] · [[Code - car_spec.gd]] · [[Code - game.gd]] · [[Code - sounds.gd]]
+**Uses:** [[Code - car_sim.gd]] · [[Code - car_spec.gd]] · [[Code - engine_sound.gd]] · [[Code - game.gd]] · [[Code - sounds.gd]]
 
 **Used by:** [[Code - garage.gd]] · [[Code - photo_booth.gd]] · [[Code - race.gd]] · [[Code - street.gd]]
 
