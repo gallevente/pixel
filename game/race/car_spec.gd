@@ -35,6 +35,8 @@ enum Drive { FRONT, REAR, ALL }
 @export var wakes := 0.0 ## share of the limiter where a turbo kit starts to push...
 @export var awake := 0.0 ## ...and where all of it is there. 0 = a factory turbo, which is there when the torque peaks
 
+var _best := {} ## answers of shift_rpm
+
 func torque_at(rpm: float) -> float:
 	for i in range(1, torque.size()):
 		if rpm <= torque[i].x:
@@ -59,6 +61,12 @@ func boost_at(rpm: float) -> float:
 func shift_rpm(g: int) -> float:
 	if g >= gears.size():
 		return limiter
+	var key := hash([g, limiter, gears, torque]) # the gauges ask many times a frame, and the search below is long
+	if not _best.has(key):
+		_best[key] = _find_shift_rpm(g)
+	return _best[key]
+
+func _find_shift_rpm(g: int) -> float:
 	var rpm := limiter * 0.6
 	while rpm < limiter - 100.0:
 		var drop := gears[g] / gears[g - 1]
