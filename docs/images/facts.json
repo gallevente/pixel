@@ -1936,7 +1936,7 @@
 			"mass": 972.0,
 			"rank": 37,
 			"road": "Cobblestones",
-			"time": 11.7833333333333
+			"time": 11.75
 		},
 		"nadia": {
 			"hp": 156,
@@ -2148,7 +2148,7 @@
 				"mass": 1230.0,
 				"name": "Alba Romera 174 2.0 Twin Flame",
 				"price": 2076.0,
-				"quarter": 17.7749999999996,
+				"quarter": 17.7166666666663,
 				"torque": 181.0
 			},
 			"alba32": {

@@ -3,7 +3,7 @@ tags: [person, racer]
 rank: 37
 prize: 1100
 race: "1/8"
-flawless_s: 11.78
+flawless_s: 11.75
 ---
 # Miro
 
@@ -18,7 +18,7 @@ flawless_s: 11.78
 | First win | €1100 |
 | Rematch | €550 |
 | Power and weight | 132 hp, 972 kg |
-| Flawless in this car | 11.78 s |
+| Flawless in this car | 11.75 s |
 | Driving skill | 80% |
 
 Changed on the car: -90 kg, -12% torque, tires with grip 1.02, engine: Alba 2.0 Twin Flame. Looks: Chinese replicas, 14 inch, body kit: Boyevoy front lip, sport exhaust.

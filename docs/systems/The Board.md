@@ -31,7 +31,7 @@ Fifty names, sprayed on the wall under the ring road bridge. [[Mia]] keeps it. B
 |---|---|---|---|---|---|---|
 | 39 | [[Jana]] | [[Loganov]] | 1/4 | Concrete slabs | €800 | 16.66 s |
 | 38 | [[Pavel]] | [[Volta]] | 1/8 | Gravel | €950 | 11.27 s |
-| 37 | [[Miro]] | [[Semyorka]] | 1/8 | Cobblestones | €1100 | 11.78 s |
+| 37 | [[Miro]] | [[Semyorka]] | 1/8 | Cobblestones | €1100 | 11.75 s |
 | 36 | [[Birgit]] | [[Avantgard]] | 1/2 | Asphalt | €1300 | 24.23 s |
 | 35 | [[Tarek]] | [[Gulf]] | 1/4 | Concrete slabs | €1500 | 15.78 s |
 | 34 | [[Olli and Ulli]] | [[Evo]] | 1/4 | Cobblestones | €1750 | 16.23 s |

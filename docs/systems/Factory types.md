@@ -123,7 +123,7 @@ Every car was sold with several engines, and the ones on [[Makobook]] are no dif
 | **1.9 JTX 120** | 1.9 JTD M-Jet 120 | 120 hp | 280 Nm | Front | €1740 | 18.6 s | 6 in 100 |
 | **1.9 JTX 140** | 1.9 JTD 16V 140 | 140 hp | 305 Nm | Front | €2140 | 18.1 s | 4 in 100 |
 | **1.9 JTX 150** | 1.9 JTD 16V 150 | 150 hp | 305 Nm | Front | €2364 | 18.0 s | 4 in 100 |
-| **2.0 Twin Flame** | 2.0 TS | 150 hp | 181 Nm | Front | €2076 | 17.8 s | 14 in 100 |
+| **2.0 Twin Flame** | 2.0 TS | 150 hp | 181 Nm | Front | €2076 | 17.7 s | 14 in 100 |
 | **1.9 JTX 170** | 1.9 JTD 16V 170 | 170 hp | 330 Nm | Front | €2892 | 17.6 s | 2 in 100 |
 | **GTX 3.2 V6** | 3.2 GTA V6 24V | 250 hp | 300 Nm | Front | €6268 | 16.7 s | 6 in 100 |
 
