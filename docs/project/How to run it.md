@@ -61,7 +61,9 @@ In a hurry: run the last one four times at once, with `-- rules`, `-- tip`, `-- 
 & D:\pixel\tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path D:\pixel\game --script res://test_play.gd -- car=0 seed=1 days=220 until=31
 ```
 
-**Put it on the iPhone.** See [[iPhone build]].
+**Put it on a phone.** Android: [[Beta]]. iPhone: [[iPhone build]].
+
+**Take new pictures or film the trailer again.** See [[Beta]].
 
 **Rebuild a model**, for example the cars. See [[Build scripts]].
 

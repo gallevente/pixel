@@ -45,6 +45,6 @@ Chapter three, in progress: [[The Harbour]].
 
 - **Code:** [[Architecture]] · [[Code files]] · [[Data files]] · [[Save game]] · [[Tests]]
 - **Look and sound:** [[Art style]] · [[The Harbour]] · [[Car shapes]] · [[Textures and light]] · [[Pixel font]] · [[Sounds and music]] · [[Build scripts]]
-- **Project:** [[Status]] · [[What is missing]] · [[Decisions]] · [[Open questions and risks]] · [[Changelog]] · [[How to run it]] · [[Backups]]
+- **Project:** [[Status]] · [[What is missing]] · [[Decisions]] · [[Open questions and risks]] · [[Changelog]] · [[How to run it]] · [[Beta]] · [[Backups]]
 
 New here? Read [[How to use this vault]]. The plan for the whole game, including what isn't built yet, is in [[GDD]].

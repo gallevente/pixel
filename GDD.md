@@ -36,7 +36,7 @@ You live in a grey European city with no money, no garage and the worst hatchbac
 | Look | Live 3D low-poly models shown with a pixel effect |
 | Models | Every 3D model is made in Blender |
 | Engine | Godot 4 |
-| Platforms | Android and iOS. The game is finished on the PC first and then ported. Test builds for both exist: Android straight from this PC, iPhone through GitHub's cloud Mac (section 13) |
+| Platforms | Android and iOS. The game is finished on the PC first and then ported. Beta builds for both exist: Android straight from this PC, in two versions for new and old phones, iPhone through GitHub's cloud Mac (section 13) |
 | Cars | Styled closely after real cars, with no badges or logos and changed names |
 | Controls | Throttle and shift. Optional expert mode with clutch and gear lever |
 | Race types | Classic drag, roll racing, surface and weather, pink slips |
@@ -1117,6 +1117,9 @@ Checked on 15 December 2026. **Installed:** Blender 5.3, Node, Godot 4.8 (in `to
 | Play a second game with its own save, from the first day | `tools\godot\Godot_v4.8-stable_win64.exe --path game -- newgame` |
 | Check the first day | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_start.gd` |
 | Let a bot play the whole game, all three chapters | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_play.gd -- car=0 seed=1 days=220 until=31` |
+| Build the Android app | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --export-release "Android" ..\builds\project-pixel-beta.apk`, and the same with `"Android old phones"` and `project-pixel-beta-old-phones.apk`. Needs the key, see section 13, Android |
+| Take the store pictures again | `D:\5.3\python\bin\python.exe tools\capture.py shots`. About a minute, into `builds\press` |
+| Film the trailer again | `D:\5.3\python\bin\python.exe tools\capture.py trailer`. A few minutes. The scenes are in `tools\capture.gd` |
 | Build the iPhone app | Push to GitHub, or on github.com/gallevente/pixel: Actions, "iPhone build", "Run workflow". The .ipa is under the finished run, for 14 days. Install it with Sideloadly (section 13, iPhone) |
 | Check the pause menu | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_pause.gd` |
 | Rebuild a model | `D:\blender.exe --background --factory-startup --python art\build_cars.py -- gulf` (or `build_kits.py`, `build_wheels.py`, `build_blocks.py`, `build_industrial.py`, `build_harbour.py`, `build_truck.py`, `build_home.py`, `build_warehouse.py`, `build_parts.py`). Trees, people, windows and signs are shared in `scenery.py` |
@@ -1133,6 +1136,23 @@ Checked on 15 December 2026. **Installed:** Blender 5.3, Node, Godot 4.8 (in `to
 | Change sellers, ad texts, faults or forum threads | Edit `game\data\makobook.json`, then run the check above |
 
 Models are built by scripts in `art/`. Rebuilding overwrites the `.blend` file, so save hand edits under another name.
+
+### Android
+
+Two apps, because one with everything in it would be over 100 MB:
+
+| File in `builds` | For | Size |
+|---|---|---|
+| `project-pixel-beta.apk` | Phones from about 2019 on (64-bit) | 79 MB |
+| `project-pixel-beta-old-phones.apk` | Old phones with a 32-bit Android, such as the Galaxy J6. Draws with the simpler OpenGL renderer, because the Vulkan drivers of such phones are weak | 81 MB |
+
+Android 7 or newer. The wrong one doesn't install: Android only says "App not installed" or that the package is damaged. Both are the presets "Android" and "Android old phones" in `game/export_presets.cfg`. `version/code` has to go up with every beta that is handed out.
+
+They are signed with the test key in `tools/android/debug.keystore`. **Before strangers get the app** it needs a real key that only the owner has. Android refuses an update signed with another key, so a later change means uninstalling, and that deletes the save.
+
+### Who may use it
+
+Nobody without asking: all rights reserved, see `LICENSE.md`. Players may play it and show it in videos. Commits carry a GitHub no-reply address, never a real one.
 
 ### iPhone
 
@@ -1200,7 +1220,7 @@ Each step ends in something playable. Don't start the next one until its test is
 4. **Swearing:** does the game literally say "shitbox"? It can raise the age rating.
 5. **City, characters and bosses:** keep the proposals in section 11, or do you have your own?
 6. **Music style:** for example Eurodance, techno, phonk or hip-hop.
-7. **Test phone:** which Android phone will you use? It sets the performance target. The iPhone is an iPhone 11.
+7. **Test phone:** a Samsung Galaxy J6 (2018, 32-bit Android) and an iPhone 11. The J6 is about the weakest phone the game should run on. Is it quick enough there?
 8. **Ideas from the lore document, not built yet:** Pavel runs the yard at night and could hand out better paying races. Miro buys your old parts by the kilo, for more than makobook, and once beaten sells better used parts. A few free shifts at Zofia's paint shop could give a better finish than Ferdi's (and maybe more: "love interest??"). Olli and Ulli: one is quick off the line, the other shifts like a killer, so which twin drives changes the race. Say which of these you want.
 
 ---

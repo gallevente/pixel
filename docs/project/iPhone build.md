@@ -20,7 +20,7 @@ There is no Mac here, and only Xcode on a Mac can build an iPhone app. So GitHub
 
 **Public or private:** a public repository builds for free without limit, but anybody can see the game. A private one gets about 200 Mac minutes a month on a free account, roughly fifteen builds.
 
-Android: [[How to run it]] and the memory note on the Android build.
+Android: [[Beta]].
 
 ## My notes
 
