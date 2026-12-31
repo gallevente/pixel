@@ -1,6 +1,6 @@
 extends SceneTree
 ## Run: godot --headless --path game --script res://test_pause.gd
-## Checks the pause menu in a race with real keys, touches and clicks. Never touches the real save.
+## Checks the pause menu in a race and the credits with real keys, touches and clicks. Never touches the real save.
 
 var failed := 0
 var game
@@ -159,6 +159,24 @@ func _run() -> void:
 	await frames(20)
 	check(not paused and current_scene.name.to_lower().begins_with("garage"), "you are in the garage, and it runs")
 	check(game.data.races == 5 and game.data.cash == 300, "the race does not count")
+
+	print("Credits:")
+	race = current_scene # the title screen is the same menu
+	race._menu.open()
+	await frames(3)
+	await click("CREDITS")
+	await click("BACK")
+	check(button("CREDITS") != null, "BACK works while the list is still being built")
+	await click("CREDITS")
+	await picture("z_credits")
+	await frames(200)
+	var page := "".join(race._menu.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text))
+	check("Juan Linietsky" in page and "The above copyright notice and this permission notice shall be included in all copies" in page, "Godot's licence is in the game")
+	var missing := Engine.get_copyright_info().map(func(c: Dictionary) -> String: return c.name).filter(func(n: String) -> bool: return n not in page)
+	missing += Engine.get_license_info().keys().filter(func(id: String) -> bool: return id + Engine.get_license_info()[id].strip_edges().left(8) not in page)
+	check(missing.is_empty() and "FreeType" in page, "and so are all %d parts it is built with, with their licences %s" % [Engine.get_copyright_info().size(), missing])
+	await click("BACK")
+	race._menu.close()
 
 	print("With a broken part:")
 	await start_race()

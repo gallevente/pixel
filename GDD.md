@@ -1027,7 +1027,7 @@ The goal is that a stranger understands the game without help.
 | Loganov 1.4, an old taxi | €800 | 13.68 s | The strongest, the heaviest and the most worn | Four kinds of white |
 
   This teaches asking, looking and haggling before anything else. The ads are scripted: no hidden faults, nobody leaves you on seen, and a cheeky offer is never an insult. All three can beat Dominik as bought.
-- **Title screen:** start or continue, sound, full screen. It is also the menu during the game. Starting over keeps a copy of the old save.
+- **Title screen:** start or continue, credits, sound, full screen. It is also the menu during the game. CREDITS holds the short usage policy and every licence that has to come with the game: Godot's and those of the 104 parts it is built from. Godot supplies these texts itself, so they stay right after an update. Starting over keeps a copy of the old save.
 - **First two races are coached.** The start lights wait until the revs are in the green. After that the screen says what to do at each moment, with a ring around the control to press. Somebody who does only what it says beats Dominik.
 - **The hint line is a button.** It says who is next, how much time is missing and what helps, and a tap goes there: the Board, a job, or a fitting ad on Makobook that you can afford.
 - **The phone lights up** while there are ads you have not seen today.
@@ -1121,7 +1121,7 @@ Checked on 15 December 2026. **Installed:** Blender 5.3, Node, Godot 4.8 (in `to
 | Take the store pictures again | `D:\5.3\python\bin\python.exe tools\capture.py shots`. About a minute, into `builds\press` |
 | Film the trailer again | `D:\5.3\python\bin\python.exe tools\capture.py trailer`. A few minutes. The scenes are in `tools\capture.gd` |
 | Build the iPhone app | Push to GitHub, or on github.com/gallevente/pixel: Actions, "iPhone build", "Run workflow". The .ipa is under the finished run, for 14 days. Install it with Sideloadly (section 13, iPhone) |
-| Check the pause menu | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_pause.gd` |
+| Check the pause menu and the credits | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_pause.gd` |
 | Rebuild a model | `D:\blender.exe --background --factory-startup --python art\build_cars.py -- gulf` (or `build_kits.py`, `build_wheels.py`, `build_blocks.py`, `build_industrial.py`, `build_harbour.py`, `build_truck.py`, `build_home.py`, `build_warehouse.py`, `build_parts.py`). Trees, people, windows and signs are shared in `scenery.py` |
 | Change tire sizes, brands or rims | Edit `game\data\tires.json`. New sizes also need `build_wheels.py` |
 | Change car prices, colors or how often they are for sale | Edit `game\data\cars.json` |

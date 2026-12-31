@@ -3,7 +3,7 @@ tags: [code]
 ---
 # Code files
 
-23 scripts, 10049 lines. How they fit together: [[Architecture]] and [[Code map.canvas|Code map]].
+23 scripts, 10111 lines. How they fit together: [[Architecture]] and [[Code map.canvas|Code map]].
 
 | Script | Lines | What it is |
 |---|---|---|
@@ -18,13 +18,13 @@ tags: [code]
 | [[Code - car_view.gd]] | 345 | Shows a CarSim: model, wheels, body movement, smoke and sound. |
 | [[Code - hud.gd]] | 316 | Dials, lights, touch controls and the time slip. |
 | [[Code - street.gd]] | 281 | Puts a street together from the models of a district: road, buildings, props, lamps and the crowd. |
+| [[Code - menu.gd]] | 229 | Title screen, settings and the pause menu during a race. |
 | [[Code - photo_booth.gd]] | 198 | Takes pixel photos of parts, cars and people with a tiny camera of its own. |
 | [[Code - pixel_view.gd]] | 191 | A 3D world drawn at about 360 lines and scaled up with hard pixels. |
 | [[Code - car_sim.gd]] | 225 | Straight-line car physics. |
 | [[Code - test_physics.gd]] | 161 | Run: godot --headless --path game --script res://race/test_physics.gd Checks the physics against the targets in GDD.md section 4. |
-| [[Code - menu.gd]] | 185 | Title screen, settings and the pause menu during a race. |
+| [[Code - test_pause.gd]] | 196 | Run: godot --headless --path game --script res://test_pause.gd Checks the pause menu in a race and the credits with real keys, touches and clicks. |
 | [[Code - test_start.gd]] | 143 | Run: godot --headless --path game --script res://test_start.gd Plays the first day by pressing the real buttons: no car, three ads, haggling, the first race. |
-| [[Code - test_pause.gd]] | 178 | Run: godot --headless --path game --script res://test_pause.gd Checks the pause menu in a race with real keys, touches and clicks. |
 | [[Code - talk.gd]] | 103 | A short scene: one face and one line at a time. |
 | [[Code - car_spec.gd]] | 76 | Everything the physics needs to know about one car. |
 | [[Code - engine_sound.gd]] | 43 | An engine you can rev. |

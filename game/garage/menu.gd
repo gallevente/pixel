@@ -5,6 +5,11 @@ signal closed
 
 const WIDTH := 590.0
 const GREY := Color("9a98a0")
+const CREDITS := "Copyright (c) 2026 gallevente. All rights reserved.
+
+You may play this game, and show it in pictures, videos and streams. Please don't copy it, change it, sell it or pass test versions on.
+
+The cars, companies and people in it are made up."
 
 var heading := str(ProjectSettings.get_setting("application/config/name")).to_upper()
 var choices := [] ## [[text, what it does], ...]. With these it is a pause menu, without them the title screen.
@@ -64,13 +69,13 @@ func _button(text: String, action: Callable, to: Container = _list) -> Button:
 	to.add_child(b)
 	return b
 
-func _text(text: String, size: int, color: Color) -> Label:
+func _text(text: String, size: int, color: Color, to: Container = _list) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", color)
-	_list.add_child(l)
+	to.add_child(l)
 	return l
 
 func _main() -> void:
@@ -94,6 +99,7 @@ func _main() -> void:
 			_button("START OVER", _ask)
 	if Game.TESTING and Game.can_save: # a game that never saves has nothing to come back to
 		_button("CHAPTERS", _chapters)
+	_button("CREDITS", _credits)
 	_sound_and_screen(_main)
 	if not OS.has_feature("mobile"):
 		_button("QUIT", func() -> void:
@@ -115,6 +121,44 @@ func _chapters() -> void:
 		if day:
 			_button("GO ON: DAY %d" % day, _switch.bind(Game.play_chapter.bind(i + 1, false)), row)
 	_button("BACK", _main)
+
+## Who made it, and the licences that have to come with every copy. Godot knows its own, and those of all it is built from.
+func _credits() -> void:
+	_clear()
+	_text("Credits", 30, Hud.ORANGE)
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_list.add_child(scroll)
+	var page := VBoxContainer.new()
+	page.size_flags_horizontal = SIZE_EXPAND_FILL
+	page.add_theme_constant_override("separation", 12)
+	scroll.add_child(page)
+	_text(CREDITS, 20, Hud.PAPER, page)
+	_text("Made with the Godot Engine", 20, Hud.ORANGE, page)
+	_text(_flow(Engine.get_license_text()), 20, Hud.PAPER, page)
+	_text("Godot is built with", 20, Hud.ORANGE, page)
+	_button("BACK", _main)
+	# the rest is over a hundred screens long. One piece per frame, or an old phone would stand still for seconds.
+	for part: Dictionary in Engine.get_copyright_info():
+		var lines := PackedStringArray([part.name])
+		for p: Dictionary in part.parts:
+			for c: String in p.copyright:
+				lines.append("(c) " + c)
+			lines.append("Licence: " + p.license)
+		_text("\n".join(lines), 20, GREY, page)
+		await get_tree().process_frame
+		if not is_instance_valid(page): return # somebody pressed BACK
+	var licences := Engine.get_license_info()
+	for id: String in licences:
+		_text(id, 20, Hud.ORANGE, page)
+		_text(_flow(licences[id]), 20, GREY, page)
+		await get_tree().process_frame
+		if not is_instance_valid(page): return
+
+## These texts are cut into lines for a wide screen. Only the empty lines stay.
+func _flow(text: String) -> String:
+	return "\n\n".join(Array(text.strip_edges().split("\n\n", false)).map(func(p: String) -> String: return " ".join(p.replace("\n", " ").split(" ", false))))
 
 func _switch(to: Callable) -> void:
 	to.call()
