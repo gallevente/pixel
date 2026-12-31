@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 1975
+lines: 1980
 ---
 # game.gd
 
-`game/game.gd`, 1975 lines
+`game/game.gd`, 1980 lines
 
 Everything that happens outside a race: money, clock, skills, jobs, wear and saving. Loaded once as the global "Game". No graphics here, so it can be tested on its own.
 
@@ -12,7 +12,7 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 
 **Used by:** [[Code - car_view.gd]] · [[Code - garage.gd]] · [[Code - market.gd]] · [[Code - menu.gd]] · [[Code - phone.gd]] · [[Code - photo_booth.gd]] · [[Code - race.gd]] · [[Code - street.gd]] · [[Code - talk.gd]]
 
-**Reads:** `data/<car>.json`, `data/<car>.tres`, `data/cars.json`, `data/engines.json`, `data/garage.json`, `data/lids.json`, `data/tires.json`, `data/variants.json`, see [[Data files]]
+**Reads:** `data/<car>.json`, `data/<car>.tres`, `data/cars.json`, `data/engines.json`, `data/garage.json`, `data/lids.json`, `data/tires.json`, `data/variants.json`, `data/voices.json`, see [[Data files]]
 
 ## What is in it
 

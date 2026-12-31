@@ -98,22 +98,33 @@ func rules() -> void:
 		game.after_race(CarSim.new(game.spec()), false, 14.0)
 		wear[id] = engine - game.data.parts.engine.condition
 	check(game.specs.rz7.rotary and not game.specs.suprema.rotary and absf(wear.rz7 - wear.suprema * 2.0) < 0.01, "a rotary wears twice as fast (%.2f%% against %.2f%% a race)" % [wear.rz7, wear.suprema])
-	check(EngineSound.voice(game.specs.rz7) == "rx7" and EngineSound.voice(game.specs.imprezza) == "wrx" and EngineSound.voice(game.specs.gulf) == "tdi", "and it sounds like one, a boxer like a boxer and a diesel like a diesel")
+	check(game.specs.rz7.voice == "rx7" and game.specs.imprezza.voice == "boxer" and game.specs.gulf.voice == "tdi", "and it sounds like one, a boxer like a boxer and a diesel like a diesel")
 	var mute := []
+	var heard := {}
+	var cars: Array = game.specs.values()
 	for id in game.engines:
 		var car: CarSpec = game.specs.loganov.duplicate()
 		game._put_engine(car, game.engines[id], "loganov")
+		cars.append(car)
+	for voice in game.sounds.kits: # with a turbo kit
+		var car: CarSpec = cars.filter(func(c: CarSpec) -> bool: return c.voice == voice)[0].duplicate()
+		game._boost(car, game.job("turbo").products[0].effects, 0.5, false)
+		cars.append(car)
+		if car.voice != game.sounds.kits[voice]:
+			mute.append("%s with a turbo" % voice)
+	for car: CarSpec in cars:
 		for sport in [false, true]:
 			var loops := EngineSound.set_of(car, sport)
 			var points: PackedFloat32Array = loops.get_meta("rpm")
+			heard[car.voice] = true
 			for rpm in [car.idle, 2500.0, car.limiter]:
-				var revs: float = rpm * EngineSound.ratio(car)
-				var loud := EngineSound.shares(points, revs)
+				var loud := EngineSound.shares(points, rpm)
 				var most := Array(loud).find(Array(loud).max())
-				var speed := revs / points[most]
-				if loops.stream_count != points.size() * 2 or Array(loud).reduce(func(sum: float, x: float) -> float: return sum + x, 0.0) < 0.99 or speed < 0.6 or speed > 1.4:
-					mute.append("%s at %d: played at %.2f" % [id, rpm, speed])
-	check(mute.is_empty(), "all %d engines have a sound that fits their revs, stock and sport %s" % [game.engines.size(), mute.slice(0, 6)])
+				var speed: float = rpm / points[most]
+				if loops.stream_count != points.size() * 2 or Array(loud).reduce(func(sum: float, x: float) -> float: return sum + x, 0.0) < 0.99 or speed < 0.7 or speed > 1.3:
+					mute.append("%s at %d: played at %.2f" % [car.voice, rpm, speed])
+	check(mute.is_empty(), "all %d engines and cars have a sound that fits their revs, stock and sport %s" % [cars.size(), mute.slice(0, 6)])
+	check(heard.size() * 2 == Array(DirAccess.get_files_at("res://sounds/engines")).filter(func(f: String) -> bool: return f.ends_with(".res")).size(), "and all %d recordings are used" % heard.size())
 
 	print("Reputation:")
 	game.new_game()

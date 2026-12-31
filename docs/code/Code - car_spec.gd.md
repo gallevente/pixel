@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 68
+lines: 76
 ---
 # car_spec.gd
 
-`game/race/car_spec.gd`, 68 lines
+`game/race/car_spec.gd`, 76 lines
 
 Everything the physics needs to know about one car. SI units unless noted.
 

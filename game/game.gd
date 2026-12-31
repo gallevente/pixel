@@ -40,6 +40,7 @@ var rng := RandomNumberGenerator.new()
 var cars: Dictionary ## data/cars.json
 var tires: Dictionary ## data/tires.json
 var engines: Dictionary ## data/engines.json: from the factory or to swap in
+var sounds: Dictionary ## data/voices.json: what every engine sounds like, and with a turbo kit
 var variants: Dictionary ## data/variants.json: the types every car was sold as, and how rare they are
 var lids: Dictionary ## data/lids.json: where the boot lid of every car is, measured by art/build_cars.py
 var districts := [] ## data/blocks.json and so on: racers, boss, people, story and weather
@@ -66,8 +67,10 @@ func _init() -> void:
 	cars = JSON.parse_string(FileAccess.get_file_as_string("res://data/cars.json"))
 	tires = JSON.parse_string(FileAccess.get_file_as_string("res://data/tires.json"))
 	engines = JSON.parse_string(FileAccess.get_file_as_string("res://data/engines.json"))
+	sounds = JSON.parse_string(FileAccess.get_file_as_string("res://data/voices.json"))
 	for id in engines:
 		_complete_engine(engines[id])
+		engines[id].voice = sounds.voices[id]
 	variants = JSON.parse_string(FileAccess.get_file_as_string("res://data/variants.json"))
 	lids = JSON.parse_string(FileAccess.get_file_as_string("res://data/lids.json"))
 	for id in variants: # what the factory fitted always bolts in
@@ -79,6 +82,7 @@ func _init() -> void:
 		_add_district(id)
 	for id in cars:
 		specs[id] = load("res://data/%s.tres" % id)
+		specs[id].voice = sounds.voices[id]
 	market = Market.new(self)
 	new_game()
 
@@ -1634,13 +1638,14 @@ func _put_engine(s: CarSpec, e: Dictionary, id: String) -> void:
 	s.cylinders = int(e.cylinders)
 	s.diesel = e.get("diesel", false)
 	s.rotary = e.get("rotary", false)
-	s.voice = e.get("voice", "")
+	s.voice = e.voice
 	s.boost = e.boost
 	s.mass += e.kg - cars[id].engine_kg
 
 ## kit: the effects of a turbo kit. Small ones wake up early, big ones need revs.
 func _boost(s: CarSpec, kit: Dictionary, bar: float, had_turbo: bool) -> void:
 	s.boost = maxf(s.boost, bar)
+	s.voice = sounds.kits.get(s.voice, s.voice) # like the engine that got its turbo from the factory
 	s.wakes = kit.wakes
 	s.awake = kit.awake
 	for i in s.torque.size():

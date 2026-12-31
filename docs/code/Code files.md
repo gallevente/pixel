@@ -3,14 +3,14 @@ tags: [code]
 ---
 # Code files
 
-23 scripts, 10048 lines. How they fit together: [[Architecture]] and [[Code map.canvas|Code map]].
+23 scripts, 10049 lines. How they fit together: [[Architecture]] and [[Code map.canvas|Code map]].
 
 | Script | Lines | What it is |
 |---|---|---|
-| [[Code - game.gd]] | 1975 | Everything that happens outside a race: money, clock, skills, jobs, wear and saving. |
+| [[Code - game.gd]] | 1980 | Everything that happens outside a race: money, clock, skills, jobs, wear and saving. |
 | [[Code - test_garage.gd]] | 1097 | Run: godot --headless --path game --script res://test_garage.gd In three parts at the same time, half a minute each: add -- basics, -- types or -- later Checks jobs, skills, wear, tuning and saving. |
 | [[Code - garage.gd]] | 1169 | The driveway: your car on the left, what you can do with it on the right. |
-| [[Code - test_harbour.gd]] | 817 | Run: godot --headless --path game --script res://test_harbour.gd Chapter three: nitrous, reputation, races for cars, Dino, Kostas and Dominik, Brown, containers, carbon and the race gearbox. |
+| [[Code - test_harbour.gd]] | 828 | Run: godot --headless --path game --script res://test_harbour.gd Chapter three: nitrous, reputation, races for cars, Dino, Kostas and Dominik, Brown, containers, carbon and the race gearbox. |
 | [[Code - market.gd]] | 729 | Buying and selling: Makobook ads, haggling, visits, Tunershop orders and the forum. |
 | [[Code - phone.gd]] | 636 | Your phone: Makobook, Tunershop, ShitboxForum and your own parts. |
 | [[Code - test_play.gd]] | 641 | A bot that plays the whole game with the real screens: it buys a car, follows the hints, works, races and sleeps. |
@@ -26,8 +26,8 @@ tags: [code]
 | [[Code - test_start.gd]] | 143 | Run: godot --headless --path game --script res://test_start.gd Plays the first day by pressing the real buttons: no car, three ads, haggling, the first race. |
 | [[Code - test_pause.gd]] | 178 | Run: godot --headless --path game --script res://test_pause.gd Checks the pause menu in a race with real keys, touches and clicks. |
 | [[Code - talk.gd]] | 103 | A short scene: one face and one line at a time. |
-| [[Code - car_spec.gd]] | 68 | Everything the physics needs to know about one car. |
-| [[Code - engine_sound.gd]] | 66 | An engine you can rev. |
+| [[Code - car_spec.gd]] | 76 | Everything the physics needs to know about one car. |
+| [[Code - engine_sound.gd]] | 43 | An engine you can rev. |
 | [[Code - ai_driver.gd]] | 42 | Drives a CarSim with human mistakes. |
 | [[Code - sounds.gd]] | 43 | Sounds made in code. |
 

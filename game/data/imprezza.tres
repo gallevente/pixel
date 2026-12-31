@@ -24,4 +24,3 @@ wheel_radius = 0.31595
 tire_grip = 0.72
 cylinders = 4
 diesel = false
-voice = "wrx"

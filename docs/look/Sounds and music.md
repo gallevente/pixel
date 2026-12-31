@@ -17,25 +17,25 @@ Everything is **made by scripts for now**.
 
 The sound is calculated from the measurements of the real engine: every cylinder is a volume of gas, every pipe carries pressure waves. Nothing is copied from a recording.
 
-| Sound | Which engines use it |
+**81 engines**, all judged by ear on the test page. Every real engine family has its own sound, versions of the same engine share one.
+
+| Group | Sounds |
 |---|---|
-| Loganov 1.6 8V | Petrol fours that stop below 6750 rpm, and the [[Trabent]] |
-| Civet 1.6 VTi | Petrol fours that rev higher, the [[Evo]] too |
-| Bayern 3.0 M six | Fives and sixes without a turbo |
-| Skyliner 2.6 Twin Turbo | Fives and sixes with a turbo, also one you fitted yourself |
-| Audax S 4.2 V8 | Everything with eight cylinders that burns petrol |
-| Imprezza WRX | Every Subura boxer |
-| Volkswerk 1.9 TD | All diesels |
-| RZ-7 1.3 | All rotaries |
+| Threes and fours (26) | Loganov 1.6 8V, Civet 1.6 VTi, Opal 1.0 12V, Opal 1.2 16V, Opal 1.8 16V, Suzumi 1.3 8V, Suzumi 1.3 GTy, Hondo 1.6 16V, Hondo 2.0 Type K, Toyama 1.3 16V, Toyama 1.6 twin cam, Toyama 1.6 20V Blacktop, Toyama 1.8 VVTL-i, Dacha 1.6 16V, Renolt 2.0 Sport, Volkswerk 2.0 8V, Volkswerk 1.8 20V, Alba Twin Flame, Bayern 2.0, Merkedis 2.0 E, Merkedis 2.5-16, Volta 2.3, Nizzan 2.0, Lado 1.5, Skado 1.4 OHV, Subura 2.0 boxer |
+| Fours with a turbo (9) | Imprezza WRX 2.0 Turbo, Volkswerk 1.8 Turbo, Opal 2.0 Turbo, Mitsubashi 2.0 Turbo, Nizzan 2.0 Turbo, Volta 2.3 Turbo, Alba 1.4 Turbo, Merkedis 1.8 Kompressor, Brown's 1.5 Turbo |
+| Fives and sixes (21) | Bayern 3.0 M six, Skyliner GT-R 2.6 Twin Turbo, Volkswerk 2.3 V5, Volkswerk VR6, Alba 3.2 V6, Audax 2.8 V6, Audax 2.7 Biturbo, Merkedis 3.2 V6, Merkedis 3.2 24V, Bayern 2.8 six, Bayern 3.0 six 272, Bayern 3.0 Twin Turbo, Porsha flat six, Mitsubashi 3.0 V6, Mitsubashi 3.0 V6 Twin Turbo, Nizzan 3.5 V6, Nizzan 3.7 V6, Nizzan 2.5 six, Nizzan 2.5 six Turbo, Toyama 3.0 six, Toyama 3.0 six Twin Turbo |
+| Eight cylinders (10) | Audax S 4.2 V8, Audax RS 4.2 V8 Biturbo, Bayern M 4.0 V8, Bayern M 4.9 V8, Bayern 4.4 V8, Merkedis 5.0 V8, Merkedis 5.0 V8 306, Merkedis 5.5 V8 Kompressor, Merkedis 6.2 V8, Volkswerk 4.0 W8 |
+| Diesels (12) | Volkswerk 1.9 TD, Volkswerk 1.9 TD 131, Alba 1.9 JTX, Merkedis 2.2 CDT, Merkedis 2.0 D, Merkedis 2.5 D, Merkedis 2.7 CDT, Audax 2.5 V6 TD, Bayern 3.0 D, Merkedis 3.0 D, Merkedis 4.0 V8 CDT, Brunhilde 12.0 |
+| The odd ones (3) | RZ-7 1.3 Twin Rotor, Trabent 0.6, Lado 1.3 Rotary |
 
-An engine with more or fewer cylinders than its sound gets the right beat anyway. A bolt-on exhaust has its own recording: the same engine with more bite.
-
-- **Try and change it:** `builds/engine-sound-test.html` is a test page with a gas pedal. Change numbers in `art/engines/sim.js`, then `node art/engines/build.js page` for the page or `node art/engines/build.js` for the game too, which takes half a minute.
-- **Not yet:** turbo fours, fives and V6s have no sound of their own.
+- **A bolt-on exhaust** has its own recording: the same engine with more bite.
+- **A turbo kit** changes the sound where the factory once put a turbo on that same engine, like the Skyliner 2.5 or the Suprema. All others keep their own.
+- **Try and change it:** `builds/engine-sound-test.html` is a test page with a gas pedal. Change numbers in `art/engines/sim.js`, then `node art/engines/build.js page` for the page or `node art/engines/build.js` for the game too, which takes a few minutes.
+- **Small on purpose:** all recordings together are about 17 MB, because the phone app has little room left.
 
 **Nothing may drone.** A steady low hum sounds like an engine somebody left running, and in the first version it did. So every background goes quiet between its sounds, and `build_sounds.py` refuses to build one that doesn't. Rain is the exception. Engines switch off after the race, see [[Drag race]].
 
 Replace any of the WAV files with a real recording of the same name, and the game uses it. Left on seen has its own sad little tune.
 
 > [!question] Not judged yet
-> You approved the engines on the test page on 29 December 2026, but have not heard them in a race yet. You also heard an engine running all the time, and that is fixed. The new backgrounds have only been measured, not listened to. Music and better recordings of the short sounds are still open, see [[What is missing]] and [[Open questions and risks]].
+> You approved all 81 engines on the test page on 31 December 2026, but have not heard them in a race yet. You also heard an engine running all the time, and that is fixed. The new backgrounds have only been measured, not listened to. Music and better recordings of the short sounds are still open, see [[What is missing]] and [[Open questions and risks]].

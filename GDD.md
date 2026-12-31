@@ -1065,7 +1065,8 @@ At this resolution the silhouette is everything. Check each model at 360 lines b
 ### Sound
 
 - **Engine sounds are calculated, not recorded.** `art/engines/sim.js` works out the pressure in every cylinder and pipe from the real measurements (bore, stroke, firing order, cams, exhaust), so nothing is copied from anybody. `node art/engines/build.js` records it into `game/sounds/engines`: short loops at eight or nine rev points, with the pedal down and up, for the stock and the sport exhaust. The game blends them by revs and load.
-- Eight engines so far: an 8-valve four, a VTi four that switches cams, a straight six, a V8, a turbo boxer, a diesel four, a twin turbo six and a twin rotor. Each of the other engines uses the closest one, at the right beat for its number of cylinders. `EngineSound.voice` decides.
+- **81 engines, judged by ear one by one.** Every real engine family has its own sound: threes, fours with and without a turbo, fives, sixes, V8s, a W8, diesels, a two-stroke, rotaries and Frau Diesel's truck. Versions of the same engine share one. `use` in `sim.js` says which of the 216 engines and 34 cars a sound is for, and `build.js` refuses to work if one is missing.
+- A turbo kit changes the sound where the factory once put a turbo on that same engine, like the Skyliner 2.5. All others keep their own.
 - The sport exhaust is the same engine with more bite, never a different one.
 - Turbo flutter, gear whine, tire squeal, limiter, shift clunk.
 - Phone sounds for Makobook, including a special one for being left on seen.

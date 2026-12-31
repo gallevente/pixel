@@ -1,34 +1,38 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Engine test bench</title>
 <style>
-:root{--bg:#1b1a22;--box:#33323f;--line:#121117;--ink:#eeeade;--dim:#a4a0aa;--hot:#f0a03c;--go:#6cc46c}
+:root{--bg:#1b1a22;--box:#33323f;--line:#121117;--ink:#eeeade;--dim:#a4a0aa;--hot:#f0a03c;--go:#6cc46c;--bad:#e0705c}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 ui-monospace,Consolas,monospace;-webkit-user-select:none;user-select:none}
-main{max-width:860px;margin:0 auto;padding:22px 18px 40px}h1{font-size:24px;margin:0 0 4px}p{margin:0 0 16px;color:var(--dim)}
-button{font:inherit;color:var(--ink);background:var(--box);border:2px solid var(--line);padding:10px 12px;cursor:pointer;text-align:left;border-radius:0}
-button:focus-visible{outline:2px solid var(--hot)}button.on{background:var(--hot);color:#1b1a22}button.on small{color:#3a2a10}small{display:block;color:var(--dim);font-size:13px}
-.cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-bottom:16px}.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+main{max-width:1180px;margin:0 auto;padding:22px 18px 40px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:0 24px;align-items:start}header{grid-column:1/-1}h1{font-size:24px;margin:0 0 4px}h2{font-size:16px;margin:18px 0 8px;color:var(--hot)}p{margin:0 0 16px;color:var(--dim);max-width:80ch}
+button,input[type=text],input[type=search]{font:inherit;color:var(--ink);background:var(--box);border:2px solid var(--line);padding:10px 12px;border-radius:0;text-align:left}button{cursor:pointer}input[type=text],input[type=search]{width:100%;-webkit-user-select:text;user-select:text}::placeholder{color:var(--dim)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--hot)}button.on{background:var(--hot);color:#1b1a22}button.on small{color:#3a2a10}small{display:block;color:var(--dim);font-size:13px}
+.cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px}.cars button{border-left:6px solid var(--line)}.cars .good{border-left-color:var(--go)}.cars .bad{border-left-color:var(--bad)}.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.pick button{flex:1 1 45%}
+#desk{position:sticky;top:0;padding-top:18px;background:var(--bg)}#name{margin:0;font-size:20px;color:var(--ink)}#for{margin:0 0 12px;max-height:6.5em;overflow:auto;font-size:14px}
 .gauge{background:var(--line);padding:14px;margin-bottom:12px}.num{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.num b{font-size:34px;font-variant-numeric:tabular-nums}
 .bar{height:18px;background:var(--box);margin-top:8px;position:relative}.bar i{position:absolute;inset:0 auto 0 0;background:var(--hot);width:0}.bar u{position:absolute;inset:0 0 0 93%;background:#c4343066}
-.vol{display:flex;gap:12px;align-items:center;margin-bottom:12px}.vol input{flex:1;height:32px;accent-color:var(--hot)}
-#gas{width:100%;height:120px;text-align:center;font-size:26px;touch-action:none}#gas.down{background:var(--go);color:#14240f}
+.vol{display:flex;gap:12px;align-items:center;margin-bottom:8px}.vol input{flex:1;min-width:0;height:32px;accent-color:var(--hot)}
+#gas{width:100%;height:110px;text-align:center;font-size:26px;touch-action:none;margin-bottom:12px}#gas.down{background:var(--go);color:#14240f}#note{margin-bottom:8px}#copy{width:100%}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);padding-top:0}#desk{order:-1;padding:8px 0;z-index:1;border-bottom:2px solid var(--line)}#for{display:none}.gauge{padding:8px;margin:4px 0}.num b{font-size:20px}.bar{height:8px;margin-top:4px}#gas{height:60px;margin-bottom:4px}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1 1 0;min-width:0;margin-bottom:4px!important}.pick{flex-wrap:nowrap;gap:4px;margin-bottom:4px}.pick button{flex:1 1 0;min-width:0}#desk button:not(#gas),#desk input[type=text]{padding:6px;font-size:13px}.vol{font-size:13px;gap:6px}}
 </style></head><body><main>
-<h1>Engine test bench</h1><p>Every sound here is worked out live from the engine's measurements. Pick one, then hold GAS or the space bar. If one sounds too dull or too harsh, move Sharpness until it is right and tell me the number.</p>
-<div class="cars" id="cars"></div>
-<div class="pick" id="opts"></div>
+<header><h1>Engine test bench</h1><p>Every sound here is worked out live from the engine's measurements. Pick one, then hold GAS or the space bar. The arrow keys go to the next engine. If one is too dull or too harsh, move Sharpness until it is right. Mark what is good and what is not, then copy your notes and paste them to me.</p></header>
+<div><input type="search" id="find" placeholder="Find a car or an engine, like evo or 1.9" aria-label="Find a car or an engine"><div id="cars"></div></div>
+<div id="desk"><h2 id="name"></h2><p id="for"></p>
 <div class="gauge"><div class="num"><b id="rpm">0 rpm</b><span id="info"></span></div><div class="bar"><i id="fill"></i><u></u></div></div>
-<label class="vol">Volume <input id="vol" type="range" min="0" max="1.5" step=".05" value=".7"></label>
-<label class="vol"><span id="edgeis">Sharpness 0</span> <input id="edge" type="range" min="-10" max="10" step="1" value="0"></label>
 <button id="gas">GAS</button>
+<div class="pick" id="opts"></div>
+<div class="row"><label class="vol">Volume <input id="vol" type="range" min="0" max="1.5" step=".05" value=".7"></label>
+<label class="vol"><span id="edgeis">Sharpness 0</span> <input id="edge" type="range" min="-10" max="10" step="1" value="0"></label></div>
+<div class="row"><div class="pick" id="judge"></div><input type="text" id="note" placeholder="What is wrong with it?" aria-label="Your note about this engine"></div><button id="copy"></button></div>
 </main><script id="core">
 /*CORE*/
 class Player { // a gas pedal, a flywheel, a gearbox and a rev limiter round the engine
   constructor() { this.gain = 1; this.edge = 1; this.lo = 0; this.gas = 0; this.drive = 0; this.set("logan", 0) }
-  set(k, sport) { this.k = k; this.sport = sport; this.e = ENGINES[k]; this.s = new Sim(this.e, !!sport); this.v = new Voice(this.s); const e = this.e; this.pd = 0; this.int = e.diesel ? .05 : .022; this.gear = 1; this.cut = 0; this.shift = 0; this.tq = 0; this.fade = 0 }
+  set(k, sport) { this.k = k; this.sport = sport; this.e = ENGINES[k]; this.s = new Sim(this.e, !!sport); this.v = new Voice(this.s); const e = this.e; this.pd = 0; this.int = e.gas || (e.diesel ? .05 : .022); this.gear = 1; this.cut = 0; this.shift = 0; this.tq = 0; this.fade = 0 }
   fill(o) {
-    const s = this.s, e = this.e, J0 = .06 + .035 * e.at.length * s.vd * 1000 * s.turn
+    const s = this.s, e = this.e, J0 = (.06 + .035 * e.at.length * s.vd * 1000 * s.turn) * (e.fly || 1)
     for (let i = 0; i < o.length; i++) {
-      this.pd += ((this.shift > 0 ? 0 : this.gas) - this.pd) * .0004; const low = Math.max((e.idle - s.rpm) / e.idle, -.3); this.int = Math.min(Math.max(this.int + low * 6e-7, .012), .1)
+      this.pd += ((this.shift > 0 ? 0 : this.gas) - this.pd) * .0004; const low = Math.max((e.idle - s.rpm) / e.idle, -.3); this.int = Math.min(Math.max(this.int + (low > -.3 ? low * 6e-7 : 0), .012), Math.max(2 * (e.gas || 0), .1)) /* only learns near idle, or it would stall after a long rev */
       const load = this.pd > .02 ? this.pd : 0; s.thr = Math.max(load, this.int); if (s.rpm > e.lim) this.cut = .05; this.cut -= DT; this.shift -= DT
-      s.fuel = this.cut > 0 || (load < .03 && s.rpm > e.idle * 1.6) ? 0 : load ? 1 : Math.min(Math.max(.75 + low * 5, .1), 1.3); /* idle is held with the spark, that is quicker than the throttle */ const y = this.v.next(); this.tq += .004 * (s.torque - this.tq)
+      s.fuel = this.cut > 0 || (load < .03 && s.rpm > e.idle * 1.6) ? 0 : load ? 1 : Math.min(Math.max(.75 + low * 5, .1), e.diesel ? 4 : 1.3); /* idle is held with the spark, that is quicker than the throttle */ const y = this.v.next(); this.tq += .004 * (s.torque - this.tq)
       const J = this.drive ? J0 + [0, .3, .9, 1.9, 3.2][this.gear] * (e.nm[0] / 250) * (this.gas ? 1 : .3) : J0; s.rpm += (this.tq - s.friction()) / (this.shift > 0 ? J0 * .5 : J) * DT * 60 / TAU; if (s.rpm < 250) s.rpm = 250
       if (this.shift > 0) { s.rpm += (this.to - s.rpm) * .0006 } else if (this.drive && this.gas && s.rpm > e.lim * .985 && this.gear < 4) { this.shift = .28; this.to = s.rpm * [0, .6, .7, .76][this.gear++] } else if (this.gear > 1 && s.rpm < e.idle * 1.8) this.gear = 1
       this.fade = Math.min(this.fade + 1e-4, 1)
@@ -43,7 +47,13 @@ if (typeof registerProcessor != "undefined") registerProcessor("engine", class e
   process(_, [o]) { this.p.fill(o[0]); if (++this.c % 12 == 0) this.port.postMessage(this.p.tell()); return true }
 })
 </script><script>
-const $ = i => document.getElementById(i), st = {k: "logan", sport: 0, drive: 0, gas: 0, vol: .7, edge: 0}; let ctx, send
+const CARS = /*CARS*/{}
+const ROUND = 2, NEW = "Changed after your notes", AGAIN = {} // {key: what was done} for the next round of notes, with ROUND one higher. Those come first in the list, and their old marks are wiped, or the sharpness would count twice
+const $ = i => document.getElementById(i), st = {k: "logan", sport: 0, drive: 0, gas: 0, vol: .7, edge: 0}; let ctx, send, said = {}; try { said = JSON.parse(localStorage.engines || "{}") } catch {} // your verdicts: {engine: {ok, note, edge}}
+const mine = k => said[k] || (said[k] = {}), keep = () => { try { localStorage.engines = JSON.stringify(said) } catch {} }
+if (said.round != ROUND) { for (const k in AGAIN) delete said[k]; said.round = ROUND; keep() }
+const set = k => AGAIN[k] ? NEW : kind(ENGINES[k]), kind = e => e.rotary || e.two ? "The odd ones" : e.diesel ? "Diesels" : e.at.length > 6 ? "Eight cylinders" : e.at.length > 4 ? "Fives and sixes" : e.turbo ? "Fours with a turbo" : "Threes and fours"
+const SETS = [NEW, "Threes and fours", "Fours with a turbo", "Fives and sixes", "Eight cylinders", "Diesels", "The odd ones"], LIST = SETS.flatMap(t => Object.keys(ENGINES).filter(k => set(k) == t))
 const show = d => { $("rpm").textContent = Math.round(d.rpm / 10) * 10 + " rpm"; $("fill").style.width = Math.min(d.rpm / ENGINES[st.k].lim * 93, 100) + "%"; $("info").textContent = (st.drive ? "gear " + d.gear : "neutral") + (ENGINES[st.k].turbo ? "   " + d.bar.toFixed(1) + " bar" : "") }
 async function start() {
   if (ctx) { ctx.resume(); return } ctx = new AudioContext({sampleRate: 44100})
@@ -52,16 +62,30 @@ async function start() {
   send(st)
 }
 function push(c) { Object.assign(st, c); start(); if (send) send(st); draw() }
+const pick = k => { push({k, edge: mine(k).edge || 0}); document.querySelector("#cars .on")?.scrollIntoView({block: "nearest"}) }
+const button = (text, cls, click, sub) => { const b = document.createElement("button"); b.textContent = text; b.className = cls; b.onclick = click; if (sub) { const s = document.createElement("small"); s.textContent = sub; b.append(s) } return b }
 function draw() {
-  $("cars").replaceChildren(...Object.entries(ENGINES).map(([k, e]) => { const b = document.createElement("button"); b.className = k == st.k ? "on" : ""; b.innerHTML = e.name + "<small>" + e.kind + "</small>"; b.onclick = () => push({k, edge: edges[k] || 0}); return b }))
-  $("opts").replaceChildren(...[["drive", ["In neutral", "Through the gears"]], ["sport", ["Stock exhaust", "Sport exhaust"]]].flatMap(([k, w]) => w.map((t, i) => { const b = document.createElement("button"); b.textContent = t; b.className = st[k] == i ? "on" : ""; b.onclick = () => push({[k]: i}); return b })))
+  const want = $("find").value.toLowerCase().split(" ").filter(x => x), fits = k => { const t = [ENGINES[k].name, ENGINES[k].kind, CARS[k]].join(" ").toLowerCase(); return want.every(w => t.includes(w)) }
+  $("cars").replaceChildren(...SETS.flatMap(t => { const ks = LIST.filter(k => set(k) == t && fits(k)); if (!ks.length) return []; const h = document.createElement("h2"), d = document.createElement("div"); h.textContent = t; d.className = "cars"
+    d.append(...ks.map(k => button(ENGINES[k].name, (k == st.k ? "on " : "") + (said[k]?.ok === 1 ? "good" : said[k]?.ok === 0 ? "bad" : ""), () => pick(k), AGAIN[k] || ENGINES[k].kind))); return [h, d] }))
+  if (!$("cars").children.length) $("cars").textContent = "Nothing found."
+  $("name").textContent = ENGINES[st.k].name; $("for").textContent = [AGAIN[st.k], CARS[st.k]].filter(x => x).join(" ")
+  $("opts").replaceChildren(...[["drive", ["In neutral", "Through the gears"]], ["sport", ["Stock exhaust", "Sport exhaust"]]].flatMap(([k, w]) => w.map((t, i) => button(t, st[k] == i ? "on" : "", () => push({[k]: i})))))
+  $("judge").replaceChildren(...["Needs work", "Sounds right"].map((t, i) => button(t, said[st.k]?.ok === i ? "on" : "", () => { mine(st.k).ok = said[st.k].ok === i ? undefined : i; keep(); draw() })))
+  if (document.activeElement != $("note")) $("note").value = said[st.k]?.note || ""
   $("edge").value = st.edge; $("edgeis").textContent = "Sharpness " + (st.edge > 0 ? "+" : "") + st.edge
+  $("copy").textContent = "Copy my notes (" + LIST.filter(told).length + " of " + LIST.length + ")"
   $("gas").className = st.gas ? "down" : ""
 }
+const told = k => said[k] && (said[k].ok !== undefined || said[k].note || said[k].edge)
+$("find").oninput = draw
 $("vol").oninput = e => push({vol: e.target.value ** 2 / .7})
-const edges = {}; $("edge").oninput = e => { edges[st.k] = +e.target.value; push({edge: edges[st.k]}) }
-const gas = on => { if (st.gas != on) { push({gas: on}) } }
+$("edge").oninput = e => { mine(st.k).edge = +e.target.value; keep(); push({edge: +e.target.value}) }
+$("note").oninput = e => { mine(st.k).note = e.target.value; keep(); draw() }
+$("copy").onclick = async () => { const t = LIST.filter(told).map(k => { const s = said[k]; return `${ENGINES[k].name} [${k}]: ` + [["needs work", "good"][s.ok], s.note, s.edge && "sharpness " + (s.edge > 0 ? "+" : "") + s.edge].filter(x => x).join(", ") }).join("\n"); try { await navigator.clipboard.writeText(t); $("copy").textContent = "Copied. Paste it to me" } catch { prompt("Copy this:", t) } }
+const gas = on => { if (st.gas != on) { push({gas: on}) } }, typing = e => e.target.matches?.("[type=text],[type=search]")
 $("gas").onpointerdown = () => gas(1); addEventListener("pointerup", () => gas(0)); addEventListener("pointercancel", () => gas(0)); addEventListener("blur", () => gas(0))
-addEventListener("keydown", e => { if (e.code == "Space") { e.preventDefault(); if (!e.repeat) gas(1) } }); addEventListener("keyup", e => { if (e.code == "Space") { e.preventDefault(); gas(0) } })
+addEventListener("keydown", e => { if (typing(e)) return; if (e.code == "Space") { e.preventDefault(); if (!e.repeat) gas(1) } const step = {ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1}[e.code]; if (step && e.target.type != "range") { e.preventDefault(); pick(LIST[(LIST.indexOf(st.k) + step + LIST.length) % LIST.length]) } })
+addEventListener("keyup", e => { if (e.code == "Space" && !typing(e)) { e.preventDefault(); gas(0) } })
 draw()
 </script></body></html>
