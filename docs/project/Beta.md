@@ -3,7 +3,7 @@ tags: [project]
 ---
 # Beta
 
-Version 0.5, 1 January 2027: chapters one to three, all 81 engine sounds, real recordings in the workshop. The phone's back button opens the menu, and a call pauses the race. GitHub still has 0.4.
+Version 0.5, 1 January 2027: chapters one to three, all 81 engine sounds, real recordings in the workshop. The phone's back button opens the menu, and a call pauses the race. The same two files are on GitHub, on the branch `android-demo`.
 
 ## Android
 
