@@ -1161,7 +1161,7 @@ Checked on 15 December 2026. **Installed:** Blender 5.3, Node, Godot 4.8 (in `to
 | Film the trailer again | `D:\5.3\python\bin\python.exe tools\capture.py trailer`. A few minutes. The scenes are in `tools\capture.gd` |
 | Build the iPhone app | Push to GitHub, or on github.com/gallevente/pixel: Actions, "iPhone build", "Run workflow". The .ipa is under the finished run, for 14 days. Install it with Sideloadly (section 13, iPhone) |
 | Check that every text has room, in German | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --language de --script res://test_texts.gd`. With `--language en` for English. Opens about 290 screens in half a minute |
-| Check liveries, the forbidden words and photo mode | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_livery.gd` |
+| Check liveries, the forbidden words, photo mode and the fuel caps | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_livery.gd` |
 | Check the pause menu and the credits | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_pause.gd` |
 | Rebuild a model | `D:\blender.exe --background --factory-startup --python art\build_cars.py -- gulf` (or `build_kits.py`, `build_wheels.py`, `build_blocks.py`, `build_industrial.py`, `build_harbour.py`, `build_truck.py`, `build_home.py`, `build_warehouse.py`, `build_parts.py`). Trees, people, windows and signs are shared in `scenery.py` |
 | Change tire sizes, brands or rims | Edit `game\data\tires.json`. New sizes also need `build_wheels.py` |

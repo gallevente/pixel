@@ -408,15 +408,26 @@ class Car:
             self.both("top", [(x - t, y0), (x - t, y1)], [(x + t, y0), (x + t, y1)], self.gap, out=0.008, rows=1, cols=7)
             self.rect("top", -x, x, y0 - t, y0 + t, self.gap, out=0.008, rows=1, cols=11)
 
+    def flap_spot(self):
+        """Middle of the fuel flap, 16 cm square: up to the shoulder first, then back behind the wheel, until even the widest arch of a body kit (8 cm) stays clear of it."""
+        rear, belt = self.axles[1], lambda y: at(self.body_rows, y)[1]
+        y, drop = rear + 0.06, 0.17
+        while math.hypot(max(y - rear - 0.082, 0), belt(y) - drop - 0.082 - self.radius) < self.arch_r + 0.085:
+            if drop > 0.130:  # any higher and it folds over the shoulder
+                drop -= 0.01
+            else:
+                y += 0.01
+        return y, belt(y) - drop
+
     def trimmings(self):
         """The small things every car has: seams, fuel flap, side indicators."""
         front, rear = self.axles
         belt = lambda y: at(self.body_rows, y)[1]
         y = front + 0.20
         self.rect("side", y, y + 0.055, belt(y) - 0.165, belt(y) - 0.135, self.amber, mirror=True, out=0.016, rows=1, cols=2)
-        y, z = rear + 0.04, belt(rear) - 0.20  # fuel flap
-        self.rect("right", y - 0.082, y + 0.082, z - 0.082, z + 0.082, self.gap, out=0.009, rows=2, cols=4)
-        self.rect("right", y - 0.070, y + 0.070, z - 0.070, z + 0.070, self.paint, out=0.014, rows=2, cols=4, part="body_flap")
+        y, z = self.flap_spot()
+        self.rect("right", y - 0.082, y + 0.082, z - 0.082, z + 0.082, self.gap, out=0.009, rows=4, cols=4)
+        self.rect("right", y - 0.070, y + 0.070, z - 0.070, z + 0.070, self.paint, out=0.014, rows=4, cols=4, part="body_flap")
         y0, y1 = self.cabin_rows[len(self.cabin_rows) // 3][0], self.cabin_rows[-5][0]  # roof seams
         x = self.cabin_rows[len(self.cabin_rows) // 2][2] * 0.66
         self.both("top", [(x - 0.007, y0), (x - 0.007, y1)], [(x + 0.007, y0), (x + 0.007, y1)], self.gap, out=0.006, rows=1, cols=10)

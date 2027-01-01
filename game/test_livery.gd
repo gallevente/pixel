@@ -62,6 +62,7 @@ func _run() -> void:
 	await _editor()
 	_job()
 	await _photos()
+	_caps()
 	print("%d checks failed" % fails)
 	quit(mini(fails, 1))
 
@@ -210,6 +211,22 @@ func _job() -> void:
 	var old: Dictionary = game.make_car("trabent", "")
 	old.erase("livery")
 	check(game.style(old) >= 0 and Car.new("trabent", {}, 0.0, old) != null, "cars from older saves have none")
+
+## The fuel cap of every car stays clear of the wheel arch, 6 cm round the tire, and of the widest arches of a body kit, another 8.
+func _caps() -> void:
+	print("Fuel caps")
+	var close := []
+	for id: String in game.cars.keys().filter(func(c: String) -> bool: return not game.cars[c].get("npc", false)):
+		var car: Node3D = load("res://models/%s.glb" % id).instantiate()
+		var wheel: Vector3 = (car.find_child("mount_wheel_rr", true, false) as Node3D).position
+		var cap := car.find_child("body_flap", true, false) as MeshInstance3D
+		var nearest := INF
+		for v in cap.mesh.get_faces():
+			nearest = minf(nearest, Vector2(v.y + cap.position.y, v.z + cap.position.z).distance_to(Vector2(wheel.y, wheel.z)))
+		if nearest < wheel.y + 0.14:
+			close.append("%s %.3f" % [id, nearest - wheel.y])
+		car.free()
+	check(close.is_empty(), "no fuel cap hangs over a wheel arch %s" % [close])
 
 func _photos() -> void:
 	print("Photo mode")

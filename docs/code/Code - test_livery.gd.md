@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 273
+lines: 290
 ---
 # test_livery.gd
 
-`game/test_livery.gd`, 273 lines
+`game/test_livery.gd`, 290 lines
 
 Vinyl: what may be on a car, the editor with a real finger, the job, and what happens to it later. Run: godot --headless --path game --script res://test_livery.gd With a window and a folder behind -- it also takes pictures of the editor.
 
@@ -19,6 +19,7 @@ Nothing else uses it.
 | Part | Function | What it does |
 |---|---|---|
 |  | `on_screen()` | Where this spot of the design is on the screen. |
+|  | `_caps()` | The fuel cap of every car stays clear of the wheel arch, 6 cm round the tire, and of the widest arches of a body kit, another 8. |
 
 Back to [[Architecture]] or [[Code files]].
 

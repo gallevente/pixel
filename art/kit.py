@@ -137,6 +137,9 @@ def save(name, skip=None):
         if o.type == "MESH":
             tris[o.name] = sum(len(p.vertices) - 2 for p in o.data.polygons)
     print(f"{name}: {sum(tris.values())} triangles", tris)
+    for space in (s for screen in bpy.data.screens for area in screen.areas for s in area.spaces if s.type == "FILE_BROWSER" and s.params):
+        space.params.directory = b"/" * 1000  # or the name of whoever is at this computer ends up in the file
+        space.params.directory = b"//"  # a short text alone leaves the rest of the long one behind it
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, "art", name + ".blend"))
     for o in [o for o in bpy.data.objects if skip and o.name.startswith(skip)]:
         bpy.data.objects.remove(o)

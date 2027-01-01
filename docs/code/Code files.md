@@ -3,7 +3,7 @@ tags: [code]
 ---
 # Code files
 
-29 scripts, 12598 lines. How they fit together: [[Architecture]] and [[Code map.canvas|Code map]].
+29 scripts, 12615 lines. How they fit together: [[Architecture]] and [[Code map.canvas|Code map]].
 
 | Script | Lines | What it is |
 |---|---|---|
@@ -21,8 +21,8 @@ tags: [code]
 | [[Code - hud.gd]] | 364 | Dials, lights, touch controls and the time slip. |
 | [[Code - test_texts.gd]] | 369 | Run: godot --headless --path game --language de --script res://test_texts.gd Opens every screen and looks for text without enough room, and for English that was forgotten. |
 | [[Code - street.gd]] | 303 | Puts a street together from the models of a district: road, buildings, props, lamps and the crowd. |
+| [[Code - test_livery.gd]] | 290 | Vinyl: what may be on a car, the editor with a real finger, the job, and what happens to it later. |
 | [[Code - test_pause.gd]] | 321 | Run: godot --headless --path game --script res://test_pause.gd Checks the pause menu in a race and the credits with real keys, touches and clicks. |
-| [[Code - test_livery.gd]] | 273 | Vinyl: what may be on a car, the editor with a real finger, the job, and what happens to it later. |
 | [[Code - menu.gd]] | 283 | Title screen, settings and the pause menu during a race. |
 | [[Code - vinyl.gd]] | 241 | The vinyl shop inside the job page: stripes, stickers, numbers and text, put together right on the car. |
 | [[Code - photo.gd]] | 227 | Photo mode, in the garage and in a paused race: the world stands still, the buttons go, and you walk round your car. |
