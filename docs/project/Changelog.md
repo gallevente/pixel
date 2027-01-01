@@ -7,6 +7,7 @@ Newest first. Every line has a zip in `backups`, see [[Backups]].
 
 | Date | What | Backup |
 |---|---|---|
+| 1 January 2027 | **Ready for the store rules,** as far as the game itself goes: a privacy policy in the title menu, release settings for both stores without the test menu, a phone's back button that doesn't close the game, a race that pauses when somebody calls, and no real brand names left in the texts. The store file for Google builds and runs on the test phone, and the betas are at 0.5. What only the owner can do is in [[Store release]] | |
 | 1 January 2027 | **Real recordings instead of calculated effects**, picked by ear: the lift, an engine swap, the container door, something breaking, the turbo, nitrous, the crowd and [[Frau Diesel]]'s horn. The spanner waits until the lift is up. Their makers are on the credits page. See [[Sounds and music]] | |
 | 31 December 2026 | **Credits** in the title menu: who owns the game, what players may do with it, and the licences of Godot and everything it is built from | in Git |
 | 31 December 2026 | **Beta 0.4, pictures, a trailer and the story.** The Android app comes in two versions now: the demo had only 64-bit code, and phones like the Galaxy J6 have a 32-bit Android. Not tried on a real J6 yet. One command takes the store pictures, another films the trailer, see [[Beta]]. The lore document has a backstory for everybody up to [[Brown]], in blue until they are approved. The project has a usage policy, `LICENSE.md`, and no commit shows a private address any more | in Git |

@@ -27,7 +27,7 @@ Every car has four kits, modelled on its own bodywork: its own, **the sport trim
 | [[Loganov]] | Cupa | **Sport** | - | Garazs Design | Gruppe R |
 | [[Civet '89]] | Kanjo Line | **SiX** | - | BM Sports | Gruppe R |
 | [[Alba]] | Autodelirio | **TI** | GTX 3.2 V6 | Riegel | DTW Cup |
-| [[Junior]] | Evo Zwei | **16V** | 190 E 2.3-16, 190 E 2.5-16, 190 E 3.2 AMG, 2.5-16 Evolution II | Riegel | DTW Cup |
+| [[Junior]] | Evo Zwei | **16V** | 190 E 2.3-16, 190 E 2.5-16, 190 E 3.2 AMX, 2.5-16 Evolution II | Riegel | DTW Cup |
 | [[Klassik]] | Lorinzer | **AMX** | 500 E | Riegel | DTW Cup |
 | [[Volta]] | R-Elk | **R** | - | Garazs Design | DTW Cup |
 | [[Oktavia]] | RS Look | **RS** | RS 1.8 Turbo | Riegel | Gruppe R |
@@ -39,7 +39,7 @@ Every car has four kits, modelled on its own bodywork: its own, **the sport trim
 | [[Bayern]] | B-Paket | **M** | M Coupe 3.0, M Coupe 3.2, M Coupe GT | Riegel | Rocket Rabbit |
 | [[Fiver]] | B-Technik | **M** | M 4.9 V8 | Riegel | DTW Cup |
 | [[Avantgard]] | AMX Line | **AMX** | 55 AMX Kompressor, 63 AMX | Riegel | Rocket Rabbit |
-| [[Imprezza]] | Prodrift | **STX** | WRX STX 2.0, WRX STX 2.5 | BM Sports | Gruppe R |
+| [[Imprezza]] | Prodrift | **STX** | WRZ STX 2.0, WRZ STX 2.5 | BM Sports | Gruppe R |
 | [[Julietta]] | Novitek | **Quadri** | Quadri 1.75 Turbo | Riegel | DTW Cup |
 | [[GT-Zero]] | Aero Active | **VR-Four** | Twin Turbo, Twin Turbo (Japan), Twin Turbo (America) | BM Sports | Rocket Rabbit |
 | [[Sylvie]] | Vertix | **K's Aero** | 2.0 Turbo K's | BM Sports | Rocket Rabbit |
@@ -48,10 +48,10 @@ Every car has four kits, modelled on its own bodywork: its own, **the sport trim
 | [[Bokster]] | Aerokit | **S** | S 3.2, S 3.2 260 | Riegel | Rocket Rabbit |
 | [[350 Zett]] | Nizmo Look | **Nizmo** | - | BM Sports | Rocket Rabbit |
 | [[Evo]] | Ralliwerk | **MR** | VIII MR | BM Sports | Gruppe R |
-| [[Skyliner]] | Zet-Tune | **GT-R** | GT-R | BM Sports | Rocket Rabbit |
+| [[Skyliner]] | Zet-Tune | **GT-X** | GT-X | BM Sports | Rocket Rabbit |
 | [[370 Zett]] | Version N | **Nizmo** | Nizmo | BM Sports | Rocket Rabbit |
 | [[Suprema]] | TDR 3000 | **RZ** | 3.0 Twin Turbo | BM Sports | Rocket Rabbit |
-| [[RZ-7]] | RE Ameyama | **Ghost R** | Type RS | BM Sports | Rocket Rabbit |
+| [[RZ-7]] | RE Ameyama | **Ghost R** | Type ZS | BM Sports | Rocket Rabbit |
 
 The prices are in the note of each car. A bumper costs twice what the lip or diffuser under it costs. What the real trims look like, and where that was found: [[GDD#10. Customization]] and [[GDD#17. Real-life examples behind the jobs]].
 

@@ -43,7 +43,7 @@ All of them look the same from the outside. See [[Factory types]] and [[Body kit
 | Engine | Power | Rebuilt | Fits |
 |---|---|---|---|
 | Toyama 1.6 20V Blacktop | 165 hp | €1210 | Bolts in |
-| Toyama 1.8 VVTL-i | 192 hp | €1720 | Needs mounts |
+| Toyama 1.8 VTTL-i | 192 hp | €1720 | Needs mounts |
 
 And every engine from the list above. More in [[Engine swaps]].
 

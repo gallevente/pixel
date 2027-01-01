@@ -33,7 +33,7 @@ func _initialize() -> void:
 	if args[0] == "shots":
 		out = args[1].replace("\\", "/")
 		_cover.hide()
-		_shots()
+		_shots() if not out.ends_with("google") else _google()
 	else:
 		_trailer(int(args[1]))
 
@@ -208,6 +208,28 @@ func _shots() -> void:
 		await process_frame
 	await wait(0.4)
 	await snap("11-time-slip")
+	quit()
+
+## What Google Play wants besides the pictures: a banner without buttons on it, and a small icon.
+func _google() -> void:
+	await process_frame
+	var icon := Image.load_from_file("res://icon.png")
+	icon.resize(512, 512, Image.INTERPOLATE_LANCZOS)
+	icon.save_png(out + "/icon-512.png")
+	begin("kasia", "linh", "c8322c")
+	react = 0.3
+	await race(1.0, 0.0, false)
+	await ahead(4.0)
+	_black.hide()
+	_cover.show()
+	_words.text = str(ProjectSettings.get_setting("application/config/name")).to_upper()
+	_words.add_theme_font_size_override("font_size", 120)
+	_words.add_theme_color_override("font_color", Color("f0a03c"))
+	_words.add_theme_constant_override("outline_size", 24)
+	_words.add_theme_color_override("font_outline_color", Color("15141c"))
+	_words.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	_words.offset_top = 20
+	await snap("banner-1024x500")
 	quit()
 
 # --- Trailer ----------------------------------------------------------------

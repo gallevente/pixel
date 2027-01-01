@@ -27,7 +27,7 @@ quarter_s: 16.63
 
 ## Types
 
-These come with the Ghost R trim: Type RS. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
+These come with the Ghost R trim: Type ZS. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|

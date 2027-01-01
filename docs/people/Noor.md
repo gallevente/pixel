@@ -9,7 +9,7 @@ flawless_s: 13.4
 
 ![[face-noor.png]]
 
-**Number 21** on [[The Board]], Harbour. Nizzan Skyliner GT-R. The papers are real, she checked twice.
+**Number 21** on [[The Board]], Harbour. Nizzan Skyliner GT-X. The papers are real, she checked twice.
 
 |  |  |
 |---|---|

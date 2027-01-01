@@ -4,7 +4,6 @@ extends Node
 
 const VERSION := 1
 const SETTINGS := "user://settings.cfg"
-const TESTING := true ## CHAPTERS in the title menu. Switch this off before the game goes into a store
 const DAY_START := 8.0
 const DAY_END := 20.0
 const FERDI_RATE := 20 ## euro per hour
@@ -33,6 +32,7 @@ const SHADY := 25 ## and below this you are a rat
 const SOLID := 70
 const EDGE := 0.3 ## seconds you should be quicker on paper before you bet your car, see edge()
 
+var testing := not OS.has_feature("store") ## CHAPTERS in the title menu. The builds for the stores don't have it
 var info: Dictionary ## data/garage.json
 var data: Dictionary ## the save game
 var rival := 0 ## chosen opponent for tonight: a place on the Board, or -1, -2 and -3 for the strangers who race for money
@@ -95,6 +95,21 @@ func _add_district(id: String) -> void:
 	info.rivals.append_array(d.racers + [d.boss])
 	for key in district:
 		district[key].merge(d.get(key, {}))
+
+var _deaf_until := 0
+## A phone's back button does what Escape does, and a call in the middle of a race pauses it.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and Time.get_ticks_msec() >= _deaf_until:
+		_deaf_until = Time.get_ticks_msec() + 200 # Godot 4.8 reports one press twice on Android 16
+		for down: bool in [true, false]:
+			var e := InputEventKey.new()
+			e.physical_keycode = KEY_ESCAPE
+			e.pressed = down
+			Input.parse_input_event(e)
+	elif what == NOTIFICATION_APPLICATION_PAUSED and is_inside_tree() and not get_tree().paused:
+		var scene := get_tree().current_scene
+		if scene and scene.has_method("_pause"):
+			scene._pause()
 
 func _ready() -> void:
 	if "chapter2" in OS.get_cmdline_user_args() or "chapter3" in OS.get_cmdline_user_args():

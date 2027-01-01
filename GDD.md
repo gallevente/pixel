@@ -293,13 +293,13 @@ The Volta turns up on Makobook once the Industrial zone is open. The Loganov is 
 | **Nizzan 350 Zett** | Short, round and muscular | 350Z | After Yusuf | Rear | 280 hp, up to 313 hp | €9,500 |
 | **Mazdo RZ-7** | A drop of water with a rotary in it | RX-7 FD | After Kostas | Rear | 239 hp, up to 280 hp | €19,000 |
 | **Nizzan 370 Zett** | The same idea with sharper teeth | 370Z | After Linh | Rear | 331 hp, up to the 344 hp Nizmo | €15,000 |
-| **Nizzan Skyliner** | Square coupe with four round tail lights | Skyline R34 coupe | After Balti | Rear or all | 155 hp, up to the GT-R with 280 hp on paper | €14,000, a GT-R two and a half times that |
+| **Nizzan Skyliner** | Square coupe with four round tail lights | Skyline R34 coupe | After Balti | Rear or all | 155 hp, up to the GT-X with 280 hp on paper | €14,000, a GT-X two and a half times that |
 | **Toyama Suprema** | Long nose, round back, the hoop wing | Supra A80 | After Noor | Rear | 220 hp, up to 330 hp with two turbos | €18,000 |
 | **Hondo Civet '89** | The four-door everybody's uncle had: long low hood, thin pillars, black rubber bands round both ends | Civic sedan, 4th generation (ED) | From the start | Front, or all as the 1.6i 4WD | 75 hp, up to 109 hp | €1,400 |
 
 - **Built, with 48 factory types and 36 new engines.** The figures come from German and English Wikipedia (section 17). Where a page gave no torque or rpm, they are from memory, and section 17 says which.
 - **Only engines sold in that body.** The Japanese 165 hp twin cam was never in the Karolla hatch, so it is a swap that bolts in, not a type. Versions that appeared only in summaries and never on a page, such as the Japanese 280 hp Suprema, were left out.
-- **Collectors pay more** for some types: the GT-R two and a half times, the Suprema twin turbo 1.6 times, the 2.5-16 Evolution II four times. `value` in `variants.json`.
+- **Collectors pay more** for some types: the GT-X two and a half times, the Suprema twin turbo 1.6 times, the 2.5-16 Evolution II four times. `value` in `variants.json`.
 - Each car opens just before you meet the racer who drives one, so you see what it can do and what it costs at the same time.
 - The Karolla and the Junior belong on every street from the first day, so they also turn up in The Blocks. The bot has to play chapter one again after that (section 14).
 - **The rotary** gets its own engine sound, and wears twice as fast as other engines.
@@ -339,7 +339,7 @@ Most used parts sit between 30 and 60% condition, so they are cheap now and need
 
 **Ferdi's tip.** Brown only races for cars, and a car that can beat him is rare: without help the wait was usually 15 days and up to 99. So when Brown is next and nothing you own can ever win, Ferdi asks around, and **within a week** one is for sale.
 
-- Only cars that were measured to beat Brown fully built: Evo VII, VIII MR and IX, GT-Zero Twin Turbo, Imprezza STX, Audax with the 4.2 V8, RS Biturbo, Skyliner GT-R. The ordinary Evo VIII just misses it. The list is `beaten_by` in `harbour.json`, and `test_harbour.gd` checks every car on it.
+- Only cars that were measured to beat Brown fully built: Evo VII, VIII MR and IX, GT-Zero Twin Turbo, Imprezza STX, Audax with the 4.2 V8, RS Biturbo, Skyliner GT-X. The ordinary Evo VIII just misses it. The list is `beaten_by` in `harbour.json`, and `test_harbour.gd` checks every car on it.
 - It costs less than 60% of your money if there is one like that, so something is left for building it up. Ferdi looked under it, so it has no hidden fault.
 - He tells you in the morning, with a button that goes there. The phone button and the hint say it too, and on Makobook it stands on top in a gold frame, whatever the filter says.
 - It waits for you, and the seller always answers. You still haggle, pay and build it up yourself.
@@ -578,7 +578,7 @@ Arrives in chapter two, when bolt-on parts stop being enough.
 | Bayern | Bayern 2.8 six, 193 hp. Bayern 3.0 M six, 240 hp | |
 | Volta | Volta 2.3 Turbo, 165 hp | Toyama 3.0 six, 220 hp |
 | Loganov | Dacha 1.6 16V, 105 hp | Renolt 2.0 Sport, 172 hp |
-| Karolla | Toyama 1.6 20V Blacktop, 165 hp | Toyama 1.8 VVTL-i, 192 hp |
+| Karolla | Toyama 1.6 20V Blacktop, 165 hp | Toyama 1.8 VTTL-i, 192 hp |
 | Hachi | | Toyama 1.6 20V, 165 hp. Nizzan 2.0 Turbo, 200 hp |
 | Sylvie | | Nizzan 2.5 six Turbo, 280 hp. Toyama 3.0 six, 220 hp |
 | 350 Zett | | Nizzan 3.7 V6, 331 hp |
@@ -739,7 +739,7 @@ A bumper costs twice what the lip or the diffuser under it costs. Fitting one is
 | 6A | S-Lime Plus | **RS** | C5 RS6 | Two huge honeycombs, a sharp edge on the boot, wide arches | RS Biturbo quattra | Riegel, Rocket Rabbit |
 | Avantgard | AMX Line | **AMX** | W211 E 55 AMG | Wide mouth, round lamps | 55 AMX Kompressor, 63 AMX | Riegel, Rocket Rabbit |
 | Julietta | Novitek | **Quadri** | Giulietta Quadrifoglio Verde | Satin blades under both ends | Quadri 1.75 Turbo | Riegel, DTW Cup |
-| Imprezza | Prodrift | **STX** | WRX STI | Covers where the fog lamps were, the tall wing | WRX STX 2.0, WRX STX 2.5 | BM Sports, Gruppe R |
+| Imprezza | Prodrift | **STX** | WRX STI | Covers where the fog lamps were, the tall wing | WRZ STX 2.0, WRZ STX 2.5 | BM Sports, Gruppe R |
 | Bokster | Aerokit | **S** | Boxster S | The third intake in the middle | S 3.2, S 3.2 260 | Riegel, Rocket Rabbit |
 | Neo | Performanz | **M** | E92 M3 | Three great holes, no fog lamps | M 4.0 V8 | Riegel, Rocket Rabbit |
 | Evo | Ralliwerk | **MR** | Evo VIII MR | Everything open, everything cooled | VIII MR | BM Sports, Gruppe R |
@@ -750,9 +750,9 @@ A bumper costs twice what the lip or the diffuser under it costs. Fitting one is
 | 350 Zett | Nizmo Look | **Nizmo** | 350Z Nismo | Longer nose, a red line round it | - | BM Sports, Rocket Rabbit |
 | 370 Zett | Version N | **Nizmo** | 370Z Nismo | The same with teeth | Nizmo | BM Sports, Rocket Rabbit |
 | RZ-7 | RE Ameyama | **Ghost R** | RX-7 Spirit R | Small chin, big cooling holes, adjustable wing | Type RS | BM Sports, Rocket Rabbit |
-| Skyliner | Zet-Tune | **GT-R** | R34 GT-R | A mouth as wide as the car, wide arches | GT-R | BM Sports, Rocket Rabbit |
+| Skyliner | Zet-Tune | **GT-X** | R34 GT-R | A mouth as wide as the car, wide arches | GT-X | BM Sports, Rocket Rabbit |
 | Suprema | TDR 3000 | **RZ** | Supra RZ | Round holes, and the hoop | 3.0 Twin Turbo | BM Sports, Rocket Rabbit |
-| Junior | Evo Zwei | **16V** | 190 E 2.3-16 | Skirts, arches and a small wing in one colour | 190 E 2.3-16, 190 E 2.5-16, 190 E 3.2 AMG, 2.5-16 Evolution II | Riegel, DTW Cup |
+| Junior | Evo Zwei | **16V** | 190 E 2.3-16 | Skirts, arches and a small wing in one colour | 190 E 2.3-16, 190 E 2.5-16, 190 E 3.2 AMX, 2.5-16 Evolution II | Riegel, DTW Cup |
 | Civet '89 | Kanjo Line | **SiX** | Civic SiR | Black below, red letters, nothing else | - | BM Sports, Gruppe R |
 
 **Nothing may clip.** `art/build_kits.py` checks every piece against every wheel that fits, from slammed to raised, and against the ground and the exhaust. Wider tires grow inwards, so they never poke out of the arches.
@@ -886,14 +886,14 @@ Container stacks, cranes, a ferry that is always late, and black water right nex
 | 24 | Kostas | Collects other people's keys on his belt | Junior 2.5-16. It was Dominik's father's | 1/8, concrete | 9.3 s | €5,600 |
 | 23 | Linh | Scans the containers, knows what is in all of them | RZ-7, nitrous | 1/2, concrete | 20.6 s | €6,300 |
 | 22 | Balti | Ship's cook. Leaves on Thursday, every Thursday | 370 Zett, nitrous | 1/4, asphalt | 13.1 s | €7,000 |
-| 21 | Noor | Does Brown's papers | Skyliner GT-R | 1/4, concrete | 13.4 s | €8,000 |
+| 21 | Noor | Does Brown's papers | Skyliner GT-X | 1/4, concrete | 13.4 s | €8,000 |
 | **20** | **Brown** | Racing since the day he got his licence, tunes and fixes everything himself. Unknown past. Allegedly built the Gyáli dam | Civet '89, golden, 1.5 turbo, four driven wheels, lowered, deep dish wheels | 1/2, concrete | 20.3 s | His car |
 
 - **The times are targets.** Frau Diesel's truck does the half mile in 22.2 s, so the Harbour starts about there and ends 1.9 seconds quicker.
 - **What it takes at the end:** about 400 hp with all-wheel drive, or 500 with rear-wheel drive, plus nitrous and a light car. Not one certain car.
 - **Brown races anybody,** whatever their reputation: "I don't care what they say about you. I care what you drive." You only need a second car at home, and any Trabent will do.
 - **Built and measured.** Every racer's flawless dry time is within 0.05 s of the table (`test_harbour.gd` checks it). The quick ones need grip as much as power: from Lucille on they run what semi-slicks give a player.
-- **Who can win.** Fully built, a four-wheel drive car (Evo VII, VIII MR or IX, GT-Zero Twin Turbo, Imprezza STX, the Audax V8s, Skyliner GT-R) beats everybody, Brown by 0.4 to 1.8 s with parts at 90%. The Evo VIII and the Gulf R32 stay just under the margin the hint asks for. Ferdi finds you one of the good ones (section 6, *Ferdi's tip*). A fully built rear-drive car (Neo, Suprema, RZ-7) gets as far as Noor easily; Brown takes a rear-drive car with more power, like the bot's turbo 370 Zett. Kostas was 9.1 s, Noor 13.3 s on cobbles and Brown 19.6 s on paper. Bots that drive like a good player got stuck for months, so Kostas does 9.3 s, Noor races on concrete in 13.4 s, and Brown went to 19.8 s and then to 20.3 s: at 19.8 s only the best Evo had a real chance. When the wheels spin for more than 0.8 s, the hint says so and points at grip or a car that suits the road, instead of more power.
+- **Who can win.** Fully built, a four-wheel drive car (Evo VII, VIII MR or IX, GT-Zero Twin Turbo, Imprezza STX, the Audax V8s, Skyliner GT-X) beats everybody, Brown by 0.4 to 1.8 s with parts at 90%. The Evo VIII and the Gulf R32 stay just under the margin the hint asks for. Ferdi finds you one of the good ones (section 6, *Ferdi's tip*). A fully built rear-drive car (Neo, Suprema, RZ-7) gets as far as Noor easily; Brown takes a rear-drive car with more power, like the bot's turbo 370 Zett. Kostas was 9.1 s, Noor 13.3 s on cobbles and Brown 19.6 s on paper. Bots that drive like a good player got stuck for months, so Kostas does 9.3 s, Noor races on concrete in 13.4 s, and Brown went to 19.8 s and then to 20.3 s: at 19.8 s only the best Evo had a real chance. When the wheels spin for more than 0.8 s, the hint says so and points at grip or a car that suits the road, instead of more power.
 - Races for money can be restarted as always. So can every race in the first two districts.
 
 ### Street reputation
@@ -1108,7 +1108,7 @@ Checked on 15 December 2026. **Installed:** Blender 5.3, Node, Godot 4.8 (in `to
 | To do this | Run this in `D:\pixel` |
 |---|---|
 | Play | `tools\godot\Godot_v4.8-stable_win64.exe --path game` |
-| Start any chapter clean, with its own save | Play, then MENU, CHAPTERS. Also works on the phone. Hidden when `TESTING` in `game\game.gd` is false: do that before a store release |
+| Start any chapter clean, with its own save | Play, then MENU, CHAPTERS. Also works on the phone. The builds for the stores don't have it |
 | Look at chapter two straight away, without saving | `tools\godot\Godot_v4.8-stable_win64.exe --path game -- chapter2` |
 | Look at the Harbour, without saving | `tools\godot\Godot_v4.8-stable_win64.exe --path game -- chapter3` |
 | Check chapter three: nitrous, reputation, races for cars, Dino, Kostas and Dominik, Brown, containers, carbon, race gearbox, the parts pages, the end of a race. In a hurry: run it four times at once, with `-- rules`, `-- tip`, `-- screens` and `-- finish` | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_harbour.gd` |
@@ -1150,6 +1150,10 @@ Two apps, because one with everything in it would be over 100 MB:
 Android 7 or newer. The wrong one doesn't install: Android only says "App not installed" or that the package is damaged. Both are the presets "Android" and "Android old phones" in `game/export_presets.cfg`. `version/code` has to go up with every beta that is handed out.
 
 They are signed with the test key in `tools/android/debug.keystore`. **Before strangers get the app** it needs a real key that only the owner has. Android refuses an update signed with another key, so a later change means uninstalling, and that deletes the save.
+
+### The stores
+
+Every rule, answer and text is in `docs\project\Store release.md`. In short: the game goes online for nothing, collects nothing and asks for no permissions. Its privacy policy is in the title menu, and `PRIVACY.md` is the same text for the web. The presets *Google Play* and *App Store* in `game/export_presets.cfg` switch the feature `store` on, which takes CHAPTERS out, and leave the test files out. Ads and purchases change the privacy policy, the store answers and the age rating, so they come after the first release. `tools\store_build.ps1` builds the file for Google with the owner's own key.
 
 ### Who may use it
 
@@ -1207,9 +1211,9 @@ Each step ends in something playable. Don't start the next one until its test is
 | **Won cars flood the player with money** | Every racer bets once, and a won car sells for half. The bot measures it |
 | **Containers look like loot boxes** to stores and parents | Never for real money, clues are always true, and it is an auction with a price you choose |
 | **Wear and job time feel like chores** | Upkeep is capped, service is one button, animations can be skipped, and nothing ever waits in real time |
-| **Cars too close to real ones.** They copy the overall styling on purpose | No badges, changed names, and a legal check before release. Shapes can still be changed quickly |
+| **Cars too close to real ones.** They copy the overall styling on purpose | No badges, changed names, no exact trademarks (a test watches the texts). Decided on 1 January 2027: the makers keep their names, also for the stores. Names and shapes can still be changed quickly if a store says no |
 | **Phone surprises late,** because the game is finished on the PC first | Touch controls, big buttons and few triangles from day one. Step 6 starts with a phone test, before any store work |
-| **Store rules** for ads, consent, testing and age ratings change | Check the current Google and Apple rules at the start of step 6 |
+| **Store rules** for ads, consent, testing and age ratings change | Checked on 1 January 2027, see section 13, The stores. Check again before sending it in |
 
 ---
 

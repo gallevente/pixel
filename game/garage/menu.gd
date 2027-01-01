@@ -9,7 +9,19 @@ const CREDITS := "Copyright (c) 2026 gallevente. All rights reserved.
 
 You may play this game, and show it in pictures, videos and streams. Please don't copy it, change it, sell it or pass test versions on.
 
-The cars, companies and people in it are made up."
+The cars, companies and people in it are made up. The danger of racing on real roads isn't: please keep it in the game."
+## The same words as PRIVACY.md, which goes on the web. Both stores want it in both places
+const PRIVACY := "Project Pixel, by gallevente. 1 January 2027.
+
+Project Pixel doesn't collect anything about you. It has no accounts, no ads, nothing to buy and no tracking, it doesn't ask for any permissions, and it never goes online. Nothing is sent to us or shared with anybody.
+
+What you do in the game is saved on your device and nowhere else: your cars, money, races and settings. We can't see it. It stays there until you delete the game, and then it is gone. START OVER keeps a copy of your old game on the device. If you make backups of your whole phone, they can contain it too.
+
+The store you got the game from may count downloads and crashes and show us the totals, without names. Its own privacy policy covers that.
+
+All of this is the same for children.
+
+If this ever changes, the new text will be here and on the game's store page before it does. Questions? Write to the address on the store page."
 ## Recordings by other people. The first five have to be named, that is the price of using them. See LICENSE.md
 const RECORDINGS := "Car lift: \"Automotive Two Post Lift\" by j_soundeffects, freesound.org/s/863975. Licence CC BY 4.0, creativecommons.org/licenses/by/4.0
 
@@ -111,9 +123,13 @@ func _main() -> void:
 			_button("BACK TO MY OWN GAME", _switch.bind(Game.back_to_own_game))
 		else:
 			_button("START OVER", _ask)
-	if Game.TESTING and Game.can_save: # a game that never saves has nothing to come back to
+	if Game.testing and Game.can_save: # a game that never saves has nothing to come back to
 		_button("CHAPTERS", _chapters)
-	_button("CREDITS", _credits)
+	var small := HBoxContainer.new()
+	small.add_theme_constant_override("separation", 12)
+	_list.add_child(small)
+	_button("CREDITS", _credits, small).size_flags_horizontal = SIZE_EXPAND_FILL
+	_button("PRIVACY POLICY", _privacy, small).size_flags_horizontal = SIZE_EXPAND_FILL
 	_sound_and_screen(_main)
 	if not OS.has_feature("mobile"):
 		_button("QUIT", func() -> void:
@@ -136,10 +152,13 @@ func _chapters() -> void:
 			_button("GO ON: DAY %d" % day, _switch.bind(Game.play_chapter.bind(i + 1, false)), row)
 	_button("BACK", _main)
 
-## Who made it, and the licences that have to come with every copy. Godot knows its own, and those of all it is built from.
-func _credits() -> void:
+func _privacy() -> void:
+	_text(PRIVACY, 20, Hud.PAPER, _page("Privacy policy"))
+
+## An empty page that scrolls, with a way back.
+func _page(title: String) -> VBoxContainer:
 	_clear()
-	_text("Credits", 30, Hud.ORANGE)
+	_text(title, 30, Hud.ORANGE)
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -148,13 +167,18 @@ func _credits() -> void:
 	page.size_flags_horizontal = SIZE_EXPAND_FILL
 	page.add_theme_constant_override("separation", 12)
 	scroll.add_child(page)
+	_button("BACK", _main)
+	return page
+
+## Who made it, and the licences that have to come with every copy. Godot knows its own, and those of all it is built from.
+func _credits() -> void:
+	var page := _page("Credits")
 	_text(CREDITS, 20, Hud.PAPER, page)
 	_text("Recordings", 20, Hud.ORANGE, page)
 	_text(RECORDINGS, 20, Hud.PAPER, page)
 	_text("Made with the Godot Engine", 20, Hud.ORANGE, page)
 	_text(_flow(Engine.get_license_text()), 20, Hud.PAPER, page)
 	_text("Godot is built with", 20, Hud.ORANGE, page)
-	_button("BACK", _main)
 	# the rest is over a hundred screens long. One piece per frame, or an old phone would stand still for seconds.
 	for part: Dictionary in Engine.get_copyright_info():
 		var lines := PackedStringArray([part.name])

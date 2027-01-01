@@ -27,7 +27,7 @@ quarter_s: 18.54
 
 ## Types
 
-These come with the STX trim: WRX STX 2.0, WRX STX 2.5. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
+These come with the STX trim: WRZ STX 2.0, WRZ STX 2.5. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|

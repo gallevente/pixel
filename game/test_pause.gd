@@ -169,7 +169,10 @@ func _run() -> void:
 	check(button("CREDITS") != null, "BACK works while the list is still being built")
 	await click("CREDITS")
 	await picture("z_credits")
-	await frames(200)
+	for i in 30: # a label per drawn frame, so a slow screen takes longer
+		await frames(40)
+		if race._menu.find_children("*", "Label", true, false).size() > Engine.get_copyright_info().size() + 2 * Engine.get_license_info().size():
+			break
 	var page := "".join(race._menu.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text))
 	check("Juan Linietsky" in page and "The above copyright notice and this permission notice shall be included in all copies" in page, "Godot's licence is in the game")
 	var missing := Engine.get_copyright_info().map(func(c: Dictionary) -> String: return c.name).filter(func(n: String) -> bool: return n not in page)
@@ -191,6 +194,32 @@ func _run() -> void:
 	await click("GIVE UP AND GO HOME")
 	await frames(20)
 	check(game.data.races == 6 and game.data.parts.clutch.condition == 0.0, "it counts as lost, and the clutch is broken")
+
+	print("What the stores ask for:")
+	for i in 2: # Android 16 says it twice for one press
+		game.propagate_notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	await frames(3)
+	race = current_scene
+	check(race._menu.visible, "a phone's back button opens the menu instead of closing the game")
+	await click("PRIVACY POLICY")
+	await picture("z_privacy")
+	check("collect anything about you" in "".join(race._menu.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)), "the privacy policy is in the game")
+	await click("BACK")
+	await picture("z_title")
+	check(FileAccess.get_file_as_string("res://../PRIVACY.md").strip_edges().ends_with(race._menu.PRIVACY), "and the one for the web says the same")
+	check(button("CHAPTERS") == null and game.testing, "a game that can't save has no CHAPTERS, a test build knows it is one")
+	race._menu.close()
+	game.data.parts.clutch.condition = 100.0
+	await start_race()
+	game.propagate_notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+	check(paused and race._menu.visible, "a phone call pauses the race")
+	race._menu.close()
+	var brand := RegEx.create_from_string("\\b(AMG|WRX|STI|GT-R|Type R|VVTL?-i|VTEC|D-4D|Nismo|Toyota|Honda|Nissan|Subaru|Mazda|Mitsubishi|Suzuki|BMW|Audi|Volkswagen|Porsche|Mercedes|Renault|Dacia|Opel|Alfa|Romeo|Volvo|Lada|Skoda|Fiat|Ford|Pirelli|Michelin|Goodyear|Dunlop|Continental|Hankook|Facebook|YouTube|eBay)\\b")
+	var found := []
+	for file in DirAccess.get_files_at("res://data"):
+		for m in brand.search_all(FileAccess.get_file_as_string("res://data/" + file)):
+			found.append(file + ": " + m.get_string())
+	check(found.is_empty(), "no real brand in the texts %s" % [found])
 
 	print("FAILED: %d" % failed if failed else "ALL OK")
 	quit(1 if failed else 0)

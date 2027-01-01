@@ -14,3 +14,6 @@ backups/
 
 # Which Obsidian panes are open
 .obsidian/workspace*.json
+
+# Godot's Android project, unpacked from its templates
+game/android/

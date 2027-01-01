@@ -3,7 +3,7 @@ tags: [project]
 ---
 # Beta
 
-Version 0.4, 31 December 2026: chapters one to three, all 81 engine sounds.
+Version 0.5, 1 January 2027: chapters one to three, all 81 engine sounds, real recordings in the workshop. The phone's back button opens the menu, and a call pauses the race. GitHub still has 0.4.
 
 ## Android
 
@@ -33,7 +33,7 @@ See [[iPhone build]].
 
 Google starts checking who made an app in more countries from 2027, also outside the Play Store. A free account for hobby developers covers 20 phones.
 
-Before anybody outside gets it: switch off `TESTING` in `game.gd` if they shouldn't see CHAPTERS, and look at the names and shapes of the cars once more, see [[Open questions and risks]].
+Before anybody outside gets it: CHAPTERS is in every test build, only the builds in [[Store release]] don't have it. Look at the names and shapes of the cars once more, see [[Open questions and risks]].
 
 ## Pictures and trailer
 

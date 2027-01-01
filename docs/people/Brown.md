@@ -31,10 +31,10 @@ Fully built, each of these was measured to win with room to spare. If you have n
 |---|---|
 | [[Evo]] | VII, IX, VIII MR |
 | [[GT-Zero]] | Twin Turbo (Japan), Twin Turbo (America) |
-| [[Imprezza]] | WRX STX 2.5 |
+| [[Imprezza]] | WRZ STX 2.5 |
 | [[Audax]] | S 4.2 V8 quattra |
 | [[Audax 6A]] | S 4.2 V8 quattra, RS Biturbo quattra |
-| [[Skyliner]] | GT-R |
+| [[Skyliner]] | GT-X |
 
 ## Before the race
 

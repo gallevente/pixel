@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 1980
+lines: 1995
 ---
 # game.gd
 
-`game/game.gd`, 1980 lines
+`game/game.gd`, 1995 lines
 
 Everything that happens outside a race: money, clock, skills, jobs, wear and saving. Loaded once as the global "Game". No graphics here, so it can be tested on its own.
 
@@ -19,6 +19,7 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | Part | Function | What it does |
 |---|---|---|
 |  | `_add_district()` | One long Board: the next district goes on where the last one stopped. |
+|  | `_notification()` | A phone's back button does what Escape does, and a call in the middle of a race pauses it. |
 | Sound and settings | `play()` | Plays one of the sounds in game/sounds. |
 | Sound and settings | `first_car()` | The car you picked becomes yours, and makobook opens for real. |
 | Sound and settings | `skip_choice()` | For tests and for trying things out: the tired Corsetta that everything was tuned with, and €300. |

@@ -1,6 +1,6 @@
 """Takes the store pictures and films the trailer. Never touches the real save.
 
-python tools/capture.py shots     -> builds/press/android and builds/press/iphone
+python tools/capture.py shots     -> builds/press/android, iphone and google (banner and icon)
 python tools/capture.py trailer   -> builds/press/trailer.mp4 (needs Blender, which packs the video)
 """
 import os
@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GODOT = os.path.join(ROOT, "tools", "godot", "Godot_v4.8-stable_win64_console.exe")
 BLENDER = r"D:\blender.exe"
 PRESS = os.path.join(ROOT, "builds", "press")
-SIZES = {"android": "1920x1080", "iphone": "2796x1290"}  # Google allows 2:1 at most, Apple wants the size of its biggest phone
+SIZES = {"android": "1920x1080", "iphone": "2796x1290", "google": "1024x500"}  # Google allows 2:1 at most, Apple wants the size of its biggest phone
 
 
 OVERRIDE = os.path.join(ROOT, "game", "override.cfg")  # Windows makes a window with a title bar smaller than the screen

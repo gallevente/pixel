@@ -73,7 +73,7 @@
 			"pays": [["balti", "Take it. I'll buy another one in Rotterdam. Ha. No, I won't."]],
 			"takes": [["balti", "I'll put it in the hold. It'll see the world."]],
 			"cheated": [["balti", "I've cooked for pirates. They paid. Mostly."]]},
-		{"id": "noor", "name": "Noor", "model": "skyliner", "variant": "gtr", "car": "Nizzan Skyliner GT-R. The papers are real, she checked twice", "skill": 0.9, "prize": 8000, "mile": "1/4", "road": "concrete", "paint": "1c4ca8", "engine": "nizzan26", "boost": 0.6, "rims": {"style": "ten", "inch": 18}, "kit": ["lip", "skirts", "diffuser", "wing"], "looks": ["exhaust"], "effects": {"grip": 1.0, "mass": -60, "torque": 0.08},
+		{"id": "noor", "name": "Noor", "model": "skyliner", "variant": "gtr", "car": "Nizzan Skyliner GT-X. The papers are real, she checked twice", "skill": 0.9, "prize": 8000, "mile": "1/4", "road": "concrete", "paint": "1c4ca8", "engine": "nizzan26", "boost": 0.6, "rims": {"style": "ten", "inch": 18}, "kit": ["lip", "skirts", "diffuser", "wing"], "looks": ["exhaust"], "effects": {"grip": 1.0, "mass": -60, "torque": 0.08},
 			"before": [["noor", "I do Brown's papers. Every car he brings in gets a history. Some get two."], ["noor", "This one is mine. Four driven wheels, and the paperwork is in order."]],
 			"beaten": [["noor", "Well. I'll have to write something about you now."]],
 			"wins": [["noor", "All four wheels, all the stamps. Next."]],

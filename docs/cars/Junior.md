@@ -27,7 +27,7 @@ quarter_s: 18.66
 
 ## Types
 
-These come with the 16V trim: 190 E 2.3-16, 190 E 2.5-16, 190 E 3.2 AMG, 2.5-16 Evolution II. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
+These come with the 16V trim: 190 E 2.3-16, 190 E 2.5-16, 190 E 3.2 AMX, 2.5-16 Evolution II. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|

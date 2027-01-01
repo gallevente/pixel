@@ -11,6 +11,7 @@ tags: [project]
 - [x] Engines that sound like engines, see [[Sounds and music]]
 - [x] Real recordings where a calculated sound was cheap, see [[Sounds and music]]
 - [ ] Music
+- [ ] The owner's part of [[Store release]]: name, accounts, key, 12 testers
 - [ ] A stranger plays from START to [[Kevin]] without help
 
 ## Planned, not built

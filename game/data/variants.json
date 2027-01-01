@@ -243,10 +243,10 @@
 		"subu15": {"label": "1.5", "weight": 5},
 		"subu16": {"label": "1.6", "weight": 18},
 		"subu20r": {"label": "2.0 R", "weight": 5},
-		"subu20t": {"label": "WRX 2.0", "weight": 5},
-		"subu25t": {"label": "WRX 2.5", "weight": 2.5},
-		"subu20s": {"label": "WRX STX 2.0", "weight": 1, "comes_with": ["sport"]},
-		"subu25s": {"label": "WRX STX 2.5", "weight": 0.3, "comes_with": ["sport"]}
+		"subu20t": {"label": "WRZ 2.0", "weight": 5},
+		"subu25t": {"label": "WRZ 2.5", "weight": 2.5},
+		"subu20s": {"label": "WRZ STX 2.0", "weight": 1, "comes_with": ["sport"]},
+		"subu25s": {"label": "WRZ STX 2.5", "weight": 0.3, "comes_with": ["sport"]}
 	}},
 	"bokster": {"title": "Porsha Bokster", "short": "Bokster", "types": {
 		"": {"label": "2.5", "weight": 15},
@@ -278,11 +278,11 @@
 	}},
 	"karolla": {"title": "Toyama Karolla", "short": "Karolla", "types": {
 		"": {"label": "1.3", "weight": 13.46},
-		"toyama14v": {"label": "1.4 VVT-i", "weight": 9.62},
+		"toyama14v": {"label": "1.4 VTT-i", "weight": 9.62},
 		"toyama16": {"label": "1.6", "weight": 8.65},
 		"toyama19d": {"label": "1.9 D", "weight": 5.77},
 		"toyama20d": {"label": "2.0 D", "weight": 7.69},
-		"toyama20d4d": {"label": "2.0 D-4D", "weight": 4.81}
+		"toyama20d4d": {"label": "2.0 D-4X", "weight": 4.81}
 	}},
 	"hachi": {"title": "Toyama Hachi", "short": "Hachi", "types": {
 		"": {"label": "GT 1.6", "weight": 15.62},
@@ -315,16 +315,16 @@
 	}},
 	"rz7": {"title": "Mazdo RZ-7", "short": "RZ-7", "types": {
 		"": {"label": "Twin Turbo", "weight": 17.39},
-		"mazdo13": {"label": "Type R", "weight": 17.39},
-		"mazdo13b": {"label": "Type RB", "weight": 8.7},
-		"mazdo13r": {"label": "Type RS", "weight": 6.52, "comes_with": ["sport"]}
+		"mazdo13": {"label": "Type Z", "weight": 17.39},
+		"mazdo13b": {"label": "Type ZB", "weight": 8.7},
+		"mazdo13r": {"label": "Type ZS", "weight": 6.52, "comes_with": ["sport"]}
 	}},
 	"skyliner": {"title": "Nizzan Skyliner", "short": "Skyliner", "types": {
 		"": {"label": "GT", "weight": 16.67},
 		"nizzan25": {"label": "25GT", "weight": 19.44},
 		"nizzan25t": {"label": "25GT-T", "weight": 8.33},
 		"four": {"label": "25GT Four", "weight": 4.17, "drive": "all", "engine": "nizzan25"},
-		"gtr": {"label": "GT-R", "weight": 1.39, "drive": "all", "engine": "nizzan26", "value": 2.5, "comes_with": ["sport"]}
+		"gtr": {"label": "GT-X", "weight": 1.39, "drive": "all", "engine": "nizzan26", "value": 2.5, "comes_with": ["sport"]}
 	}},
 	"suprema": {"title": "Toyama Suprema", "short": "Suprema", "types": {
 		"": {"label": "3.0", "weight": 33.33},
@@ -341,7 +341,7 @@
 		"merk26e": {"label": "190 E 2.6", "weight": 1.83},
 		"merk23e16": {"label": "190 E 2.3-16", "weight": 0.91, "value": 1.4, "comes_with": ["sport"]},
 		"merk25e16": {"label": "190 E 2.5-16", "weight": 0.46, "value": 1.5, "comes_with": ["sport"]},
-		"merk32amg": {"label": "190 E 3.2 AMG", "weight": 0.09, "value": 1.6, "comes_with": ["sport"]},
+		"merk32amg": {"label": "190 E 3.2 AMX", "weight": 0.09, "value": 1.6, "comes_with": ["sport"]},
 		"merk25evo": {"label": "2.5-16 Evolution II", "weight": 0.05, "value": 4.0, "comes_with": ["sport", "lip", "skirts", "diffuser", "wing"]}
 	}},
 	"civic89": {"title": "Hondo Civet '89", "short": "Civet '89", "types": {

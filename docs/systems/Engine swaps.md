@@ -35,7 +35,7 @@ Out with the old heart, in with a bigger one. From the Industrial zone on, bolt-
 | **Porsha 3.4 flat six**<br>*Out of the big brother. Goes in without a hammer.* | 300 hp | 350 Nm | 525 Nm | €4880 | [[Bokster]] |
 | **Volkswerk 1.3 G**<br>*A small engine with a snail that has to be rebuilt every summer.* | 113 hp | 150 Nm | 225 Nm | €500 | [[Trabent]] (mounts) |
 | **Toyama 1.6 20V Blacktop**<br>*Five valves a cylinder and a black cam cover. Revs until your ears give up.* | 165 hp | 162 Nm | 243 Nm | €1210 | [[Karolla]], [[Hachi]] (mounts) |
-| **Toyama 1.8 VVTL-i**<br>*Does nothing until 6000. Then the second cam wakes up and screams.* | 192 hp | 180 Nm | 270 Nm | €1720 | [[Karolla]] (mounts) |
+| **Toyama 1.8 VTTL-i**<br>*Does nothing until 6000. Then the second cam wakes up and screams.* | 192 hp | 180 Nm | 270 Nm | €1720 | [[Karolla]] (mounts) |
 | **Nizzan 2.0 Turbo**<br>*The engine half the world puts in everything that drifts.* | 200 hp | 265 Nm | 397 Nm | €1890 | [[Hachi]] (mounts) |
 | **Nizzan 3.7 V6**<br>*Variable valve lift, variable everything. Loud in a good way.* | 331 hp | 366 Nm | 549 Nm | €6140 | [[350 Zett]] (mounts) |
 | **Nizzan 2.5 six Turbo**<br>*One turbo, 280 on paper, and a whistle you can hear from the other bank.* | 280 hp | 343 Nm | 514 Nm | €4150 | [[Sylvie]] (mounts) |

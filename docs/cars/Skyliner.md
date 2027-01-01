@@ -27,7 +27,7 @@ quarter_s: 18.23
 
 ## Types
 
-These come with the GT-R trim: GT-R. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
+These come with the GT-X trim: GT-X. The rest look the same from the outside. See [[Factory types]] and [[Body kits]].
 
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
@@ -50,7 +50,7 @@ Comes on **225/45 R17**. These sizes fit: 195/55 R16, 205/55 R16, 225/50 R16, 22
 
 ## Body kits
 
-| Piece | Zet-Tune | GT-R | BM Sports | Rocket Rabbit |
+| Piece | Zet-Tune | GT-X | BM Sports | Rocket Rabbit |
 |---|---|---|---|---|
 | Front bumper | - | €1215 | €835 | €1065 |
 | Rear bumper | - | €1150 | €790 | €1010 |
@@ -63,7 +63,7 @@ More in [[Body kits]].
 
 ## Who drives one
 
-- [[Noor]], number 21: Nizzan Skyliner GT-R. The papers are real, she checked twice
+- [[Noor]], number 21: Nizzan Skyliner GT-X. The papers are real, she checked twice
 
 ## Behind the scenes
 
