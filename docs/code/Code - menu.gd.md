@@ -1,16 +1,16 @@
 ---
 tags: [code]
-lines: 269
+lines: 283
 ---
 # menu.gd
 
-`game/garage/menu.gd`, 269 lines
+`game/garage/menu.gd`, 283 lines
 
 Title screen, settings and the pause menu during a race. Keeps working while the game is paused.
 
 **Uses:** [[Code - game.gd]] · [[Code - hud.gd]]
 
-**Used by:** [[Code - garage.gd]] · [[Code - race.gd]]
+**Used by:** [[Code - garage.gd]] · [[Code - photo.gd]] · [[Code - race.gd]]
 
 
 

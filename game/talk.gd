@@ -50,7 +50,7 @@ func _ready() -> void:
 		texts.add_child(l[0])
 	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_text.size_flags_vertical = SIZE_EXPAND_FILL
-	_skip.text = "SKIP"
+	_skip.text = tr("SKIP")
 	_skip.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
 ## lines: [[who, text], ...]. Comes back when everything is said or skipped.

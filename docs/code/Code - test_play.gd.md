@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 641
+lines: 644
 ---
 # test_play.gd
 
-`game/test_play.gd`, 641 lines
+`game/test_play.gd`, 644 lines
 
 A bot that plays the whole game with the real screens: it buys a car, follows the hints, works, races and sleeps. Run: godot --headless --path game --script res://test_play.gd -- car=0 seed=1 days=200 until=31 car: which of the three first cars, 0 to 2.   until: stop at this many places on the Board, 31 is everybody.   skill: how well it drives.
 

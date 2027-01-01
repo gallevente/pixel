@@ -11,9 +11,9 @@ tags: [project]
 | 1. Race feel | Done and approved |
 | 2. Garage | Playable |
 | 3. Parts hunt | Playable |
-| **4. First version** | **Playable, polished once. Open: wraps, music, and strangers finishing it without help** |
-| **5. Full game** | **Three of five districts: The Blocks, the Industrial zone, the Harbour. Open: Ring Road, Airfield, expert mode, junkyard, barn finds, roll racing, livery editor** |
-| 6. Port and release | Started: [[Beta]] 0.5 for Android (new and old phones) and iPhone, store pictures, a first trailer. Open: thumb, text size and speed checks on real phones, ads, purchases, store pages |
+| **4. First version** | **Playable, polished once. Open: music, and strangers finishing it without help** |
+| **5. Full game** | **Three of five districts: The Blocks, the Industrial zone, the Harbour. Open: Ring Road, Airfield, expert mode, junkyard, barn finds, roll racing** |
+| 6. Port and release | Started: [[Beta]] 0.10 in English and German for Android (new and old phones) and iPhone, store pictures, a first trailer. Open: thumb, text size and speed checks on real phones, ads, purchases, store pages |
 | 7. Online | Not started |
 
 **28 December 2026:** your six notes from playing are fixed, [[Uncle Ferdi]] finds you a car that beats [[Brown]], and [[Makobook]] has filters. See [[Changelog]].

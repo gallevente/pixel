@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 281
+lines: 303
 ---
 # street.gd
 
-`game/race/street.gd`, 281 lines
+`game/race/street.gd`, 303 lines
 
 Puts a street together from the models of a district: road, buildings, props, lamps and the crowd.
 

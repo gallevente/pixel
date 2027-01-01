@@ -33,7 +33,10 @@ func _initialize() -> void:
 	if args[0] == "shots":
 		out = args[1].replace("\\", "/")
 		_cover.hide()
-		_shots() if not out.ends_with("google") else _google()
+		if out.ends_with("google"):
+			_google()
+		else:
+			_shots()
 	else:
 		_trailer(int(args[1]))
 
@@ -73,6 +76,9 @@ func race(lights := 1.3, skip := 0.0, hud := true) -> Node:
 	await process_frame
 	var r = current_scene
 	r._failure = {}
+	r._stage() # no burnout, straight to the line
+	for car in [r._player_view, r._rival_view]:
+		car.back = 0.0
 	r.clock = -lights
 	r._hud.visible = hud
 	if skip > 0.0:
@@ -80,6 +86,7 @@ func race(lights := 1.3, skip := 0.0, hud := true) -> Node:
 		while r.clock < skip:
 			_drive()
 			r._physics_process(1.0 / 120.0)
+		r._low = 0.0
 		r._lead = lerpf(1.2, 4.6, clampf(r.player.v / 30.0, 0.0, 1.0))
 		for c in game.get_children(): # every shift and beep of those seconds would sound at once
 			if c is AudioStreamPlayer:
@@ -207,6 +214,8 @@ func _shots() -> void:
 	while r.state != 2:
 		await process_frame
 	await wait(0.4)
+	if is_instance_valid(r._board):
+		r._board._end()
 	await snap("11-time-slip")
 	quit()
 

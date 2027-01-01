@@ -34,6 +34,9 @@ var backfire := 0.0 ## seconds of nitrous at revs that were too low for it
 var pull := 0.0 ## share of its torque the engine gives right now, which is what you hear
 var parked := false ## stopped for good, with the engine off
 
+var line_lock := false ## before the start: the car stands still, and the driven wheels turn with the gas
+var heat := 0.0 ## of the driven tires: 0 = as they came, 0.7 to 1.3 = just right, 2 = cooked
+
 var _we: float ## engine speed, rad/s
 var _ww := 0.0 ## driven wheel speed, rad/s
 var _clutch := 0.0
@@ -63,6 +66,13 @@ func on_limiter() -> bool:
 
 func shifting() -> bool:
 	return _shift_left > 0.0
+
+func burning() -> bool:
+	return line_lock and gear == 0 and throttle > 0.3
+
+## What a burnout does to the grip. Without one nothing changes.
+func warmth() -> float:
+	return 1.0 + 0.04 * (minf(heat / 0.7, 1.0) if heat < 1.3 else lerpf(1.0, -1.0, (heat - 1.3) / 0.7))
 
 ## Nitrous below these revs explodes where it shouldn't. Diesels never rev high, so theirs is lower.
 func nitro_floor() -> float:
@@ -149,6 +159,9 @@ func _substep(h: float) -> void:
 		_locked = false
 		_we = maxf(_we + h * engine / spec.engine_inertia, 0.0)
 		if gear == 0:
+			_ww = move_toward(_ww, _we / spec.gears[0] / spec.final_drive if burning() else 0.0, h * 300.0)
+			if burning():
+				heat = minf(heat + h * 0.55 * throttle, 2.0)
 			return
 	var ratio: float = spec.gears[gear - 1] * spec.final_drive
 	var radius := spec.wheel_radius
@@ -156,7 +169,7 @@ func _substep(h: float) -> void:
 	# Tire force from slip and the weight on the driven wheels
 	var transfer: float = [-1.0, 1.0, 0.0][spec.drive] * spec.mass * accel * spec.cg_ratio
 	var load := maxf(spec.mass * G * spec.driven_load + transfer, 0.0)
-	var max_force := spec.tire_grip * surface * load
+	var max_force := spec.tire_grip * surface * warmth() * load
 	var speed_ref := maxf(v, 2.0)
 	slip = (_ww * radius - v) / speed_ref
 	var s := absf(slip) / PEAK_SLIP

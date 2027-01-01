@@ -4,11 +4,13 @@ extends Node
 
 const VERSION := 1
 const SETTINGS := "user://settings.cfg"
+enum { AUTO = -1, LOW, MEDIUM, HIGH }
 const DAY_START := 8.0
 const DAY_END := 20.0
 const FERDI_RATE := 20 ## euro per hour
 ## The car you are working on lives directly in `data`, the others wait in data.garage with the same keys
-const CAR_KEYS := ["model", "variant", "color", "parts", "paint", "removed", "tune", "working", "best", "best_quarter", "best_half", "fathers"]
+const PLATES := 25 ## euros for your own number plate
+const CAR_KEYS := ["model", "variant", "color", "parts", "paint", "removed", "tune", "working", "best", "best_quarter", "best_half", "fathers", "livery"]
 const EIGHTH := 201.168
 const QUARTER := 402.336
 const HALF := 804.672
@@ -56,39 +58,110 @@ var can_save := true ## tests switch this off
 var slot := "save" ## name of the save file. The newgame try-out has its own, so it never touches your real game
 var own_slot := "save" ## the game you come back to after trying out a chapter
 var at_title := true ## the title screen shows once per start
-var settings := {volume = 80.0, full_screen = false}
+## graphics: LOW, MEDIUM, HIGH or AUTO. auto: what AUTO has come down to on this device, see PixelView
+var settings := {volume = 80.0, full_screen = false, graphics = AUTO, auto = LOW if OS.has_feature("armeabi-v7a") else HIGH, frame_rate = OS.has_feature("mobile"),
+	language = "de" if TranslationServer.get_locale().begins_with("de") else "en"} ## the phone's own language until you choose one
 var hint_to := "" ## where tapping the hint goes: race, tune, car, makobook, ad or the id of a job
 var hint_ad := {} ## the ad it talks about
 var market: Market
 
 func _init() -> void:
 	rng.randomize()
-	info = JSON.parse_string(FileAccess.get_file_as_string("res://data/garage.json"))
-	cars = JSON.parse_string(FileAccess.get_file_as_string("res://data/cars.json"))
-	tires = JSON.parse_string(FileAccess.get_file_as_string("res://data/tires.json"))
-	engines = JSON.parse_string(FileAccess.get_file_as_string("res://data/engines.json"))
-	sounds = JSON.parse_string(FileAccess.get_file_as_string("res://data/voices.json"))
+	var file := ConfigFile.new()
+	if file.load(SETTINGS) == OK:
+		for key in settings:
+			settings[key] = file.get_value("settings", key, settings[key])
+	_read_data()
+	new_game()
+
+## Everything in data/, in the language of the game.
+func _read_data() -> void:
+	TranslationServer.set_locale(settings.language)
+	info = read("garage")
+	cars = read("cars")
+	tires = read("tires")
+	engines = read("engines")
+	sounds = read("voices")
 	for id in engines:
 		_complete_engine(engines[id])
 		engines[id].voice = sounds.voices[id]
-	variants = JSON.parse_string(FileAccess.get_file_as_string("res://data/variants.json"))
-	lids = JSON.parse_string(FileAccess.get_file_as_string("res://data/lids.json"))
+	variants = read("variants")
+	lids = read("lids")
 	for id in variants: # what the factory fitted always bolts in
 		for type in variants[id].types:
 			if type and not cars[id].swaps.has(engine_id(id, type)):
 				cars[id].swaps[engine_id(id, type)] = "bolt"
 	info.rivals = []
+	districts = []
 	for id in DISTRICTS:
 		_add_district(id)
 	for id in cars:
 		specs[id] = load("res://data/%s.tres" % id)
 		specs[id].voice = sounds.voices[id]
 	market = Market.new(self)
-	new_game()
+
+func read(file: String) -> Variant:
+	return _in_our_language(JSON.parse_string(FileAccess.get_file_as_string("res://data/%s.json" % file)))
+
+## The data files are in English, and text/de.po knows the German for every line in them.
+## Ids are single words in small letters, so they stay as they are, and a country is the key to its ports.
+func _in_our_language(what: Variant, key := "") -> Variant:
+	if what is Dictionary:
+		for k in what:
+			what[k] = _in_our_language(what[k], k)
+	elif what is Array:
+		for i in what.size():
+			what[i] = _in_our_language(what[i])
+	elif what is String and key != "country" and (" " in what or what != what.to_lower()):
+		return tr(what)
+	return what
+
+func set_language(to: String) -> void:
+	set_setting("language", to)
+	_read_data()
+	_rename_things()
+	save_game()
+
+## What you own got its name in the language you had at the time. Messages and most ads stay as they are, they are gone in a few days.
+func _rename_things() -> void:
+	var german: Translation = TranslationServer.get_translation_object("de")
+	var words := {} # the other language -> ours
+	var shapes := [] # [how a name looks in the other language, the same in ours, small letters inside]
+	for text in german.get_message_list():
+		words[german.get_message(text) if settings.language == "en" else text] = tr(text)
+	for shape: String in ["Stock wheels, %d inch", "Stock %s", "Worn %s", "Gearbox of the %s", "%s, %d inch"] + Market.KIT_NAMES.values():
+		var theirs: String = german.get_message(shape) if settings.language == "en" else shape
+		for sign in ["(", ")"]:
+			theirs = theirs.replace(sign, "\\" + sign)
+		shapes.append([RegEx.create_from_string("^" + theirs.replace("%s", "(.+)").replace("%d", "(\\d+)") + "$"), tr(shape).replace("%d", "%s"), shape == "Stock %s"])
+	_rename(data, words, shapes)
+
+func _rename(what: Variant, words: Dictionary, shapes: Array, key := "") -> Variant:
+	if what is Dictionary:
+		for k in what:
+			what[k] = _rename(what[k], words, shapes, str(k))
+	elif what is Array:
+		for i in what.size():
+			what[i] = _rename(what[i], words, shapes, key)
+	elif what is String and key in ["name", "note", "form", "line", "text", "tip", "remark"]:
+		var big: String = what.left(1).to_upper() + what.substr(1)
+		if what in words or big in words:
+			return words.get(what, words.get(big))
+		for shape in shapes if key == "name" else []:
+			var found: RegExMatch = shape[0].search(what)
+			if found:
+				return shape[1] % Array(found.strings.slice(1)).map(func(part: String) -> String:
+					part = _rename(part, words, shapes, "name")
+					return low(part) if shape[2] else part)
+	return what
+
+## Small letters, for the middle of a sentence. German nouns keep their capital, and these are the only words that aren't nouns.
+func low(text: String) -> String:
+	return text.to_lower() if settings.language == "en" or text in tr("SMALL WORDS").split(", ") else text
 
 ## One long Board: the next district goes on where the last one stopped.
 func _add_district(id: String) -> void:
-	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/%s.json" % id))
+	var d: Dictionary = read(id)
 	d.merge({id = id, from = info.rivals.size()})
 	d.boss.boss = true
 	districts.append(d)
@@ -124,10 +197,6 @@ func _ready() -> void:
 			slot = "newgame"
 			own_slot = slot
 		load_game()
-	var file := ConfigFile.new()
-	if file.load(SETTINGS) == OK:
-		for key in settings:
-			settings[key] = file.get_value("settings", key, settings[key])
 	_apply_settings()
 	get_tree().node_added.connect(func(n: Node) -> void:
 		if n is BaseButton:
@@ -155,7 +224,11 @@ func set_setting(key: String, value: Variant) -> void:
 			file.set_value("settings", k, settings[k])
 		file.save(SETTINGS)
 
+func detail() -> int:
+	return settings.auto if settings.graphics == AUTO else settings.graphics
+
 func _apply_settings() -> void:
+	get_tree().call_group("views", "detail")
 	AudioServer.set_bus_volume_linear(0, settings.volume / 100.0)
 	var full := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 	if not OS.has_feature("mobile") and full != settings.full_screen:
@@ -181,13 +254,13 @@ func new_game() -> void:
 	}
 	var car := make_car("corsetta", "") # nobody sees this one. The rules always need a car, until you buy yours
 	car.parts = {
-		tires = {name = "Tired Dunloop Allround", size = cars.corsetta.tire, condition = 45.0, fit = 100.0, effects = {grip = 0.758}},
-		engine = {name = "1.2 with 214,000 km", condition = 62.0, fit = 100.0},
-		oil = {name = "Something black", condition = 35.0, fit = 100.0},
-		belt = {name = "Original belt, probably", condition = 42.0, fit = 100.0},
-		clutch = {name = "Stock clutch", condition = 55.0, fit = 100.0},
-		gearbox = {name = "Stock gearbox", condition = 66.0, fit = 100.0},
-		shafts = {name = "Stock driveshafts", condition = 68.0, fit = 100.0},
+		tires = {name = tr("Tired Dunloop Allround"), size = cars.corsetta.tire, condition = 45.0, fit = 100.0, effects = {grip = 0.758}},
+		engine = {name = tr("1.2 with 214,000 km"), condition = 62.0, fit = 100.0},
+		oil = {name = tr("Something black"), condition = 35.0, fit = 100.0},
+		belt = {name = tr("Original belt, probably"), condition = 42.0, fit = 100.0},
+		clutch = {name = tr("Stock clutch"), condition = 55.0, fit = 100.0},
+		gearbox = {name = tr("Stock gearbox"), condition = 66.0, fit = 100.0},
+		shafts = {name = tr("Stock driveshafts"), condition = 68.0, fit = 100.0},
 	}
 	data.merge(car)
 	for s in info.skills:
@@ -325,11 +398,12 @@ func load_game() -> void:
 			if data.place == "garage": # what the warehouse used to be
 				data.place = "warehouse"
 			for car in [data] + data.garage:
-				car.merge({best_quarter = 0.0, best_half = 0.0, variant = "", fathers = false})
+				car.merge({best_quarter = 0.0, best_half = 0.0, variant = "", fathers = false, livery = Livery.none()})
 			_for_each_car(_modernize)
 			if not loaded.get("trims", false): # from before the sport models had their own bumpers
 				_for_each_car(_add_trim)
 				data.trims = true
+			_rename_things()
 			rival = next_rival()
 			market.modernize()
 			return
@@ -344,8 +418,8 @@ func load_game() -> void:
 func make_car(id: String, color: String, condition := 50.0, variant := "") -> Dictionary:
 	var parts := {}
 	for slot in info.slots:
-		parts[slot] = {name = "Stock " + info.slots[slot].to_lower(), condition = clampf(snappedf(condition + rng.randf_range(-14.0, 14.0), 1.0), 8.0, 95.0), fit = 100.0}
-	parts.tires.merge({name = "Worn %s" % market._pick(["Dunloop Allround", "Lang Lang Green Hope", "Contigental EcoKontakt"]), size = cars[id].tire, effects = {grip = 0.758}}, true)
+		parts[slot] = {name = tr("Stock %s") % low(info.slots[slot]), condition = clampf(snappedf(condition + rng.randf_range(-14.0, 14.0), 1.0), 8.0, 95.0), fit = 100.0}
+	parts.tires.merge({name = tr("Worn %s") % market._pick(["Dunloop Allround", "Lang Lang Green Hope", "Contigental EcoKontakt"]), size = cars[id].tire, effects = {grip = 0.758}}, true)
 	var tune := {}
 	for s in info.sliders:
 		tune[s.id] = s.stock
@@ -360,7 +434,7 @@ func make_car(id: String, color: String, condition := 50.0, variant := "") -> Di
 		var piece := market.build(make, parts.engine.condition)
 		piece.effects = parts.get(make.job, {}).get("effects", {})
 		parts[make.job] = piece
-	return {model = id, variant = variant, color = color, parts = parts, paint = {}, removed = [], tune = tune, working = {}, best = 0.0, best_quarter = 0.0, best_half = 0.0, fathers = false}
+	return {model = id, variant = variant, color = color, parts = parts, paint = {}, removed = [], tune = tune, working = {}, best = 0.0, best_quarter = 0.0, best_half = 0.0, fathers = false, livery = Livery.none()}
 
 ## Saves from before tire sizes and fitted body kits.
 func _modernize() -> void:
@@ -406,7 +480,7 @@ func factory(car: Dictionary = data) -> CarSpec:
 func car_line(car: Dictionary = data) -> String:
 	if not car.get("variant", ""):
 		return cars[car.model].line
-	return "%s-wheel drive. %s" % [["Front", "Rear", "All"][factory(car).drive], engines[engine_id(car.model, car.variant)].text]
+	return tr("%s-wheel drive. %s") % [[tr("Front"), tr("Rear"), tr("All")][factory(car).drive], engines[engine_id(car.model, car.variant)].text]
 
 func engine_power(id: String, model_id: String) -> float:
 	return engines[id].power if id else float(power(specs[model_id]))
@@ -535,17 +609,17 @@ func sleep() -> void:
 		if tool in data.rented: # the job isn't done, so the hoist stays another day
 			data.rented[tool] = data.day
 			data.cash = maxi(data.cash - int(info.tools[tool].rent), 0)
-			data.news.append("Another day with the %s: €%d." % [info.tools[tool].name.to_lower(), info.tools[tool].rent])
+			data.news.append(tr("Another day with the %s: €%d.") % [low(info.tools[tool].name), info.tools[tool].rent])
 		if data.working.get("ferdi", false) and data.day >= data.working.ready_day:
 			_complete()
-			data.news.append("Ferdi is done. The %s is back home." % car_name()))
+			data.news.append(tr("Ferdi is done. The %s is back home.") % car_name()))
 	data.news.append_array(market.new_day())
 	for key in district.morning: # something happened overnight
 		if data.progress >= int(key) and tell("morning " + key, ["x"]):
 			data.news.append(district.morning[key])
 	for id in data.shunned:
 		if tell("shunned " + id, ["x"]):
-			data.news.append("Somebody drew a line through %s's name on the wall. Nobody stands next to him any more." % _racer(id).name)
+			data.news.append(tr("Somebody drew a line through %s's name on the wall. Nobody stands next to him any more.") % _racer(id).name)
 	save_game()
 
 # --- Weather ----------------------------------------------------------------
@@ -600,10 +674,10 @@ func night_time(minute: float = data.minute) -> String:
 func forecast() -> String:
 	var out: String = district.weather[sky()].name
 	if not raining() and wetness() > 0.1:
-		out += ", but the road is still wet"
+		out += tr(", but the road is still wet")
 	var later: Array = data.turns[0].filter(func(turn: Dictionary) -> bool: return turn.at > data.minute).map(func(turn: Dictionary) -> String:
-		return "%s from %s" % [district.weather[turn.to].name.to_lower(), night_time(turn.at)])
-	return out + (". Then " + ", ".join(later) if later else "")
+		return tr("%s from %s") % [low(district.weather[turn.to].name), night_time(turn.at)])
+	return out + (tr(". Then ") + ", ".join(later) if later else "")
 
 func raining(kind: String = sky()) -> bool:
 	return district.weather[kind].wet > 0.0
@@ -761,18 +835,18 @@ func story() -> Array:
 func hint() -> String:
 	if data.choosing:
 		hint_to = "makobook"
-		return "Your driveway is empty. Buy your first car on makobook."
+		return tr("Your driveway is empty. Buy your first car on makobook.")
 	hint_to = "race"
 	if data.progress >= info.rivals.size():
-		return "%s is yours. Race anyone you like." % districts[-1].name
+		return tr("%s is yours. Race anyone you like.") % districts[-1].name
 	var i := next_rival()
 	if i < data.progress:
 		hint_to = "sleep"
-		return "%s is yours. Get some sleep. The %s opens tomorrow." % [district_of(i).name, districts[districts.find(district_of(i)) + 1].name]
-	var target := "Next: %s, number %d." % [info.rivals[i].name, rank_of(i)]
+		return tr("%s is yours. Get some sleep. The %s opens tomorrow.") % [district_of(i).name, districts[districts.find(district_of(i)) + 1].name]
+	var target := tr("Next: %s, number %d.") % [info.rivals[i].name, rank_of(i)]
 	if info.rivals[i].get("only_cars", false) and data.garage.is_empty():
 		hint_to = "makobook"
-		return target + " That one only races for cars, and nobody bets their only one. Any second car will do."
+		return target + tr(" That one only races for cars, and nobody bets their only one. Any second car will do.")
 	if can_race():
 		hint_to = "car" if data.working.is_empty() else "jobs"
 		return "%s %s." % [target, can_race()]
@@ -782,12 +856,12 @@ func hint() -> String:
 		var too_much: bool = overload(danger.weakest, stress(spec())) > 0.0 or danger.weakest == "engine" and has("ecu") and data.tune.ignition > 6
 		if too_much and overload(danger.weakest, stress(spec(calm))) == 0.0:
 			hint_to = "tune"
-			return "%s But your %s can't take this tune. Turn it down first." % [target, info.slots[danger.weakest].to_lower()]
+			return tr("%s But your %s can't take this tune. Turn it down first.") % [target, low(info.slots[danger.weakest])]
 		if too_much: # turned all the way down it is still too much: the part has to get stronger
 			hint_to = {gearbox = "racebox" if unlocked(job("racebox")) else "gearbox", engine = "swap"}.get(danger.weakest, danger.weakest)
-			return "%s But your %s can't take the power, even turned down. Fit a stronger one." % [target, info.slots[danger.weakest].to_lower()]
+			return tr("%s But your %s can't take the power, even turned down. Fit a stronger one.") % [target, low(info.slots[danger.weakest])]
 		hint_to = {engine = "refresh"}.get(danger.weakest, danger.weakest)
-		return "%s But your %s could give up any moment. See to that first." % [target, info.slots[danger.weakest].to_lower()]
+		return tr("%s But your %s could give up any moment. See to that first.") % [target, low(info.slots[danger.weakest])]
 	var for_keys: bool = info.rivals[i].get("only_cars", false)
 	var enough := -edge() if for_keys else 0.12
 	var gap := bet_gap(i, false) if for_keys else run_time(true, i) - run_time(false, i)
@@ -797,98 +871,98 @@ func hint() -> String:
 	if gap < enough and tonight > enough + 0.08:
 		if data.progress >= districts[1].from:
 			hint_to = "tires"
-			return target + " Your car can do it, but not on a road this wet. Wait for it to dry, or fit rain tires."
-		return target + " Your car can do it, but not on a road like tonight's. Wait for a better one."
+			return target + tr(" Your car can do it, but not on a road this wet. Wait for it to dry, or fit rain tires.")
+		return target + tr(" Your car can do it, but not on a road like tonight's. Wait for a better one.")
 	if gap < enough:
-		return target + " Your car can do it."
+		return target + tr(" Your car can do it.")
 	if for_keys:
 		var tip := market.tip()
 		if tip:
 			hint_to = "ad"
 			hint_ad = tip
-			return "%s Ferdi found a car that can win this: %s, €%d." % [target, tip.item.name, tip.price]
+			return tr("%s Ferdi found a car that can win this: %s, €%d.") % [target, tip.item.name, tip.price]
 		for car in [] if market.can_win(data) else data.garage:
 			if market.can_win(car):
 				hint_to = "car"
-				return "%s Your %s at home is the one for this. Switch to it." % [target, variants[car.model].short]
+				return tr("%s Your %s at home is the one for this. Switch to it.") % [target, variants[car.model].short]
 	var idea := _idea()
 	if gap < 0.12: # good enough for money, but this is for the keys
 		if hint_to == "makobook":
-			idea = "This car can't do more. From here it's down to your driving, or a %s." % ("stronger car" if spec().drive == CarSpec.Drive.ALL else "car with four driven wheels")
+			idea = tr("This car can't do more. From here it's down to your driving, or a %s.") % (tr("stronger car") if spec().drive == CarSpec.Drive.ALL else tr("car with four driven wheels"))
 			if data.tip_day > 0:
-				idea += " Ferdi is asking around, give him a few days."
-		return "%s On paper %s, but you get one try and your car is on the crate. %s" % [target, "it's too close to call" if gap > -0.12 else "you are %.1f s quicker" % -gap, idea]
+				idea += tr(" Ferdi is asking around, give him a few days.")
+		return tr("%s On paper %s, but you get one try and your car is on the crate. %s") % [target, tr("it's too close to call") if gap > -0.12 else tr("you are %.1f s quicker") % -gap, idea]
 	if data.cash < 60 and hint_to not in ["seats", "spare", "carpet", "tune", "ad"]: # good advice costs money
 		hint_to = "money"
-		return "%s You are about %.1f s too slow, and short on money. Race for some tonight, or find work on your phone." % [target, gap]
+		return tr("%s You are about %.1f s too slow, and short on money. Race for some tonight, or find work on your phone.") % [target, gap]
 	if data.tip_day > 0 and hint_to == "makobook":
-		idea = "This car can't do more. Ferdi is asking around for a better one, give him a few days."
-	return "%s You are about %.1f s too slow. %s" % [target, gap, idea]
+		idea = tr("This car can't do more. Ferdi is asking around for a better one, give him a few days.")
+	return tr("%s You are about %.1f s too slow. %s") % [target, gap, idea]
 
 ## The cheapest thing that still helps. Looks at today's ads first, because used is cheaper.
 func _idea() -> String:
 	for id in ["seats", "spare", "carpet"]:
 		if not is_done(job(id)):
 			hint_to = id
-			return "Take out weight, it's free."
+			return tr("Take out weight, it's free.")
 	var loose: bool = road(next_rival()).get("loose", false)
 	if loose and (data.parts.tires.get("effects", {}).get("loose", 1.0) < 1.3 or data.parts.tires.condition < 35.0):
 		hint_to = "tires"
-		return "This one runs on gravel, and a good set of gravel tires would help a lot."
+		return tr("This one runs on gravel, and a good set of gravel tires would help a lot.")
 	var grip: float = 1.1 if loose else data.parts.tires.get("effects", {}).get("grip", 0.8) # gravel tires are the best there is for gravel
 	if grip < 0.80 and data.parts.tires.get("effects", {}).has("wet") and data.progress >= districts[1].from: # gravel tires on a proper road
 		hint_to = "tires"
-		return "Sport tires would help on this road."
+		return tr("Sport tires would help on this road.")
 	if grip < 0.85 or data.parts.tires.condition < 35.0:
-		return _find("tires", "Better tires would help a lot.", grip + 0.03)
+		return _find("tires", tr("Better tires would help a lot."), grip + 0.03)
 	if data.tune.pressure > 1.9:
 		hint_to = "tune"
-		return "Try softer tires on the TUNE page."
+		return tr("Try softer tires on the TUNE page.")
 	var spin := _spin(next_rival())
 	if spin > 0.8 and data.progress >= districts[2].from and spec().drive != CarSpec.Drive.ALL: # power the road can't take
 		if grip < 1.0:
-			return _find("tires", "The wheels spin for %.1f s on this road. Semi-slicks first, more power won't help." % spin, 1.0)
+			return _find("tires", tr("The wheels spin for %.1f s on this road. Semi-slicks first, more power won't help.") % spin, 1.0)
 		hint_ad = _faster_car()
 		if hint_ad:
 			hint_to = "ad"
-			return "The wheels spin for %.1f s on this road, and more power won't fix that. %s sells a %s for €%d." % [spin, hint_ad.who, hint_ad.item.name, hint_ad.price]
+			return tr("The wheels spin for %.1f s on this road, and more power won't fix that. %s sells a %s for €%d.") % [spin, hint_ad.who, hint_ad.item.name, hint_ad.price]
 	for slot in ["intake", "exhaust"]:
 		if not has(slot):
-			return _find(slot, "Get a sport %s." % slot)
+			return _find(slot, tr("Get a sport intake.") if slot == "intake" else tr("Get a sport exhaust."))
 	if unlocked(job("swap")):
 		if data.parts.engine.get("engine", "") == engine_id(data.model, data.variant) and power(spec()) < 190:
 			hint_to = "swap"
-			return "Bolt-on parts won't do it here. You need another engine."
+			return tr("Bolt-on parts won't do it here. You need another engine.")
 		if not has("turbo"):
 			if not has("ecu"):
-				return _find("ecu", "An ECU tune, and after that a turbo.")
-			return _find("turbo", "Time for a turbo.")
+				return _find("ecu", tr("An ECU tune, and after that a turbo."))
+			return _find("turbo", tr("Time for a turbo."))
 	elif data.garage.is_empty():
 		hint_ad = _faster_car()
 		if hint_ad:
 			hint_to = "ad"
-			return "This car is nearly at its limit. %s sells a faster one on makobook for €%d." % [hint_ad.who, hint_ad.price]
+			return tr("This car is nearly at its limit. %s sells a faster one on makobook for €%d.") % [hint_ad.who, hint_ad.price]
 	for slot in ["ecu", "coilovers", "final", "nitrous", "bucket", "plexi", "carbon_hood", "carbon_lid", "carbon_doors", "racebox"]:
 		if not (race_box() if slot == "racebox" else has(slot)) and unlocked(job(slot)):
-			return _find(slot, "Next step: %s." % job(slot).name.to_lower())
+			return _find(slot, tr("Next step: %s.") % low(job(slot).name))
 	for slot in ["tires", "engine", "turbo"]: # all of this gets slower as it wears
 		if has(slot) and data.parts[slot].condition < 50.0:
 			hint_to = {engine = "refresh"}.get(slot, slot)
-			return "Your %s: only %d%% left, and that costs time. %s" % [info.slots.get(slot, "Turbo").to_lower(), data.parts[slot].condition, "Refresh it." if slot == "engine" else "Get new ones." if slot == "tires" else "Get another one."]
+			return tr("Your %s: only %d%% left, and that costs time. %s") % [low(info.slots.get(slot, tr("Turbo"))), data.parts[slot].condition, tr("Refresh it.") if slot == "engine" else tr("Get new ones.") if slot == "tires" else tr("Get another one.")]
 	var now := engine_power(data.parts.engine.get("engine", ""), data.model)
 	var bigger: Array = cars[data.model].swaps.keys().filter(func(id: String) -> bool: return engine_power(id, data.model) > now * 1.15)
 	if unlocked(job("swap")) and bigger:
 		var cheapest: int = bigger.map(func(id: String) -> int: return int(engines[id].price)).min()
 		hint_to = "swap" if data.cash >= cheapest else "money"
-		return "What it needs now is a bigger engine, from €%d." % cheapest
+		return tr("What it needs now is a bigger engine, from €%d.") % cheapest
 	if grip < 1.0:
-		return _find("tires", "Semi-slicks would help now.", 1.0)
+		return _find("tires", tr("Semi-slicks would help now."), 1.0)
 	hint_ad = _faster_car()
 	if hint_ad:
 		hint_to = "ad"
-		return "This car can't do more, but %s sells a %s for €%d." % [hint_ad.who, hint_ad.item.name, hint_ad.price]
+		return tr("This car can't do more, but %s sells a %s for €%d.") % [hint_ad.who, hint_ad.item.name, hint_ad.price]
 	hint_to = "makobook"
-	return "This car can't do more. Save up for a stronger one on makobook."
+	return tr("This car can't do more. Save up for a stronger one on makobook.")
 
 ## Seconds of wheelspin in a flawless run against racer i, dry.
 func _spin(i: int) -> float:
@@ -927,7 +1001,7 @@ func _faster_car() -> Dictionary:
 func _find(id: String, advice: String, min_grip := 0.0) -> String:
 	hint_to = id
 	if data.stash.any(func(i: Dictionary) -> bool: return i.get("job", "") == id and misfit(i) == "" and i.get("effects", {}).get("grip", 1.0) >= min_grip):
-		return advice + " You have one lying around."
+		return advice + tr(" You have one lying around.")
 	var fits: Array = data.ads.filter(func(a: Dictionary) -> bool:
 		return a.item.get("job", "") == id and market.can_message(a) and a.price <= data.cash and misfit(a.item) == "" \
 			and not (a.found and a.item.fault) and a.claim >= 40.0 and a.item.get("effects", {}).get("grip", 1.0) >= min_grip)
@@ -936,7 +1010,7 @@ func _find(id: String, advice: String, min_grip := 0.0) -> String:
 	fits.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.price < b.price)
 	hint_to = "ad"
 	hint_ad = fits[0]
-	return "%s %s has one on makobook for €%d." % [advice, hint_ad.who, hint_ad.price]
+	return tr("%s %s has one on makobook for €%d.") % [advice, hint_ad.who, hint_ad.price]
 # --- Skills -----------------------------------------------------------------
 
 func level(skill: String) -> int:
@@ -1058,7 +1132,7 @@ func rep_counts() -> bool:
 	return districts.any(func(d: Dictionary) -> bool: return d.get("for_cars", false) and is_open(d))
 
 func rep_word() -> String:
-	return "solid" if data.rep >= SOLID else "known" if data.rep >= TRUST else "careful with that one" if data.rep >= SHADY else "a rat"
+	return tr("solid") if data.rep >= SOLID else tr("known") if data.rep >= TRUST else tr("careful with that one") if data.rep >= SHADY else tr("a rat")
 
 func earn_rep(points: int) -> void:
 	if rep_counts():
@@ -1067,20 +1141,20 @@ func earn_rep(points: int) -> void:
 ## Empty when racer i would race you for cars tonight, otherwise the reason why not.
 func no_bet(i := rival) -> String:
 	if i < 0 or not district_of(i).get("for_cars", false):
-		return "Only for money here"
+		return tr("Only for money here")
 	var who: Dictionary = info.rivals[i]
 	if not can_challenge(i):
-		return "Not your turn yet"
+		return tr("Not your turn yet")
 	if data.garage.is_empty():
-		return "Nobody bets their only car. Get a second one first"
+		return tr("Nobody bets their only car. Get a second one first")
 	if who.id in data.shunned:
-		return "%s doesn't pay. Nobody bets against him any more" % who.name
+		return tr("%s doesn't pay. Nobody bets against him any more") % who.name
 	if data.rep < TRUST and not who.get("anyone", false):
-		return "Nobody races you for cars at the moment. They heard that you don't pay" if not who.get("forgives", false) else "%s will, once people talk to you again" % who.name
+		return tr("Nobody races you for cars at the moment. They heard that you don't pay") if not who.get("forgives", false) else tr("%s will, once people talk to you again") % who.name
 	if who.id in data.refused:
-		return "%s hasn't forgotten that you didn't pay" % who.name
+		return tr("%s hasn't forgotten that you didn't pay") % who.name
 	if who.id in data.bet_done and not data.lost.get(who.id, []):
-		return "%s has no other car to bet" % who.name
+		return tr("%s has no other car to bet") % who.name
 	return ""
 
 func _racer(id: String) -> Dictionary:
@@ -1259,7 +1333,10 @@ func job(id: String) -> Dictionary:
 
 func options(j: Dictionary) -> Array:
 	if j.kind == "paint":
-		return info.paints.keys().map(func(c: String) -> Dictionary: return {name = c, price = j.get("price", 12), color = info.paints[c]})
+		return info.paints.keys().map(func(c: String) -> Dictionary: return {name = tr(c), price = j.get("price", 12), color = info.paints[c]})
+	if j.kind == "livery":
+		var layers := Livery.tidy(data.livery.draft).filter(func(l: Dictionary) -> bool: return l.what.strip_edges() != "")
+		return [{name = j.name, price = Livery.price(layers), layers = layers}]
 	if j.id == "swap": # only what people really fit in this car
 		var now := engine_power(data.parts.engine.get("engine", ""), data.model)
 		var fits: Array = cars[data.model].swaps.keys().filter(func(id: String) -> bool: return engine_power(id, data.model) > now + 1.0) # nobody rebuilds a weaker one
@@ -1322,27 +1399,27 @@ func misfit(item: Dictionary) -> String:
 	match item.get("job", ""):
 		"swap":
 			if item.engine == "" and item.model != data.model:
-				return "Came out of a %s, and only fits there" % variants[item.model].title
+				return tr("Came out of a %s, and only fits there") % variants[item.model].title
 			if item.engine and item.engine not in cars[data.model].swaps:
-				return "Nobody has ever made this fit in a %s" % variants[data.model].short
+				return tr("Nobody has ever made this fit in a %s") % variants[data.model].short
 		"tires":
 			if item.size not in cars[data.model].sizes:
-				return "%s doesn't fit this car" % item.size
+				return tr("%s doesn't fit this car") % item.size
 			if size_of(item.size).inch != rim_inch():
-				return "Needs %d inch wheels, you have %d" % [size_of(item.size).inch, rim_inch()]
+				return tr("Needs %d inch wheels, you have %d") % [size_of(item.size).inch, rim_inch()]
 		"wheels":
 			if int(item.inch) not in inches(data.model):
-				return "%d inch wheels don't fit this car" % item.inch
+				return tr("%d inch wheels don't fit this car") % item.inch
 			if int(item.inch) != rim_inch() and spare_tires(int(item.inch)).is_empty():
-				return "Get a set of %d inch tires first" % item.inch
+				return tr("Get a set of %d inch tires first") % item.inch
 		_:
 			if item.has("model") and item.model != data.model:
-				return "Made for the %s" % variants[item.model].title
+				return tr("Made for the %s") % variants[item.model].title
 	return ""
 
 ## A design from the shop, or the wheels a car was born with.
 func rim(design: String) -> Dictionary:
-	return tires.rims.get(design, {name = "Original wheels", style = 0})
+	return tires.rims.get(design, {name = tr("Original wheels"), style = 0})
 
 const KIT_STYLE := {"fbumper": 6.0, "rbumper": 6.0, "lip": 9.0, "skirts": 9.0, "diffuser": 9.0, "wing": 9.0}
 
@@ -1366,6 +1443,8 @@ func style(car: Dictionary = data) -> int:
 		points += clampf(-car.tune.height / 8.0, 0.0, 8.0)
 	for panel in car.paint:
 		points += (car.paint[panel].quality - 40.0) / 20.0
+	if car.get("livery", {}).get("on", []):
+		points += 9.0 * car.livery.fit / 100.0
 	return maxi(roundi(points), 0)
 
 ## What racers painted on their own cars. It goes with the car, until you paint over it.
@@ -1441,20 +1520,22 @@ func is_done(j: Dictionary) -> bool:
 ## Empty when you can do it yourself, otherwise the reason why not.
 func blocked(j: Dictionary) -> String:
 	if is_done(j):
-		return "Already done"
+		return tr("Already done")
 	if not data.working.is_empty():
-		return "Finish the current job first"
+		return tr("Finish the current job first")
+	if j.kind == "livery" and not options(j)[0].layers:
+		return tr("Put something on it first")
 	var short := missing_levels(j)
 	if short > VIDEO_REACH[j.get("video", "none")]:
-		return "Needs %s %d" % [info.skills[j.skill], j.level]
+		return tr("Needs %s %d") % [info.skills[j.skill], j.level]
 	if short > 0 and j.id not in data.studied:
-		return "Watch a video first"
+		return tr("Watch a video first")
 	if j.has("requires") and not has(j.requires):
-		return "Needs this first: %s" % job(j.requires).name
+		return tr("Needs this first: %s") % job(j.requires).name
 	if missing_tool(j):
-		return "Needs: " + info.tools[j.tool].name
+		return tr("Needs: ") + info.tools[j.tool].name
 	if hours_left() <= 0.0:
-		return "Too late today"
+		return tr("Too late today")
 	return ""
 
 func study(j: Dictionary) -> void:
@@ -1483,6 +1564,10 @@ func labour(j: Dictionary, option := {}) -> int:
 	return int(hours_at(j, 10) * FERDI_RATE * (1.5 if needs_mounts(option) else 1.0))
 
 func start(j: Dictionary, option: Dictionary, ferdi := false) -> bool:
+	if j.kind == "livery": # it may have changed since the button was made
+		option = options(j)[0]
+		if not option.layers:
+			return false
 	var price: int = int(option.get("price", 0)) + extra_cost(option) + (labour(j, option) if ferdi else 0)
 	if data.cash < price or is_done(j) or not data.working.is_empty() or (not ferdi and blocked(j)) or (j.has("requires") and not has(j.requires)):
 		return false
@@ -1554,6 +1639,9 @@ func _complete() -> Dictionary:
 			data.parts[j.slot] = part
 			for panel in j.get("bare", []): # carbon stays black until you paint it
 				data.paint.erase(panel)
+				_peel(panel)
+			if j.id in ["fbumper", "rbumper"]:
+				_peel("bumper_f" if j.id == "fbumper" else "bumper_r")
 			if j.id == "racebox":
 				_reset_gears()
 			if j.id == "swap": # it comes with its own gearbox, unless you have a race gearbox
@@ -1561,7 +1649,7 @@ func _complete() -> Dictionary:
 				if race_box():
 					_reset_gears()
 				else:
-					data.parts.gearbox = part.get("gearbox", {name = "Gearbox of the " + part.name, condition = part.condition, fit = fit})
+					data.parts.gearbox = part.get("gearbox", {name = tr("Gearbox of the %s") % part.name, condition = part.condition, fit = fit})
 				part.erase("gearbox")
 				data.tune.final = e.get("final", base.final_drive)
 			if j.id == "turbo": # it should do something right away
@@ -1583,14 +1671,41 @@ func _complete() -> Dictionary:
 				if panel == "lid" and not has("carbon_lid"): # part of the body, unless it is a carbon one
 					continue
 				data.paint[panel] = {color = option.color, quality = fit, seed = rng.randi() % 1000}
+				_peel(panel)
+			if j.id == "paint_all":
+				data.livery.on = []
+		"livery":
+			data.livery.merge({on = Livery.stuck_on(option.layers, fit, rng), fit = fit, off = []}, true)
 	return {job = j, fit = fit, failed = failed, xp = xp, gained = gained, ferdi = w.ferdi}
+
+## This panel was painted or changed, so the vinyl on it is gone.
+func _peel(panel: String) -> void:
+	if panel not in data.livery.off:
+		data.livery.off.append(panel)
+
+func peel_off() -> void:
+	data.livery.on = []
+	save_game()
+
+func can_have_plate(text: String) -> bool:
+	return text != data.livery.plate and data.cash >= PLATES and not Livery.forbidden([text])
+
+## Your own text on the number plates. Nothing: the old ones.
+func new_plate(text: String) -> bool:
+	text = Livery.letters(text).left(Livery.PLATE).to_upper().strip_edges()
+	if not can_have_plate(text):
+		return false
+	data.cash -= PLATES
+	data.livery.plate = text
+	save_game()
+	return true
 
 ## Puts what is fitted now with your other parts.
 func _take_off(j: Dictionary) -> void:
 	var old: Dictionary = data.parts.get(j.slot, {})
 	if j.id == "wheels" and not old: # the wheels it came with
 		var stock: int = size_of(cars[data.model].tire).inch
-		old = {name = "Stock wheels, %d inch" % stock, style = cars[data.model].rim, inch = stock, condition = 60.0, fit = 100.0, new_price = 60, photo = "rim:%s:%d" % [cars[data.model].rim, stock]}
+		old = {name = tr("Stock wheels, %d inch") % stock, style = cars[data.model].rim, inch = stock, condition = 60.0, fit = 100.0, new_price = 60, photo = "rim:%s:%d" % [cars[data.model].rim, stock]}
 	if not old:
 		return
 	data.next_uid += 1
@@ -1598,7 +1713,7 @@ func _take_off(j: Dictionary) -> void:
 	if j.id == "swap": # the engine it was built with, or the one you put in before
 		var e: Dictionary = engines.get(old.get("engine", ""), {})
 		old.merge({engine = "", model = data.model, new_price = int(e.get("price", cars[data.model].price * 0.2)), photo = e.get("photo", "engine_6" if base.cylinders > 4 else "engine_4t" if base.diesel else "engine_4")})
-		old.gearbox = data.parts.gearbox if not race_box() else {name = "Gearbox of the " + old.get("name", "old engine"), condition = 60.0, fit = 100.0}
+		old.gearbox = data.parts.gearbox if not race_box() else {name = tr("Gearbox of the %s") % old.get("name", tr("old engine")), condition = 60.0, fit = 100.0}
 	if j.id == "tires":
 		old.merge({new_price = 60, photo = "tire:" + old.size})
 	elif j.has("products"):
@@ -1851,12 +1966,12 @@ func risk() -> Dictionary:
 
 func can_race() -> String:
 	if car_away():
-		return "The car is at Ferdi's"
+		return tr("The car is at Ferdi's")
 	if not data.working.is_empty():
-		return "The car is in pieces"
+		return tr("The car is in pieces")
 	for slot in info.slots:
 		if slot != "oil" and data.parts[slot].condition <= 0.0:
-			return "%s: broken" % info.slots[slot]
+			return tr("%s: broken") % info.slots[slot]
 	return ""
 
 ## Free, so you can never get stuck.
@@ -1911,7 +2026,7 @@ func after_race(sim: CarSim, won: bool, run_time: float, failure := {}) -> int:
 	if run_time > 0.0 and (data[record] == 0.0 or run_time < data[record]):
 		data[record] = run_time
 	var harsh := {
-		tires = 1.0 + minf(sim.spin_time, 2.0),
+		tires = 1.0 + minf(sim.spin_time + maxf(sim.heat * 0.2, sim.heat - 1.0), 2.0), # a good burnout costs little, a long one a lot
 		clutch = 1.0 + clampf((sim.launched_at - 4000.0) / 1000.0, 0.0, 2.0),
 		engine = (1.0 + minf(sim.limiter_time, 2.0)) * (2.0 if data.parts.oil.condition < 30.0 else 1.0) * (2.0 if sim.spec.rotary else 1.0) * (1.0 + maxf(data.tune.ignition - 4.0, 0.0) * 0.3 if has("ecu") else 1.0),
 		gearbox = 1.0 + sim.shift_loss * 4.0,
@@ -1933,7 +2048,7 @@ func after_race(sim: CarSim, won: bool, run_time: float, failure := {}) -> int:
 		if part.get("unknown", false) and rng.randf() < 0.5:
 			part.unknown = false
 			if part.fault:
-				data.news.append("Something is wrong with the %s: %s. The seller knew." % [part.name.to_lower(), market.fault_text(part.fault)])
+				data.news.append(tr("Something is wrong with the %s: %s. The seller knew.") % [low(part.name), market.fault_text(part.fault)])
 				if part.fault == "fake":
 					part.merge({name = market.rim_name("replica", int(part.inch)), fault = ""}, true)
 	if failure:
@@ -1948,8 +2063,10 @@ func after_race(sim: CarSim, won: bool, run_time: float, failure := {}) -> int:
 ## A flawless run with this car: {launch, finish, spin, limiter}. Times are without reaction.
 ## turn: {at, grip} when the road changes on the way, see CarSim.
 ## dt: bigger is quicker to work out and a little less exact. The launch is always done in small steps.
-func flawless(s: CarSpec, length := EIGHTH, grip := 1.0, turn := {}, dt := 1.0 / 120.0) -> Dictionary:
+## heat: of the tires, after a burnout
+func flawless(s: CarSpec, length := EIGHTH, grip := 1.0, turn := {}, dt := 1.0 / 120.0, heat := 0.0) -> Dictionary:
 	var sim := CarSim.new(s, grip)
+	sim.heat = heat
 	sim.turn = turn
 	var ai := AiDriver.new(sim, 1.0, RandomNumberGenerator.new())
 	var out := {}

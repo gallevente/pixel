@@ -1,16 +1,16 @@
 ---
 tags: [code]
-lines: 225
+lines: 238
 ---
 # car_sim.gd
 
-`game/race/car_sim.gd`, 225 lines
+`game/race/car_sim.gd`, 238 lines
 
 Straight-line car physics. The player and the AI use exactly the same code. Call step() at a fixed rate; it never looks at the frame rate.
 
 **Uses:** [[Code - car_spec.gd]]
 
-**Used by:** [[Code - ai_driver.gd]] · [[Code - car_view.gd]] · [[Code - game.gd]] · [[Code - garage.gd]] · [[Code - hud.gd]] · [[Code - race.gd]] · [[Code - test_garage.gd]] · [[Code - test_harbour.gd]] · [[Code - test_physics.gd]]
+**Used by:** [[Code - ai_driver.gd]] · [[Code - car_view.gd]] · [[Code - game.gd]] · [[Code - garage.gd]] · [[Code - hud.gd]] · [[Code - race.gd]] · [[Code - test_garage.gd]] · [[Code - test_harbour.gd]] · [[Code - test_pause.gd]] · [[Code - test_physics.gd]]
 
 
 
@@ -20,6 +20,7 @@ Straight-line car physics. The player and the AI use exactly the same code. Call
 |---|---|---|
 |  | `road_rpm()` | Engine speed the wheels would give at this road speed without any slip. |
 |  | `wheel_speed()` | Driven wheels, rad/s |
+|  | `warmth()` | What a burnout does to the grip. Without one nothing changes. |
 |  | `nitro_floor()` | Nitrous below these revs explodes where it shouldn't. Diesels never rev high, so theirs is lower. |
 |  | `half_gas()` | The second gas key. Every car wants different revs on the line, so there it holds exactly those. |
 |  | `boost()` | What the boost gauge shows: bar from the turbo, or vacuum when the throttle closes. Diesels have no throttle to close. |

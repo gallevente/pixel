@@ -1,23 +1,27 @@
 ---
 tags: [code]
-lines: 1995
+lines: 2112
 ---
 # game.gd
 
-`game/game.gd`, 1995 lines
+`game/game.gd`, 2112 lines
 
 Everything that happens outside a race: money, clock, skills, jobs, wear and saving. Loaded once as the global "Game". No graphics here, so it can be tested on its own.
 
-**Uses:** [[Code - ai_driver.gd]] · [[Code - car_sim.gd]] · [[Code - car_spec.gd]] · [[Code - market.gd]]
+**Uses:** [[Code - ai_driver.gd]] · [[Code - car_sim.gd]] · [[Code - car_spec.gd]] · [[Code - livery.gd]] · [[Code - market.gd]]
 
-**Used by:** [[Code - car_view.gd]] · [[Code - garage.gd]] · [[Code - market.gd]] · [[Code - menu.gd]] · [[Code - phone.gd]] · [[Code - photo_booth.gd]] · [[Code - race.gd]] · [[Code - street.gd]] · [[Code - talk.gd]]
+**Used by:** [[Code - board.gd]] · [[Code - car_view.gd]] · [[Code - garage.gd]] · [[Code - market.gd]] · [[Code - menu.gd]] · [[Code - phone.gd]] · [[Code - photo.gd]] · [[Code - photo_booth.gd]] · [[Code - pixel_view.gd]] · [[Code - race.gd]] · [[Code - street.gd]] · [[Code - talk.gd]] · [[Code - vinyl.gd]]
 
-**Reads:** `data/<car>.json`, `data/<car>.tres`, `data/cars.json`, `data/engines.json`, `data/garage.json`, `data/lids.json`, `data/tires.json`, `data/variants.json`, `data/voices.json`, see [[Data files]]
+**Reads:** `data/<car>.json`, `data/<car>.tres`, see [[Data files]]
 
 ## What is in it
 
 | Part | Function | What it does |
 |---|---|---|
+|  | `_read_data()` | Everything in data/, in the language of the game. |
+|  | `_in_our_language()` | The data files are in English, and text/de.po knows the German for every line in them. Ids are single words in small letters, so they stay as they are, and a country is the key to its ports. |
+|  | `_rename_things()` | What you own got its name in the language you had at the time. Messages and most ads stay as they are, they are gone in a few days. |
+|  | `low()` | Small letters, for the middle of a sentence. German nouns keep their capital, and these are the only words that aren't nouns. |
 |  | `_add_district()` | One long Board: the next district goes on where the last one stopped. |
 |  | `_notification()` | A phone's back button does what Escape does, and a call in the middle of a race pauses it. |
 | Sound and settings | `play()` | Plays one of the sounds in game/sounds. |
@@ -104,6 +108,8 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | What fits what | `blocked()` | Empty when you can do it yourself, otherwise the reason why not. |
 | What fits what | `rent_tool()` | For one day. A job that takes longer pays again every morning. |
 | What fits what | `work()` | Works until the job is done or the day is over. Returns the result when finished. |
+| What fits what | `_peel()` | This panel was painted or changed, so the vinyl on it is gone. |
+| What fits what | `new_plate()` | Your own text on the number plates. Nothing: the old ones. |
 | What fits what | `_take_off()` | Puts what is fitted now with your other parts. |
 | The car | `worn()` | Share of performance lost to wear. |
 | The car | `_stock()` | duplicate() alone would share the torque curve with the original, so copy it too. |
@@ -121,7 +127,7 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | Wear and risk | `ferdi_patch()` | Free, so you can never get stuck. |
 | Wear and risk | `roll_failure()` | Picks what fails tonight, if anything: {slot, at} with at as a share of the distance. With nitro it only fails if you press the button. |
 | Wear and risk | `after_race()` | Pays out and wears the car. Returns the prize. |
-| Predictions | `flawless()` | A flawless run with this car: {launch, finish, spin, limiter}. Times are without reaction. turn: {at, grip} when the road changes on the way, see CarSim. dt: bigger is quicker to work out and a little less exact. The launch is always done in small steps. |
+| Predictions | `flawless()` | A flawless run with this car: {launch, finish, spin, limiter}. Times are without reaction. turn: {at, grip} when the road changes on the way, see CarSim. dt: bigger is quicker to work out and a little less exact. The launch is always done in small steps. heat: of the tires, after a burnout |
 | Predictions | `auto_tune()` | A safe, good tune. Not the best one: that is left for the player to find. |
 | Predictions | `_safe_boost()` | As much as everything behind the turbo can take. |
 | Predictions | `_safe_shot()` | The same for the nitrous, with the boost as it is. |

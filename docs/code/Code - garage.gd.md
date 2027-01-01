@@ -1,14 +1,14 @@
 ---
 tags: [code]
-lines: 1170
+lines: 1220
 ---
 # garage.gd
 
-`game/garage/garage.gd`, 1170 lines
+`game/garage/garage.gd`, 1220 lines
 
 The driveway: your car on the left, what you can do with it on the right. Drag on the car to look around. All rules live in game.gd; this only shows them.
 
-**Uses:** [[Code - car_sim.gd]] · [[Code - car_view.gd]] · [[Code - game.gd]] · [[Code - hud.gd]] · [[Code - market.gd]] · [[Code - menu.gd]] · [[Code - phone.gd]] · [[Code - pixel_view.gd]] · [[Code - talk.gd]]
+**Uses:** [[Code - car_sim.gd]] · [[Code - car_view.gd]] · [[Code - game.gd]] · [[Code - hud.gd]] · [[Code - market.gd]] · [[Code - menu.gd]] · [[Code - phone.gd]] · [[Code - photo.gd]] · [[Code - pixel_view.gd]] · [[Code - talk.gd]] · [[Code - vinyl.gd]]
 
 Nothing else uses it.
 

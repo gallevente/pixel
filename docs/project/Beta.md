@@ -3,7 +3,11 @@ tags: [project]
 ---
 # Beta
 
-Version 0.5, 1 January 2027: chapters one to three, all 81 engine sounds, real recordings in the workshop. The phone's back button opens the menu, and a call pauses the race. The same two files are on GitHub, on the branch `android-demo`.
+Version 0.10, 1 January 2027: [[Liveries]] and [[Photo mode]], German (see [[Languages]]), race feel in every race (see [[Drag race]]), and the graphics settings of 0.6, now under SETTINGS on the title screen too. Only in `builds` so far, the branch `android-demo` on GitHub still has 0.5.
+
+**What to look at on the phone:** the frame rate in the corner during a race, and the word behind it (low, medium or high). 30 or more on the J6 is the goal. "Jobs" is how many things the phone draws for one picture, "ms" how long its processor needs to order them.
+
+**New in 0.10, please try:** JOBS, Stripes and stickers: does a layer follow your thumb, and can you see what you type above the keyboard? Then the camera button: is the photo in the gallery (Android 10 and newer), and does SHARE open? Tried on a virtual phone with Android 16 on 1 January 2027, not on a real one.
 
 ## Android
 

@@ -5,6 +5,7 @@ class_name EngineSound extends AudioStreamPlayer
 var _loops: AudioStreamPlaybackPolyphonic
 var _ids := PackedInt64Array() ## two per rev point: full gas, pedal up
 var _points: PackedFloat32Array
+var _heard: PackedFloat32Array ## how loud they were last time
 
 func _init(car: CarSpec, sport := false) -> void:
 	stream = AudioStreamPolyphonic.new()
@@ -38,6 +39,9 @@ func rev(rpm: float, work: float) -> void:
 	var revs := maxf(rpm, 200.0)
 	var loud := shares(_points, revs)
 	for i in _points.size():
+		if loud[i] == 0.0 and _heard and _heard[i] == 0.0:
+			continue # silent, and stays so
 		_loops.set_stream_volume(_ids[i * 2], linear_to_db(maxf(loud[i] * sqrt(work), 0.0001)))
 		_loops.set_stream_volume(_ids[i * 2 + 1], linear_to_db(maxf(loud[i] * sqrt(1.0 - work), 0.0001)))
+	_heard = loud
 	pitch_scale = revs / 10000.0

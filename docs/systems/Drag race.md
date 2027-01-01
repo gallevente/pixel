@@ -8,6 +8,7 @@ gdd: "4"
 
 | Phase | What you do | What goes wrong |
 |---|---|---|
+| **Burnout** | Hold the gas until the needle is in the green, or tap READY to skip it | Cold tires grip less, cooked ones too, and cooking wears them out |
 | **Staging** | Hold the revs in the green zone | Too low bogs down, too high spins the tires |
 | **Lights** | Three ambers, half a second apart, then green | Leaving early is a **red light**: you lose, however fast you were |
 | **Launch** | Tap GO, then feed in the gas | Wheelspin. Ease off when GAS turns red |
@@ -18,9 +19,11 @@ gdd: "4"
 
 The 1/8 mile is 201 m, the 1/4 mile 402 m and the 1/2 mile 805 m. In The Blocks [[Ondra]], [[Lars]] and [[Kevin]] race the quarter. In the Industrial zone everybody has their own distance and their own road, see [[Roads]].
 
+**What you see and feel:** a low camera at the start, a flame and a buzz for a perfect shift, and slow motion when both cars cross the line within 0.15 s of each other.
+
 After the line both cars brake, stop and switch off. There are 140 to 382 m of road for that, depending on the distance.
 
-Afterwards the [[Time slip]] shows where you lost time, and the winner takes the place on [[The Board]].
+Afterwards the [[Time slip]] shows where you lost time, and the winner takes the place on [[The Board]], with a spray can.
 
 - You and the rival drive with the same [[Driving physics]]. Rivals only differ in how many mistakes they make: their **skill**, from 0.45 for [[Dominik]] to 0.92 for [[Frau Diesel]].
 - Restarting is free, as decided in [[Decisions]]. See [[Pause menu]].

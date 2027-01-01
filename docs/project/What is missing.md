@@ -5,7 +5,7 @@ tags: [project]
 
 ## To finish the first version
 
-- [ ] Wraps and stickers, see [[Paint jobs]]
+- [x] Stripes, stickers, numbers and text, see [[Liveries]]
 - [x] Strong types that also look the part: their own bumpers, skirts and wing, see [[Body kits]]
 - [ ] Their own factory wheels, see [[Factory types]]
 - [x] Engines that sound like engines, see [[Sounds and music]]
@@ -14,11 +14,20 @@ tags: [project]
 - [ ] The owner's part of [[Store release]]: name, accounts, key, 12 testers
 - [ ] A stranger plays from START to [[Kevin]] without help
 
+## Next, in this order
+
+- [x] Graphics settings for weak phones
+- [x] Race feel in every race, see [[Drag race]]
+- [x] German: letters for the font, room for long words, see [[Languages]]
+- [ ] A native speaker reads the German
+- [x] [[Liveries]] and a [[Photo mode]]
+- [ ] Optional ads and a shop, never between races
+
 ## Planned, not built
 
 - [ ] Nasty surprises during [[Jobs]]
 - [ ] Saved [[Tuning]] presets
-- [ ] Burnout in the [[Drag race]]
+- [x] Burnout in the [[Drag race]]
 - [ ] Expert mode with clutch and gear lever, see [[Controls]]
 - [x] [[Engine swaps]] with a hoist
 - [x] [[Turbos]], half mile races, four [[Roads]]
@@ -32,7 +41,10 @@ tags: [project]
 
 ## Never checked
 
-- [ ] Any phone: speed, thumb reach, text size
+- [ ] Any phone: thumb reach, text size
+- [ ] Beta 0.6 on the Galaxy J6: is it 30 frames a second now? See [[Beta]]
+- [ ] [[Liveries]] and [[Photo mode]] on a real phone: is a layer easy to grab with a thumb?
+- [ ] Photos on an iPhone: do they show up in the Files app?
 - [ ] [[The Harbour]] on a phone: the far side is heavy
 - [ ] Is it fun to bet a car you like? Only a person can tell
 - [ ] The ten Harbour cars next to photos of the real ones, by somebody who knows them

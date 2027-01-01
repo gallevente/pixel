@@ -7,6 +7,7 @@ gdd: "4"
 | | Phone | PC |
 |---|---|---|
 | Gas | Right thumb on the GAS bar, higher is more | **W** or Up: full gas. **S** or Down: exactly the right revs on the start line, half gas after that |
+| Burnout, before the lights | Hold GAS, let go in the green. READY skips it | Hold **W**, **Space** skips it |
 | Launch and shift | Anywhere on the left side | **Space** |
 | One gear down | The small DOWN button next to SHIFT, from second gear on | **A** or Left |
 | Nitrous | The button above SHIFT | **D** or Right |

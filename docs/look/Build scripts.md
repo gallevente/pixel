@@ -24,7 +24,7 @@ Every model, texture, sound and letter is made by a script in `art`. Run it, and
 | `harbour_cars.py` | The ten cars of the Harbour and Brown's Civet '89, used by build_cars.py | The ten cars of the Harbour, from a Toyota you never notice to the one on every bedroom wall. Built by build_cars.py. |
 | `more_cars.py` | The thirteen newer ones, used by build_cars.py | Thirteen more cars, from a two-stroke to a rally legend. Built by build_cars.py, like the first nine. |
 
-Shared toolboxes: `build_recordings.py`, `bumpers.py`, `carkit.py`, `kit.py`, `scenery.py`.
+Shared toolboxes: `build_recordings.py`, `build_stickers.py`, `bumpers.py`, `carkit.py`, `kit.py`, `scenery.py`.
 
 ```powershell
 & D:\blender.exe --background --factory-startup --python D:\pixel\art\build_cars.py

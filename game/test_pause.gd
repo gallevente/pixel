@@ -47,6 +47,13 @@ func button(text: String) -> Button:
 			return b
 	return null
 
+## The full text of the button that starts like this.
+func button_with(start: String) -> String:
+	for b: Button in root.find_children("*", "Button", true, false):
+		if b.text.begins_with(start) and b.is_visible_in_tree():
+			return b.text
+	return start
+
 func click(text: String) -> void:
 	var b := button(text)
 	if not b:
@@ -63,10 +70,12 @@ func picture(name: String) -> void:
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png("%s/%s.png" % [pictures, name])
 
-func start_race() -> void:
+func start_race(on_the_line := true) -> void:
 	change_scene_to_file("res://race/race.tscn")
 	await frames(30)
 	race = current_scene
+	if on_the_line:
+		race._stage()
 
 func _run() -> void:
 	await process_frame
@@ -89,6 +98,29 @@ func _run() -> void:
 	await click("SETTINGS")
 	check(race._menu.find_children("*", "HSlider", true, false).size() == 1 and button("BACK") != null, "settings open inside the menu")
 	await picture("z_settings")
+
+	print("Graphics:")
+	var view: Node = race._view
+	for level in [["AUTO", "LOW", 0], ["LOW", "MEDIUM", 1], ["MEDIUM", "HIGH", 2]]:
+		await click(button_with("GRAPHICS: " + level[0]))
+		check(game.detail() == level[2] and button("GRAPHICS: " + level[1]) != null, "graphics go to %s" % level[1])
+		check(view.sun.shadow_enabled == (level[2] > 0) and view.env.glow_enabled == (level[2] > 0) and get_nodes_in_group("painted light")[0].visible == (level[2] == 0), "and the picture follows at once")
+	await click("GRAPHICS: HIGH")
+	game.settings.auto = 2
+	for late in [0, 2]: # three pictures in a whole second, three times: first one long wait, then all of them long
+		check(game.settings.auto == 2, "one long wait doesn't bother AUTO")
+		view._slow = 0
+		for second in 3:
+			view._since = Time.get_ticks_msec() - 1000
+			view._frames = 2
+			view._late = late
+			view._count(0.5)
+	check(game.settings.auto == (1 if root.has_focus() else 2), "AUTO takes a step down when it stays slow")
+	game.settings.auto = 2
+	var pieces := 0
+	for part: MeshInstance3D in race._player_view.find_children("*", "MeshInstance3D", true, false):
+		pieces += part.mesh.get_surface_count() if part.mesh else 0
+	check(pieces > 4 and pieces < 30, "the car is glued together, %d pieces left" % pieces)
 	await click("BACK")
 	await click("RESUME")
 	check(not paused and not race._menu.visible and race._hud.visible and race.clock > clock, "resume lets it run again")
@@ -117,7 +149,8 @@ func _run() -> void:
 	race._pause()
 	await frames(2)
 	await click("RESTART RACE")
-	check(not paused and race.player.x == 0.0 and race.player.gear == 0 and race.state == race.State.STAGING and not race.foul, "back on the start line")
+	check(not paused and race.player.x == 0.0 and race.player.gear == 0 and race.state == race.State.BURNOUT and not race.foul, "back to the start")
+	race._stage()
 	check(JSON.stringify(game.data) == before, "a restart costs nothing and wears nothing")
 
 	print("Going down a gear:")
@@ -169,10 +202,13 @@ func _run() -> void:
 	check(button("CREDITS") != null, "BACK works while the list is still being built")
 	await click("CREDITS")
 	await picture("z_credits")
-	for i in 30: # a label per drawn frame, so a slow screen takes longer
+	var labels := 0
+	for i in 60: # a label per drawn frame, so a slow screen takes longer: wait until no more come
 		await frames(40)
-		if race._menu.find_children("*", "Label", true, false).size() > Engine.get_copyright_info().size() + 2 * Engine.get_license_info().size():
+		var now: int = race._menu.find_children("*", "Label", true, false).size()
+		if now == labels:
 			break
+		labels = now
 	var page := "".join(race._menu.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text))
 	check("Juan Linietsky" in page and "The above copyright notice and this permission notice shall be included in all copies" in page, "Godot's licence is in the game")
 	var missing := Engine.get_copyright_info().map(func(c: Dictionary) -> String: return c.name).filter(func(n: String) -> bool: return n not in page)
@@ -214,6 +250,66 @@ func _run() -> void:
 	game.propagate_notification(Node.NOTIFICATION_APPLICATION_PAUSED)
 	check(paused and race._menu.visible, "a phone call pauses the race")
 	race._menu.close()
+
+	print("Burnout:")
+	await start_race(false)
+	var me: CarSim = race.player
+	check(race.state == race.State.BURNOUT and race._hud.burnout and me.warmth() == 1.0, "first the tires, then the lights. Cold ones grip as always")
+	race._hud.thumb = 1.0
+	while me.heat < 0.9:
+		await physics_frame
+	check(me.x == 0.0 and me.gear == 0 and me.wheel_speed() > 5.0 and race._hud.lights == 0, "the wheels spin, the car stands, no lights yet")
+	race._hud.thumb = 0.0
+	await frames(60)
+	check(race.state == race.State.STAGING and not race._hud.burnout and me.warmth() > 1.03, "gas off: on to the line, with %d%% more grip" % roundi(me.warmth() * 100.0 - 100.0))
+	me.heat = 2.0
+	check(me.warmth() < 0.97, "cooked tires grip worse")
+	race.restart()
+	check(race.player.heat == 0.0 and race.state == race.State.BURNOUT, "a restart starts with cold tires")
+	race._shift()
+	check(race.state == race.State.STAGING and race.player.gear == 0 and not race.foul, "READY skips it, without a red light")
+
+	print("A close finish:")
+	race._failure = {}
+	race.clock = 0.1
+	race._hud.thumb = 1.0
+	race._shift()
+	await frames(2)
+	for sim: CarSim in [race.player, race.rival]:
+		sim.gear = 3
+		sim.v = 24.0
+		sim.x = race.distance - 20.0
+	race.rival.x -= 1.0
+	while not race._photo and race.state != race.State.DONE:
+		await physics_frame
+	await frames(40)
+	check(Engine.time_scale < 0.5, "slow motion (%.2f)" % Engine.time_scale)
+	race._pause()
+	check(Engine.time_scale == 1.0 and AudioServer.playback_speed_scale == 1.0, "the pause menu is not in slow motion")
+	race._menu.close()
+	for i in 1200:
+		if race.state == race.State.DONE:
+			break
+		await physics_frame
+	var gap: float = race._him.finish - race._me.finish
+	check(race.state == race.State.DONE and gap > 0.0 and gap < 0.15, "won by %.3f s" % gap)
+	check(is_instance_valid(race._board) and not race._hud.visible and game.my_rank() == 50, "the Board comes before the time slip")
+	await frames(40)
+	check(Engine.time_scale == 1.0, "and time runs as always again")
+	await touch(Vector2(200, 200))
+	check(not is_instance_valid(race._board) and race._hud.visible and race.state == race.State.DONE, "a tap skips it, and starts nothing behind it")
+	await touch(Vector2(200, 200), false)
+	race._me.reaction = 0.1
+	var said := []
+	for heat in [0.0, 1.0, 1.6]:
+		race.player.heat = heat
+		said.append(race._advice(0.0, 0.0, 0.0))
+	check("Cold tires" in said[0] and "Clean run" in said[1] and "cooked" in said[2], "the time slip knows how warm the tires were")
+	race._speed(0.25)
+	change_scene_to_file("res://garage/garage.tscn")
+	await frames(20)
+	check(Engine.time_scale == 1.0, "no slow motion in the garage")
+
 	var brand := RegEx.create_from_string("\\b(AMG|WRX|STI|GT-R|Type R|VVTL?-i|VTEC|D-4D|Nismo|Toyota|Honda|Nissan|Subaru|Mazda|Mitsubishi|Suzuki|BMW|Audi|Volkswagen|Porsche|Mercedes|Renault|Dacia|Opel|Alfa|Romeo|Volvo|Lada|Skoda|Fiat|Ford|Pirelli|Michelin|Goodyear|Dunlop|Continental|Hankook|Facebook|YouTube|eBay)\\b")
 	var found := []
 	for file in DirAccess.get_files_at("res://data"):

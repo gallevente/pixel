@@ -30,6 +30,10 @@ theme/custom_font="res://font/pixel.ttf"
 
 pointing/emulate_touch_from_mouse=true
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://text/de.po")
+
 [physics]
 
 common/physics_ticks_per_second=120

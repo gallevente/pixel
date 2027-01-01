@@ -144,6 +144,18 @@ The boost of factory turbos is worked out from their torque per litre, for the g
 
 The time slip is the main teaching tool. It turns "I lost" into "I lost 0.4 s to wheelspin, so lower the tire pressure".
 
+### Race feel
+
+In every race. It was tried against Dominik first, and the user said yes.
+
+- **Burnout.** Hold the gas behind the line, let go when the needle is in the green. Warm tires grip 4% better: 0.05 s over an eighth mile in the first car, 0.2 s in a strong one. Cooked ones lose about as much, and wear the tires up to twice as fast. A good burnout costs only 0.3% of their condition: at first it cost much more, and bots needed twice as many races to get up the Board. READY or no gas skips it. Every rival does one too, a bit short, and gains 0.02 to 0.3 s: whoever skips his own gives that away. On gravel it throws up dust. The time slip compares with a flawless run on warm tires and says when yours were cold or cooked.
+- **Camera.** Low and close at the noses until the start, then it swings back to the side.
+- **Perfect shift.** A flame from the exhaust (soot in a diesel), bigger with more power, the camera jumps closer and the phone buzzes. It also buzzes after a start with the revs in the green.
+- **Close finish.** Slow motion when both cars cross the line within 0.15 s of each other, then the gap in thousandths. It changes nothing about who wins.
+- **The Board.** Taking a place crosses out the old name and sprays YOU over it, before the time slip. A tap skips it.
+
+*Not in it yet:* music, and revving the engine in the garage.
+
 ### Race types
 
 | Type | How it works | What it rewards |
@@ -700,11 +712,26 @@ Sliders like Forza, each with a one-line explanation and a live preview of the e
 |---|---|
 | **Paint** | Solid, metallic, matte, pearl, primer, rust |
 | **Wraps** | Full patterns. Bubbles and creases depend on your skill |
-| **Livery** | Layer editor: shapes, text, numbers and stickers that can be moved, scaled, rotated and coloured. Up to 50 layers per car, mirrored sides |
+| **Livery** | **Built.** Stripes, stickers, numbers and text, dragged right on the car. Up to 12 layers, see below |
 | **Wheels** | Style, size, width, colour |
 | **Body** | Bumpers, skirts, hoods, wings, wide arches, lights, window tint |
 | **Interior** | Seats, steering wheel, shift knob, gauges, roll cage, dashboard junk such as air fresheners and a bobblehead dog |
-| **Extras** | Number plate text, exhaust tips, underglow, exhaust flame colour |
+| **Extras** | Number plate text (**built**, €25, on the CAR page), exhaust tips, underglow, exhaust flame colour |
+
+**Liveries.** Decided by you on 1 January 2027: put it together from layers or start from a ready design, and nobody can make a banned symbol with it. Trying out is free. Putting it on costs €15 and €5 for every layer, takes 5 hours and trains Body, and your Body level decides how it looks: bubbles, creases and crooked numbers as a beginner, like printed at level 10. Ferdi does it decently. Both sides get the same design, and text stays readable on both. A panel that is painted or swapped loses its vinyl. Worth up to 9 points of style, like one piece of a body kit.
+
+**No banned symbols.** The pieces are chosen so that one can't be put together, which is safer than trying to recognise it afterwards:
+
+- Stripes always run right across the car and never end on it. They lean up to 15° and never stand upright next to a lying one. Hooked crosses and runes need short bars that end.
+- 14 stickers of our own, all compact and harmless: a gnome, a dog, a duck, dice, a donut and so on. No crosses, stars, bolts, arrows, skulls or eagles. The smallest is 12 cm.
+- **12 layers instead of the 50 planned before,** four of them texts. Fifty would be enough to draw with.
+- Stripes lie below stickers, and stickers below text, always.
+- Texts have up to 12 letters, and no dashes, bars or slashes. Forbidden words, codes and numbers don't get on the car, also with spaces, doubled letters or digits for letters, and also when two texts next to each other spell one. 88 is not possible as a number, 1988 is. Number plates follow the same rules.
+- Ordinary swearing is allowed. Nothing is sent anywhere, so nobody sees a car unless its owner shows it.
+
+It stops what people usually try. Somebody who spends an evening on it will always find a word the list doesn't know; the list is at the top of `game/livery.gd`. **Online racing would need more:** a button to report a car, and somebody who looks.
+
+**Photo mode.** The camera button in the garage, or TAKE A PHOTO in the pause menu of a race. Everything stands still, a finger walks round the car, two fingers or the slider go closer. In the garage you choose the light: morning, noon, evening or night. The name of the car is on the picture if you like. It is saved with the pictures of the device, on an iPhone in the Files app. SHARE opens Android's own menu. Before Android 10 the gallery would need a permission, there SHARE is the way to keep a picture.
 
 **Body kits.** Every car has four kits, built from that car's own bodywork: 19 pieces per car, 627 in total. Pieces fit only their own car and share its paint, and every piece fits with every other, so people mix them.
 
@@ -1012,7 +1039,7 @@ There are no forced ads. The economy is balanced as if nobody watches any, and n
 
 ### Screen and camera
 
-Landscape only. The race camera follows the player, tilted down about 16°, with slight zoom-out at speed. (25° was tried first, but it hid the buildings.) In the Harbour it is 10°: at 16° the top of the screen is exactly the horizon, so there would be no river and no Buda. Things kilometres away are built half as big and travel along for a part of the way, which makes them look far. The garage camera swings from the nose to the tail along one side of the car, 78° each way; behind the other side there are walls. **TURN CAR** turns the car, so you see that side too, and a job at the back (exhaust, rear bumper, diffuser, wing, boot lid) shows you the back by itself. *Not yet:* close-ups for engine bay and interior.
+Landscape only. The race camera follows the player, tilted down about 16°, with slight zoom-out at speed. It starts low, see "Race feel". (25° was tried first, but it hid the buildings.) In the Harbour it is 10°: at 16° the top of the screen is exactly the horizon, so there would be no river and no Buda. Things kilometres away are built half as big and travel along for a part of the way, which makes them look far. The garage camera swings from the nose to the tail along one side of the car, 78° each way; behind the other side there are walls. **TURN CAR** turns the car, so you see that side too, and a job at the back (exhaust, rear bumper, diffuser, wing, boot lid) shows you the back by itself. *Not yet:* close-ups for engine bay and interior.
 
 ### The first five minutes
 
@@ -1027,7 +1054,8 @@ The goal is that a stranger understands the game without help.
 | Loganov 1.4, an old taxi | €800 | 13.68 s | The strongest, the heaviest and the most worn | Four kinds of white |
 
   This teaches asking, looking and haggling before anything else. The ads are scripted: no hidden faults, nobody leaves you on seen, and a cheeky offer is never an insult. All three can beat Dominik as bought.
-- **Title screen:** start or continue, credits, sound, full screen. It is also the menu during the game. CREDITS holds the short usage policy and every licence that has to come with the game: Godot's and those of the 104 parts it is built from. Godot supplies these texts itself, so they stay right after an update. Starting over keeps a copy of the old save.
+- **Title screen:** start or continue, credits, language, settings. It is also the menu during the game, without the language. CREDITS holds the short usage policy and every licence that has to come with the game: Godot's and those of the 104 parts it is built from. Godot supplies these texts itself, so they stay right after an update. Starting over keeps a copy of the old save.
+- **Languages:** English and German. A German phone starts in German, LANGUAGE on the title screen changes it, also in the middle of a game: the names of your parts change along. Long German words never get a smaller font. They get a shorter word (the tab says SKILLS, not FÄHIGKEITEN) or a second line. Licences and the credits of recordings stay in English.
 - **First two races are coached.** The start lights wait until the revs are in the green. After that the screen says what to do at each moment, with a ring around the control to press. Somebody who does only what it says beats Dominik.
 - **The hint line is a button.** It says who is next, how much time is missing and what helps, and a tap goes there: the Board, a job, or a fitting ad on Makobook that you can afford.
 - **The phone lights up** while there are ads you have not seen today.
@@ -1080,7 +1108,17 @@ At this resolution the silhouette is everything. Check each model at 360 lines b
 ### Technical base
 
 - **Godot 4**, latest stable version, GDScript, Mobile renderer.
-- **Target:** 60 frames per second on a mid-range Android phone.
+- **Target:** 60 frames per second on a mid-range Android phone, a steady 30 on old ones such as the Galaxy J6.
+- **Graphics:** MENU, GRAPHICS. Everything that stands still is glued into big pieces (`PixelView.weld`), on every level, and looks the same as before.
+
+  | Level | What it means |
+  |---|---|
+  | HIGH | The full picture |
+  | MEDIUM | Only cars throw a shadow, less smoothing |
+  | LOW | Light and shadow are painted on the ground, no glow, no smoothing, wet ground shines but doesn't mirror |
+  | AUTO (normal) | Starts on HIGH, on 32-bit phones on LOW. Goes down a step when most pictures are late for three seconds, never up by itself |
+
+  Test builds show the frame rate in the corner. MENU, FRAME RATE switches it off.
 - **Physics:** fixed time step, separate from graphics, so frame rate never changes a result. Ghosts store a recorded run rather than re-simulating it, so they look the same on every phone.
 - **Content as data:** each car, part, seller type and rival is its own data file. New content needs no new code.
 - **Saves:** on the device, with a version number and a backup copy so an update or crash can't destroy progress.
@@ -1122,6 +1160,8 @@ Checked on 15 December 2026. **Installed:** Blender 5.3, Node, Godot 4.8 (in `to
 | Take the store pictures again | `D:\5.3\python\bin\python.exe tools\capture.py shots`. About a minute, into `builds\press` |
 | Film the trailer again | `D:\5.3\python\bin\python.exe tools\capture.py trailer`. A few minutes. The scenes are in `tools\capture.gd` |
 | Build the iPhone app | Push to GitHub, or on github.com/gallevente/pixel: Actions, "iPhone build", "Run workflow". The .ipa is under the finished run, for 14 days. Install it with Sideloadly (section 13, iPhone) |
+| Check that every text has room, in German | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --language de --script res://test_texts.gd`. With `--language en` for English. Opens about 290 screens in half a minute |
+| Check liveries, the forbidden words and photo mode | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_livery.gd` |
 | Check the pause menu and the credits | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_pause.gd` |
 | Rebuild a model | `D:\blender.exe --background --factory-startup --python art\build_cars.py -- gulf` (or `build_kits.py`, `build_wheels.py`, `build_blocks.py`, `build_industrial.py`, `build_harbour.py`, `build_truck.py`, `build_home.py`, `build_warehouse.py`, `build_parts.py`). Trees, people, windows and signs are shared in `scenery.py` |
 | Change tire sizes, brands or rims | Edit `game\data\tires.json`. New sizes also need `build_wheels.py` |
@@ -1132,6 +1172,10 @@ Checked on 15 December 2026. **Installed:** Blender 5.3, Node, Godot 4.8 (in `to
 | Change which types a car is sold as, and how rare they are | Edit `game\data\variants.json` |
 | Change racers, the boss, dialogue, story or weather | Edit `game\data\blocks.json`, `industrial.json` or `harbour.json`. New faces also need `build_people.py` |
 | Change how a surface looks, or Kasia's flames | Edit `art\build_textures.py` and run it like a model script |
+| Forbid a word on cars and number plates, or change a ready design | The lists at the top of `game\livery.gd`, then run its check |
+| Draw a sticker, or add one | `art\build_stickers.py`, run it with Python, and add the name to `STICKERS` in `game\livery.gd` |
+| Change a German text | Edit `game\text\de.po`: `msgid` is the English, `msgstr` the German. Keep every `%s` and `%d` |
+| After changing an English text | `D:\5.3\python\bin\python.exe tools\texts.py`. It puts new texts into `de.po`, throws old ones out and lists what has no German yet |
 | Redraw a letter of the font, or add one | Edit `art\build_font.py`, then run it like a model script |
 | Change a short sound | Edit `art\build_sounds.py` and run it the same way. For a recording: put it in `art\recordings`, say in `art\build_recordings.py` which seconds to take, and name its maker in `LICENSE.md` |
 | Change sellers, ad texts, faults or forum threads | Edit `game\data\makobook.json`, then run the check above |
@@ -1144,8 +1188,8 @@ Two apps, because one with everything in it would be over 100 MB:
 
 | File in `builds` | For | Size |
 |---|---|---|
-| `project-pixel-beta.apk` | Phones from about 2019 on (64-bit) | 79 MB |
-| `project-pixel-beta-old-phones.apk` | Old phones with a 32-bit Android, such as the Galaxy J6. Draws with the simpler OpenGL renderer, because the Vulkan drivers of such phones are weak | 81 MB |
+| `project-pixel-beta.apk` | Phones from about 2019 on (64-bit) | 80 MB |
+| `project-pixel-beta-old-phones.apk` | Old phones with a 32-bit Android, such as the Galaxy J6. Draws with the simpler OpenGL renderer, because the Vulkan drivers of such phones are weak, and starts on LOW graphics | 82 MB |
 
 Android 7 or newer. The wrong one doesn't install: Android only says "App not installed" or that the package is damaged. Both are the presets "Android" and "Android old phones" in `game/export_presets.cfg`. `version/code` has to go up with every beta that is handed out.
 
@@ -1153,7 +1197,7 @@ They are signed with the test key in `tools/android/debug.keystore`. **Before st
 
 ### The stores
 
-Every rule, answer and text is in `docs\project\Store release.md`. In short: the game goes online for nothing, collects nothing and asks for no permissions. Its privacy policy is in the title menu, and `PRIVACY.md` is the same text for the web. The presets *Google Play* and *App Store* in `game/export_presets.cfg` switch the feature `store` on, which takes CHAPTERS out, and leave the test files out. Ads and purchases change the privacy policy, the store answers and the age rating, so they come after the first release. `tools\store_build.ps1` builds the file for Google with the owner's own key.
+Every rule, answer and text is in `docs\project\Store release.md`. In short: the game goes online for nothing, collects nothing and asks for one permission, to make the phone vibrate (Android grants it without a question). Its privacy policy is in the title menu, and `PRIVACY.md` is the same text for the web. The presets *Google Play* and *App Store* in `game/export_presets.cfg` switch the feature `store` on, which takes CHAPTERS out, and leave the test files out. Ads and purchases change the privacy policy, the store answers and the age rating, so they come after the first release. `tools\store_build.ps1` builds the file for Google with the owner's own key.
 
 ### Who may use it
 
@@ -1207,6 +1251,7 @@ Each step ends in something playable. Don't start the next one until its test is
 | **Too much content.** Cars × parts × liveries grows quickly | Shared wheels and engines, strict Blender rules, no more cars than the first seven until the game is proven fun |
 | **Racing gets boring.** Driving in a straight line has limited variety | Step 1 is only about feel. Weather, race types and rival styles add variety |
 | **Tuning scares people off** | Auto-tune, plain explanations, and a time slip that suggests what to change |
+| **Somebody puts a banned symbol on a car** and shows the picture around | The pieces can't make one, and words are checked, see section 10. Checked by `test_livery.gd` |
 | **Losing a car feels unfair** | It is always your own choice, both cars are compared first, the last car is safe, refusing is allowed, and a lost car can be won back |
 | **Won cars flood the player with money** | Every racer bets once, and a won car sells for half. The bot measures it |
 | **Containers look like loot boxes** to stores and parents | Never for real money, clues are always true, and it is an auction with a price you choose |
@@ -1221,7 +1266,7 @@ Each step ends in something playable. Don't start the next one until its test is
 
 1. **Name** of the game.
 2. **The clock:** is 12 working hours a day plus race night right?
-3. **Language:** English only at first, or more languages?
+3. **The German:** written on 1 January 2027, not read by a native speaker yet. The jokes need it most. Which language is next?
 4. **Swearing:** does the game literally say "shitbox"? It can raise the age rating.
 5. **City, characters and bosses:** keep the proposals in section 11, or do you have your own?
 6. **Music style:** for example Eurodance, techno, phonk or hip-hop.

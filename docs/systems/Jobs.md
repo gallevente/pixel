@@ -4,7 +4,7 @@ gdd: "7"
 ---
 # Jobs
 
-37 things you can do to a car. Every job needs a skill level, hours of daylight and sometimes a tool. You do it yourself, or [[Uncle Ferdi]] does it for money.
+38 things you can do to a car. Every job needs a skill level, hours of daylight and sometimes a tool. You do it yourself, or [[Uncle Ferdi]] does it for money.
 
 ![[jobs.png]]
 
@@ -69,6 +69,7 @@ The page starts with your parts: how many you can fit, and how many come tomorro
 
 | Job | Needs | Time | Tool | Video | Part or price | Does |
 |---|---|---|---|---|---|---|
+| **Stripes and stickers**<br>*Vinyl from a roll, a plastic card, and no wind, please.* | Body and paint 0 | 5 h | - | Yes | free | - |
 | **Paint the front door**<br>*Spray cans and confidence.* | Body and paint 0 | 3 h | - | - | free | - |
 | **Paint the hood**<br>*The sun has eaten the old paint.* | Body and paint 0 | 3 h | - | - | free | - |
 | **Paint the bumpers**<br>*Stone chips, scratches and one parking incident.* | Body and paint 1 | 4 h | - | Yes | free | - |

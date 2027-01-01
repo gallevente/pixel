@@ -12,6 +12,9 @@ var river: MeshInstance3D ## only in the Harbour
 var _far := [] ## [node, where, share]: what is kilometres away comes along for a part of the way
 var _traffic := [] ## [node, metres per second, from, to]: cars on road 6, the train and a ship
 
+var _pools := [] ## where lamps shine on the ground, painted for weak phones
+var _parked := [] ## finished meshes of parked cars. A few are enough for a whole street
+
 var _world: Node3D
 var _kits: Array[Node] = []
 var _rng := RandomNumberGenerator.new()
@@ -36,6 +39,7 @@ func _init(world: Node3D, district: String, road: String, length: float) -> void
 		else:
 			_zone(road)
 	_race_things()
+	_world.add_child(PixelView.spots(_pools))
 	for kit in _kits:
 		kit.free()
 
@@ -69,12 +73,23 @@ func _glow(pos: Vector3, color: Color, energy: float, reach: float, parent: Node
 	glow.omni_range = reach
 	glow.distance_fade_enabled = true
 	glow.distance_fade_begin = 45.0
+	glow.add_to_group("lamps")
+	glow.visible = Game.detail() > Game.LOW
 	parent.add_child(glow)
+	var at: Vector3 = pos if parent == _world else parent.position + pos
+	_pools.append([Vector3(at.x, 0.19, at.z), color * clampf(energy / 18.0, 0.08, 0.5), reach * 1.25, reach * 1.1])
 
 func _park(x: float, z: float, turn: float) -> void:
-	var kind: String = Game.market_cars()[_rng.randi() % Game.market_cars().size()]
-	var paints: Array = Game.cars[kind].colors
-	var parked := CarView.new(kind, Game.colors(paints[_rng.randi() % paints.size()]), 0.0)
+	if _parked.size() < 6:
+		var kind: String = Game.market_cars()[_rng.randi() % Game.market_cars().size()]
+		var paints: Array = Game.cars[kind].colors
+		var model := CarView.new(kind, Game.colors(paints[_rng.randi() % paints.size()]), 0.0)
+		_parked.push_front(model.glue(true))
+		model.free()
+	else:
+		_parked.shuffle()
+	var parked := MeshInstance3D.new()
+	parked.mesh = _parked[0]
 	parked.position = Vector3(x, 0.05, z)
 	parked.rotation.y = turn
 	_world.add_child(parked)
@@ -201,7 +216,14 @@ func _river() -> void:
 	river.position = Vector3(_end / 2.0, WATER, -114.0)
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://race/water.gdshader")
-	river.material_override = m
+	if Game.detail() == Game.LOW: # thin enough to see what stands upside down below it
+		var thin := StandardMaterial3D.new()
+		thin.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		thin.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		thin.albedo_color = Color(0.08, 0.13, 0.16, 0.72)
+		river.material_override = thin
+	else:
+		river.material_override = m
 	river.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_world.add_child(river)
 	var x := -42.0

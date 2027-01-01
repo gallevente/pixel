@@ -3,6 +3,7 @@
     D:\\blender.exe --background --factory-startup --python D:\\pixel\\art\\build_font.py
 
 Every letter is drawn below, row by row from the top. Rows 1-7 stand on the line, 8 and 9 hang below it.
+Ä, Ö and Ü have 8 rows and begin one higher, in the space between two lines of text.
 Crisp at sizes 10, 20, 30, 40 and 60: one drawn dot becomes 1, 2, 3, 4 or 6 pixels.
 """
 import os
@@ -119,6 +120,16 @@ _ ..... ..... ..... ..... ..... ..... #####
 ▼ ....... ####### .#####. ..###.. ...#... ....... .......
 … ..... ..... ..... ..... ..... ..... #.#.#
 é ...#. ..#.. .###. #...# ##### #.... .###.
+á ...#. ..#.. .###. ....# .#### #...# .####
+ä .#.#. ..... .###. ....# .#### #...# .####
+ö .#.#. ..... .###. #...# #...# #...# .###.
+ü .#.#. ..... #...# #...# #...# #...# .####
+Ä #...# ..... .###. #...# ##### #...# #...# #...#
+Ö #...# ..... .###. #...# #...# #...# #...# .###.
+Ü #...# ..... #...# #...# #...# #...# #...# .###.
+ß .##.. #..#. #..#. #.#.. #..#. #..#. #.##.
+„ ... ... ... ... ... ... #.# #.# #.#
+“ #.# #.# #.# ... ... ... ...
 """
 
 
@@ -130,7 +141,7 @@ def glyphs():
     return out
 
 
-def outline(rows):
+def outline(rows, top=7):
     """One box per run of dots, clockwise, as TrueType wants it."""
     boxes = []
     for y, row in enumerate(rows):
@@ -142,7 +153,7 @@ def outline(rows):
             start = x
             while x < len(row) and row[x] == "#":
                 x += 1
-            boxes.append((start * DOT, (6 - y) * DOT, x * DOT, (7 - y) * DOT))
+            boxes.append((start * DOT, (top - 1 - y) * DOT, x * DOT, (top - y) * DOT))
     if not boxes:
         return b""
     points = [p for a, b, c, d in boxes for p in ((a, b), (a, d), (c, d), (c, b))]
@@ -161,7 +172,7 @@ def outline(rows):
 def build(path):
     art = glyphs()
     chars = sorted(art)
-    shapes = [outline(["#####", "#...#", "#...#", "#...#", "#...#", "#...#", "#####"])] + [outline(art[c]) for c in chars]
+    shapes = [outline(["#####", "#...#", "#...#", "#...#", "#...#", "#...#", "#####"])] + [outline(art[c], 8 if c in "ÄÖÜ" else 7) for c in chars]
     widths = [6 * DOT] + [(max(len(r) for r in art[c]) + 1) * DOT for c in chars]
     count = len(shapes)
     offsets = [0]
@@ -189,7 +200,7 @@ def build(path):
             b"\0" * 10, 0, 0, 0, 0, b"PIXL", 0x40, min(codes), 0xFFFF, UP, -DOWN, 0, UP, DOWN, 1, 0) + struct.pack(">hhHHH", 5 * DOT, 7 * DOT, 0, 32, 0),
         "cmap": cmap,
         "glyf": b"".join(shapes),
-        "head": struct.pack(">IIIIHHQQhhhhHHhhh", 0x10000, 0x10000, 0, 0x5F0F3CF5, 0, EM, 0, 0, 0, -DOWN, 7 * DOT, 7 * DOT, 0, 10, 2, 1, 0),
+        "head": struct.pack(">IIIIHHQQhhhhHHhhh", 0x10000, 0x10000, 0, 0x5F0F3CF5, 0, EM, 0, 0, 0, -DOWN, 7 * DOT, 8 * DOT, 0, 10, 2, 1, 0),
         "hhea": struct.pack(">IhhhHhhhhhhhhhhhH", 0x10000, UP, -DOWN, 0, max(widths), 0, 0, 7 * DOT, 1, 0, 0, 0, 0, 0, 0, 0, count),
         "hmtx": b"".join(struct.pack(">Hh", w, 0) for w in widths),
         "loca": struct.pack(">%dI" % len(offsets), *offsets),

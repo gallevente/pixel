@@ -3,6 +3,8 @@ tags: [project]
 ---
 # Game test
 
+**1 January 2027: as hard as before, with the burnout.** Every rival does one now and gains 0.02 to 0.3 s, and so do you. In the same races with the same mistakes the bot wins exactly as often as before. The first version did make the game slower: a burnout wore the tires so much that they were gone after 7 races instead of 10. Now a good one costs almost nothing. Six bots with the burnout beat [[Giulia]] on day 10 on average, seven without its effects too. All 31 racers were raced with and without a burnout, no errors.
+
 **28 December 2026: nobody waits 58 days for a car any more.** Three bots played all three chapters after the six fixes. No errors, but one got stuck.
 
 | First car | Result |

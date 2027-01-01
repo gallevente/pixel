@@ -16,4 +16,4 @@ How it turns out depends on your Body and paint level ([[Skills]]), the weather 
 
 ![[kasia-flames.png]]
 
-All car paint goes through one shader, `paint.gdshader`, with sky reflections, road dirt, flames and carbon weave. See [[Textures and light]]. Wraps and stickers are next, see [[What is missing]].
+All car paint goes through one shader, `paint.gdshader`, with sky reflections, road dirt, flames and carbon weave. See [[Textures and light]]. Stripes, stickers and text go on top of it: [[Liveries]].

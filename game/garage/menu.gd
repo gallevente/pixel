@@ -13,9 +13,11 @@ The cars, companies and people in it are made up. The danger of racing on real r
 ## The same words as PRIVACY.md, which goes on the web. Both stores want it in both places
 const PRIVACY := "Project Pixel, by gallevente. 1 January 2027.
 
-Project Pixel doesn't collect anything about you. It has no accounts, no ads, nothing to buy and no tracking, it doesn't ask for any permissions, and it never goes online. Nothing is sent to us or shared with anybody.
+Project Pixel doesn't collect anything about you. It has no accounts, no ads, nothing to buy and no tracking, the only thing it asks your phone for is to vibrate, and it never goes online. Nothing is sent to us or shared with anybody.
 
 What you do in the game is saved on your device and nowhere else: your cars, money, races and settings. We can't see it. It stays there until you delete the game, and then it is gone. START OVER keeps a copy of your old game on the device. If you make backups of your whole phone, they can contain it too.
+
+Photos of your car are saved with the pictures on your device, on an iPhone in the Files app. They show the game and nothing else. Nobody gets them unless you share them yourself.
 
 The store you got the game from may count downloads and crashes and show us the totals, without names. Its own privacy policy covers that.
 
@@ -107,53 +109,54 @@ func _text(text: String, size: int, color: Color, to: Container = _list) -> Labe
 func _main() -> void:
 	_clear()
 	if choices:
-		_button("RESUME", close)
+		_button(tr("RESUME"), close)
 		for c in choices:
 			_button(c[0], func() -> void:
 				close()
 				c[1].call())
-		_button("SETTINGS", _settings)
+		_button(tr("SETTINGS"), _settings)
 		return
 	var d: Dictionary = Game.data
 	if Game.is_fresh():
-		_button("START", close)
+		_button(tr("START"), close)
 	else:
-		_button("CONTINUE   day %d%s" % [d.day, ", number %d" % Game.my_rank() if Game.my_rank() else ""], close)
+		_button(tr("CONTINUE   day %d%s") % [d.day, tr(", number %d") % Game.my_rank() if Game.my_rank() else ""], close)
 		if Game.in_chapter():
-			_button("BACK TO MY OWN GAME", _switch.bind(Game.back_to_own_game))
+			_button(tr("BACK TO MY OWN GAME"), _switch.bind(Game.back_to_own_game))
 		else:
-			_button("START OVER", _ask)
+			_button(tr("START OVER"), _ask)
 	if Game.testing and Game.can_save: # a game that never saves has nothing to come back to
-		_button("CHAPTERS", _chapters)
+		_button(tr("CHAPTERS"), _chapters)
 	var small := HBoxContainer.new()
 	small.add_theme_constant_override("separation", 12)
 	_list.add_child(small)
-	_button("CREDITS", _credits, small).size_flags_horizontal = SIZE_EXPAND_FILL
-	_button("PRIVACY POLICY", _privacy, small).size_flags_horizontal = SIZE_EXPAND_FILL
-	_sound_and_screen(_main)
+	_button(tr("CREDITS"), _credits, small).size_flags_horizontal = SIZE_EXPAND_FILL
+	_button(tr("PRIVACY POLICY"), _privacy, small).size_flags_horizontal = SIZE_EXPAND_FILL
+	_button(tr("LANGUAGE: ENGLISH"), _switch.bind(Game.set_language.bind("de" if Game.settings.language == "en" else "en"))) # only here: in a race it would start again
+	_button(tr("SETTINGS"), _settings)
 	if not OS.has_feature("mobile"):
-		_button("QUIT", func() -> void:
+		_button(tr("QUIT"), func() -> void:
 			Game.save_game()
 			get_tree().quit())
 
 ## For testing: every chapter from a clean start, or on from where you left it.
 func _chapters() -> void:
 	_clear()
-	_text("Chapters", 30, Hud.ORANGE)
-	_text("For testing. Each one is a game of its own with its own save. Your real game waits for you.", 20, Hud.PAPER)
+	_text(tr("Chapters"), 30, Hud.ORANGE)
+	_text(tr("For testing. Each one is a game of its own with its own save. Your real game waits for you."), 20, Hud.PAPER)
 	for i in Game.districts.size():
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 12)
 		_list.add_child(row)
-		var clean := _button("%d. %s: CLEAN START" % [i + 1, Game.districts[i].name.to_upper()], _switch.bind(Game.play_chapter.bind(i + 1, true)), row)
+		var clean := _button(tr("%d. %s: CLEAN START") % [i + 1, Game.districts[i].name.to_upper()], _switch.bind(Game.play_chapter.bind(i + 1, true)), row)
 		clean.size_flags_horizontal = SIZE_EXPAND_FILL
 		var day: int = Game.chapter_day(i + 1)
 		if day:
-			_button("GO ON: DAY %d" % day, _switch.bind(Game.play_chapter.bind(i + 1, false)), row)
-	_button("BACK", _main)
+			_button(tr("GO ON: DAY %d") % day, _switch.bind(Game.play_chapter.bind(i + 1, false)), row)
+	_button(tr("BACK"), _main)
 
 func _privacy() -> void:
-	_text(PRIVACY, 20, Hud.PAPER, _page("Privacy policy"))
+	_text(tr(PRIVACY), 20, Hud.PAPER, _page(tr("Privacy policy")))
 
 ## An empty page that scrolls, with a way back.
 func _page(title: String) -> VBoxContainer:
@@ -167,25 +170,25 @@ func _page(title: String) -> VBoxContainer:
 	page.size_flags_horizontal = SIZE_EXPAND_FILL
 	page.add_theme_constant_override("separation", 12)
 	scroll.add_child(page)
-	_button("BACK", _main)
+	_button(tr("BACK"), _main)
 	return page
 
 ## Who made it, and the licences that have to come with every copy. Godot knows its own, and those of all it is built from.
 func _credits() -> void:
-	var page := _page("Credits")
-	_text(CREDITS, 20, Hud.PAPER, page)
-	_text("Recordings", 20, Hud.ORANGE, page)
+	var page := _page(tr("Credits"))
+	_text(tr(CREDITS), 20, Hud.PAPER, page)
+	_text(tr("Recordings"), 20, Hud.ORANGE, page)
 	_text(RECORDINGS, 20, Hud.PAPER, page)
-	_text("Made with the Godot Engine", 20, Hud.ORANGE, page)
+	_text(tr("Made with the Godot Engine"), 20, Hud.ORANGE, page)
 	_text(_flow(Engine.get_license_text()), 20, Hud.PAPER, page)
-	_text("Godot is built with", 20, Hud.ORANGE, page)
+	_text(tr("Godot is built with"), 20, Hud.ORANGE, page)
 	# the rest is over a hundred screens long. One piece per frame, or an old phone would stand still for seconds.
 	for part: Dictionary in Engine.get_copyright_info():
 		var lines := PackedStringArray([part.name])
 		for p: Dictionary in part.parts:
 			for c: String in p.copyright:
 				lines.append("(c) " + c)
-			lines.append("Licence: " + p.license)
+			lines.append(tr("Licence: ") + p.license)
 		_text("\n".join(lines), 20, GREY, page)
 		await get_tree().process_frame
 		if not is_instance_valid(page): return # somebody pressed BACK
@@ -206,33 +209,41 @@ func _switch(to: Callable) -> void:
 
 func _settings() -> void:
 	_clear()
-	_text("Settings", 30, Hud.ORANGE)
+	_text(tr("Settings"), 30, Hud.ORANGE)
 	_sound_and_screen(_settings)
-	_button("BACK", _main)
+	_button(tr("BACK"), _main)
 
 ## redraw: the page to build again after a change.
 func _sound_and_screen(redraw: Callable) -> void:
-	var label := _text("Sound: %d%%" % Game.settings.volume, 20, Hud.PAPER)
+	var label := _text(tr("Sound: %d%%") % Game.settings.volume, 20, Hud.PAPER)
 	var slider := HSlider.new()
 	slider.step = 5
 	slider.value = Game.settings.volume
 	slider.custom_minimum_size.y = 44
 	slider.value_changed.connect(func(v: float) -> void:
-		label.text = "Sound: %d%%" % v
+		label.text = tr("Sound: %d%%") % v
 		Game.set_setting("volume", v))
 	slider.drag_ended.connect(func(_changed: bool) -> void: Game.play("ping"))
 	_list.add_child(slider)
+	var names := [tr("LOW"), tr("MEDIUM"), tr("HIGH")]
+	_button(tr("GRAPHICS: %s") % (names[Game.settings.graphics] if Game.settings.graphics != Game.AUTO else tr("AUTO (%s)") % names[Game.detail()]), func() -> void:
+		Game.set_setting("graphics", wrapi(Game.settings.graphics + 1, Game.AUTO, Game.HIGH + 1))
+		redraw.call())
+	if Game.testing:
+		_button(tr("FRAME RATE: %s") % (tr("ON") if Game.settings.frame_rate else tr("OFF")), func() -> void:
+			Game.set_setting("frame_rate", not Game.settings.frame_rate)
+			redraw.call())
 	if not OS.has_feature("mobile"):
-		_button("FULL SCREEN: %s" % ("ON" if Game.settings.full_screen else "OFF"), func() -> void:
+		_button(tr("FULL SCREEN: %s") % (tr("ON") if Game.settings.full_screen else tr("OFF")), func() -> void:
 			Game.set_setting("full_screen", not Game.settings.full_screen)
 			redraw.call())
 
 func _ask() -> void:
 	_clear()
-	_text("Start over?", 30, Hud.ORANGE)
-	_text("Back to day 1, with €1,000 and no car. A copy of your game from day %d stays on this device." % Game.data.day, 20, Hud.PAPER)
-	_button("NO, KEEP MY GAME", _main)
-	_button("YES, START OVER", func() -> void:
+	_text(tr("Start over?"), 30, Hud.ORANGE)
+	_text(tr("Back to day 1, with €1,000 and no car. A copy of your game from day %d stays on this device.") % Game.data.day, 20, Hud.PAPER)
+	_button(tr("NO, KEEP MY GAME"), _main)
+	_button(tr("YES, START OVER"), func() -> void:
 		Game.start_over()
 		get_tree().reload_current_scene())
 
@@ -256,6 +267,9 @@ static func look() -> Theme:
 	theme.set_color("font_pressed_color", "Button", Hud.INK)
 	theme.set_color("font_disabled_color", "Button", GREY)
 	theme.set_color("font_color", "Label", Hud.PAPER)
+	theme.set_stylebox("normal", "LineEdit", box(Color("14141c"), 3, GREY))
+	theme.set_stylebox("focus", "LineEdit", box(Color(0, 0, 0, 0), 3, Hud.ORANGE))
+	theme.set_color("font_color", "LineEdit", Hud.PAPER)
 	var knob := Image.create(26, 40, false, Image.FORMAT_RGBA8) # big enough for a thumb
 	knob.fill(Hud.INK)
 	knob.fill_rect(Rect2i(3, 3, 20, 34), Hud.ORANGE)

@@ -581,6 +581,10 @@ func screens() -> void:
 	Engine.physics_ticks_per_second *= 12
 	Engine.max_physics_steps_per_frame = 64
 	var ai := AiDriver.new(race.player, 0.95, RandomNumberGenerator.new())
+	race._hud.thumb = 1.0
+	while race.player.heat < 0.9:
+		await physics_frame
+	race._stage()
 	while race.state != race.State.DONE: # drive it, with the button
 		await physics_frame
 		var sim: CarSim = race.player
@@ -783,6 +787,7 @@ func after_the_finish() -> void:
 	change_scene_to_file("res://race/race.tscn")
 	await frames(5)
 	var race := current_scene
+	race._stage()
 	race.state = race.State.RACING
 	race.clock = 9.0
 	race._me.reaction = 0.2

@@ -39,7 +39,8 @@ Checked against Apple's and Google's own pages on 1 January 2027. Rules change: 
 
 | Question | Answer |
 |---|---|
-| Does the app collect or share data? (Google: Data safety, Apple: App privacy) | No. "Data not collected" |
+| Does the app collect or share data? (Google: Data safety, Apple: App privacy) | No. "Data not collected". Photos of the car stay on the device, and sharing one is up to the player |
+| Can players make or share content? | They can write on their own car and share a photo of it outside the game. Other players never see it in the game, so it isn't "user-generated content" that needs moderation. **Changes with online racing** |
 | Ads? In-app purchases? | No. **Both change as soon as they are built**, and so does the privacy policy |
 | Account or login needed? | No, everything is open from the start |
 | Target age (Google) | 16 and up. In some countries 13 to 15 still counts as children, and then the Families rules apply as well |

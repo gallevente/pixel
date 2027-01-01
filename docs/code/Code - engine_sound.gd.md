@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 43
+lines: 47
 ---
 # engine_sound.gd
 
-`game/race/engine_sound.gd`, 43 lines
+`game/race/engine_sound.gd`, 47 lines
 
 An engine you can rev. Plays the loops from sounds/engines, which art/engines/build.js records out of our own simulator. All loops of an engine turn in step all the time, only their volumes change.
 

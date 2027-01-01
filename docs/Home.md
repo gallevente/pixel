@@ -34,7 +34,7 @@ Chapter three, in progress: [[The Harbour]].
 - **Building:** [[Jobs]] · [[Skills]] · [[Tools]] · [[Engine swaps]] · [[Turbos]] · [[Nitrous]] · [[Tuning]] · [[Wear and risk]] · [[Places]] · [[Warehouse]] · [[Two-post lift]]
 - **Trading:** [[Makobook]] · [[Factory types]] · [[Sellers]] · [[Hidden faults]] · [[Tunershop]] · [[ShitboxForum]]
 - **Looks:** [[Paint jobs]] · [[Body kits]] · [[Wheels]] · [[Tires]] · [[Style and crowd]]
-- **Getting ahead:** [[Core loop]] · [[Economy]] · [[Making money]] · [[The Board]] · [[Story]] · [[First five minutes]] · [[Hints]]
+- **Getting ahead:** [[Core loop]] · [[Economy]] · [[Making money]] · [[The Board]] · [[Story]] · [[First five minutes]] · [[Hints]] · [[Languages]] · [[Liveries]] · [[Photo mode]]
 
 ## Who and what
 

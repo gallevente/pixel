@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 828
+lines: 833
 ---
 # test_harbour.gd
 
-`game/test_harbour.gd`, 828 lines
+`game/test_harbour.gd`, 833 lines
 
 Run: godot --headless --path game --script res://test_harbour.gd Chapter three: nitrous, reputation, races for cars, Dino, Kostas and Dominik, Brown, containers, carbon and the race gearbox. First the rules, then the same with the real buttons.
 

@@ -399,6 +399,9 @@ func race(i: int) -> bool:
 			r._give_up()
 			break
 		var sim = r.player
+		if r.state == r.State.BURNOUT:
+			r._hud.thumb = 1.0 if sim.heat < 0.85 else 0.0
+			continue
 		if sim.gear == 0:
 			r._hud.thumb = inverse_lerp(sim.spec.idle, sim.spec.limiter, ai._launch_rpm)
 			if r.clock >= ai.reaction:
