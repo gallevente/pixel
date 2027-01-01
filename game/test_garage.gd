@@ -676,6 +676,13 @@ func later() -> void:
 	game.start(swap, back)
 	while not game.work(): game.sleep()
 	check(game.engine_of().is_empty() and absf(time() - slow) < 0.6, "you can put it back")
+	game.data.tools.append("hoist") # bought, after renting it twice
+	var rented: int = game.data.rented.hoist
+	bolt = m.build({job = "swap", engine = "opal18"}, 70.0)
+	game.data.stash = [bolt]
+	check(game.start(swap, bolt), "once more, with a hoist of your own")
+	while not game.work(): game.sleep()
+	check(game.data.day > rented and game.data.rented.hoist == rented, "and nobody asks rent for that")
 
 	fresh()
 	game.data.progress = zone
@@ -1021,6 +1028,23 @@ func later() -> void:
 	game.new_game()
 	game.load_game()
 	check(game.data.cash == 4321, "and has its own backup")
+	var mine: Dictionary = game.data.duplicate(true)
+	var old_car := func() -> Dictionary: # as beta 0.5 saved them
+		var c: Dictionary = game.make_car("trabent", "")
+		c.erase("livery")
+		return c
+	game.data.garage = [old_car.call()]
+	game.data.stakes = {kevin = old_car.call()}
+	game.data.lost = {kevin = [old_car.call()]}
+	game.data.selling = [{item = m.car_item(old_car.call()), how = m.ASKS.keys()[0], price = 100}]
+	game.data.ads[0].item = m.car_item(old_car.call())
+	game.data.lots = {day = 1, went = false, list = [{items = [m.car_item(old_car.call())]}]}
+	game.save_game()
+	game.load_game()
+	var all_cars: Array = game._every_car()
+	check(all_cars.size() >= 7 and all_cars.all(func(c: Dictionary) -> bool: return c.has_all(game.CAR_KEYS)), "all %d cars of an older save get what was added since, wherever they stand" % all_cars.size())
+	check(game.spec_of(game.data.lost.kevin[0]).mass > 500.0, "so racing for a car you lost back then works")
+	game.data = mine
 	print("Chapters:")
 	game.own_slot = "selftest"
 	game.save_game()

@@ -355,12 +355,12 @@ func _process(dt: float) -> void:
 		_rain.position = camera.position - camera.basis.z * 11.0 + Vector3(0, 3.0, 0)
 		_rain.rotation.y = camera.rotation.y # keeps drops away from the lens
 
-## Every pixel of the picture becomes a block of exactly 2 by 2, 3 by 3 or more. Uneven blocks shimmer when things move.
 ## What lies under a point of the screen: [where the camera looks from, in which direction].
 func ray(at: Vector2) -> Array:
 	at *= Vector2(_view.size) / _screen.size
 	return [camera.project_ray_origin(at), camera.project_ray_normal(at)]
 
+## Every pixel of the picture becomes a block of exactly 2 by 2, 3 by 3 or more. Uneven blocks shimmer when things move.
 func _fit() -> void:
 	var win := get_tree().root.size
 	var block := maxi(roundi(win.y / float(LINES)), 1)

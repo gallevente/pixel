@@ -1,16 +1,16 @@
 ---
 tags: [code]
-lines: 364
+lines: 372
 ---
 # hud.gd
 
-`game/race/hud.gd`, 364 lines
+`game/race/hud.gd`, 372 lines
 
 Dials, lights, touch controls and the time slip. Draws at full screen resolution.
 
 **Uses:** [[Code - car_sim.gd]]
 
-**Used by:** [[Code - board.gd]] · [[Code - garage.gd]] · [[Code - menu.gd]] · [[Code - photo.gd]] · [[Code - race.gd]]
+**Used by:** [[Code - board.gd]] · [[Code - garage.gd]] · [[Code - menu.gd]] · [[Code - phone.gd]] · [[Code - photo.gd]] · [[Code - race.gd]] · [[Code - talk.gd]]
 
 
 
@@ -27,6 +27,7 @@ Dials, lights, touch controls and the time slip. Draws at full screen resolution
 |  | `_up_light()` | Green when it is time for the next gear, red when it is late. |
 |  | `_down_light()` | Orange when the engine is far below its power and the gear below would pull harder. |
 |  | `_draw_dash()` | Two round dials like in an old hatchback, the gear between them, and a boost gauge on top if there is a turbo. |
+|  | `_top_revs()` | The scales of the two big dials. Their marks and their needles both go by these. |
 |  | `_draw_needles()` | What moves on the dashboard. |
 
 Back to [[Architecture]] or [[Code files]].

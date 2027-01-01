@@ -8,12 +8,12 @@ const PARTS := preload("res://models/parts.glb")
 const PANEL_WIDTH := Menu.WIDTH
 const TABS := ["JOBS", "TUNE", "CAR", "SKILLS", "RACE"]
 const PHONE_TAB := 5
-const INK := Color("14141c")
-const PAPER := Color("e8e2d0")
-const ORANGE := Color("f0a03c")
-const RED := Color("e0403a")
-const GREEN := Color("58c060")
-const GREY := Color("9a98a0")
+const INK := Hud.INK
+const PAPER := Hud.PAPER
+const ORANGE := Hud.ORANGE
+const RED := Hud.RED
+const GREEN := Hud.GREEN
+const GREY := Menu.GREY
 const AT_THE_BACK := ["exhaust", "rbumper", "diffuser", "wing", "carbon_lid"] ## jobs you want to see from behind
 
 var _view := PixelView.new()
@@ -950,7 +950,7 @@ func _page_skills() -> void:
 			refresh()
 			if gained:
 				Game.play("level")
-				say(tr("Level up!"), [tr("%s is now level %d.") % [Game.info.skills[skill], Game.level(skill)]], Color("2f7a3a")),
+				say(tr("Level up!"), [tr("%s is now level %d.") % [Game.info.skills[skill], Game.level(skill)]], Hud.GOOD),
 			Game.hours_left() >= 6.0 and not _busy)
 	add_text(tr("Ferdi doesn't pay. \"You want money? Then race, or look at your phone. Here you learn something.\""), 20, PAPER)
 	add_text(tr("Every level makes you faster and tidier. Jobs on your own car count too, once a day each. Videos double what you learn."), 20, GREY)
@@ -1065,7 +1065,7 @@ func _offer_keys() -> void:
 		INK, [[tr("PUT YOUR KEYS DOWN"), _really], [tr("NOT TONIGHT"), func() -> void: pass]])
 
 func _really() -> void:
-	say(tr("Really?"), [tr("One try. No restart."), tr("A red light, a breakdown, going home or closing the game: all of that counts as lost.")], Color("b03028"),
+	say(tr("Really?"), [tr("One try. No restart."), tr("A red light, a breakdown, going home or closing the game: all of that counts as lost.")], Hud.BAD,
 		[[tr("RACE FOR THE CARS"), func() -> void:
 			Game.put_keys_down()
 			_go_racing()], [tr("TAKE THEM BACK"), func() -> void: pass]])
@@ -1077,7 +1077,7 @@ func _after_bet() -> void:
 	if bet.state == "racing":
 		Game.rival = int(bet.i)
 		Game.after_race(CarSim.new(Game.spec()), false, 0.0)
-		say(tr("You left"), [tr("Two keys on the crate, and only one driver. That counts as lost.")], Color("b03028"), [[tr("OH"), _lost_keys.bind(who)]])
+		say(tr("You left"), [tr("Two keys on the crate, and only one driver. That counts as lost.")], Hud.BAD, [[tr("OH"), _lost_keys.bind(who)]])
 	elif bet.state == "won":
 		_won_keys(who)
 	else:
@@ -1102,7 +1102,7 @@ func _fathers_car(car: Dictionary) -> void:
 		return _take_or_sell(car)
 	await _talk.play(Game.district.scenes.dominik_asks)
 	say(tr("Dominik's father's car"), [tr("The %s. Dominik's father raced it, then Dominik lost it. Now it's yours.") % Game.car_name(car),
-		tr("Give it back, and you have a friend. Keep it, and everybody here sees you keep it: reputation %d becomes %d.") % [Game.data.rep, maxi(int(Game.data.rep) - 30, 0)],
+		tr("Give it back, and you have a friend. Keep it, and everybody here sees you keep it: reputation %d becomes %d.") % [Game.data.rep, maxi(int(Game.data.rep) - Game.KEPT_JUNIOR, 0)],
 		tr("You can still give it back later, as long as you own it.")], INK,
 		[[tr("GIVE IT BACK"), func() -> void:
 			Game.hand_to_dominik()
@@ -1114,22 +1114,21 @@ func _fathers_car(car: Dictionary) -> void:
 			_take_or_sell(car)]])
 
 func _take_or_sell(car: Dictionary) -> void:
-	var half := Market.round_price(Game.car_value(car) * 0.5)
 	var room: bool = Game.market.room_for_car()
-	var choices := [[tr("SELL IT ON THE QUAY   €%d") % half, func() -> void:
+	var choices := [[tr("SELL IT ON THE QUAY   €%d") % Game.quay_price(car), func() -> void:
 		Game.take_prize(false)
 		_settled()]]
 	if room:
 		choices.push_front([tr("TAKE IT HOME"), func() -> void:
 			Game.take_prize(true)
 			_settled()])
-	say(tr("Both keys are yours"), ["%s." % _car_text(car), tr("Home with it, or sell it here and now? Everybody knows whose it was, so it only brings half.") if room else tr("There is no room at home, so it has to go here and now. Everybody knows whose it was, so it only brings half.")], Color("2f7a3a"), choices)
+	say(tr("Both keys are yours"), ["%s." % _car_text(car), tr("Home with it, or sell it here and now? Everybody knows whose it was, so it only brings half.") if room else tr("There is no room at home, so it has to go here and now. Everybody knows whose it was, so it only brings half.")], Hud.GOOD, choices)
 
 func _lost_keys(who: Dictionary) -> void:
 	say(tr("%s holds out a hand") % who.name, [
 		tr("The %s, with everything on it. That was the deal.") % Game.car_name(),
 		tr("Pay, and people respect you. You can try to win it back."),
-		tr("Refuse, and you keep the car. But nobody here forgets it: reputation %d becomes %d.") % [Game.data.rep, maxi(int(Game.data.rep) - 35, 0)]], Color("b03028"),
+		tr("Refuse, and you keep the car. But nobody here forgets it: reputation %d becomes %d.") % [Game.data.rep, maxi(int(Game.data.rep) - Game.WELSHED, 0)]], Hud.BAD,
 		[[tr("HAND OVER THE KEYS"), func() -> void:
 			Game.settle(true)
 			await _talk.play(who.get("takes", []))
@@ -1205,7 +1204,7 @@ func _work() -> void:
 	var color := INK
 	if j.kind != "remove" and not j.get("simple", false) and j.kind != "practice":
 		title = Game.fit_word(result.fit)
-		color = Color("b03028") if result.fit < 35.0 else Color("a8761c") if result.fit < 65.0 else Color("2f7a3a")
+		color = Hud.BAD if result.fit < 35.0 else Hud.FAIR if result.fit < 65.0 else Hud.GOOD
 		lines.append({Horrible = tr("It's on. Best seen from far away, at night."), Decent = tr("Not bad. Nobody will notice from three metres."), Clean = tr("That looks properly tidy."), Perfect = tr("Better than the factory did it.")}[title])
 	if result.failed:
 		lines.append(tr("Something slipped and the part took damage."))

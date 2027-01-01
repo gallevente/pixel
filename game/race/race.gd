@@ -18,7 +18,7 @@ var player: CarSim
 var rival: CarSim
 var clock := 0.0 ## seconds since green; negative while the lights count down
 var foul := false
-var distance := 201.168 ## 1/8, 1/4 or 1/2 mile
+var distance: float ## 1/8, 1/4 or 1/2 mile, in metres
 
 var _ai: AiDriver
 var _ideal := {} ## splits of a flawless run, for "where you lost time"
@@ -28,7 +28,6 @@ var _foe: Dictionary ## tonight's rival, from the file of the district
 var _turn := {} ## the weather changes on the way: {at = minute of the night, to = kind, x = metres from the start}
 var _failure := {} ## what breaks in this run, if anything
 var _broken := false
-var _last_shift := 0
 var _shifts: Array[String] = []
 var _message_time := 0.0
 var _rng := RandomNumberGenerator.new()
@@ -196,11 +195,11 @@ func _burn(dt: float) -> void:
 	_burnt += dt
 	_idle = 0.0 if player.burning() else _idle + dt
 	if _coach:
-		_hud.point = "gas" if player.heat < 0.7 else ""
+		_hud.point = "gas" if player.heat < CarSim.WARM else ""
 	rival.throttle = 0.8 if _burnt > 0.4 and _burnt < 1.9 else 0.0 # a bit short, as always
 	player.step(dt)
 	rival.step(dt)
-	if player.heat >= 2.0 or _idle > 0.3 and player.heat > 0.1 or _idle > 3.0 and not _coach:
+	if player.heat >= CarSim.COOKED or _idle > 0.3 and player.heat > 0.1 or _idle > 3.0 and not _coach:
 		_stage()
 
 ## On to the line, and the lights.
@@ -212,7 +211,7 @@ func _stage() -> void:
 	player.line_lock = false
 	rival.line_lock = false
 	var road := Game.road()
-	_say((tr("Tires too hot. ") if player.heat >= 1.3 else tr("Tires warm. ") if player.heat >= 0.7 else "") + (tr("One try. For the cars") if _keys else tr("Revs in the green, GO on green") if player.surface == 1.0 else tr("%s. Easy on the gas") % road.name if road.has("text") and Game.wetness() < 0.2 else Game.district.weather[Game.sky()].text if Game.sky() != "dry" else tr("The road is still wet")), 60.0)
+	_say((tr("Tires too hot. ") if player.heat >= CarSim.TOO_HOT else tr("Tires warm. ") if player.heat >= CarSim.WARM else "") + (tr("One try. For the cars") if _keys else tr("Revs in the green, GO on green") if player.surface == 1.0 else tr("%s. Easy on the gas") % road.name if road.has("text") and Game.wetness() < 0.2 else Game.district.weather[Game.sky()].text if Game.sky() != "dry" else tr("The road is still wet")), 60.0)
 
 func _physics_process(dt: float) -> void:
 	var key := 1.0 if Input.is_physical_key_pressed(KEY_UP) or Input.is_physical_key_pressed(KEY_W) else player.half_gas() if Input.is_physical_key_pressed(KEY_DOWN) or Input.is_physical_key_pressed(KEY_S) else 0.0
@@ -277,9 +276,9 @@ func _teach(dt: float) -> void:
 	_hud.point = ""
 	if state == State.STAGING and not foul:
 		_hud.point = "gas"
-		if off < -700.0:
+		if off < -CarSim.GOOD_LAUNCH:
 			text = tr("Slide your thumb up the GAS bar") if phone else tr("Hold S, or drag up the GAS bar")
-		elif off > 700.0:
+		elif off > CarSim.GOOD_LAUNCH:
 			text = tr("Too much. Needle in the GREEN")
 		else:
 			_steady += dt
@@ -291,7 +290,7 @@ func _teach(dt: float) -> void:
 		if player.gear < player.spec.gears.size() and player.rpm() > player.spec.shift_rpm(player.gear) - 250.0 and not player.shifting():
 			_hud.point = "go"
 			text = tr("SHIFT NOW!") if phone else tr("SHIFT NOW! (Space)")
-		elif player.slip > 0.25:
+		elif player.spinning():
 			_hud.point = "gas"
 			text = tr("Wheelspin. Less gas!")
 		elif player.throttle < 0.9 and player.v > 6.0:
@@ -380,7 +379,7 @@ func _shift() -> void:
 			_say(tr("RED LIGHT! Too early"), 2.5)
 		else:
 			_say(tr("%.3f reaction") % clock, 1.5)
-			if absf(player.launched_at - player.spec.launch_rpm) < 700.0: # as the green zone says
+			if absf(player.launched_at - player.spec.launch_rpm) < CarSim.GOOD_LAUNCH:
 				Input.vibrate_handheld(70)
 		return
 	var before := player.gear
@@ -449,7 +448,7 @@ func _finish() -> void:
 	_hud.slip_color = Hud.GREEN if won else Hud.RED
 	var pay := [tr("Prize"), "€%d" % prize, tr("crowd: €%d") % Game.crowd if Game.crowd else "", Hud.INK]
 	if _keys:
-		pay = [tr("On the crate"), tr("both keys"), tr("YOURS") if won else tr("gone"), Color("2f7a3a") if won else Color("b03028")]
+		pay = [tr("On the crate"), tr("both keys"), tr("YOURS") if won else tr("gone"), Hud.GOOD if won else Hud.BAD]
 	if out:
 		_hud.slip = [
 			[tr("Broken"), Game.info.slots[_failure.slot], "", Hud.INK],
@@ -466,7 +465,7 @@ func _finish() -> void:
 	var shifts := player.shift_loss + maxf(player.limiter_time - _ideal.limiter, 0.0)
 	var rest := maxf(run_time - _ideal.finish - launch - shifts, 0.0)
 	var loss := func(t: float) -> Array:
-		return ["+%.2f s" % maxf(t, 0.0), Color("2f7a3a") if t < 0.1 else Color("a8761c") if t < 0.3 else Color("b03028")]
+		return ["+%.2f s" % maxf(t, 0.0), Hud.GOOD if t < 0.1 else Hud.FAIR if t < 0.3 else Hud.BAD]
 	var rows := [
 		[tr("Reaction"), "%.3f s" % _me.reaction] + loss.call(absf(_me.reaction)),
 		[tr("First 20 m"), "%.2f s" % (_me.launch - _me.reaction)] + loss.call(launch),
@@ -474,7 +473,7 @@ func _finish() -> void:
 		["100 m", "%.2f s" % (_me.hundred - _me.reaction), "", Hud.INK],
 		[tr("%s mile, %.0f km/h") % [Game.mile(), _me.speed], "%.2f s" % run_time] + loss.call(run_time - _ideal.finish),
 		[_foe.name, "%.2f s" % (rival_time - _ai.reaction) if rival_time < INF else tr("still driving"), (tr("%.2f behind") if rival_time > _me.finish else tr("%.2f ahead")) % absf(rival_time - _me.finish) if rival_time < INF else "", Hud.INK],
-		[tr("Your best"), "%.2f s" % Game.data[record_key] if Game.data[record_key] else "-", tr("NEW!") if record else "", Color("2f7a3a")],
+		[tr("Your best"), "%.2f s" % Game.data[record_key] if Game.data[record_key] else "-", tr("NEW!") if record else "", Hud.GOOD],
 		pay,
 	]
 	_hud.slip = rows
@@ -493,12 +492,11 @@ func _spray() -> void:
 
 ## What they have to say about it, once per person and result.
 func _after_words(won: bool) -> void:
-	var lines: Array = Game.tell(("beaten " if won else "lost to ") + _foe.id, Game.lines_of(_foe, "beaten" if won else "wins"))
-	if lines:
-		if is_instance_valid(_board):
-			await _board.done
-		await get_tree().create_timer(1.6).timeout
-		await _talk.play(lines)
+	if is_instance_valid(_board):
+		await _board.done
+	await get_tree().create_timer(1.6).timeout
+	if state == State.DONE: # somebody was quick with RACE AGAIN: then they say it after another one, not in the middle of it
+		await _talk.play(Game.tell(("beaten " if won else "lost to ") + _foe.id, Game.lines_of(_foe, "beaten" if won else "wins")))
 
 func _advice(launch: float, shifts: float, rest: float) -> String:
 	if player.over_rev > 0.0:
@@ -510,9 +508,9 @@ func _advice(launch: float, shifts: float, rest: float) -> String:
 	var reaction: float = _me.reaction
 	var worst := maxf(maxf(reaction - 0.2, launch), maxf(shifts, rest))
 	if worst < 0.3 and (worst < 0.12 or worst in [launch, rest]): # anything bigger has another reason
-		if player.heat >= 1.3:
+		if player.heat >= CarSim.TOO_HOT:
 			return tr("You cooked the tires. End the burnout while the needle is in the green.")
-		if player.heat < 0.7:
+		if player.heat < CarSim.WARM:
 			return tr("Cold tires. A burnout until the needle is in the green gives you more grip.")
 	if player.backfire > 0.1:
 		return tr("You pressed NITRO at low revs. It bangs, and the engine pays for it. Wait for %d rpm.") % snappedi(int(player.nitro_floor()), 100)

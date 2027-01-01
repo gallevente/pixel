@@ -28,7 +28,8 @@ A 3D world drawn at about 360 lines and scaled up with hard pixels. Add 3D thing
 |  | `mood()` | `sky` is the color near the horizon. Fog takes the same color, so far away things fade into it. |
 |  | `hum()` | Background noise of this place: one of the loops in game/sounds. |
 |  | `rain()` | Rain in front of the camera, wherever it goes. |
-|  | `ray()` | Every pixel of the picture becomes a block of exactly 2 by 2, 3 by 3 or more. Uneven blocks shimmer when things move. What lies under a point of the screen: [where the camera looks from, in which direction]. |
+|  | `ray()` | What lies under a point of the screen: [where the camera looks from, in which direction]. |
+|  | `_fit()` | Every pixel of the picture becomes a block of exactly 2 by 2, 3 by 3 or more. Uneven blocks shimmer when things move. |
 
 Back to [[Architecture]] or [[Code files]].
 

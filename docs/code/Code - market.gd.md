@@ -1,14 +1,14 @@
 ---
 tags: [code]
-lines: 729
+lines: 726
 ---
 # market.gd
 
-`game/market.gd`, 729 lines
+`game/market.gd`, 726 lines
 
 Buying and selling: Makobook ads, haggling, visits, Tunershop orders and the forum. Works on the save game in Game.data. No graphics here. 
 
-**Uses:** [[Code - game.gd]] · [[Code - livery.gd]]
+**Uses:** [[Code - game.gd]]
 
 **Used by:** [[Code - game.gd]] · [[Code - garage.gd]] · [[Code - phone.gd]] · [[Code - test_garage.gd]] · [[Code - test_harbour.gd]]
 

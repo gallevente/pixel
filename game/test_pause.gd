@@ -306,6 +306,12 @@ func _run() -> void:
 		said.append(race._advice(0.0, 0.0, 0.0))
 	check("Cold tires" in said[0] and "Clean run" in said[1] and "cooked" in said[2], "the time slip knows how warm the tires were")
 	race._speed(0.25)
+	race.restart()
+	var talked := false
+	for i in 150: # what they have to say comes 1.6 seconds after the finish
+		await physics_frame
+		talked = talked or race._talk.visible
+	check(race.state != race.State.DONE and not talked and "beaten " + race._foe.id not in game.data.heard, "RACE AGAIN at once: nobody talks over the new race, they say it another time")
 	change_scene_to_file("res://garage/garage.tscn")
 	await frames(20)
 	check(Engine.time_scale == 1.0, "no slow motion in the garage")

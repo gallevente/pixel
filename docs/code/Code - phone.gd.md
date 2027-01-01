@@ -8,7 +8,7 @@ lines: 643
 
 Your phone: Makobook, Tunershop, ShitboxForum and your own parts. Fills the garage's side panel. The rules are in market.gd.
 
-**Uses:** [[Code - game.gd]] · [[Code - market.gd]] · [[Code - photo_booth.gd]]
+**Uses:** [[Code - game.gd]] · [[Code - hud.gd]] · [[Code - market.gd]] · [[Code - menu.gd]] · [[Code - photo_booth.gd]]
 
 **Used by:** [[Code - garage.gd]]
 

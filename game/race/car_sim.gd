@@ -6,6 +6,11 @@ const SUBSTEPS := 5
 const G := 9.81
 const RPM := 60.0 / TAU ## rad/s -> rpm
 const PEAK_SLIP := 0.12
+const WARM := 0.7 ## heat of the tires: from here on they grip best...
+const TOO_HOT := 1.3 ## ...until here...
+const COOKED := 2.0 ## ...and more than this they can't take
+const GOOD_LAUNCH := 700.0 ## rpm a launch can be off the best revs and still be a good one
+const PERFECT := 150.0 ## the same for a perfect shift
 
 var spec: CarSpec
 var surface := 1.0 ## 1.0 = dry asphalt
@@ -35,7 +40,7 @@ var pull := 0.0 ## share of its torque the engine gives right now, which is what
 var parked := false ## stopped for good, with the engine off
 
 var line_lock := false ## before the start: the car stands still, and the driven wheels turn with the gas
-var heat := 0.0 ## of the driven tires: 0 = as they came, 0.7 to 1.3 = just right, 2 = cooked
+var heat := 0.0 ## of the driven tires: 0 = as they came, then WARM, TOO_HOT and COOKED
 
 var _we: float ## engine speed, rad/s
 var _ww := 0.0 ## driven wheel speed, rad/s
@@ -54,8 +59,8 @@ func rpm() -> float:
 	return _we * RPM
 
 ## Engine speed the wheels would give at this road speed without any slip.
-func road_rpm() -> float:
-	return v / spec.wheel_radius * spec.gears[maxi(gear, 1) - 1] * spec.final_drive * RPM
+func road_rpm(in_gear := gear) -> float:
+	return v / spec.wheel_radius * spec.gears[maxi(in_gear, 1) - 1] * spec.final_drive * RPM
 
 ## Driven wheels, rad/s
 func wheel_speed() -> float:
@@ -67,12 +72,15 @@ func on_limiter() -> bool:
 func shifting() -> bool:
 	return _shift_left > 0.0
 
+func spinning() -> bool:
+	return gear > 0 and slip > 0.25
+
 func burning() -> bool:
 	return line_lock and gear == 0 and throttle > 0.3
 
 ## What a burnout does to the grip. Without one nothing changes.
 func warmth() -> float:
-	return 1.0 + 0.04 * (minf(heat / 0.7, 1.0) if heat < 1.3 else lerpf(1.0, -1.0, (heat - 1.3) / 0.7))
+	return 1.0 + 0.04 * (minf(heat / WARM, 1.0) if heat < TOO_HOT else lerpf(1.0, -1.0, (heat - TOO_HOT) / (COOKED - TOO_HOT)))
 
 ## Nitrous below these revs explodes where it shouldn't. Diesels never rev high, so theirs is lower.
 func nitro_floor() -> float:
@@ -94,7 +102,7 @@ func boost() -> float:
 
 ## Engine speed one gear down, at the speed the car has now.
 func down_rpm() -> float:
-	return v / spec.wheel_radius * spec.gears[maxi(gear - 1, 1) - 1] * spec.final_drive * RPM
+	return road_rpm(gear - 1)
 
 ## One gear down. Nobody stops you when you are too fast for it: then the wheels drag the engine past its limiter.
 func shift_down() -> void:
@@ -116,7 +124,7 @@ func shift_up() -> void:
 	if gear >= spec.gears.size() or shifting():
 		return
 	var error := rpm() - spec.shift_rpm(gear)
-	var miss := maxf(absf(error) - 150.0, 0.0)
+	var miss := maxf(absf(error) - PERFECT, 0.0)
 	last_shift = "perfect" if miss == 0.0 else "good" if miss < 300.0 else "early" if error < 0.0 else "late"
 	_shift_left = lerpf(0.22, 0.45, minf(miss / 1200.0, 1.0)) * spec.quick_shift
 	shift_loss += _shift_left - 0.22 * spec.quick_shift
@@ -141,7 +149,7 @@ func step(dt: float) -> void:
 	for i in SUBSTEPS:
 		_substep(dt / SUBSTEPS)
 	if gear > 0:
-		if slip > 0.25:
+		if spinning():
 			spin_time += dt
 		if gear == 1 and rpm() < 1500.0 and throttle > 0.4:
 			bog_time += dt
@@ -161,7 +169,7 @@ func _substep(h: float) -> void:
 		if gear == 0:
 			_ww = move_toward(_ww, _we / spec.gears[0] / spec.final_drive if burning() else 0.0, h * 300.0)
 			if burning():
-				heat = minf(heat + h * 0.55 * throttle, 2.0)
+				heat = minf(heat + h * 0.55 * throttle, COOKED)
 			return
 	var ratio: float = spec.gears[gear - 1] * spec.final_drive
 	var radius := spec.wheel_radius

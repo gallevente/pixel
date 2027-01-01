@@ -267,7 +267,7 @@ static func look() -> Theme:
 	theme.set_color("font_pressed_color", "Button", Hud.INK)
 	theme.set_color("font_disabled_color", "Button", GREY)
 	theme.set_color("font_color", "Label", Hud.PAPER)
-	theme.set_stylebox("normal", "LineEdit", box(Color("14141c"), 3, GREY))
+	theme.set_stylebox("normal", "LineEdit", box(Hud.INK, 3, GREY))
 	theme.set_stylebox("focus", "LineEdit", box(Color(0, 0, 0, 0), 3, Hud.ORANGE))
 	theme.set_color("font_color", "LineEdit", Hud.PAPER)
 	var knob := Image.create(26, 40, false, Image.FORMAT_RGBA8) # big enough for a thumb

@@ -474,7 +474,7 @@ func _process(dt: float) -> void:
 		var powered := drive == CarSpec.Drive.ALL or (i < 2) == (drive == CarSpec.Drive.FRONT)
 		_wheels[i].rotate_x(driven if powered else rolling)
 
-	var spinning := sim.burning() or sim.gear > 0 and sim.slip > 0.25
+	var spinning := sim.burning() or sim.spinning()
 	if sim.line_lock and not _cloud:
 		_burn()
 	if _cloud:

@@ -8,7 +8,7 @@ lines: 103
 
 A short scene: one face and one line at a time. Tap or press Space for the next line, or skip it all.
 
-**Uses:** [[Code - game.gd]] · [[Code - photo_booth.gd]]
+**Uses:** [[Code - game.gd]] · [[Code - hud.gd]] · [[Code - photo_booth.gd]]
 
 **Used by:** [[Code - garage.gd]] · [[Code - race.gd]]
 

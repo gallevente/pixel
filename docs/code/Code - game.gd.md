@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 2112
+lines: 2145
 ---
 # game.gd
 
-`game/game.gd`, 2112 lines
+`game/game.gd`, 2145 lines
 
 Everything that happens outside a race: money, clock, skills, jobs, wear and saving. Loaded once as the global "Game". No graphics here, so it can be tested on its own.
 
@@ -18,6 +18,7 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 
 | Part | Function | What it does |
 |---|---|---|
+|  | `blank_car()` | A car with nothing on it yet. The car you are working on lives directly in `data`, the others wait in data.garage with the same keys. Something new that belongs to a car goes in here, and nowhere else: older saves get it from here too. |
 |  | `_read_data()` | Everything in data/, in the language of the game. |
 |  | `_in_our_language()` | The data files are in English, and text/de.po knows the German for every line in them. Ids are single words in small letters, so they stay as they are, and a country is the key to its ports. |
 |  | `_rename_things()` | What you own got its name in the language you had at the time. Messages and most ads stay as they are, they are gone in a few days. |
@@ -33,6 +34,7 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | Sound and settings | `_try_chapter_three()` | The same for the Harbour: the morning after Frau Diesel, with a good car and a second one to bet. |
 | Sound and settings | `is_fresh()` | Nothing has happened in this game yet. |
 | Sound and settings | `start_over()` | A new game. The old one is kept as a copy, under a name that is never used twice. |
+| Cars | `_every_car()` | Every car in the save, wherever it stands: yours, in an ad, on the crate, with somebody who won it, or in a container. |
 | Cars | `make_car()` | A used car in about this condition. An empty color means as modelled, an empty variant the type in its .tres file. |
 | Cars | `_modernize()` | Saves from before tire sizes and fitted body kits. |
 | Types | `trim_of()` | The body kit pieces this type left the factory with, see kit_makes() in market.gd. |
@@ -88,6 +90,7 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | Races for cars, and what people think of you | `stake()` | The car racer i puts up: one they won from you, or their own. |
 | Races for cars, and what people think of you | `_car_of()` | The car of a racer as a real one, with everything that is on it, ready to change hands. |
 | Races for cars, and what people think of you | `spec_of()` | Everything a car of yours can do, also while you are in another one. |
+| Races for cars, and what people think of you | `quay_price()` | Here and now, on the quay: everybody knows whose it was. |
 | Races for cars, and what people think of you | `bet_gap()` | How many seconds you are behind when both drive well, in the cars that would be on the line. Less than zero is good. |
 | Races for cars, and what people think of you | `edge()` | Being just as quick won't do when you get one try and your car is gone if you lose. Measured on Brown's half mile: a good driver loses 1.1 s on a perfect run with rear-wheel drive, a very good one 0.4 s, and with four driven wheels hardly anything. |
 | Races for cars, and what people think of you | `put_keys_down()` | Both keys are on the crate. From here on there is no way back, not even by closing the game. |
@@ -127,7 +130,7 @@ Everything that happens outside a race: money, clock, skills, jobs, wear and sav
 | Wear and risk | `ferdi_patch()` | Free, so you can never get stuck. |
 | Wear and risk | `roll_failure()` | Picks what fails tonight, if anything: {slot, at} with at as a share of the distance. With nitro it only fails if you press the button. |
 | Wear and risk | `after_race()` | Pays out and wears the car. Returns the prize. |
-| Predictions | `flawless()` | A flawless run with this car: {launch, finish, spin, limiter}. Times are without reaction. turn: {at, grip} when the road changes on the way, see CarSim. dt: bigger is quicker to work out and a little less exact. The launch is always done in small steps. heat: of the tires, after a burnout |
+| Predictions | `flawless()` | A flawless run with this car: {launch, finish, spin, limiter}. Times are without reaction. turn: {at, grip} when the road changes on the way, see CarSim. dt: bigger is quicker to work out and a little less exact. The launch is always done in small steps. heat: of the tires, after a burnout Every run is only worked out once: the hint, the TUNE page and the race keep asking about the same ones, and each takes 0.15 s on a PC. |
 | Predictions | `auto_tune()` | A safe, good tune. Not the best one: that is left for the player to find. |
 | Predictions | `_safe_boost()` | As much as everything behind the turbo can take. |
 | Predictions | `_safe_shot()` | The same for the nitrous, with the boost as it is. |

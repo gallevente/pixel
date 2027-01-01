@@ -52,7 +52,7 @@ func _header(title: String, color: Color, slogan: String, back := "home") -> voi
 	g.list.add_child(bar)
 
 ## A list row with a photo, two lines of text and something on the right.
-func _row(picture: TextureRect, title: String, line: String, right: String, action: Callable, right_color := Color("f0a03c"), line_color := Color("9a98a0")) -> Button:
+func _row(picture: TextureRect, title: String, line: String, right: String, action: Callable, right_color := Hud.ORANGE, line_color := Menu.GREY) -> Button:
 	var b: Button = g.add_button("", action)
 	b.custom_minimum_size.y = 84
 	var row := HBoxContainer.new()
@@ -407,8 +407,8 @@ func _page_rims() -> void:
 		if _inch > int(rim.max) or not Game.unlocked(rim):
 			continue
 		var price := _market.rim_price(id, _inch)
-		var weight: float = rim.mass + (_inch - Game.size_of(Game.cars[Game.data.model].tire).inch) * 2.5
-		_row(booth.photo({photo = "rim:%s:%d" % [id, _inch], condition = 100.0, uid = 9}, "stock", Vector2(96, 72)), rim.name, tr("%+d kg   Style +%d") % [weight, rim.style + maxi(_inch - Game.size_of(Game.cars[Game.data.model].tire).inch, 0) * 6], "€%d" % price, func() -> void:
+		var bigger: int = _inch - Game.size_of(Game.cars[Game.data.model].tire).inch
+		_row(booth.photo({photo = "rim:%s:%d" % [id, _inch], condition = 100.0, uid = 9}, "stock", Vector2(96, 72)), rim.name, tr("%+d kg   Style +%d") % [rim.mass + bigger * Game.INCH_KG, rim.style + maxi(bigger, 0) * Game.INCH_STYLE], "€%d" % price, func() -> void:
 			_chosen = {} if _chosen.get("style", "") == id else {job = "wheels", style = id, inch = _inch}
 			g.refresh())
 		if _chosen.get("style", "") == id:
@@ -457,7 +457,7 @@ func _page_work() -> void:
 		g.add_button(tr("DONE FOR TODAY") if w.done else tr("DO IT   %d h   +€%d") % [what.hours, what.pay], func() -> void:
 			if Game.do_gig(w):
 				g.refresh(true) # the hint may have been about money
-				g.say("+€%d" % what.pay, [what.done], Color("2f7a3a")), not w.done and Game.hours_left() >= what.hours)
+				g.say("+€%d" % what.pay, [what.done], Hud.GOOD), not w.done and Game.hours_left() >= what.hours)
 		if not w.done and Game.hours_left() < what.hours:
 			g.add_text(tr("Not enough hours left today."), 20, g.GREY)
 	g.add_text(tr("Two new ones every day."), 20, g.GREY)

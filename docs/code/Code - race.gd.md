@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 577
+lines: 575
 ---
 # race.gd
 
-`game/race/race.gd`, 577 lines
+`game/race/race.gd`, 575 lines
 
 One drag race: the lights, the two cars, the weather and the time slip. The street comes from street.gd. Touch: right thumb = gas (slide up for more), left thumb = GO / shift, and the small button next to it = one gear down. Keyboard: Up or W = full gas, Down or S = launch revs on the line and half gas after that, Space = GO / shift, Left or A = one gear down, Right or D = nitrous, Enter = again, Escape = pause.
 

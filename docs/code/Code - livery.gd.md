@@ -1,16 +1,16 @@
 ---
 tags: [code]
-lines: 343
+lines: 342
 ---
 # livery.gd
 
-`game/livery.gd`, 343 lines
+`game/livery.gd`, 342 lines
 
 Vinyl on a car: up to twelve layers, drawn into one picture that paint.gdshader lays round the body. Upper strip: the side with the nose to the left. Middle: the other side, same design, but with readable text. Below: from above. 
 
 Stands on its own.
 
-**Used by:** [[Code - car_view.gd]] · [[Code - game.gd]] · [[Code - market.gd]] · [[Code - vinyl.gd]]
+**Used by:** [[Code - car_view.gd]] · [[Code - game.gd]] · [[Code - vinyl.gd]]
 
 
 

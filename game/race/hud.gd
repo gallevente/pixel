@@ -14,6 +14,9 @@ const ORANGE := Color("f0a03c")
 const RED := Color("e0403a")
 const GREEN := Color("58c060")
 const BLUE := Color("6c98d8")
+const GOOD := Color("2f7a3a") ## the three for letters on paper, which has to be darker
+const FAIR := Color("a8761c")
+const BAD := Color("b03028")
 const DIM := Color(1, 1, 1, 0.28)
 const FACE := Color("1c1d26") ## of a dial
 const BEZEL := Color("6a6c7a")
@@ -23,7 +26,7 @@ const SWEEP := TAU * 2.0 / 3.0 ## ...and how far it can go
 
 var sim: CarSim
 var rival: CarSim
-var distance := 201.168
+var distance: float ## of this race, in metres
 var lights := 0 ## 0 = dark, 1-3 = ambers on, 4 = green, 5 = red light
 var thumb := 0.0 ## throttle from the touch screen, 0 to 1
 var burnout := false ## the tires get warm: their gauge instead of the lights
@@ -63,7 +66,7 @@ func _process(dt: float) -> void:
 	if sim:
 		var bar := sim.boost()
 		_bar = lerpf(_bar, bar, minf(dt * (7.0 if bar > _bar else 14.0), 1.0))
-		var now := [size, sim, sim.gear, lights, sim.x > 25.0, slip.hash(), slip_title, advice, can_repeat, burnout, message, _up_light(PAPER), _down_light(PAPER), _spinning()]
+		var now := [size, sim, sim.gear, lights, sim.x > 25.0, slip.hash(), slip_title, advice, can_repeat, burnout, message, _up_light(PAPER), _down_light(PAPER), sim.spinning()]
 		if now != _shown:
 			_shown = now
 			_plate.queue_redraw()
@@ -180,7 +183,9 @@ func _tires() -> Rect2:
 func _draw_tires() -> void:
 	var bar := _tires()
 	_plate.draw_rect(Rect2(bar.position - Vector2(14, 38), bar.size + Vector2(28, 50)), INK)
-	for zone in [[0.0, 0.35, BLUE, tr("COLD")], [0.35, 0.65, GREEN, tr("GOOD")], [0.65, 1.0, RED, tr("HOT")]]:
+	var warm := CarSim.WARM / CarSim.COOKED
+	var hot := CarSim.TOO_HOT / CarSim.COOKED
+	for zone in [[0.0, warm, BLUE, tr("COLD")], [warm, hot, GREEN, tr("GOOD")], [hot, 1.0, RED, tr("HOT")]]:
 		var part := Rect2(bar.position.x + bar.size.x * zone[0], bar.position.y, bar.size.x * (zone[1] - zone[0]), bar.size.y)
 		_plate.draw_rect(part, zone[2])
 		_plate.draw_string(_font, part.position - Vector2(0, 8), zone[3], HORIZONTAL_ALIGNMENT_CENTER, part.size.x, 20, PAPER)
@@ -236,7 +241,7 @@ func _up_light(off: Color) -> Color:
 	var best := sim.spec.shift_rpm(maxi(sim.gear, 1))
 	if sim.gear == 0 or sim.gear >= sim.spec.gears.size() or sim.shifting() or sim.rpm() < best - 350.0:
 		return off
-	return RED if sim.rpm() > best + 150.0 else GREEN
+	return RED if sim.rpm() > best + CarSim.PERFECT else GREEN
 
 ## Orange when the engine is far below its power and the gear below would pull harder.
 func _down_light(off: Color) -> Color:
@@ -250,25 +255,22 @@ func _draw_dash() -> void:
 	_plate.draw_style_box(_housing, Rect2(middle - Vector2(DIAL + 130, DIAL + 10), Vector2(2.0 * DIAL + 260, DIAL + 110)))
 
 	var revs := middle - Vector2(120, 0)
-	var thousands := ceili((spec.limiter + 300.0) / 1000.0)
-	var top := thousands * 1000.0
+	var top := _top_revs()
 	var best := spec.shift_rpm(maxi(sim.gear, 1))
 	_face(revs, DIAL)
 	_zone(revs, DIAL, spec.limiter / top, 1.0, RED)
 	if sim.gear == 0: # where a good launch happens
-		_zone(revs, DIAL, (spec.launch_rpm - 700.0) / top, (spec.launch_rpm + 700.0) / top, GREEN)
+		_zone(revs, DIAL, (spec.launch_rpm - CarSim.GOOD_LAUNCH) / top, (spec.launch_rpm + CarSim.GOOD_LAUNCH) / top, GREEN)
 	elif sim.gear < spec.gears.size():
-		_zone(revs, DIAL, (best - 150.0) / top, (best + 150.0) / top, GREEN)
-	_marks(revs, DIAL, thousands * 2, 2, 1)
+		_zone(revs, DIAL, (best - CarSim.PERFECT) / top, (best + CarSim.PERFECT) / top, GREEN)
+	_marks(revs, DIAL, roundi(top / 500.0), 2, 1)
 	_plate.draw_string(_font, revs + Vector2(-50, 52), "x1000", HORIZONTAL_ALIGNMENT_CENTER, 100, 20, Color("9a9ca8"))
 
 	# The speedometer ends where top gear does. Nobody gets past 300 on half a mile
 	var speed := middle + Vector2(120, 0)
-	var fastest := _fastest()
-	var each := 40 if fastest <= 240.0 else 60
-	var steps := ceili(fastest / each) * each / 20
+	var each := _speed_step()
 	_face(speed, DIAL)
-	_marks(speed, DIAL, steps, each / 20, each)
+	_marks(speed, DIAL, _top_speed() / 20, each / 20, each)
 	_plate.draw_string(_font, speed + Vector2(-50, 52), "km/h", HORIZONTAL_ALIGNMENT_CENTER, 100, 20, Color("9a9ca8"))
 	_triangle(middle - Vector2(0, 2), 18, 11, _up_light(Color("33353f"))) # time for another gear
 	_triangle(middle + Vector2(0, 80), 18, -11, _down_light(Color("33353f")))
@@ -286,12 +288,21 @@ func _draw_dash() -> void:
 func _fastest() -> float:
 	return minf(sim.spec.limiter / CarSim.RPM / (sim.spec.gears[-1] * sim.spec.final_drive) * sim.spec.wheel_radius * 3.6, 300.0)
 
+## The scales of the two big dials. Their marks and their needles both go by these.
+func _top_revs() -> float:
+	return ceilf((sim.spec.limiter + 300.0) / 1000.0) * 1000.0
+
+func _speed_step() -> int:
+	return 40 if _fastest() <= 240.0 else 60
+
+func _top_speed() -> int:
+	return ceili(_fastest() / _speed_step()) * _speed_step()
+
 ## What moves on the dashboard.
 func _draw_needles() -> void:
 	var middle := Vector2(size.x / 2, size.y - 100)
-	_needle(middle - Vector2(120, 0), DIAL, sim.rpm() / (ceili((sim.spec.limiter + 300.0) / 1000.0) * 1000.0))
-	var each := 40 if _fastest() <= 240.0 else 60
-	_needle(middle + Vector2(120, 0), DIAL, sim.v * 3.6 / (ceili(_fastest() / each) * each))
+	_needle(middle - Vector2(120, 0), DIAL, sim.rpm() / _top_revs())
+	_needle(middle + Vector2(120, 0), DIAL, sim.v * 3.6 / _top_speed())
 	if sim.spec.boost > 0.0:
 		var pod := middle - Vector2(0, 66)
 		_needle(pod, 40, (_bar + 1.0) / (ceilf(sim.spec.boost + 0.1) + 1.0))
@@ -314,15 +325,12 @@ func _draw_buttons() -> void:
 		_text(d + Vector2(0, 24), tr("DOWN"), 20, PAPER, HORIZONTAL_ALIGNMENT_CENTER, 400.0, _plate)
 	_plate.draw_rect(_pad(), PANEL)
 	_plate.draw_rect(_pad(), PAPER, false, 5)
-	_text(Vector2(_pad().get_center().x, _pad().position.y - 28), tr("WHEELSPIN") if _spinning() else tr("GAS"), 20, RED if _spinning() else PAPER, HORIZONTAL_ALIGNMENT_CENTER, 400.0, _plate)
-
-func _spinning() -> bool:
-	return sim.gear > 0 and sim.slip > 0.25
+	_text(Vector2(_pad().get_center().x, _pad().position.y - 28), tr("WHEELSPIN") if sim.spinning() else tr("GAS"), 20, RED if sim.spinning() else PAPER, HORIZONTAL_ALIGNMENT_CENTER, 400.0, _plate)
 
 func _draw_controls() -> void:
 	if burnout:
 		var bar := _tires()
-		draw_rect(Rect2(bar.position + Vector2(bar.size.x * sim.heat / 2.0 - 4, -5), Vector2(8, 24)), PAPER)
+		draw_rect(Rect2(bar.position + Vector2(bar.size.x * sim.heat / CarSim.COOKED - 4, -5), Vector2(8, 24)), PAPER)
 	if sim.spec.nitro > 0.0: # the ring is what is left in the bottle
 		var n := _nitro_button()
 		var full: float = clampf(sim.gas / maxf(sim.spec.nitro_time, 0.01), 0.0, 1.0) if sim.spec.nitro_time > 0.0 else 0.0
@@ -336,7 +344,7 @@ func _draw_controls() -> void:
 	var fill := pad.grow(-8)
 	fill.position.y += fill.size.y * (1.0 - sim.throttle)
 	fill.size.y *= sim.throttle
-	draw_rect(fill, RED if _spinning() else ORANGE)
+	draw_rect(fill, RED if sim.spinning() else ORANGE)
 	var pulse := 8.0 + 6.0 * sin(Time.get_ticks_msec() / 90.0)
 	if point == "go":
 		draw_arc(_shift_button(), 92 + pulse, 0, TAU, 40, GREEN, 8)

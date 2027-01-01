@@ -24,8 +24,8 @@ func _ready() -> void:
 	shade.mouse_filter = MOUSE_FILTER_IGNORE
 	add_child(shade)
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("e8e2d0")
-	style.border_color = Color("14141c")
+	style.bg_color = Hud.PAPER
+	style.border_color = Hud.INK
 	style.set_border_width_all(6)
 	style.set_content_margin_all(16)
 	_panel.add_theme_stylebox_override("panel", style)
@@ -44,7 +44,7 @@ func _ready() -> void:
 	var texts := VBoxContainer.new()
 	texts.size_flags_horizontal = SIZE_EXPAND_FILL
 	row.add_child(texts)
-	for l in [[_name, 20, Color("b03028")], [_text, 30, Color("14141c")], [_skip, 20, Color("8a8478")]]:
+	for l in [[_name, 20, Hud.BAD], [_text, 30, Hud.INK], [_skip, 20, Color("8a8478")]]:
 		l[0].add_theme_font_size_override("font_size", l[1])
 		l[0].add_theme_color_override("font_color", l[2])
 		texts.add_child(l[0])

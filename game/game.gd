@@ -8,9 +8,7 @@ enum { AUTO = -1, LOW, MEDIUM, HIGH }
 const DAY_START := 8.0
 const DAY_END := 20.0
 const FERDI_RATE := 20 ## euro per hour
-## The car you are working on lives directly in `data`, the others wait in data.garage with the same keys
 const PLATES := 25 ## euros for your own number plate
-const CAR_KEYS := ["model", "variant", "color", "parts", "paint", "removed", "tune", "working", "best", "best_quarter", "best_half", "fathers", "livery"]
 const EIGHTH := 201.168
 const QUARTER := 402.336
 const HALF := 804.672
@@ -32,6 +30,11 @@ const REFILL := 35 ## euro for a full bottle of nitrous
 const TRUST := 40 ## below this reputation nobody races you for cars
 const SHADY := 25 ## and below this you are a rat
 const SOLID := 70
+const WELSHED := 35 ## reputation it costs when you lose and don't pay
+const KEPT_JUNIOR := 30 ## and when you keep the car of Dominik's father
+const QUICK := 1.0 / 35.0 ## steps for flawless() when many runs have to be worked out
+const INCH_KG := 2.5 ## every inch of rim over the factory size makes the car this much heavier...
+const INCH_STYLE := 6.0 ## ...and turns this many more heads
 const EDGE := 0.3 ## seconds you should be quicker on paper before you bet your car, see edge()
 
 var testing := not OS.has_feature("store") ## CHAPTERS in the title menu. The builds for the stores don't have it
@@ -50,7 +53,8 @@ var district := {people = {}, weather = {}, story = {}, scenes = {}, morning = {
 var crowd := 0 ## what the crowd added to the last prize
 var climbed := false ## the last race took somebody's place on the Board
 var _pace := [] ## [power per kilo, model, type] of every car there is
-var _goals := {} ## times of the racers on the Board, for making strangers who are as quick
+var _runs := {} ## what flawless() has worked out already
+var _run_keys: Array = CarSpec.new().get_property_list().filter(func(p: Dictionary) -> bool: return p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE and p.usage & PROPERTY_USAGE_STORAGE).map(func(p: Dictionary) -> String: return p.name) ## all that makes a car quick or slow
 var specs := {} ## model -> CarSpec
 var base: CarSpec: ## the current car as it left the factory
 	get: return specs[data.model]
@@ -64,6 +68,13 @@ var settings := {volume = 80.0, full_screen = false, graphics = AUTO, auto = LOW
 var hint_to := "" ## where tapping the hint goes: race, tune, car, makobook, ad or the id of a job
 var hint_ad := {} ## the ad it talks about
 var market: Market
+
+## A car with nothing on it yet. The car you are working on lives directly in `data`, the others wait in data.garage with the same keys.
+## Something new that belongs to a car goes in here, and nowhere else: older saves get it from here too.
+static func blank_car() -> Dictionary:
+	return {model = "", variant = "", color = "", parts = {}, paint = {}, removed = [], tune = {}, working = {}, best = 0.0, best_quarter = 0.0, best_half = 0.0, fathers = false, livery = Livery.none()}
+
+static var CAR_KEYS: Array = blank_car().keys()
 
 func _init() -> void:
 	rng.randomize()
@@ -397,8 +408,8 @@ func load_game() -> void:
 			data.choosing = loaded.get("choosing", false) # older games began with a car
 			if data.place == "garage": # what the warehouse used to be
 				data.place = "warehouse"
-			for car in [data] + data.garage:
-				car.merge({best_quarter = 0.0, best_half = 0.0, variant = "", fathers = false, livery = Livery.none()})
+			for car in _every_car():
+				car.merge(blank_car())
 			_for_each_car(_modernize)
 			if not loaded.get("trims", false): # from before the sport models had their own bumpers
 				_for_each_car(_add_trim)
@@ -413,6 +424,16 @@ func load_game() -> void:
 		data.best = old.get_value("best", base.name, 0.0)
 
 # --- Cars -------------------------------------------------------------------
+
+## Every car in the save, wherever it stands: yours, in an ad, on the crate, with somebody who won it, or in a container.
+func _every_car() -> Array:
+	var out: Array = [data] + data.garage + data.stakes.values()
+	for cars_of_yours: Array in data.lost.values():
+		out.append_array(cars_of_yours)
+	var items: Array = (data.ads + data.selling).map(func(offer: Dictionary) -> Dictionary: return offer.item)
+	for lot: Dictionary in data.lots.get("list", []):
+		items.append_array(lot.items)
+	return out + items.filter(func(i: Dictionary) -> bool: return i.has("car")).map(func(i: Dictionary) -> Dictionary: return i.car)
 
 ## A used car in about this condition. An empty color means as modelled, an empty variant the type in its .tres file.
 func make_car(id: String, color: String, condition := 50.0, variant := "") -> Dictionary:
@@ -434,7 +455,7 @@ func make_car(id: String, color: String, condition := 50.0, variant := "") -> Di
 		var piece := market.build(make, parts.engine.condition)
 		piece.effects = parts.get(make.job, {}).get("effects", {})
 		parts[make.job] = piece
-	return {model = id, variant = variant, color = color, parts = parts, paint = {}, removed = [], tune = tune, working = {}, best = 0.0, best_quarter = 0.0, best_half = 0.0, fathers = false, livery = Livery.none()}
+	return blank_car().merged({model = id, variant = variant, color = color, parts = parts, tune = tune}, true)
 
 ## Saves from before tire sizes and fitted body kits.
 func _modernize() -> void:
@@ -605,8 +626,8 @@ func sleep() -> void:
 	if data.boss_day == data.day - 1 or rival < 0: # a new district opened overnight, or the strangers went home
 		rival = next_rival()
 	_for_each_car(func() -> void:
-		var tool: String = job(data.working.id).get("tool", "") if data.working and not data.working.ferdi else ""
-		if tool in data.rented: # the job isn't done, so the hoist stays another day
+		var tool := missing_tool(job(data.working.id)) if data.working and not data.working.ferdi else ""
+		if tool in data.rented: # the job isn't done, so the hoist stays another day. Not when you have bought one since
 			data.rented[tool] = data.day
 			data.cash = maxi(data.cash - int(info.tools[tool].rent), 0)
 			data.news.append(tr("Another day with the %s: €%d.") % [low(info.tools[tool].name), info.tools[tool].rent])
@@ -967,7 +988,7 @@ func _idea() -> String:
 ## Seconds of wheelspin in a flawless run against racer i, dry.
 func _spin(i: int) -> float:
 	var tire: Dictionary = data.parts.tires.get("effects", {})
-	return flawless(on_road(spec(), i), distance(i), grip_on(road(i), tire, 0.0, "dry"), {}, 1.0 / 35.0).spin
+	return flawless(on_road(spec(), i), distance(i), grip_on(road(i), tire, 0.0, "dry"), {}, QUICK).spin
 
 ## The best car in today's ads that you can pay for and that is clearly better than yours, or {}.
 ## In The Blocks both count as they left the factory. Later it has to beat what you built, on the road of your next rival.
@@ -991,7 +1012,7 @@ func _faster_car() -> Dictionary:
 					s.nitro = minf(data.tune.get("shot", 50.0), data.parts.nitrous.effects.nitro)
 					s.nitro_time = data.parts.nitrous.effects.seconds
 				s.clutch_torque = maxf(s.clutch_torque, peak_torque(s) * 1.4)
-				score = mine - (edge(s) if for_keys else 0.0) - flawless(on_road(s, i), distance(i), grip_on(road(i), tire, 0.0, "dry"), {}, 1.0 / 35.0).finish
+				score = mine - (edge(s) if for_keys else 0.0) - flawless(on_road(s, i), distance(i), grip_on(road(i), tire, 0.0, "dry"), {}, QUICK).finish
 			if score > most:
 				most = score
 				best = a
@@ -1105,9 +1126,7 @@ func _stranger(k: int, who: Array) -> Dictionary:
 	if rng.randf() < 0.45:
 		var style: String = market._pick(["replica", "original", "mesh"])
 		out.rims = {style = style, inch = market._pick(inches(out.model).filter(func(i: int) -> bool: return i <= tires.rims[style].max))}
-	if not _goals.has([level, out.mile]):
-		_goals[[level, out.mile]] = _rough(goal, out.mile)
-	var time: float = _goals[[level, out.mile]]
+	var time := _rough(goal, out.mile)
 	var best := [INF, 0.0] # how far off, and with how much torque
 	for step in 3: # time goes roughly with the cube root of power, so this comes close enough
 		var off := _rough(rival_spec(out), out.mile) / time
@@ -1120,7 +1139,7 @@ func _stranger(k: int, who: Array) -> Dictionary:
 	return out
 
 func _rough(s: CarSpec, length: String) -> float:
-	return flawless(s, MILES[length], 1.0, {}, 1.0 / 35.0).finish
+	return flawless(s, MILES[length], 1.0, {}, QUICK).finish
 
 func road_is_loose(id: String) -> bool:
 	return info.roads[id].get("loose", false)
@@ -1193,7 +1212,7 @@ func hand_to_dominik() -> void:
 
 ## People saw you keep it.
 func keep_junior() -> void:
-	earn_rep(-30)
+	earn_rep(-KEPT_JUNIOR)
 	data.dominik = "kept"
 	save_game()
 
@@ -1267,6 +1286,10 @@ func spec_of(car: Dictionary) -> CarSpec:
 func car_value(car: Dictionary) -> int:
 	return Market.round_price(market.value(market.car_item(car)))
 
+## Here and now, on the quay: everybody knows whose it was.
+func quay_price(car: Dictionary) -> int:
+	return Market.round_price(car_value(car) * 0.5)
+
 ## How many seconds you are behind when both drive well, in the cars that would be on the line. Less than zero is good.
 func bet_gap(i := rival, now := true) -> float:
 	var before: Dictionary = data.bet
@@ -1301,8 +1324,8 @@ func take_prize(home: bool) -> int:
 	var cash := 0
 	if home:
 		data.garage.append(car)
-	else: # everybody knows whose it was
-		cash = Market.round_price(car_value(car) * 0.5)
+	else:
+		cash = quay_price(car)
 		data.cash += cash
 		if car.get("fathers", false):
 			data.dominik = "sold"
@@ -1319,7 +1342,7 @@ func settle(pay: bool) -> void:
 	else:
 		if not info.rivals[int(data.bet.i)].get("forgives", false) and id not in data.refused:
 			data.refused.append(id)
-		earn_rep(-35)
+		earn_rep(-WELSHED)
 	data.bet = {}
 	save_game()
 
@@ -1426,7 +1449,7 @@ const KIT_STYLE := {"fbumper": 6.0, "rbumper": 6.0, "lip": 9.0, "skirts": 9.0, "
 ## How much people turn their heads, from 0 to about 100. The crowd tips for it.
 func style(car: Dictionary = data) -> int:
 	var p: Dictionary = car.parts
-	var points := maxf(rim_inch(car) - size_of(cars[car.model].tire).inch, 0.0) * 6.0
+	var points := maxf(rim_inch(car) - size_of(cars[car.model].tire).inch, 0.0) * INCH_STYLE
 	if p.has("wheels"):
 		points += rim(p.wheels.style).style
 	for slot in KIT_STYLE:
@@ -1829,7 +1852,7 @@ func _reset_gears() -> void:
 
 ## How far you are over that, as a share. 0 is fine.
 func overload(slot: String, torque: float) -> float:
-	return maxf(torque / strength(slot) - 1.0, 0.0) if slot in ["engine", "gearbox", "shafts"] else 0.0
+	return maxf(torque / strength(slot) - 1.0, 0.0) if slot in ["engine", "gearbox", "shafts"] else 0.0 # only these three carry it
 
 ## Your car as it is now, ready for the physics. Pass a tune to try one out.
 func spec(tune: Dictionary = data.tune) -> CarSpec:
@@ -1889,7 +1912,7 @@ func _on_the_road(s: CarSpec) -> void:
 	s.drag_area += wider * 0.0003
 	s.slide_grip = clampf(0.5 + tire.get("slide", 0.0) + (now.a - stock.a) * 0.0035, 0.3, 0.7)
 	s.wheel_radius *= now.radius / stock.radius
-	s.mass += bigger * 2.5
+	s.mass += bigger * INCH_KG
 	s.wheel_inertia *= maxf(1.0 + bigger * 0.07 + rim.get("inertia", 0.0), 0.7)
 
 func rival_spec(who: Dictionary = foe()) -> CarSpec:
@@ -2064,7 +2087,17 @@ func after_race(sim: CarSim, won: bool, run_time: float, failure := {}) -> int:
 ## turn: {at, grip} when the road changes on the way, see CarSim.
 ## dt: bigger is quicker to work out and a little less exact. The launch is always done in small steps.
 ## heat: of the tires, after a burnout
+## Every run is only worked out once: the hint, the TUNE page and the race keep asking about the same ones, and each takes 0.15 s on a PC.
 func flawless(s: CarSpec, length := EIGHTH, grip := 1.0, turn := {}, dt := 1.0 / 120.0, heat := 0.0) -> Dictionary:
+	var key := var_to_bytes([length, grip, turn, dt, heat] + _run_keys.map(func(k: String) -> Variant: return s.get(k)))
+	if not _runs.has(key):
+		if _runs.size() > 500:
+			_runs.clear()
+		_runs[key] = _flawless(s, length, grip, turn, dt, heat)
+		_runs[key].make_read_only()
+	return _runs[key]
+
+func _flawless(s: CarSpec, length: float, grip: float, turn: Dictionary, dt: float, heat: float) -> Dictionary:
 	var sim := CarSim.new(s, grip)
 	sim.heat = heat
 	sim.turn = turn
@@ -2109,4 +2142,4 @@ func _safe_shot() -> void:
 func _too_much() -> bool:
 	var s := spec()
 	var torque := stress(s)
-	return torque > s.clutch_torque or ["engine", "gearbox", "shafts"].any(func(slot: String) -> bool: return overload(slot, torque) > 0.0)
+	return torque > s.clutch_torque or info.slots.keys().any(func(slot: String) -> bool: return overload(slot, torque) > 0.0)

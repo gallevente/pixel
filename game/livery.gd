@@ -8,8 +8,7 @@ class_name Livery extends SubViewport
 ## - bands lie below stickers, and stickers below text. Text leans a little, but never stands on its side
 ## - words, codes and numbers go through forbidden()
 
-const METRE := 200.0 ## dots
-const LONG := 5.12 ## metres the picture is wide
+const METRE := 200.0 ## dots. The picture is 1024 wide, which is 5.12 metres
 const HIGH := 1.7 ## upper edge of a side, in metres above the road
 const HALF := 0.96 ## from the middle of the roof to its edge
 const ROWS := [[0, 320], [320, 320], [640, 384]] ## where every strip begins, and how high it is

@@ -140,9 +140,6 @@ func modernize() -> void:
 			s.item = renew.call(s.item)
 	var had: int = d.ads.size()
 	d.ads = d.ads.filter(func(a: Dictionary) -> bool: return a.item.has("car") or a.item.has("new_price"))
-	for offer in d.ads + d.selling: # cars that were for sale before there were types and half miles
-		if offer.item.has("car"):
-			offer.item.car.merge({variant = "", best_quarter = 0.0, best_half = 0.0, fathers = false, livery = Livery.none()})
 	fill(had - d.ads.size()) # only for ads that were too old to read, or restarting would bring new ones every time
 
 ## What an honest person would pay for it used.
