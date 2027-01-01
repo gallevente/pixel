@@ -1073,7 +1073,8 @@ At this resolution the silhouette is everything. Check each model at 360 lines b
 - Places have their own background: birds by day, crickets and the ring road at night, rain, ticking lamps and a dripping roof in the warehouse.
 - **No background may drone.** A steady low hum sounds like an engine somebody left running, so `build_sounds.py` refuses to build a background that never gets quiet below 400 Hz. Rain is the exception.
 - Engines only run during a race. After the finish they are switched off.
-- **For now everything is made by scripts.** Short sounds are WAV files in `game/sounds`, so a recording with the same name replaces one. Squeal and Kevin's bass come from `game/race/sounds.gd`, engines from the simulator above.
+- **Short effects are real recordings where a calculated one sounds cheap**, picked by ear by the user on a listening page: the lift going up and down, the container door, something breaking, the turbo, nitrous, an engine swap, the crowd and Frau Diesel's horn (a freight train). Only recordings that are free to use: CC0, or CC BY with the maker on the credits page. They are in `art/recordings`, `build_recordings.py` cuts them.
+- The other short sounds are made by `build_sounds.py`: lights, shift, money, phone, spanner, clicks. Squeal and Kevin's bass come from `game/race/sounds.gd`, engines from the simulator above.
 - Music: original or licensed tracks only.
 
 ### Technical base
@@ -1132,7 +1133,7 @@ Checked on 15 December 2026. **Installed:** Blender 5.3, Node, Godot 4.8 (in `to
 | Change racers, the boss, dialogue, story or weather | Edit `game\data\blocks.json`, `industrial.json` or `harbour.json`. New faces also need `build_people.py` |
 | Change how a surface looks, or Kasia's flames | Edit `art\build_textures.py` and run it like a model script |
 | Redraw a letter of the font, or add one | Edit `art\build_font.py`, then run it like a model script |
-| Change a short sound | Edit `art\build_sounds.py` and run it the same way, or replace the WAV in `game\sounds` |
+| Change a short sound | Edit `art\build_sounds.py` and run it the same way. For a recording: put it in `art\recordings`, say in `art\build_recordings.py` which seconds to take, and name its maker in `LICENSE.md` |
 | Change sellers, ad texts, faults or forum threads | Edit `game\data\makobook.json`, then run the check above |
 
 Models are built by scripts in `art/`. Rebuilding overwrites the `.blend` file, so save hand edits under another name.

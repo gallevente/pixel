@@ -287,15 +287,17 @@ func _set_lift(up: bool) -> void:
 		part.visible = lift
 	if goal == _goal:
 		return
+	var down := goal < _goal
 	_goal = goal
 	if _rise:
 		_rise.kill()
 	if not lift or not is_node_ready():
 		_raised = goal
 		return
-	Game.play("lift")
 	_rise = create_tween()
 	_rise.tween_property(self, "_raised", goal, 1.2).set_trans(Tween.TRANS_SINE)
+	# The catch falls in when the car stops: 1.2 s into the one recording, 0.7 s into the other
+	_rise.parallel().tween_callback(Game.play.bind("lift_down" if down else "lift")).set_delay(0.5 if down else 0.0)
 # --- Interface --------------------------------------------------------------
 
 func box(color: Color, border := 0, border_color := INK) -> StyleBoxFlat:
@@ -1128,10 +1130,11 @@ func _work() -> void:
 	var result := Game.work()
 	var to: float = Game.data.hour
 	_clock.show()
-	var noise := Game.play("ratchet")
-	_tween = create_tween()
 	var engine := _show_hoist()
-	var long := 5.0 if engine else 2.4 # an engine swap should feel special
+	var wait := 1.2 if _rise and _rise.is_running() else 0.0 # first the lift, then the spanner
+	create_tween().tween_callback(Game.play.bind("swap" if engine else "ratchet")).set_delay(wait)
+	_tween = create_tween()
+	var long := 5.0 if engine else 2.4 + wait # an engine swap should feel special
 	_tween.tween_method(func(h: float) -> void:
 		_clock.text = "%02d:%02d" % [int(h), int(fmod(h, 1.0) * 60.0)]
 		if engine: # in over the nose, and down
@@ -1141,8 +1144,6 @@ func _work() -> void:
 		# The car rocks while you wrestle with it
 		_car.rotation.z = roundf(sin(Time.get_ticks_msec() / 110.0)) * (0.014 if _raised < 1.0 and not engine else 0.0), from, to, long)
 	await _tween.finished
-	if is_instance_valid(noise):
-		noise.stop()
 	_clock.hide()
 	_busy = false
 	refresh(true)

@@ -10,6 +10,20 @@ const CREDITS := "Copyright (c) 2026 gallevente. All rights reserved.
 You may play this game, and show it in pictures, videos and streams. Please don't copy it, change it, sell it or pass test versions on.
 
 The cars, companies and people in it are made up."
+## Recordings by other people. The first five have to be named, that is the price of using them. See LICENSE.md
+const RECORDINGS := "Car lift: \"Automotive Two Post Lift\" by j_soundeffects, freesound.org/s/863975. Licence CC BY 4.0, creativecommons.org/licenses/by/4.0
+
+Turbo: \"Peugeot 406 Turbo (turbocharged, HKS blow-off valve)\" by nick7100, youtu.be/kx0Tvu4_K04. Licence CC BY 3.0, creativecommons.org/licenses/by/3.0
+
+Engine swap: \"Auto Repair Shop with Pneumatic Drill Sounds\" by ericreinert, freesound.org/s/120227. Licence CC BY 3.0
+
+Nitrous: \"Co2Cannon\" by marcopeyre, freesound.org/s/338887. Licence CC BY 3.0
+
+Crowd: \"Bolt wins the 200 meter\" by RTB45, freesound.org/s/380789. Licence CC BY 4.0
+
+All five are cut. The engine is filtered out of the turbo, and the nitrous goes on for longer.
+
+With thanks to Bowesy for the container door, qubodup for the heavy metal and thet00nedl00n for the train horn. They gave them away for free on freesound.org."
 
 var heading := str(ProjectSettings.get_setting("application/config/name")).to_upper()
 var choices := [] ## [[text, what it does], ...]. With these it is a pause menu, without them the title screen.
@@ -135,6 +149,8 @@ func _credits() -> void:
 	page.add_theme_constant_override("separation", 12)
 	scroll.add_child(page)
 	_text(CREDITS, 20, Hud.PAPER, page)
+	_text("Recordings", 20, Hud.ORANGE, page)
+	_text(RECORDINGS, 20, Hud.PAPER, page)
 	_text("Made with the Godot Engine", 20, Hud.ORANGE, page)
 	_text(_flow(Engine.get_license_text()), 20, Hud.PAPER, page)
 	_text("Godot is built with", 20, Hud.ORANGE, page)

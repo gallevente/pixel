@@ -9,7 +9,8 @@ tags: [project]
 - [x] Strong types that also look the part: their own bumpers, skirts and wing, see [[Body kits]]
 - [ ] Their own factory wheels, see [[Factory types]]
 - [x] Engines that sound like engines, see [[Sounds and music]]
-- [ ] Real recordings of the short sounds, and music
+- [x] Real recordings where a calculated sound was cheap, see [[Sounds and music]]
+- [ ] Music
 - [ ] A stranger plays from START to [[Kevin]] without help
 
 ## Planned, not built

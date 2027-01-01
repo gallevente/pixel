@@ -4,14 +4,32 @@ gdd: "13"
 ---
 # Sounds and music
 
-Everything is **made by scripts for now**.
+Engines and simple signals are **made by scripts**, short effects become **real recordings**.
 
 | Sound | Where it comes from |
 |---|---|
 | Engines | `game/sounds/engines`, recorded out of our own engine simulator in `art/engines` |
 | Tire squeal, [[Kevin]]'s bass | `game/race/sounds.gd` |
-| Start lights, shifts, cash, phone, wrench, crowd, lift | `game/sounds/*.wav`, made by `art/build_sounds.py` |
+| Lift up and down, engine swap, container door, something breaking, turbo, nitrous, crowd, [[Frau Diesel]]'s horn | `game/sounds/*.wav`, real recordings from `art/recordings`, cut by `art/build_recordings.py` |
+| Start lights, shifts, cash, phone, spanner | `game/sounds/*.wav`, made by `art/build_sounds.py` |
 | Birds, crickets, rain, ticking lamps | The same, as endless loops |
+
+## Real recordings
+
+You picked them by ear on 1 January 2027. Makers and licences are in `LICENSE.md` and on the credits page.
+
+| Sound | What it really is |
+|---|---|
+| Lift | A two-post lift in a garage. Up: the motor, then the safety catch. Down: it lands on the catch as the car stops |
+| Engine swap | A car workshop with air tools |
+| Container door | A heavy sliding door, recorded for a film |
+| Something breaks, money shift | Heavy metal dropped in a dumpster |
+| Turbo, when you shift | The blow-off valve of a tuned car, without its engine |
+| Nitrous | A CO2 jet at a festival. It goes on for as long as you spray |
+| The crowd, when you win | The stadium in Shanghai as Usain Bolt starts the 200 metres |
+| Frau Diesel's horn | A freight train |
+
+False start, gear shift, money and the spanner stay as they were: you liked the old ones better.
 
 ## Engines
 
@@ -35,7 +53,7 @@ The sound is calculated from the measurements of the real engine: every cylinder
 
 **Nothing may drone.** A steady low hum sounds like an engine somebody left running, and in the first version it did. So every background goes quiet between its sounds, and `build_sounds.py` refuses to build one that doesn't. Rain is the exception. Engines switch off after the race, see [[Drag race]].
 
-Replace any of the WAV files with a real recording of the same name, and the game uses it. Left on seen has its own sad little tune.
+Left on seen has its own sad little tune.
 
 > [!question] Not judged yet
-> You approved all 81 engines on the test page on 31 December 2026, but have not heard them in a race yet. You also heard an engine running all the time, and that is fixed. The new backgrounds have only been measured, not listened to. Music and better recordings of the short sounds are still open, see [[What is missing]] and [[Open questions and risks]].
+> You approved all 81 engines on the test page on 31 December 2026, but have not heard them in a race yet. You also heard an engine running all the time, and that is fixed. The new backgrounds have only been measured, not listened to. Music is still open, see [[What is missing]] and [[Open questions and risks]].

@@ -624,7 +624,7 @@ func _page_lot() -> void:
 				lot.found = found
 				Game.save_game()
 				g.refresh(true)
-				Game.play("lift")
+				Game.play("container")
 				g.say("Container %d" % (_lot + 1), ["The doors squeal. Dust everywhere. Somebody holds up a lamp."] + found + ["Paid: €%d. Worth about €%d." % [lot.price, Market.round_price(lot.value)]], g.INK), Game.data.cash >= lot.price)
 		"opened":
 			g.add_text("Inside:", 20, g.ORANGE)

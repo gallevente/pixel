@@ -169,8 +169,14 @@ func _physics_process(dt: float) -> void:
 	if player.backfire > bangs and _message_time < 0.8: # once per press is enough
 		Game.play("bang", 0.6)
 		_say("TOO EARLY! Not below %d rpm" % snappedi(int(player.nitro_floor()), 100), 1.4)
-	if player.spraying() != _hiss.playing:
-		_hiss.playing = player.spraying()
+	if player.spraying():
+		if not _hiss.playing:
+			_hiss.play()
+		_hiss.volume_linear = 1.0
+	elif _hiss.playing: # the rest of the gas leaves the pipe
+		_hiss.volume_linear = maxf(_hiss.volume_linear - dt * 7.0, 0.0)
+		if _hiss.volume_linear == 0.0:
+			_hiss.stop()
 	if _turn and player.x > _turn.x:
 		_turn_weather()
 	if state != State.RACING:

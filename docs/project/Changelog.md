@@ -7,6 +7,7 @@ Newest first. Every line has a zip in `backups`, see [[Backups]].
 
 | Date | What | Backup |
 |---|---|---|
+| 1 January 2027 | **Real recordings instead of calculated effects**, picked by ear: the lift, an engine swap, the container door, something breaking, the turbo, nitrous, the crowd and [[Frau Diesel]]'s horn. The spanner waits until the lift is up. Their makers are on the credits page. See [[Sounds and music]] | |
 | 31 December 2026 | **Credits** in the title menu: who owns the game, what players may do with it, and the licences of Godot and everything it is built from | in Git |
 | 31 December 2026 | **Beta 0.4, pictures, a trailer and the story.** The Android app comes in two versions now: the demo had only 64-bit code, and phones like the Galaxy J6 have a 32-bit Android. Not tried on a real J6 yet. One command takes the store pictures, another films the trailer, see [[Beta]]. The lore document has a backstory for everybody up to [[Brown]], in blue until they are approved. The project has a usage policy, `LICENSE.md`, and no commit shows a private address any more | in Git |
 | 31 December 2026 | **Every engine has its own sound.** 81 engines instead of eight, all judged by ear: small fours, turbo fours, fives, sixes, V8s, a W8, diesels, the two-stroke [[Trabent]], [[Brown]]'s turbo and [[Frau Diesel]]'s truck. The [[Civet]] VTi no longer sounds like a synthesizer off the gas. The [[Alba]] 2.0 Twin Flame now revs to 7,600 instead of 7,000, as the real one does: 0.06 s quicker over the quarter mile. See [[Sounds and music]] | in Git |

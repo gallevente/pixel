@@ -3,22 +3,22 @@ tags: [code]
 ---
 # Code files
 
-23 scripts, 10111 lines. How they fit together: [[Architecture]] and [[Code map.canvas|Code map]].
+23 scripts, 10134 lines. How they fit together: [[Architecture]] and [[Code map.canvas|Code map]].
 
 | Script | Lines | What it is |
 |---|---|---|
 | [[Code - game.gd]] | 1980 | Everything that happens outside a race: money, clock, skills, jobs, wear and saving. |
 | [[Code - test_garage.gd]] | 1097 | Run: godot --headless --path game --script res://test_garage.gd In three parts at the same time, half a minute each: add -- basics, -- types or -- later Checks jobs, skills, wear, tuning and saving. |
-| [[Code - garage.gd]] | 1169 | The driveway: your car on the left, what you can do with it on the right. |
+| [[Code - garage.gd]] | 1170 | The driveway: your car on the left, what you can do with it on the right. |
 | [[Code - test_harbour.gd]] | 828 | Run: godot --headless --path game --script res://test_harbour.gd Chapter three: nitrous, reputation, races for cars, Dino, Kostas and Dominik, Brown, containers, carbon and the race gearbox. |
 | [[Code - market.gd]] | 729 | Buying and selling: Makobook ads, haggling, visits, Tunershop orders and the forum. |
 | [[Code - phone.gd]] | 636 | Your phone: Makobook, Tunershop, ShitboxForum and your own parts. |
 | [[Code - test_play.gd]] | 641 | A bot that plays the whole game with the real screens: it buys a car, follows the hints, works, races and sleeps. |
-| [[Code - race.gd]] | 439 | One drag race: the lights, the two cars, the weather and the time slip. |
+| [[Code - race.gd]] | 445 | One drag race: the lights, the two cars, the weather and the time slip. |
 | [[Code - car_view.gd]] | 345 | Shows a CarSim: model, wheels, body movement, smoke and sound. |
 | [[Code - hud.gd]] | 316 | Dials, lights, touch controls and the time slip. |
 | [[Code - street.gd]] | 281 | Puts a street together from the models of a district: road, buildings, props, lamps and the crowd. |
-| [[Code - menu.gd]] | 229 | Title screen, settings and the pause menu during a race. |
+| [[Code - menu.gd]] | 245 | Title screen, settings and the pause menu during a race. |
 | [[Code - photo_booth.gd]] | 198 | Takes pixel photos of parts, cars and people with a tiny camera of its own. |
 | [[Code - pixel_view.gd]] | 191 | A 3D world drawn at about 360 lines and scaled up with hard pixels. |
 | [[Code - car_sim.gd]] | 225 | Straight-line car physics. |

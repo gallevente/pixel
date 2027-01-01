@@ -3,7 +3,8 @@
     D:\\blender.exe --background --factory-startup --python D:\\pixel\\art\\build_sounds.py
 
 These are stand-ins. A real recording can replace any of them: save it as a WAV under the same name and
-take its line out of SHORT or LOOPS below. Engines, tire squeal and Kevin's bass are made in race/sounds.gd.
+take its line out of SHORT or LOOPS below. Lift, container, swap, nitro, flutter, bang, horn and cheer are recordings,
+see build_recordings.py. Engines, tire squeal and Kevin's bass are made in race/sounds.gd.
 """
 import os
 import wave
@@ -56,6 +57,7 @@ def swell(t, *at, wide=0.8):
 
 
 def ratchet():
+    rng.bit_generator.advance(7718)  # the numbers of a sound that is a recording now. Without this all the others would change
     out = np.zeros(int(RATE * 2.4))
     for start, clicks, speed in ((0.05, 7, 0.055), (0.65, 8, 0.05), (1.3, 6, 0.06), (1.85, 7, 0.05)):
         for i in range(clicks):
@@ -63,30 +65,8 @@ def ratchet():
     return out
 
 
-def cheer():
-    """Some two dozen voices that start a little apart, over the rustle of a small crowd."""
-    t = time(2.4)
-    out = noise(2.4, 500, 2600) * 0.35
-    for _ in range(24):
-        pitch = rng.uniform(190, 520)
-        bend = pitch * (1 + 0.18 * np.sin(np.pi * np.clip(t / rng.uniform(0.8, 1.8), 0, 1)) + 0.012 * np.sin(2 * np.pi * rng.uniform(5, 7) * t))
-        phase = 2 * np.pi * np.cumsum(bend) / RATE
-        voice = sum(np.sin(phase * k) * (1.0 if k in (2, 3) else 0.4) / k for k in range(1, 6))
-        begin = rng.uniform(0, 0.35)
-        out += voice * np.clip((t - begin) / 0.12, 0, 1) * rng.uniform(0.03, 0.07)
-    return out * np.minimum(t / 0.15, 1.0) * np.clip((2.4 - t) / 1.5, 0, 1)
-
-
-def lift():
-    """Hydraulic pump: a motor that has to work, and a clunk when it stops."""
-    t = time(1.5)
-    motor = np.sign(np.sin(2 * np.pi * (96 * t + 6 * t * t))) * 0.10 + np.sin(2 * np.pi * (192 * t + 12 * t * t)) * 0.12
-    out = (motor + noise(1.5, 400, 2200) * 0.12) * np.clip(t / 0.08, 0, 1) * np.clip((1.2 - t) / 0.06, 0, 1)
-    put(out, 1.2, hit(0.28, 80, 900, 22) * 0.7)
-    return out
-
-
 def birds():
+    rng.bit_generator.advance(26581 + 16538 + 3088)  # the old crowd and lift
     out = noise(9, 260, 900) * 0.07 * swell(time(9), 2.4, 6.6, wide=1.3)  # wind in the hedge
     for at in (0.8, 1.15, 3.6, 5.2, 5.5, 5.8, 7.9):
         t = time(0.16)
@@ -132,22 +112,14 @@ SHORT = {
     "seen": lambda: tones((523, 0, 0.22, 0.3), (392, 0.2, 0.25, 0.3), (311, 0.42, 0.6, 0.3)),
     "level": lambda: tones((523, 0, 0.14, 0.3), (659, 0.1, 0.14, 0.3), (784, 0.2, 0.14, 0.3), (1047, 0.3, 0.6, 0.34)),
     "bad": lambda: tones((233, 0, 0.2, 0.4), (165, 0.16, 0.45, 0.4)),
-    "bang": lambda: hit(0.7, 50, 1500, 7) * 0.9,
     "ratchet": ratchet,
-    "cheer": cheer,
-    "lift": lift,
 }
 LOOPS = {"birds": birds, "night": night, "rain": rain, "tubes": tubes}
 
 
-def flutter():
-    """Air that wanted to go into the engine and finds the door closed."""
-    t = time(0.42)
-    return noise(0.42, 900, 5200) * np.exp(-t * 7) * (0.45 + 0.55 * np.clip(np.sin(2 * np.pi * (30 * t - 14 * t * t)), 0, 1)) * 0.6
-
-
 def factory():
     """The night shift: a press that never stops, steam, and something being dropped far away."""
+    rng.bit_generator.advance(4631)  # the old turbo flutter
     t = time(16)
     out = np.tile(noise(8, 300, 1600), 2) * 0.05 * swell(t, 5.0, 12.6, wide=1.0)
     for i in range(8):
@@ -158,21 +130,9 @@ def factory():
     return out
 
 
-def horn():
-    """Two trumpets, not quite in tune."""
-    t = time(1.5)
-    tone = sum(np.sign(np.sin(2 * np.pi * f * t)) * 0.16 + np.sin(2 * np.pi * f * 2 * t) * 0.10 for f in (233.0, 277.6, 349.0))
-    return tone * np.clip(t / 0.04, 0, 1) * np.clip((1.5 - t) / 0.25, 0, 1)
-
-
-def nitro():
-    """Gas that comes out of a bottle much too fast."""
-    t = time(1.4)
-    return (noise(1.4, 1400, 7000) * 0.5 + noise(1.4, 90, 400) * 0.35) * np.clip(t / 0.03, 0, 1) * (0.8 + 0.2 * np.sin(2 * np.pi * 23 * t))
-
-
 def harbour():
     """Water against stone, road 6 on the other side, a hoist, and now and then a gull that can't sleep."""
+    rng.bit_generator.advance(30870)  # the old nitrous
     t = time(10)
     out = noise(10, 110, 480) * 0.09 * swell(t, 7.0, wide=1.2)
     lap = noise(10, 250, 1100)
@@ -188,19 +148,16 @@ def harbour():
     return out
 
 
-SHORT.update(flutter=flutter, horn=horn)  # added later: at the end, so the older sounds come out the same as before
-LOOPS.update(factory=factory)
-NEWEST = dict(nitro=nitro, harbour=harbour)
-SHORT["nitro"], LOOPS["harbour"] = nitro, harbour
+LOOPS.update(factory=factory)  # added later: at the end, so the older sounds come out the same as before
+NEWEST = dict(harbour=harbour)
+LOOPS.update(NEWEST)
 
 os.makedirs(OUT, exist_ok=True)
-OLD = [n for n in {**SHORT, **LOOPS} if n not in ("flutter", "horn", "factory", *NEWEST)]
+OLD = [n for n in {**SHORT, **LOOPS} if n not in ("factory", *NEWEST)]
 for name, make in sorted({**SHORT, **LOOPS}.items(), key=lambda s: (s[0] not in OLD) + (s[0] in NEWEST)):
     sound = make()
     peak = np.abs(sound).max()
-    if name in ("cheer", "bang"):
-        sound *= 0.85 / peak
-    elif peak > 0.95:
+    if peak > 0.95:
         sound *= 0.95 / peak
     if name in SHORT:  # no click at the end
         tail = min(200, len(sound))
