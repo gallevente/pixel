@@ -9,6 +9,8 @@ const RIVER_PITCH := 10.0 ## in the Harbour: at 16 the top of the screen is the 
 
 const LOW_PITCH := 4.0 ## of the camera at the start
 const LOW_YAW := 24.0 ## and how far it looks at the noses
+const SIDE_YAW := 18.0 ## how far it swings to the right when the cars are side by side, or yours hides the other one
+const SIDE := [2.5, 7.0] ## metres between them: up to here all of it, from there on none
 const BEHIND := 3.5 ## metres from the burnout to the line
 
 enum State { STAGING, RACING, DONE, BURNOUT }
@@ -39,6 +41,7 @@ var _hiss: AudioStreamPlayer
 var _idle := 0.0 ## seconds without gas during the burnout
 var _burnt := 0.0 ## seconds since it began
 var _low := 0.0 ## how far down the camera is, 0 to 1
+var _side := 0.0 ## how far it has swung to the right, 0 to 1
 var _punch := 0.0 ## the camera jumps closer for a moment
 var _near := 0.0 ## the same for a close finish
 var _photo := false ## a close finish is going on
@@ -554,13 +557,15 @@ func _process(dt: float) -> void:
 	var far := lerpf(13.5, 16.0, speed)
 	# Low and close at the start, a jump for a perfect shift, and right at the line when it is close
 	_low = move_toward(_low, 1.0 if player.gear == 0 and state != State.DONE and not _me.has("finish") else 0.0, real / 1.3)
+	var together := 1.0 - smoothstep(SIDE[0], SIDE[1], absf(rival.x - player.x)) if state != State.DONE else 0.0
+	_side = move_toward(_side, together, real / 1.2)
 	_punch = move_toward(_punch, 0.0, real / 0.35)
 	_near = move_toward(_near, 1.0 if close or clock < _hold else 0.0, real * 2.5)
 	var down := smoothstep(0.0, 1.0, _low)
 	var near := smoothstep(0.0, 1.0, _near)
 	far = lerpf(lerpf(far, 9.0, down), 11.0, near) * (1.0 - 0.07 * _punch * _punch)
 	var pitch := lerpf(lerpf(_pitch, LOW_PITCH, down), 10.0, near)
-	var yaw := deg_to_rad(LOW_YAW) * down
+	var yaw := deg_to_rad(lerpf(SIDE_YAW * smoothstep(0.0, 1.0, _side), LOW_YAW, down))
 	_camera.rotation = Vector3(deg_to_rad(-pitch), yaw, 0)
 	var aim := deg_to_rad(pitch + 1.0) # keeps the cars just above the dials
 	_camera.position = Vector3(_player_view.position.x + lerpf(lerpf(_lead, 0.6, down), 1.5, near), 0.7, LANE) + Vector3(0, sin(aim), cos(aim)).rotated(Vector3.UP, yaw) * far

@@ -14,9 +14,9 @@ import sys
 GAME = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "game")
 PO = os.path.join(GAME, "text", "de.po")
 CODE = ["game.gd", "market.gd", "talk.gd", "garage/garage.gd", "garage/menu.gd", "garage/phone.gd", "garage/vinyl.gd", "photo.gd", "race/race.gd", "race/hud.gd", "race/board.gd"]
-CONSTANTS = {"market.gd": ["KIT_NAMES", "KITS", "ASKS"], "garage/garage.gd": ["TABS"], "garage/phone.gd": ["SHELVES"], "garage/menu.gd": ["CREDITS", "PRIVACY"], "photo.gd": ["LIGHTS"]}
+CONSTANTS = {"market.gd": ["KIT_NAMES", "KITS", "ASKS"], "garage/garage.gd": ["TABS"], "garage/phone.gd": ["SHELVES"], "garage/vinyl.gd": ["TABS"], "garage/menu.gd": ["CREDITS", "PRIVACY"], "photo.gd": ["LIGHTS"]}
 WORDS = {"game.gd": ["Safe", "Spicy", "Stupid", "Horrible", "Decent", "Clean", "Perfect"], "garage/garage.gd": ["Done", "hp", "rpm"],
-         "garage/vinyl.gd": ["Race day", "Rally", "Summer of 2003", "Flames", "Taxi, retired", "Ferdi's van", "Race truck", "Petting zoo", "Nothing at all"]}  # keys that are shown too
+         "garage/vinyl.gd": ["Race day", "Rally", "Summer of 2003", "Flames", "Taxi, retired", "Ferdi's van", "Race truck", "Petting zoo", "Mountain pass", "Wet paint", "Low resolution", "Honest lemon", "Ice cream van", "Slow but steady", "Nothing at all"]}  # keys that are shown too
 HEADER = '# German. Written by tools/texts.py, which keeps the translations and only adds or removes lines.\nmsgid ""\nmsgstr ""\n"Language: de\\n"\n"Content-Type: text/plain; charset=UTF-8\\n"\n"Content-Transfer-Encoding: 8bit\\n"\n'
 TEXT = r'"((?:[^"\\]|\\.)*)"'
 

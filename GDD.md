@@ -149,7 +149,7 @@ The time slip is the main teaching tool. It turns "I lost" into "I lost 0.4 s to
 In every race. It was tried against Dominik first, and the user said yes.
 
 - **Burnout.** Hold the gas behind the line, let go when the needle is in the green. Warm tires grip 4% better: 0.05 s over an eighth mile in the first car, 0.2 s in a strong one. Cooked ones lose about as much, and wear the tires up to twice as fast. A good burnout costs only 0.3% of their condition: at first it cost much more, and bots needed twice as many races to get up the Board. READY or no gas skips it. Every rival does one too, a bit short, and gains 0.02 to 0.3 s: whoever skips his own gives that away. On gravel it throws up dust. The time slip compares with a flawless run on warm tires and says when yours were cold or cooked.
-- **Camera.** Low and close at the noses until the start, then it swings back to the side.
+- **Camera.** Low and close at the noses until the start, then it swings back to the side. **Side by side it swings 18° to the right,** so your car no longer hides the other one: all of it up to 2.5 m apart, none of it from 7 m. Asked for by you on 2 January 2027, after playing chapter two.
 - **Perfect shift.** A flame from the exhaust (soot in a diesel), bigger with more power, the camera jumps closer and the phone buzzes. It also buzzes after a start with the revs in the green.
 - **Close finish.** Slow motion when both cars cross the line within 0.15 s of each other, then the gap in thousandths. It changes nothing about who wins.
 - **The Board.** Taking a place crosses out the old name and sprays YOU over it, before the time slip. A tap skips it.
@@ -343,7 +343,7 @@ Most used parts sit between 30 and 60% condition, so they are cheap now and need
 
 ### How Makobook works
 
-1. **Browse** ads with a photo, a price and a badly written description. Filter them by cars, engines, parts, tires, wheels or body. Every button says how many there are, and *look for a used one* on a job opens the right filter.
+1. **Browse** ads with a photo, a price and a badly written description. The photos are as sharp as the screen, here and at Tunershop: you have to see what you buy, so they are the one thing that is not pixelated. A tap on a photo makes it big. Filter them by cars, engines, parts, tires, wheels or body. Every button says how many there are, and *look for a used one* on a job opens the right filter.
 2. **Message** the seller: ask about the condition, or make an offer.
 3. **The seller answers** according to personality, or leaves you on seen.
 4. **Meet and inspect.** A visit takes 1 hour. Your tools decide what you can discover.
@@ -712,7 +712,7 @@ Sliders like Forza, each with a one-line explanation and a live preview of the e
 |---|---|
 | **Paint** | Solid, metallic, matte, pearl, primer, rust |
 | **Wraps** | Full patterns. Bubbles and creases depend on your skill |
-| **Livery** | **Built.** Stripes, stickers, numbers and text, dragged right on the car. Up to 12 layers, see below |
+| **Livery** | **Built.** Stripes, stickers, numbers and text, dragged right on the car. Up to 12 layers, in an editor that fills the screen, see below |
 | **Wheels** | Style, size, width, colour |
 | **Body** | Bumpers, skirts, hoods, wings, wide arches, lights, window tint |
 | **Interior** | Seats, steering wheel, shift knob, gauges, roll cage, dashboard junk such as air fresheners and a bobblehead dog |
@@ -720,10 +720,12 @@ Sliders like Forza, each with a one-line explanation and a live preview of the e
 
 **Liveries.** Decided by you on 1 January 2027: put it together from layers or start from a ready design, and nobody can make a banned symbol with it. Trying out is free. Putting it on costs €15 and €5 for every layer, takes 5 hours and trains Body, and your Body level decides how it looks: bubbles, creases and crooked numbers as a beginner, like printed at level 10. Ferdi does it decently. Both sides get the same design, and text stays readable on both. A panel that is painted or swapped loses its vinyl. Worth up to 9 points of style, like one piece of a body kit.
 
+**The editor.** The car fills the screen and the tools are one bar below it: ADD, DESIGNS, LAYERS, SHAPE, COLOUR, SIZE. One finger drags a layer, also **over the edge from the doors onto the roof and back**, and the camera follows when you let go. Two fingers make it bigger and turn it, on a PC the mouse wheel and Shift. UNDO takes back up to 40 steps, a whole drag is one. 18 stripes, 24 stickers, 14 ready designs, and seven shades of each of the 16 colours. Offered and not wanted for now: a different design on each side, and saving your own designs.
+
 **No banned symbols.** The pieces are chosen so that one can't be put together, which is safer than trying to recognise it afterwards:
 
 - Stripes always run right across the car and never end on it. They lean up to 15° and never stand upright next to a lying one. Hooked crosses and runes need short bars that end.
-- 14 stickers of our own, all compact and harmless: a gnome, a dog, a duck, dice, a donut and so on. No crosses, stars, bolts, arrows, skulls or eagles. The smallest is 12 cm.
+- 24 stickers of our own, all compact and harmless: a gnome, a dog, a duck, a snail, a pizza, a donut and so on. No crosses, stars, bolts, arrows, skulls or eagles, and no suns, moons, frogs, apes, pigs or ghosts either. The smallest is 12 cm.
 - **12 layers instead of the 50 planned before,** four of them texts. Fifty would be enough to draw with.
 - Stripes lie below stickers, and stickers below text, always.
 - Texts have up to 12 letters, and no dashes, bars or slashes. Forbidden words, codes and numbers don't get on the car, also with spaces, doubled letters or digits for letters, and also when two texts next to each other spell one. 88 is not possible as a number, 1988 is. Number plates follow the same rules.

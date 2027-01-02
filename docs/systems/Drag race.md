@@ -19,7 +19,7 @@ gdd: "4"
 
 The 1/8 mile is 201 m, the 1/4 mile 402 m and the 1/2 mile 805 m. In The Blocks [[Ondra]], [[Lars]] and [[Kevin]] race the quarter. In the Industrial zone everybody has their own distance and their own road, see [[Roads]].
 
-**What you see and feel:** a low camera at the start, a flame and a buzz for a perfect shift, and slow motion when both cars cross the line within 0.15 s of each other.
+**What you see and feel:** a low camera at the start, one that swings to the right when you are side by side, a flame and a buzz for a perfect shift, and slow motion when both cars cross the line within 0.15 s of each other.
 
 After the line both cars brake, stop and switch off. There are 140 to 382 m of road for that, depending on the distance.
 

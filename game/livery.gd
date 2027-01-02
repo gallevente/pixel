@@ -4,7 +4,7 @@ class_name Livery extends SubViewport
 ##
 ## Banned symbols can't be put together from these pieces, so nobody has to recognize them afterwards:
 ## - bands always run right across the car. They never end on it, and that is what every hooked cross needs
-## - stickers are compact and harmless, twelve are too few to draw with, and the smallest is as big as a hand
+## - stickers are compact and harmless, twelve layers are too few to draw with, and the smallest is as big as a hand
 ## - bands lie below stickers, and stickers below text. Text leans a little, but never stands on its side
 ## - words, codes and numbers go through forbidden()
 
@@ -18,11 +18,13 @@ const LETTERS := 12 ## in one text
 const PLATE := 8 ## on a number plate
 const PRICE := [15, 5] ## the roll, and every layer
 
-const BANDS := ["line", "double", "checker", "teeth", "half", "fade", "slash", "slashes", "swoosh", "flames"] ## from one end of the car to the other
-const STICKERS := ["gnome", "dog", "cat", "duck", "cherries", "tree", "dice", "turbo", "flame", "paw", "heart", "crown", "donut", "drop"] ## as in stickers.png
+const BANDS := ["line", "double", "checker", "teeth", "half", "fade", "slash", "slashes", "swoosh", "flames", "triple", "pin", "wave", "dots", "honey", "drips", "hills", "pixels"] ## from one end of the car to the other
+const STICKERS := ["gnome", "dog", "cat", "duck", "cherries", "tree", "dice", "turbo", "flame", "paw", "heart", "crown", "donut", "drop", "snail", "lemon", "pizza", "egg", "bee", "fox", "cup", "mushroom", "cone", "fish"] ## as in stickers.png
 const COLORS := ["f2eee2", "9aa0a8", "26262c", "c43430", "8a1e2c", "e07a28", "f2c230", "8fc24a", "2f7a46", "3ab0a8", "62a8e0", "2f5cb0", "5a3c98", "e868a8", "b08a4a", "6a4630"]
+const SHADES := [-0.6, -0.4, -0.2, 0.0, 0.25, 0.45, 0.65] ## of every colour, from dark to light
 const SIZES := {"line": [0.03, 0.6], "double": [0.08, 0.7], "checker": [0.08, 0.5], "teeth": [0.08, 0.4], "half": [0.1, 0.1], "fade": [0.3, 1.4],
-	"slash": [0.05, 0.9], "slashes": [0.1, 0.9], "swoosh": [0.2, 0.9], "flames": [0.25, 1.0], "number": [0.2, 0.7], "text": [0.08, 0.6], "sticker": [0.12, 0.6]} ## in metres
+	"slash": [0.05, 0.9], "slashes": [0.1, 0.9], "swoosh": [0.2, 0.9], "flames": [0.25, 1.0],
+	"triple": [0.08, 0.7], "pin": [0.08, 0.6], "wave": [0.1, 0.7], "dots": [0.08, 0.5], "honey": [0.2, 0.8], "drips": [0.15, 0.8], "hills": [0.2, 0.9], "pixels": [0.2, 0.9], "number": [0.2, 0.7], "text": [0.08, 0.6], "sticker": [0.12, 0.6]} ## in metres
 const TURN := {"band": 15.0, "number": 20.0, "text": 20.0, "sticker": 180.0} ## how far each can be turned
 
 ## To start from. x: metres towards the nose, y: above the road, or from the middle to the left on top.
@@ -50,6 +52,24 @@ const READY := [
 	{"name": "Petting zoo", "layers": [
 		{"kind": "sticker", "what": "duck", "x": 0.55, "y": 0.66, "size": 0.34, "color": "f2c230"}, {"kind": "sticker", "what": "cat", "x": 0.05, "y": 0.64, "size": 0.32, "color": "e07a28"}, {"kind": "sticker", "what": "dog", "x": -0.45, "y": 0.66, "size": 0.34, "color": "b08a4a"},
 		{"kind": "sticker", "what": "gnome", "top": true, "x": -0.3, "y": 0.0, "size": 0.6, "color": "c43430"}, {"kind": "sticker", "what": "paw", "x": -1.5, "y": 0.78, "size": 0.2, "turn": 20.0, "color": "f2eee2"}]},
+	{"name": "Mountain pass", "layers": [
+		{"kind": "band", "what": "hills", "x": 0.2, "y": 0.58, "size": 0.5, "color": "2f7a46"}, {"kind": "band", "what": "line", "y": 0.3, "size": 0.05, "color": "f2eee2"},
+		{"kind": "number", "what": "19", "x": -0.1, "y": 0.72, "size": 0.4, "color": "f2eee2"}, {"kind": "band", "what": "pin", "top": true, "y": 0.0, "size": 0.4, "color": "2f7a46"}]},
+	{"name": "Wet paint", "layers": [
+		{"kind": "band", "what": "drips", "y": 0.72, "size": 0.5, "color": "e868a8"}, {"kind": "text", "what": "WET PAINT", "x": -0.1, "y": 0.42, "size": 0.14, "color": "26262c"},
+		{"kind": "sticker", "what": "drop", "top": true, "x": 1.2, "y": 0.0, "size": 0.5, "color": "e868a8"}]},
+	{"name": "Low resolution", "layers": [
+		{"kind": "band", "what": "pixels", "y": 0.5, "size": 0.5, "color": "5a3c98"}, {"kind": "text", "what": "PIXEL", "x": -0.1, "y": 0.74, "size": 0.24, "color": "e07a28"},
+		{"kind": "band", "what": "dots", "top": true, "y": 0.0, "size": 0.3, "color": "5a3c98"}]},
+	{"name": "Honest lemon", "layers": [
+		{"kind": "band", "what": "honey", "y": 0.5, "size": 0.5, "color": "f2c230"}, {"kind": "sticker", "what": "lemon", "x": 0.6, "y": 0.68, "size": 0.36, "color": "f2c230"},
+		{"kind": "text", "what": "RUNS FINE!", "x": -0.35, "y": 0.68, "size": 0.16, "color": "26262c"}]},
+	{"name": "Ice cream van", "layers": [
+		{"kind": "band", "what": "wave", "y": 0.44, "size": 0.3, "color": "62a8e0"}, {"kind": "sticker", "what": "cone", "x": 0.7, "y": 0.68, "size": 0.38, "color": "e868a8"},
+		{"kind": "text", "what": "ICE COLD", "x": -0.3, "y": 0.72, "size": 0.18, "color": "e868a8"}, {"kind": "sticker", "what": "cone", "top": true, "x": -0.3, "y": 0.0, "size": 0.6, "color": "e868a8"}]},
+	{"name": "Slow but steady", "layers": [
+		{"kind": "band", "what": "triple", "y": 0.56, "size": 0.3, "color": "8fc24a"}, {"kind": "sticker", "what": "snail", "x": -0.1, "y": 0.64, "size": 0.5, "color": "e07a28"},
+		{"kind": "band", "what": "triple", "top": true, "y": 0.0, "size": 0.5, "color": "8fc24a"}]},
 ]
 
 ## Parts of a word nobody may write, in capitals and without signs.
@@ -125,12 +145,18 @@ static func tidy(of: Array) -> Array:
 			if texts > MOST_TEXTS:
 				continue
 		var room: Array = SIZES[l.what if l.kind == "band" else l.kind]
+		if not str(l.color).is_valid_html_color():
+			l.color = COLORS[0]
 		l.size = clampf(l.size, room[0], room[1])
 		l.turn = clampf(l.turn, -TURN[l.kind], TURN[l.kind])
 		l.x = clampf(l.x, -2.4, 2.4)
 		l.y = clampf(l.y, -0.9 if l.top else 0.15, 0.9 if l.top else 1.6)
 		out.append(l)
 	return out.filter(func(l: Dictionary) -> bool: return not is_text(l)) if unfit(out) else out
+
+## One of SHADES of a colour.
+static func shade(color: String, by: float) -> String:
+	return (Color(color).darkened(-by) if by < 0.0 else Color(color).lightened(by)).to_html(false)
 
 static func is_text(l: Dictionary) -> bool:
 	return l.kind in ["number", "text"]
@@ -246,6 +272,7 @@ static func under(of: Array, spot: Vector2, top: bool) -> int:
 		if l.kind == "band":
 			match l.what:
 				"half": hit = d.y < 0.05
+				"hills", "pixels": hit = d.y < s
 				"fade": hit = d.x < s
 				"slash", "slashes": hit = absf(d.x + d.y * 0.45) < s
 				"swoosh": hit = absf(d.x) < 1.75 and absf(d.y) < s
@@ -300,6 +327,48 @@ static func _band(on: Control, what: String, t: float, color: Color) -> void:
 			on.draw_polyline(line, color, t * 0.32)
 		"half":
 			on.draw_rect(Rect2(-FAR, 0, FAR * 2.0, FAR), color)
+		"triple":
+			for y in [-0.4, 0.0, 0.4]:
+				on.draw_rect(Rect2(-FAR, (y - 0.1) * t, FAR * 2.0, t * 0.2), color)
+		"pin": # a broad one between two thin ones
+			for part in [[-0.5, 0.08], [-0.3, 0.6], [0.42, 0.08]]:
+				on.draw_rect(Rect2(-FAR, part[0] * t, FAR * 2.0, maxf(part[1] * t, 2.0)), color)
+		"wave":
+			var line := PackedVector2Array()
+			for x in range(-int(FAR), int(FAR), 8):
+				line.append(Vector2(x, sin(x / (t * 1.1)) * t * 0.3))
+			on.draw_polyline(line, color, t * 0.34)
+		"dots":
+			for i in range(-int(FAR / t), int(FAR / t)):
+				on.draw_circle(Vector2(i * t * 1.35, 0.0), t / 2.0, color)
+		"honey": # three rows of cells
+			var r := t / 5.2
+			for row in [-1, 0, 1]:
+				for i in range(-int(FAR / r / 1.8), int(FAR / r / 1.8)):
+					var cell := PackedVector2Array()
+					for k in 6:
+						cell.append(Vector2((i + 0.5 * absi(row)) * r * 1.8, row * r * 1.56) + Vector2.from_angle((k + 0.5) * PI / 3.0) * r * 0.9)
+					on.draw_colored_polygon(cell, color)
+		"drips": # runs down from a line that never ends
+			on.draw_rect(Rect2(-FAR, -t / 2.0, FAR * 2.0, t * 0.3), color)
+			var wide := maxf(t * 0.16, 8.0)
+			for i in range(-int(FAR / wide), int(FAR / wide)):
+				var long: float = t * [0.1, 0.45, 0.2, 0.62, 0.05, 0.3, 0.5, 0.15, 0.38][posmod(i, 9)]
+				on.draw_rect(Rect2(i * wide * 1.1, -t * 0.21, wide * 0.9, long), color)
+				on.draw_circle(Vector2(i * wide * 1.1 + wide * 0.45, -t * 0.21 + long), wide * 0.45, color)
+		"hills": # a ridge, and everything below it
+			var ridge := PackedVector2Array([Vector2(FAR, FAR), Vector2(-FAR, FAR)])
+			for i in range(-12, 13):
+				ridge.append(Vector2(i * 100.0, t * [0.5, -0.2, 0.25, -0.5, 0.1, -0.05, 0.4, -0.35][posmod(i, 8)]))
+			on.draw_colored_polygon(ridge, color)
+		"pixels": # solid below, and it crumbles upwards
+			const DOT := 16.0
+			var rows := maxi(int(t / DOT), 2)
+			on.draw_rect(Rect2(-FAR, t / 2.0, FAR * 2.0, FAR), color)
+			for row in rows:
+				for i in range(-int(FAR / DOT), int(FAR / DOT)):
+					if posmod(i * 7919 + row * 104729 + i * i * 31 * (row + 3), 97) / 97.0 < 1.0 - (row + 1.0) / (rows + 1.0):
+						on.draw_rect(Rect2(i * DOT, t / 2.0 - (row + 1) * DOT, DOT, DOT), color)
 		"fade": # from the back, smaller and smaller dots towards the nose
 			var step := 20.0
 			on.draw_rect(Rect2(-FAR, -FAR, FAR - t * METRE / 100.0, FAR * 2.0), color)

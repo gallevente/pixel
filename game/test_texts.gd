@@ -41,6 +41,12 @@ func frames(n: int) -> void:
 func wide(text: String, size: int) -> float:
 	return ThemeDB.fallback_font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 
+## On a strip that scrolls sideways it may stick out, like the tools of the vinyl editor.
+func sideways(c: Node) -> bool:
+	while c and not c is ScrollContainer:
+		c = c.get_parent()
+	return c != null and c.horizontal_scroll_mode != ScrollContainer.SCROLL_MODE_DISABLED
+
 func in_english(where: String, text: String) -> void:
 	if german:
 		var found := _english.search(text.replace("DROP! THE! BASS!", "").replace("Vierter Stock", ""))
@@ -63,7 +69,7 @@ func look(where: String, legal := false) -> void:
 		var size: int = c.get_theme_font_size("font_size")
 		if not legal:
 			in_english(where, c.text)
-		if at.position.x < -1.0 or at.end.x > screen.end.x + 1.0:
+		if (at.position.x < -1.0 or at.end.x > screen.end.x + 1.0) and not sideways(c):
 			bad(where, "over the edge by %d" % (at.end.x - screen.end.x), c.text)
 		if c is Label and c.clip_text and wide(c.text, size) > c.size.x + 1.0:
 			bad(where, "cut off by %d" % (wide(c.text, size) - c.size.x), c.text)
@@ -209,18 +215,24 @@ func looks() -> void:
 	var s = current_scene
 	s._tab = 0
 	s._open_job(game.job("livery"))
+	await look("vinyl nothing yet")
+	s._vinyl.edit()
+	for tab in s._vinyl.TABS.slice(0, 3):
+		s._vinyl._go(tab)
+		await look("vinyl desk, empty, " + tab)
 	for kind in ["band", "sticker", "number", "text"]:
 		s._vinyl._add(kind)
 		await look("vinyl " + kind)
-	s._scroll.scroll_vertical = 9999
+	for note in s._vinyl.desk.find_children("*", "Label", true, false):
+		note.show()
+	await look("vinyl forbidden")
+	for top in 2:
+		for tab in s._vinyl.TABS:
+			s._vinyl._go(tab)
+			await look("vinyl desk, %s %d" % [tab, top])
+		s._vinyl._flip()
+	s._vinyl.done()
 	await look("vinyl below")
-	s._vinyl._ready_made = true
-	s.refresh()
-	await look("vinyl ready designs")
-	s._vinyl._take_ready("Rally")
-	await look("vinyl throw away")
-	s._popup.hide()
-	s._vinyl._ready_made = false
 	game.data.livery.merge({on = game.data.livery.draft, fit = 50.0}, true)
 	s.refresh()
 	await look("vinyl peel")

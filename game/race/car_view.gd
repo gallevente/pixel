@@ -254,7 +254,7 @@ func cover(picture: Texture2D, neat := 1.0, off := []) -> void:
 				m.set_shader_parameter("vinyl", picture)
 				m.set_shader_parameter("neat", clampf(neat, 0.0, 1.0))
 
-## The spot of the bodywork a ray hits, as livery.gd counts: {at = metres to the nose and up, or to the left from above, top}. {} next to it.
+## The spot of the bodywork a ray hits, as livery.gd counts: {at = metres to the nose and up, or to the left from above, top, normal}. {} next to it.
 func touched(from: Vector3, way: Vector3) -> Dictionary:
 	var near := INF
 	var out := {}
@@ -266,7 +266,7 @@ func touched(from: Vector3, way: Vector3) -> Dictionary:
 		if hit and (back * from).distance_to(hit.position) < near:
 			near = (back * from).distance_to(hit.position)
 			var top := absf(hit.normal.x) < 0.5
-			out = {at = Vector2(hit.position.z, hit.position.x if top else hit.position.y), top = top}
+			out = {at = Vector2(hit.position.z, hit.position.x if top else hit.position.y), top = top, normal = hit.normal}
 	return out
 
 ## Real letters over the plates, which are modelled with a few dark bars.

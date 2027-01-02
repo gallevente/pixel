@@ -2,7 +2,7 @@
 
 Every sticker is 16 dots wide and high, the dark edge is added here. Upper row: what takes the colour of the sticker.
 Lower row: what keeps its own. Keep them compact, harmless and without a direction: no crosses, stars, bolts, runes, arrows, skulls or
-birds of prey. Long thin ones would be building blocks for banned symbols, see game/livery.gd.
+birds of prey. No suns or spoked wheels either, no moons, frogs, apes, pigs or ghosts: too many of them mean something by now. Long thin ones would be building blocks for banned symbols, see game/livery.gd.
 """
 import os
 import struct
@@ -25,6 +25,16 @@ ART = {
     "crown": "..............|o.....oo.....o|oo....oo....oo|oo...oooo...oo|ooo..oooo..ooo|ooo.oooooo.ooo|oooooooooooooo|oooooooooooooo|oooooooooooooo|oo##oo##oo##oo|oo##oo##oo##oo|oooooooooooooo|oooooooooooooo|..............",
     "donut": "....oooooo....|..oooowoooooo.|.oowooooowooo.|.ooooooooooooo|oooow....ooowo|owooo....ooooo|oooo......oooo|ooow......oooo|ooooo....owooo|owoooo..oooooo|.ooooowooooow.|.oooooooowoooo|..woooowooooo.|....oooooo....",
     "drop": "......oo......|......oo......|.....oooo.....|.....oooo.....|....oooooo....|...oooooooo...|..oooooooooo..|..owoooooooo..|.owwooooooooo.|.owwooooooooo.|.owwwoooooooo.|..owwwoooooo..|...oooooooo...|.....oooo.....",
+    "snail": "..............|....oooooo....|...oowwwwoo...|..oowoooowoo..|.#.owowwowoo..|w#wowowowwoo..|www.owooowoo..|www.oowwwwoo..|www..oooooo...|wwwwwwwwwwwww.|.wwwwwwwwwwwww|..wwwwwwwwwww.|..............|..............",
+    "lemon": "..............|.......#ww....|....oooo#www..|..ooooooooo...|.ooowwooooooo.|ooowwooooooooo|ooowoooooooooo|oooooooooooooo|.oooooooooooo.|..oooooooooo..|....oooooo....|......oo......|..............|..............",
+    "pizza": "..............|wwwwwwwwwwwwww|wwwwwwwwwwwwww|.oooooooooooo.|.oo##ooooo##o.|..o##ooooo##..|..oooooooooo..|...ooo##ooo...|...ooo##ooo...|....oooooo....|....oooooo....|.....oooo.....|......oo......|..............",
+    "egg": "..............|....wwwww.....|..wwwwwwwww...|.wwwwwwwwwwww.|.wwwwoooowwww.|wwwwoowooowwww|wwwwowoooowwww|wwwwoooooowwww|.wwwoooooowww.|.wwwwoooowwww.|..wwwwwwwwww..|...wwwwwwww...|.....wwww.....|..............",
+    "bee": "..............|...www..www...|..wwwwwwwwww..|..wwwwwwwwww..|...wwwwwwww...|..oo##oo##oo..|.ooo##oo##ooo.|.o#o##oo##ooo.|.ooo##oo##ooo.|.ooo##oo##ooo.|..oo##oo##oo..|....#oo##.....|..............|..............",
+    "fox": "o............o|oo..........oo|ooo........ooo|oooo......oooo|oooooooooooooo|oooooooooooooo|ooo##oooo##ooo|ooo##oooo##ooo|wwooooooooooww|wwwwoooooowwww|.wwwww##wwwww.|..wwww##wwww..|...wwwwwwww...|.....wwww.....",
+    "cup": "...www.www....|..wwwwwwwww...|.wwwwwwwww....|wwwwwwwwww....|oooooooooo....|oooooooooooo..|oowwoooooo.oo.|oowooooooo..o.|oowooooooo..o.|oooooooooo.oo.|oooooooooooo..|.oooooooo.....|..oooooo......|..............",
+    "mushroom": "..............|....oooooo....|..oowwoooooo..|.ooowwooowwoo.|.ooooooooowwoo|oowwoooooooooo|oowwooowwooooo|oooooooowwoooo|...wwwwwwww...|...w#wwww#w...|...wwwwwwww...|...wwwwwwww...|....wwwwww....|..............",
+    "cone": ".....oooo.....|...oooooooo...|..oowwoooooo..|..oowooooooo..|..oooooooooo..|..oooooooooo..|.wwwwwwwwwwww.|..w#ww##ww#w..|...ww#ww#ww...|...w#wwww#w...|....ww##ww....|....w#ww#w....|.....wwww.....|......ww......",
+    "fish": "..............|..............|....ooooo....o|..ooooooooo.oo|.oooowoooooooo|oo#ooowoooooo.|ooooooowooooo.|ooooooowooooo.|wwooooowooooo.|.wwwowooooooo.|..wwwwwwooo.oo|....wwwww....o|..............|..............",
 }
 
 

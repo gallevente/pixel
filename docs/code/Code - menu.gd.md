@@ -10,7 +10,7 @@ Title screen, settings and the pause menu during a race. Keeps working while the
 
 **Uses:** [[Code - game.gd]] · [[Code - hud.gd]]
 
-**Used by:** [[Code - garage.gd]] · [[Code - phone.gd]] · [[Code - photo.gd]] · [[Code - race.gd]]
+**Used by:** [[Code - garage.gd]] · [[Code - phone.gd]] · [[Code - photo.gd]] · [[Code - race.gd]] · [[Code - vinyl.gd]]
 
 
 

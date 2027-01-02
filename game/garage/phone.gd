@@ -26,6 +26,7 @@ var _lot := 0 ## which container on the quay
 
 var _market: Market = Game.market
 var booth := PhotoBooth.new()
+var _big: Button ## the photo you are looking at
 
 func _ready() -> void:
 	add_child(booth)
@@ -54,7 +55,6 @@ func _header(title: String, color: Color, slogan: String, back := "home") -> voi
 ## A list row with a photo, two lines of text and something on the right.
 func _row(picture: TextureRect, title: String, line: String, right: String, action: Callable, right_color := Hud.ORANGE, line_color := Menu.GREY) -> Button:
 	var b: Button = g.add_button("", action)
-	b.custom_minimum_size.y = 84
 	var row := HBoxContainer.new()
 	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 6)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -83,8 +83,40 @@ func _row(picture: TextureRect, title: String, line: String, right: String, acti
 		l.add_theme_color_override("font_color", t[2])
 		texts.add_child(l)
 	row.add_child(r)
-	b.custom_minimum_size.y = maxf(84.0, high)
+	b.custom_minimum_size.y = maxf(picture.custom_minimum_size.y + 12.0, high)
 	return b
+
+## The photo on the page of one thing. Tap it to see it big, next to the panel.
+func _picture(what: Dictionary, style: String, size := PhotoBooth.BIG) -> Button:
+	var b: Button = g.make_button("", _show_big.bind(what, style))
+	b.custom_minimum_size = size
+	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	b.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	var frame := booth.photo(what, style, size)
+	b.add_child(frame)
+	frame.draw.connect(func() -> void: # a magnifying glass
+		for i in 2:
+			var ink := [Hud.INK, Hud.PAPER][i] as Color
+			frame.draw_line(size - Vector2(15, 15), size - Vector2(8, 8), ink, [8.0, 4.0][i])
+			frame.draw_arc(size - Vector2(21, 21), 8.0, 0.0, TAU, 24, ink, [7.0, 3.0][i]))
+	return b
+
+func _show_big(what: Dictionary, style: String) -> void:
+	put_away()
+	var room := Vector2(g._ui.size.x - g.PANEL_WIDTH, g._ui.size.y) - Vector2(44, 44)
+	var size := Vector2(minf(room.x, room.y * 4.0 / 3.0), minf(room.y, room.x * 0.75))
+	_big = g.make_button("", put_away)
+	_big.add_theme_stylebox_override("normal", g.box(Hud.PAPER, 0))
+	_big.add_child(booth.photo(what, style, size))
+	_big.size = size + Vector2(12, 12)
+	_big.position = (Vector2(22, 22) + (room - size) / 2.0 - Vector2(6, 6)).round()
+	_big.get_child(0).position = Vector2(6, 6)
+	g._ui.add_child(_big)
+
+func put_away() -> void:
+	if is_instance_valid(_big):
+		_big.queue_free()
+	_big = null
 
 func _bubble(text: String, me: bool) -> void:
 	var line := HBoxContainer.new()
@@ -196,7 +228,7 @@ func _ad_row(a: Dictionary) -> Button:
 	elif a.seen: note = a.who + tr("   •   Seen ✓✓")
 	elif a.visited: note = a.who + tr("   •   you had a look")
 	elif a.chat: note = a.who + tr("   •   answered")
-	return _row(booth.photo(a.item, _market.info.sellers[a.seller].photo, Vector2(96, 72)), a.item.name, note, "€%d" % a.price, func() -> void:
+	return _row(booth.photo(a.item, _market.info.sellers[a.seller].photo, PhotoBooth.SMALL), a.item.name, note, "€%d" % a.price, func() -> void:
 		ad = a
 		open("ad"), g.GREY if a.seen or a.blocked else g.ORANGE)
 
@@ -209,7 +241,7 @@ func _page_ad() -> void:
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override("separation", 14)
 	g.list.add_child(top)
-	top.add_child(booth.photo(ad.item, seller.photo, Vector2(216, 162)))
+	top.add_child(_picture(ad.item, seller.photo))
 	var side := VBoxContainer.new()
 	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(side)
@@ -322,7 +354,7 @@ func _page_tunershop() -> void:
 			if not Game.unlocked(p):
 				continue
 			var got := _got(p.name)
-			_row(booth.photo({photo = p.photo, condition = 100.0, uid = p.name.hash() % 1000}, "stock", Vector2(96, 72)), p.name, got if got else tr("Arrives tomorrow") + _too_hard(j), "€%d" % p.price,
+			_row(booth.photo({photo = p.photo, condition = 100.0, uid = p.name.hash() % 1000}, "stock", PhotoBooth.SMALL), p.name, got if got else tr("Arrives tomorrow") + _too_hard(j), "€%d" % p.price,
 				g.open_job_for.bind({job = j.id, make = {job = j.id, product = i}}), g.GREEN if got else g.ORANGE)
 
 ## Where you already have one of these, or "".
@@ -381,7 +413,7 @@ func _page_tires() -> void:
 		if l.type != _type:
 			continue
 		var price := _market.tire_price(l, _size)
-		_row(booth.photo({photo = "tire:" + _size, line = l.id, condition = 100.0, uid = 7}, "stock", Vector2(96, 72)), "%s %s" % [l.brand, l.name],
+		_row(booth.photo({photo = "tire:" + _size, line = l.id, condition = 100.0, uid = 7}, "stock", PhotoBooth.SMALL), "%s %s" % [l.brand, l.name],
 			tr("Grip %d   Life %d   Forgiving %d") % [_score(l.grip, 0.70, 1.10), _score(1.0 / l.wear, 0.35, 1.85), _score(l.slide, -0.10, 0.10)] if not Game.unlocked(Game.districts[1]) else tr("Dry %d   Wet %d   Gravel %d") % [_score(l.grip, 0.70, 1.10), _score(l.grip * l.get("wet", 1.0), 0.70, 1.28), _score(l.grip * l.get("loose", 1.0), 0.70, 1.28)], "€%d" % price, func() -> void:
 				_chosen = {} if _chosen.get("line", "") == l.id else {job = "tires", line = l.id, size = _size}
 				g.refresh())
@@ -408,7 +440,7 @@ func _page_rims() -> void:
 			continue
 		var price := _market.rim_price(id, _inch)
 		var bigger: int = _inch - Game.size_of(Game.cars[Game.data.model].tire).inch
-		_row(booth.photo({photo = "rim:%s:%d" % [id, _inch], condition = 100.0, uid = 9}, "stock", Vector2(96, 72)), rim.name, tr("%+d kg   Style +%d") % [rim.mass + bigger * Game.INCH_KG, rim.style + maxi(bigger, 0) * Game.INCH_STYLE], "€%d" % price, func() -> void:
+		_row(booth.photo({photo = "rim:%s:%d" % [id, _inch], condition = 100.0, uid = 9}, "stock", PhotoBooth.SMALL), rim.name, tr("%+d kg   Style +%d") % [rim.mass + bigger * Game.INCH_KG, rim.style + maxi(bigger, 0) * Game.INCH_STYLE], "€%d" % price, func() -> void:
 			_chosen = {} if _chosen.get("style", "") == id else {job = "wheels", style = id, inch = _inch}
 			g.refresh())
 		if _chosen.get("style", "") == id:
@@ -428,16 +460,16 @@ func _page_kits() -> void:
 	for p in pieces:
 		car.parts[p.job] = {look = p.look, fit = 100.0}
 	var pictures := HBoxContainer.new()
-	pictures.add_theme_constant_override("separation", 14)
+	pictures.add_theme_constant_override("separation", 8)
 	g.list.add_child(pictures)
 	for behind in [false, true]:
-		pictures.add_child(booth.photo({photo = "car", condition = 100.0, car = car.merged({behind = behind})}, "stock", Vector2(216, 162)))
+		pictures.add_child(_picture({photo = "car", condition = 100.0, car = car.merged({behind = behind})}, "stock", Vector2(268, 201)))
 	var wanted := []
 	for p in pieces:
 		var state := _got(p.name)
 		if not state:
 			wanted.append(p)
-		_row(booth.photo({photo = p.photo, condition = 100.0, uid = p.look.hash() % 1000}, "stock", Vector2(96, 72)), p.name, state if state else tr("Style +%d, arrives tomorrow%s") % [Game.KIT_STYLE[p.job], _too_hard(Game.job(p.job))], "€%d" % p.new_price,
+		_row(booth.photo({photo = p.photo, condition = 100.0, uid = p.look.hash() % 1000}, "stock", PhotoBooth.SMALL), p.name, state if state else tr("Style +%d, arrives tomorrow%s") % [Game.KIT_STYLE[p.job], _too_hard(Game.job(p.job))], "€%d" % p.new_price,
 			g.open_job_for.bind({job = p.job, make = {job = p.job, model = id, kit = _kit}}), g.GREEN if state else g.ORANGE)
 	if wanted.size() > 1:
 		var total: int = wanted.reduce(func(sum: int, p: Dictionary) -> int: return sum + p.new_price, 0)
@@ -514,7 +546,7 @@ func _page_parts() -> void:
 	if Game.data.orders:
 		g.add_text(tr("ON THE WAY"), 20, g.ORANGE)
 	for o in Game.data.orders:
-		_row(booth.photo(o.item, "stock", Vector2(96, 72)), o.item.name, tr("Here tomorrow at 08:00"), "", func() -> void: pass)
+		_row(booth.photo(o.item, "stock", PhotoBooth.SMALL), o.item.name, tr("Here tomorrow at 08:00"), "", func() -> void: pass)
 	var groups := {tr("FITS YOUR %s") % Game.variants[Game.data.model].short.to_upper(): [], tr("CAME OFF A CAR"): [], tr("DOESN'T FIT THIS CAR"): [], tr("ONLY GOOD FOR SELLING"): []}
 	for i in Game.data.stash:
 		groups.values()[3 if not i.has("job") else 2 if Game.misfit(i) else 1 if i.get("product", 0) == -1 else 0].append(i)
@@ -523,13 +555,13 @@ func _page_parts() -> void:
 			g.add_text(title, 20, g.ORANGE)
 		for i in groups[title]:
 			var fit: Array = g.fit_text(i) if i.has("job") else ["", g.GREY]
-			_row(booth.photo(i, "bench", Vector2(96, 72)), i.name, fit[0] if fit[0] else _state_of(i), (tr("about %d%%") % snappedi(int(i.condition), 10) if i.get("unknown", false) else "%d%%" % i.condition) if i.has("job") else "", func() -> void:
+			_row(booth.photo(i, "bench", PhotoBooth.SMALL), i.name, fit[0] if fit[0] else _state_of(i), (tr("about %d%%") % snappedi(int(i.condition), 10) if i.get("unknown", false) else "%d%%" % i.condition) if i.has("job") else "", func() -> void:
 				item = i
 				open("item"), g.RED.lightened(0.25) if i.get("fault", "") else g.GREY, fit[1])
 	if Game.data.selling:
 		g.add_text(tr("FOR SALE"), 20, g.ORANGE)
 	for s in Game.data.selling:
-		_row(booth.photo(s.item, "bench", Vector2(96, 72)), s.item.name, tr("For sale. Tap to take it back"), "€%d" % s.price, func() -> void:
+		_row(booth.photo(s.item, "bench", PhotoBooth.SMALL), s.item.name, tr("For sale. Tap to take it back"), "€%d" % s.price, func() -> void:
 			_market.take_back(s)
 			g.refresh(true))
 
@@ -545,7 +577,7 @@ func _page_item() -> void:
 		page = "parts"
 		return _page_parts()
 	_header(tr("Your parts"), PINK, tr("Sell it or fit it"), "parts")
-	g.list.add_child(booth.photo(item, "bench", Vector2(216, 162)))
+	g.list.add_child(_picture(item, "bench"))
 	g.add_text(item.name, 20, g.ORANGE)
 	g.add_text(_state_of(item), 20)
 	if item.has("job") and not Game.car_away():
@@ -590,7 +622,7 @@ func _page_quay() -> void:
 	for i in lots.size():
 		var lot: Dictionary = lots[i]
 		var state: String = {"won": tr("yours, unpaid"), "opened": tr("opened"), "lost": tr("gone"), "passed": tr("let go")}.get(lot.state, "€%d" % lot.price if lot.holder else tr("no bids"))
-		_row(booth.photo({photo = "container", uid = 300 + i, condition = 100.0}, "stock", Vector2(96, 72)), "%d. \"%s\"" % [i + 1, lot.form], tr("%s kg from %s, %s") % [_kg(lot.kg), lot.port, tr(lot.country)], state, func() -> void:
+		_row(booth.photo({photo = "container", uid = 300 + i, condition = 100.0}, "stock", PhotoBooth.SMALL), "%d. \"%s\"" % [i + 1, lot.form], tr("%s kg from %s, %s") % [_kg(lot.kg), lot.port, tr(lot.country)], state, func() -> void:
 			_lot = i
 			open("lot"), g.GREY if lot.state in ["lost", "passed", "opened"] else g.ORANGE)
 	g.add_text(tr("The regulars: the scrap dealer only looks at the weight. The collector hardly ever bids, and when he does, he knows something. The flipper bids on everything and gives up early."), 20, g.GREY)

@@ -2453,73 +2453,17 @@ msgid "BODY"
 msgstr "BODY"
 
 #: garage/vinyl.gd
-msgid "◀  MY DESIGN"
-msgstr "◀  MEIN DESIGN"
-
-#: garage/vinyl.gd
 #, c-format
 msgid "LAYERS:  %d OF %d"
 msgstr "EBENEN:  %d VON %d"
-
-#: garage/vinyl.gd
-msgid "Tap a layer, then drag it on the car. Next to the car you turn the view."
-msgstr "Tipp eine Ebene an und zieh sie auf dem Auto. Neben dem Auto drehst du die Ansicht."
 
 #: garage/vinyl.gd
 msgid "Trying out is free. It goes on both sides, and the text stays readable."
 msgstr "Ausprobieren kostet nichts. Es kommt auf beide Seiten, und der Text bleibt lesbar."
 
 #: garage/vinyl.gd
-msgid "STRIPE"
-msgstr "STREIFEN"
-
-#: garage/vinyl.gd
-msgid "STICKER"
-msgstr "STICKER"
-
-#: garage/vinyl.gd
-msgid "NUMBER"
-msgstr "NUMMER"
-
-#: garage/vinyl.gd
-msgid "TEXT"
-msgstr "TEXT"
-
-#: garage/vinyl.gd
-msgid "READY DESIGNS  ▶"
-msgstr "FERTIGE DESIGNS  ▶"
-
-#: garage/vinyl.gd
-msgid "Not on a car in this street. Think of something else."
-msgstr "Nicht auf einem Auto in dieser Straße. Denk dir was anderes aus."
-
-#: garage/vinyl.gd
-msgid "FROM ABOVE"
-msgstr "VON OBEN"
-
-#: garage/vinyl.gd
-msgid "ON THE SIDES"
-msgstr "AN DEN SEITEN"
-
-#: garage/vinyl.gd
-msgid "SIZE"
-msgstr "GRÖSSE"
-
-#: garage/vinyl.gd
-msgid "TURN"
-msgstr "DREHEN"
-
-#: garage/vinyl.gd
-msgid "COPY"
-msgstr "KOPIEREN"
-
-#: garage/vinyl.gd
-msgid "TO THE FRONT"
-msgstr "NACH VORN"
-
-#: garage/vinyl.gd
-msgid "DELETE"
-msgstr "LÖSCHEN"
+msgid "DESIGN IT  ▶"
+msgstr "GESTALTEN  ▶"
 
 #: garage/vinyl.gd
 msgid "NUMBER PLATE"
@@ -2539,16 +2483,100 @@ msgid "The old one"
 msgstr "Das alte"
 
 #: garage/vinyl.gd
-msgid "Your own design"
-msgstr "Dein eigenes Design"
+msgid "DONE"
+msgstr "FERTIG"
 
 #: garage/vinyl.gd
-msgid "It isn't saved anywhere else. Throw it away?"
-msgstr "Es ist sonst nirgends gespeichert. Wegwerfen?"
+msgid "UNDO"
+msgstr "RÜCKGÄNGIG"
 
 #: garage/vinyl.gd
-msgid "THROW IT AWAY"
-msgstr "WEGWERFEN"
+msgid "TO THE SIDES"
+msgstr "AUF DIE SEITEN"
+
+#: garage/vinyl.gd
+msgid "ON TOP"
+msgstr "NACH OBEN"
+
+#: garage/vinyl.gd
+msgid "COPY"
+msgstr "KOPIEREN"
+
+#: garage/vinyl.gd
+msgid "TO THE FRONT"
+msgstr "NACH VORN"
+
+#: garage/vinyl.gd
+msgid "DELETE"
+msgstr "LÖSCHEN"
+
+#: garage/vinyl.gd
+msgid "STRIPE"
+msgstr "STREIFEN"
+
+#: garage/vinyl.gd
+msgid "STICKER"
+msgstr "STICKER"
+
+#: garage/vinyl.gd
+msgid "NUMBER"
+msgstr "NUMMER"
+
+#: garage/vinyl.gd
+msgid "TEXT"
+msgstr "TEXT"
+
+#: garage/vinyl.gd
+msgid "Tap a layer, then drag it on the car. Next to the car you turn the view."
+msgstr "Tipp eine Ebene an und zieh sie auf dem Auto. Neben dem Auto drehst du die Ansicht."
+
+#: garage/vinyl.gd
+msgid "Nothing on it yet."
+msgstr "Noch nichts drauf."
+
+#: garage/vinyl.gd
+msgid "Type it at the top. It stays readable on both sides."
+msgstr "Oben eintippen. Es bleibt auf beiden Seiten lesbar."
+
+#: garage/vinyl.gd
+msgid "SIZE"
+msgstr "GRÖSSE"
+
+#: garage/vinyl.gd
+msgid "TURN"
+msgstr "DREHEN"
+
+#: garage/vinyl.gd
+msgid "Two fingers on the car do both."
+msgstr "Zwei Finger am Auto machen beides."
+
+#: garage/vinyl.gd
+msgid "The mouse wheel does it too, with Shift it turns."
+msgstr "Das Mausrad geht auch, mit Umschalt dreht es."
+
+#: garage/vinyl.gd
+msgid "Not on a car in this street. Think of something else."
+msgstr "Nicht auf einem Auto in dieser Straße. Denk dir was anderes aus."
+
+#: garage/vinyl.gd
+msgid "ADD"
+msgstr "NEU"
+
+#: garage/vinyl.gd
+msgid "DESIGNS"
+msgstr "VORLAGEN"
+
+#: garage/vinyl.gd
+msgid "LAYERS"
+msgstr "EBENEN"
+
+#: garage/vinyl.gd
+msgid "SHAPE"
+msgstr "FORM"
+
+#: garage/vinyl.gd
+msgid "COLOUR"
+msgstr "FARBE"
 
 #: garage/vinyl.gd
 msgid "Race day"
@@ -2581,6 +2609,30 @@ msgstr "Renntruck"
 #: garage/vinyl.gd
 msgid "Petting zoo"
 msgstr "Streichelzoo"
+
+#: garage/vinyl.gd
+msgid "Mountain pass"
+msgstr "Bergpass"
+
+#: garage/vinyl.gd
+msgid "Wet paint"
+msgstr "Frisch gestrichen"
+
+#: garage/vinyl.gd
+msgid "Low resolution"
+msgstr "Niedrige Auflösung"
+
+#: garage/vinyl.gd
+msgid "Honest lemon"
+msgstr "Ehrliche Zitrone"
+
+#: garage/vinyl.gd
+msgid "Ice cream van"
+msgstr "Eiswagen"
+
+#: garage/vinyl.gd
+msgid "Slow but steady"
+msgstr "Langsam, aber stetig"
 
 #: garage/vinyl.gd
 msgid "Nothing at all"
@@ -2629,10 +2681,6 @@ msgstr "TEILEN"
 #: photo.gd
 msgid "SHOW THE FILE"
 msgstr "DATEI ZEIGEN"
-
-#: photo.gd
-msgid "DONE"
-msgstr "FERTIG"
 
 #: photo.gd
 msgid "MORNING"

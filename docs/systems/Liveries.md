@@ -6,10 +6,12 @@ gdd: "10"
 
 Stripes, stickers, numbers and text on your car. On the JOBS page under LOOKS: **Stripes and stickers**.
 
-1. Add a layer, or take one of the eight ready designs and change it.
-2. Drag it on the car. Next to the car you turn the view, TURN CAR shows the other side.
-3. Shape, colour, size and turn are in the panel. FROM ABOVE puts it on the hood, roof and boot.
-4. Trying out is free. Putting it on costs €15 and €5 per layer, and 5 hours.
+1. **DESIGN IT** opens the editor: the car fills the screen, the tools are a bar below it.
+2. Add a layer, or take one of the 14 ready designs and change it.
+3. Drag it on the car, also over the edge onto the roof and back. From low down the roof is only a line: pull past it, and the layer lands in the middle while the camera goes up. Next to the car you turn the view, TURN CAR shows the other side.
+4. Two fingers make it bigger and turn it. On a PC that is the mouse wheel, with Shift it turns. SIZE has sliders for both.
+5. 18 stripes, 24 stickers, 16 colours with seven shades each. UNDO takes back up to 40 steps.
+6. DONE, or the back button, goes back to the job. Trying out is free. Putting it on costs €15 and €5 per layer, and 5 hours.
 
 How it looks then depends on your Body level, see [[Skills]]: bubbles, creases and crooked numbers at first, like printed at level 10. [[Uncle Ferdi]] does it decently.
 
@@ -27,7 +29,7 @@ The pieces are chosen so that one can't be put together. That is safer than reco
 | Rule | Why |
 |---|---|
 | Stripes run right across the car and lean 15° at most | Hooked crosses and runes need short bars that end |
-| 14 compact stickers, none smaller than 12 cm | No crosses, stars, bolts, arrows, skulls or eagles, and nothing to draw with |
+| 24 compact stickers, none smaller than 12 cm | No crosses, stars, bolts, arrows, skulls or eagles, no suns, moons, frogs, pigs or ghosts, and nothing to draw with |
 | 12 layers, 4 of them texts | Fifty, as planned before, would be enough for a mosaic |
 | Stripes below stickers below text | Nothing can be cut out by covering it |
 | No dashes, bars or slashes in texts | They are little building blocks |
@@ -37,4 +39,4 @@ The pieces are chosen so that one can't be put together. That is safer than reco
 
 ## How it works
 
-`livery.gd` draws the layers into one picture: both sides, and from above. The paint shader lays it round the body, because all panels of a car share one origin. So no car needs a map of its own. Stickers are drawn by `art/build_stickers.py`. Checked by `test_livery.gd`, with a real finger on the car.
+`livery.gd` draws the layers into one picture: both sides, and from above. The paint shader lays it round the body, because all panels of a car share one origin. So no car needs a map of its own. The editor is `garage/vinyl.gd`. Stickers are drawn by `art/build_stickers.py`. Checked by `test_livery.gd`, with a real finger on the car.

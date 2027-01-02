@@ -186,7 +186,8 @@ func _light(h: float = Game.data.hour) -> void:
 func _process(_dt: float) -> void:
 	var yaw := deg_to_rad(_yaw)
 	var pitch := deg_to_rad(_height)
-	var far := 10.4 if Game.data.place == "warehouse" else 9.6
+	var desk := _vinyl.desk != null # the vinyl editor has the whole screen, and its tools are below the car
+	var far := Vinyl.NEAR + maxf(_height - 17.0, 0.0) * 0.045 if desk else 10.4 if Game.data.place == "warehouse" else 9.6
 	if _car:
 		_car.lift = _raised
 		if _lift: # the pads touch the sills, whatever tires are on it
@@ -194,16 +195,21 @@ func _process(_dt: float) -> void:
 	var target := Vector3(0, 0.75 + _raised * 0.45, 0)
 	_view.camera.position = target + Vector3(sin(yaw) * cos(pitch), sin(pitch), cos(yaw) * cos(pitch)) * far
 	_view.camera.look_at(target)
-	_view.camera.h_offset = far * tan(deg_to_rad(16.0)) * PANEL_WIDTH / 576.0 # keep the car left of the panel
+	_view.camera.h_offset = 0.0 if desk else far * tan(deg_to_rad(16.0)) * PANEL_WIDTH / 576.0 # keep the car left of the panel
+	_view.camera.v_offset = -far * tan(deg_to_rad(16.0)) * Vinyl.BAR / 576.0 if desk else 0.0
 
 ## A tap skips the job scene, Escape opens the menu.
 func _input(event: InputEvent) -> void:
 	if _busy and event is InputEventScreenTouch and event.pressed and _tween and _tween.is_valid():
 		_tween.custom_step(10.0)
 	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_ESCAPE and not _busy and not _talk.visible:
-		_open_menu()
+		if _vinyl.desk:
+			_vinyl.done()
+		else:
+			_open_menu()
 
 func _open_menu() -> void:
+	_phone.put_away()
 	_show_left(false)
 	_menu.open()
 
@@ -227,12 +233,12 @@ func _show_left(on: bool) -> void:
 		c.visible = on
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _vinyl.open and not _busy and not _popup.visible and _vinyl.touch(event):
+	if _vinyl.desk and _vinyl.touch(event):
 		return
-	if event is InputEventScreenDrag and event.position.x < _ui.size.x - PANEL_WIDTH:
+	if event is InputEventScreenDrag and (_vinyl.desk or event.position.x < _ui.size.x - PANEL_WIDTH):
 		var inside: bool = Game.data.place == "warehouse" # stay below the beams
 		_yaw = clampf(_yaw - event.relative.x * 0.35, -78.0, 78.0)
-		_height = clampf(_height + event.relative.y * 0.2, 2.0 if inside else 6.0, 24.0 if inside else 48.0)
+		_height = clampf(_height + event.relative.y * 0.2, 2.0 if inside else 6.0, (Vinyl.HIGH if _vinyl.desk else 24.0) if inside else 48.0) # the desk is closer, so still below the beams
 
 func _rebuild_car() -> void:
 	if _car:
@@ -505,6 +511,7 @@ func _turn_page(was_at: int) -> void:
 		_scroll.scroll_vertical = to
 
 func refresh(car := false) -> void:
+	_phone.put_away()
 	var was_at := _scroll.scroll_vertical
 	if car:
 		_rebuild_car()
@@ -1013,7 +1020,7 @@ func _page_race() -> void:
 func _stranger_row(k: int) -> void:
 	var who: Dictionary = Game.meet()[k]
 	var picture := {photo = "car", uid = 90000 + int(Game.data.day) * 10 + k, condition = 100.0, car = {model = who.model, variant = who.variant, color = who.paint, parts = Game.rival_state(who).parts, paint = {}}}
-	_phone._row(_phone.booth.photo(picture, "bench", Vector2(96, 72)), "%s%s" % ["✓ " if who.done else "", who.name], tr("%s mile%s. %s") % [who.mile, "" if who.road == "asphalt" else ", " + Game.low(Game.road(-1 - k).name), who.car], "€%d" % who.prize, func() -> void:
+	_phone._row(_phone.booth.photo(picture, "bench", PhotoBooth.SMALL), "%s%s" % ["✓ " if who.done else "", who.name], tr("%s mile%s. %s") % [who.mile, "" if who.road == "asphalt" else ", " + Game.low(Game.road(-1 - k).name), who.car], "€%d" % who.prize, func() -> void:
 		if who.done:
 			say(who.name, [tr("Went home without the money. Somebody new comes tomorrow.")])
 		else:

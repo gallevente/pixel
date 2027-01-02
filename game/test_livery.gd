@@ -51,7 +51,7 @@ func finger(from: Vector2, to: Vector2) -> void:
 ## Where this spot of the design is on the screen.
 func on_screen(l: Dictionary) -> Vector2:
 	var s = current_scene
-	var spot: Vector3 = s._car.to_global(Vector3(l.y, 1.2, l.x) if l.top else Vector3(0.86 if s._backwards else -0.86, l.y, l.x))
+	var spot: Vector3 = s._car.to_global(Vector3(l.y, 1.42, l.x) if l.top else Vector3(0.86 if s._backwards else -0.86, l.y, l.x))
 	return s._view.camera.unproject_position(spot) * s._view._screen.size / Vector2(s._view._view.size)
 
 func _run() -> void:
@@ -121,6 +121,9 @@ func _editor() -> void:
 	check(s._scroll.scroll_vertical > 100 and s._job.is_empty(), "a swipe that starts on a button scrolls the list: %d" % s._scroll.scroll_vertical)
 	s._open_job(game.job("livery"))
 	await frames(3)
+	s._vinyl.edit()
+	await frames(3)
+	check(s._vinyl.desk and not s._ui.visible and s._view.camera.h_offset == 0.0, "the editor has the whole screen")
 	for kind in ["band", "number", "sticker", "text"]:
 		s._vinyl._add(kind)
 		await picture("2 " + kind)
@@ -136,7 +139,7 @@ func _editor() -> void:
 	var now: Dictionary = game.data.livery.draft[1].duplicate()
 	check(s._vinyl.chosen == 1 and now.x > -0.8 and absf(now.y - 0.6) < 0.3 and s._yaw == yaw, "a finger takes the number and drags it forward: %.2f" % now.x)
 	check(on_screen(now).distance_to(at + Vector2(60, 0)) < 16.0, "it stays under the finger")
-	await finger(Vector2(40, 600), Vector2(90, 600))
+	await finger(Vector2(40, 300), Vector2(90, 300))
 	check(s._yaw != yaw, "next to the car you turn the view")
 	s._yaw = yaw
 	s._turn_car()
@@ -147,8 +150,9 @@ func _editor() -> void:
 	s._turn_car()
 	await create_timer(0.8).timeout
 	s._vinyl.change({x = -0.5})
+	await _hands(s)
 	s._vinyl._choose(3)
-	var edit: LineEdit = s.list.find_children("*", "LineEdit", true, false)[0]
+	var edit: LineEdit = s._vinyl.desk.find_children("*", "LineEdit", true, false)[0]
 	edit.text = "88"
 	edit.text_changed.emit("88")
 	check(game.data.livery.draft[3].what == "PIXEL", "a forbidden text never gets on the car")
@@ -163,10 +167,16 @@ func _editor() -> void:
 	await finger(at, at + Vector2(-50, 0))
 	check(s._vinyl.chosen == 3 and game.data.livery.draft[3].x < -0.3, "on the roof too: %.2f" % game.data.livery.draft[3].x)
 	await picture("4 roof")
-	s._vinyl._ready_made = true
-	s.refresh()
-	await picture("5 ready")
-	s._vinyl._ready_made = false
+	for tab in s._vinyl.TABS:
+		s._vinyl._go(tab)
+		await picture("5 " + tab.to_lower())
+	var back := InputEventKey.new()
+	back.physical_keycode = KEY_ESCAPE
+	back.pressed = true
+	root.push_input(back, true)
+	await frames(3)
+	check(not s._vinyl.desk and s._ui.visible and not s._menu.visible, "Escape, or the back button of a phone, goes back to the job")
+	await picture("5 page")
 	s.open_tab(2)
 	await frames(2)
 	check(not s._vinyl.worn, "on another page the car looks as it is")
@@ -179,6 +189,100 @@ func _editor() -> void:
 	await frames(30)
 	check(current_scene.find_children("*", "Label3D", true, false).size() >= 2, "in a race too, with the plate")
 	await picture("7 race")
+
+## Over the edge of the roof, two fingers, and UNDO.
+func _hands(s: Node) -> void:
+	var v: Node = s._vinyl
+	var before: Array = game.data.livery.draft.duplicate(true)
+	s._height = 24.0
+	v._choose(0)
+	v.change({what = "line", y = 0.6, size = 0.12})
+	await frames(3)
+	var from := on_screen({x = 0.3, y = 0.6, top = false})
+	var to := from # straight up from the door, to well on the roof
+	while to.y > 0.0 and not (v._spot(to) and v._spot(to).top and absf(v._spot(to).at.y) < 0.4):
+		to.y -= 2.0
+	var there: Dictionary = v._spot(to)
+	await finger(from, to)
+	var l: Dictionary = game.data.livery.draft[0]
+	check(l.top and absf(l.y - there.at.y) < 0.15, "a stripe goes over the edge onto the roof with one finger: %.2f, the finger is at %.2f" % [l.y, there.at.y])
+	await create_timer(0.7).timeout
+	await picture("3 over the edge")
+	check(s._height > 30.0, "and the camera goes up to look at it")
+	s._height = 24.0
+	await frames(2)
+	await finger(to, from)
+	check(not game.data.livery.draft[0].top and absf(game.data.livery.draft[0].y - 0.6) < 0.15, "and back down to the doors: %.2f" % game.data.livery.draft[0].y)
+	v.undo()
+	check(game.data.livery.draft[0].top, "UNDO takes back the whole way, not one step of it")
+	v.undo()
+	check(not game.data.livery.draft[0].top, "and the one before")
+	v._choose(2)
+	var was: Dictionary = game.data.livery.draft[2].duplicate()
+	var hold := func(i: int, at: Vector2, kind: String) -> void:
+		var e: InputEvent = InputEventScreenDrag.new() if kind == "drag" else InputEventScreenTouch.new()
+		e.index = i
+		e.position = at
+		if kind != "drag":
+			e.pressed = kind == "down"
+		root.push_input(e, true)
+	var middle := Vector2(640, 300)
+	var yaw: float = s._yaw
+	hold.call(0, middle - Vector2(50, 0), "down")
+	hold.call(1, middle + Vector2(50, 0), "down")
+	for i in range(1, 6):
+		for side in [0, 1]:
+			hold.call(side, middle + Vector2((-1.0 if side == 0 else 1.0) * (50.0 + i * 4.0), 0).rotated(deg_to_rad(-i * 4.0)), "drag")
+	hold.call(0, middle, "up")
+	hold.call(1, middle, "up")
+	await frames(2)
+	l = game.data.livery.draft[2]
+	check(absf(l.size / was.size - 1.4) < 0.05 and absf(l.turn - was.turn - 20.0) < 2.0, "two fingers make it bigger and turn it: %.2f times, %.0f degrees" % [l.size / was.size, l.turn - was.turn])
+	check(absf(l.x - was.x) < 0.01 and s._yaw == yaw, "without moving it or the view")
+	v.undo()
+	check(game.data.livery.draft[2] == was, "UNDO takes that back too")
+	v._take_ready("Rally")
+	v.undo()
+	check(game.data.livery.draft.size() == 4, "a ready design doesn't cost you your own")
+	v._choose(0)
+	v.change({turn = 60.0, color = "javascript"})
+	check(game.data.livery.draft[0].turn == 15.0 and game.data.livery.draft[0].color == L.COLORS[0], "no gesture goes past the rules")
+	v._same_step = false
+	v._delete()
+	v._choose(0)
+	v.undo()
+	check(game.data.livery.draft.size() == 4, "a deleted layer comes back")
+	s._height = 6.0
+	v._choose(0)
+	v.change({top = false, y = 0.6, what = "line", size = 0.12})
+	v._same_step = false
+	await frames(3)
+	from = on_screen({x = 0.3, y = 0.6, top = false})
+	to = from
+	while v._spot(to):
+		to.y -= 2.0
+	await finger(from, to - Vector2(0, 20))
+	check(game.data.livery.draft[0].top and game.data.livery.draft[0].y == 0.0, "from low down, past the roof, it lands in the middle of it")
+	await create_timer(0.7).timeout
+	check(s._height > 30.0, "and the camera shows it")
+	s._height = 6.0
+	v._flip()
+	v._stay()
+	s._height = 6.0
+	await frames(2)
+	from = on_screen({x = 0.3, y = 0.6, top = false})
+	await finger(from, from + Vector2(0, 400))
+	check(not game.data.livery.draft[0].top, "past the sills it does not")
+	game.data.livery.draft = before
+	v._look(true)
+	await frames(3)
+	await finger(Vector2(40, 300), Vector2(60, 300))
+	var held: float = s._height
+	await create_timer(0.3).timeout
+	check(s._height == held, "a finger stops the camera on its way")
+	s._height = 15.0
+	v._choose(1)
+	await frames(2)
 
 func _job() -> void:
 	print("The job, and later")

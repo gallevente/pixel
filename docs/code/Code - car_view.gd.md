@@ -25,7 +25,7 @@ Shows a CarSim: model, wheels, body movement, smoke and sound.
 |  | `_fit_parts()` | Body kit and exhaust. Every kit is made for its car and shares the car's origin. |
 |  | `_panel()` | Whose paint this piece wears. |
 |  | `cover()` | Lays the picture of a livery on the paint. neat: 0 to 1. off: panels that were painted or changed since. |
-|  | `touched()` | The spot of the bodywork a ray hits, as livery.gd counts: {at = metres to the nose and up, or to the left from above, top}. {} next to it. |
+|  | `touched()` | The spot of the bodywork a ray hits, as livery.gd counts: {at = metres to the nose and up, or to the left from above, top, normal}. {} next to it. |
 |  | `_number_plate()` | Real letters over the plates, which are modelled with a few dark bars. |
 |  | `glue()` | Glues the bodywork into one piece, and every wheel into another. For the road: in the garage panels can still change. still: wheels and all in a single piece, for a parked car. |
 |  | `dusty()` | On loose ground the tires throw up dust instead of smoke. |

@@ -1,10 +1,10 @@
 ---
 tags: [code]
-lines: 342
+lines: 411
 ---
 # livery.gd
 
-`game/livery.gd`, 342 lines
+`game/livery.gd`, 411 lines
 
 Vinyl on a car: up to twelve layers, drawn into one picture that paint.gdshader lays round the body. Upper strip: the side with the nose to the left. Middle: the other side, same design, but with readable text. Below: from above. 
 
@@ -20,6 +20,7 @@ Stands on its own.
 |---|---|---|
 |  | `picture()` | The finished picture for a car. It is empty until the next frame has been drawn. |
 | Rules | `tidy()` | Only what the editor could have made, whatever a save file says. |
+| Rules | `shade()` | One of SHADES of a colour. |
 | Rules | `unfit()` | Do the texts on the sides, or those seen from above, say something forbidden? |
 | Rules | `letters()` | What is left of a text when only letters, digits and a few signs count. Dashes and bars would be building blocks. |
 | Rules | `forbidden()` | Would anybody have to be ashamed of these texts, one by one or side by side? |
