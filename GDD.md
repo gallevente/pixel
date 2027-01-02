@@ -1161,6 +1161,7 @@ Checked on 15 December 2026. **Installed:** Blender 5.3, Node, Godot 4.8 (in `to
 | Build the Android app | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --export-release "Android" ..\builds\project-pixel-beta.apk`, and the same with `"Android old phones"` and `project-pixel-beta-old-phones.apk`. Needs the key, see section 13, Android |
 | Take the store pictures again | `D:\5.3\python\bin\python.exe tools\capture.py shots`. About a minute, into `builds\press` |
 | Film the trailer again | `D:\5.3\python\bin\python.exe tools\capture.py trailer`. A few minutes. The scenes are in `tools\capture.gd` |
+| Build the Windows app, one .exe to send to friends | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --export-release "Windows" "..\builds\Project Pixel.exe"`. Its template `tools\godot\windows_release_x86_64.exe` comes out of Godot's export templates |
 | Build the iPhone app | Push to GitHub, or on github.com/gallevente/pixel: Actions, "iPhone build", "Run workflow". The .ipa is under the finished run, for 14 days. Install it with Sideloadly (section 13, iPhone) |
 | Check that every text has room, in German | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --language de --script res://test_texts.gd`. With `--language en` for English. Opens about 290 screens in half a minute |
 | Check liveries, the forbidden words, photo mode and the fuel caps | `tools\godot\Godot_v4.8-stable_win64_console.exe --headless --path game --script res://test_livery.gd` |

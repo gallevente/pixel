@@ -22,6 +22,14 @@ Version 0.12, 2 January 2027: a new editor for [[Liveries]], sharp photos on [[M
 
 **Nothing downloads from GitHub:** that happens when the project is set to private there. The phone's browser has to be signed in, or copy the file by cable.
 
+## Windows
+
+`Project Pixel.exe` in `D:\pixel\builds` is the whole game in one file, for 64-bit Windows 10 and 11. Nothing to install. `Project Pixel 0.12 Windows.zip` is the same file, packed for sending: 91 MB, and mail and chat apps often refuse a bare .exe.
+
+**"Windows protected your PC":** the file isn't signed, a certificate costs money every year. *More info*, then *Run anyway*.
+
+The save is in `%APPDATA%\Godot\app_userdata\Project Pixel`, so a new version keeps it. On the owner's PC that is the same save as the game started from the project. A PC without Vulkan uses Direct3D 12 by itself. Tried on 2 January 2027 on this PC only: title screen, chapters two and three.
+
 ## iPhone
 
 See [[iPhone build]].
