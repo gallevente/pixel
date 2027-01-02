@@ -24,7 +24,7 @@ Version 0.12, 2 January 2027: a new editor for [[Liveries]], sharp photos on [[M
 
 ## Windows
 
-`Project Pixel.exe` in `D:\pixel\builds` is the whole game in one file, for 64-bit Windows 10 and 11. Nothing to install. `Project Pixel 0.12 Windows.zip` is the same file, packed for sending: 91 MB, and mail and chat apps often refuse a bare .exe.
+`Project Pixel.exe` in `D:\pixel\builds` is the whole game in one file, for 64-bit Windows 10 and 11. Nothing to install. `Project Pixel 0.12 Windows.zip` is the same file, packed for sending: 91 MB, and mail and chat apps often refuse a bare .exe. The zip is also on GitHub, on the branch `windows-demo`: [direct download](https://github.com/gallevente/pixel/raw/windows-demo/project-pixel-windows.zip), which works without an account as long as the project is public.
 
 **"Windows protected your PC":** the file isn't signed, a certificate costs money every year. *More info*, then *Run anyway*.
 
