@@ -20,7 +20,7 @@ Version 0.11, 2 January 2027: fuel caps clear of the wheel arches, three bugs fi
 
 **"App not installed"** almost always means the wrong one of the two files. The demo of 29 December was only the new kind, which a 32-bit phone like the J6 can't install.
 
-**Nothing downloads from GitHub:** the project is private there. The phone's browser has to be signed in, or copy the file by cable.
+**Nothing downloads from GitHub:** that happens when the project is set to private there. The phone's browser has to be signed in, or copy the file by cable.
 
 ## iPhone
 

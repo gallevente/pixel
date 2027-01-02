@@ -7,7 +7,9 @@ There is no Mac here, and only Xcode on a Mac can build an iPhone app. So GitHub
 
 **Where:** the repository is github.com/gallevente/pixel. The recipe is `.github/workflows/ios.yml`, the export preset "iOS" is in `game/export_presets.cfg` (bundle `com.projectpixel.game`, iPhone only, landscape).
 
-**Build:** every push to `main` starts a run, or by hand: Actions, *iPhone build*, *Run workflow*. It downloads Godot 4.8 and its iOS template, exports the Xcode project, builds it without signing and keeps **ProjectPixel.ipa** under the run for 14 days. About ten minutes.
+**Build:** every push to `main` starts a run, or by hand: Actions, *iPhone build*, *Run workflow*. It downloads Godot 4.8 and its iOS template, exports the Xcode project, builds it without signing and keeps **ProjectPixel.ipa** under the run for 14 days. Two to ten minutes, plus the wait for a free Mac.
+
+**Failed after exactly 15 minutes, with no steps:** GitHub had no Mac free, nothing is wrong with the game. Open the run and press *Re-run jobs*. Happened twice on 1 and 2 January 2027.
 
 **Install** (on this PC):
 

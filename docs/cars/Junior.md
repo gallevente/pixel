@@ -41,7 +41,7 @@ These come with the 16V trim: 190 E 2.3-16, 190 E 2.5-16, 190 E 3.2 AMX, 2.5-16 
 | **190 E 2.6** | 190 E 2.6 with catalyst | 160 hp | 220 Nm | Rear | €2348 | 17.5 s | 4 in 100 |
 | **190 E 2.3-16** | 190 E 2.3-16 | 185 hp | 235 Nm | Rear | €4295 | 17.0 s | 2 in 100 |
 | **190 E 2.5-16** | 190 E 2.5-16 | 204 hp | 240 Nm | Rear | €5586 | 16.8 s | 0.9 in 100 |
-| **190 E 3.2 AMG** | 190 E 3.2 AMG | 234 hp | 305 Nm | Rear | €7878 | 16.6 s | 0.2 in 100 |
+| **190 E 3.2 AMX** | 190 E 3.2 AMG | 234 hp | 305 Nm | Rear | €7878 | 16.6 s | 0.2 in 100 |
 | **2.5-16 Evolution II** | 190 E 2.5-16 Evolution II | 235 hp | 245 Nm | Rear | €19888 | 16.6 s | 0.1 in 100 |
 
 ## Other engines

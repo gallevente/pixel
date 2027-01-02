@@ -34,8 +34,8 @@ All of them look the same from the outside. See [[Factory types]] and [[Body kit
 | **1.9 D** | 1.9 D, 1WZ, a Peugeot engine | 69 hp | 125 Nm | Front | €940 | 21.1 s | 12 in 100 |
 | **2.0 D** | 2.0 D, 2C-E | 72 hp | 131 Nm | Front | €956 | 20.9 s | 15 in 100 |
 | **1.3** | 1.3, 4E-FE | 86 hp | 120 Nm | Front | €1100 | 19.9 s | 27 in 100 |
-| **2.0 D-4D** | 2.0 D-4D, 1CD-FTV | 90 hp | 215 Nm | Front | €1148 | 19.4 s | 1e+01 in 100 |
-| **1.4 VVT-i** | 1.4 VVT-i, 4ZZ-FE | 97 hp | 130 Nm | Front | €1244 | 19.1 s | 19 in 100 |
+| **2.0 D-4X** | 2.0 D-4D, 1CD-FTV | 90 hp | 215 Nm | Front | €1148 | 19.4 s | 10 in 100 |
+| **1.4 VTT-i** | 1.4 VVT-i, 4ZZ-FE | 97 hp | 130 Nm | Front | €1244 | 19.1 s | 19 in 100 |
 | **1.6** | 1.6, 4A-FE | 110 hp | 145 Nm | Front | €1436 | 18.6 s | 17 in 100 |
 
 ## Other engines

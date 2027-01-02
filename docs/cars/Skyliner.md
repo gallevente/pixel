@@ -34,7 +34,7 @@ These come with the GT-X trim: GT-X. The rest look the same from the outside. Se
 | **GT** | GT, RB20DE | 155 hp | 186 Nm | Rear | €14000 | 18.2 s | 33 in 100 |
 | **25GT Four** | 25GT FOUR | 200 hp | 255 Nm | All | €16896 | 17.1 s | 8 in 100 |
 | **25GT** | 25GT, RB25DE | 200 hp | 255 Nm | Rear | €15360 | 17.3 s | 39 in 100 |
-| **GT-R** | GT-R, RB26DETT | 280 hp | 392 Nm | All | €52184 | 14.8 s | 3 in 100 |
+| **GT-X** | GT-R, RB26DETT | 280 hp | 392 Nm | All | €52184 | 14.8 s | 3 in 100 |
 | **25GT-T** | 25GT-T, RB25DET | 280 hp | 343 Nm | Rear | €18976 | 16.7 s | 17 in 100 |
 
 ## Other engines

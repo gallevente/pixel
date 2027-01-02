@@ -35,10 +35,10 @@ These come with the STX trim: WRZ STX 2.0, WRZ STX 2.5. The rest look the same f
 | **1.5** | 1.5 | 105 hp | 142 Nm | All | €5164 | 19.3 s | 10 in 100 |
 | **2.0** | 2.0 | 125 hp | 184 Nm | All | €5500 | 18.5 s | 26 in 100 |
 | **2.0 R** | 2.0 R | 160 hp | 186 Nm | All | €6284 | 17.5 s | 10 in 100 |
-| **WRX 2.0** | WRX 2.0 | 218 hp | 292 Nm | All | €8188 | 16.2 s | 10 in 100 |
-| **WRX 2.5** | WRX 2.5 | 230 hp | 320 Nm | All | €8684 | 15.9 s | 5 in 100 |
-| **WRX STX 2.0** | WRX STI 2.0 | 265 hp | 343 Nm | All | €10332 | 15.0 s | 2 in 100 |
-| **WRX STX 2.5** | WRX STI 2.5 | 280 hp | 392 Nm | All | €11132 | 14.6 s | 0.6 in 100 |
+| **WRZ 2.0** | WRX 2.0 | 218 hp | 292 Nm | All | €8188 | 16.2 s | 10 in 100 |
+| **WRZ 2.5** | WRX 2.5 | 230 hp | 320 Nm | All | €8684 | 15.9 s | 5 in 100 |
+| **WRZ STX 2.0** | WRX STI 2.0 | 265 hp | 343 Nm | All | €10332 | 15.0 s | 2 in 100 |
+| **WRZ STX 2.5** | WRX STI 2.5 | 280 hp | 392 Nm | All | €11132 | 14.6 s | 0.6 in 100 |
 
 ## Other engines
 

@@ -32,9 +32,9 @@ These come with the Ghost R trim: Type ZS. The rest look the same from the outsi
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
 | **Twin Turbo** | RX-7, Europe, 13B-REW | 239 hp | 294 Nm | Rear | €19000 | 16.6 s | 35 in 100 |
-| **Type R** | Type R, Japan | 255 hp | 294 Nm | Rear | €19752 | 16.6 s | 35 in 100 |
-| **Type RB** | Type RB, series 8 | 265 hp | 294 Nm | Rear | €20248 | 16.5 s | 17 in 100 |
-| **Type RS** | Type RS, series 8 | 280 hp | 314 Nm | Rear | €21048 | 16.4 s | 13 in 100 |
+| **Type Z** | Type R, Japan | 255 hp | 294 Nm | Rear | €19752 | 16.6 s | 35 in 100 |
+| **Type ZB** | Type RB, series 8 | 265 hp | 294 Nm | Rear | €20248 | 16.5 s | 17 in 100 |
+| **Type ZS** | Type RS, series 8 | 280 hp | 314 Nm | Rear | €21048 | 16.4 s | 13 in 100 |
 
 ## Other engines
 

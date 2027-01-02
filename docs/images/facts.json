@@ -3443,7 +3443,7 @@
 				"drive": "All",
 				"hp": 265,
 				"mass": 1292.0,
-				"name": "Subura Imprezza WRX STX 2.0",
+				"name": "Subura Imprezza WRZ STX 2.0",
 				"price": 10332.0,
 				"quarter": 14.9583333333331,
 				"torque": 343.0
@@ -3452,7 +3452,7 @@
 				"drive": "All",
 				"hp": 218,
 				"mass": 1292.0,
-				"name": "Subura Imprezza WRX 2.0",
+				"name": "Subura Imprezza WRZ 2.0",
 				"price": 8188.0,
 				"quarter": 16.2249999999997,
 				"torque": 292.0
@@ -3461,7 +3461,7 @@
 				"drive": "All",
 				"hp": 280,
 				"mass": 1308.0,
-				"name": "Subura Imprezza WRX STX 2.5",
+				"name": "Subura Imprezza WRZ STX 2.5",
 				"price": 11132.0,
 				"quarter": 14.6083333333331,
 				"torque": 392.0
@@ -3470,7 +3470,7 @@
 				"drive": "All",
 				"hp": 230,
 				"mass": 1308.0,
-				"name": "Subura Imprezza WRX 2.5",
+				"name": "Subura Imprezza WRZ 2.5",
 				"price": 8684.0,
 				"quarter": 15.8999999999997,
 				"torque": 320.0
@@ -3645,7 +3645,7 @@
 				"drive": "Rear",
 				"hp": 234,
 				"mass": 1179.4,
-				"name": "Merkedis Junior 190 E 3.2 AMG",
+				"name": "Merkedis Junior 190 E 3.2 AMX",
 				"price": 7878.4,
 				"quarter": 16.583333333333,
 				"torque": 305.0
@@ -3665,7 +3665,7 @@
 				"drive": "Front",
 				"hp": 97,
 				"mass": 1051.8,
-				"name": "Toyama Karolla 1.4 VVT-i",
+				"name": "Toyama Karolla 1.4 VTT-i",
 				"price": 1244.0,
 				"quarter": 19.0749999999996,
 				"torque": 130.0
@@ -3701,7 +3701,7 @@
 				"drive": "Front",
 				"hp": 90,
 				"mass": 1108.0,
-				"name": "Toyama Karolla 2.0 D-4D",
+				"name": "Toyama Karolla 2.0 D-4X",
 				"price": 1148.0,
 				"quarter": 19.4166666666662,
 				"torque": 215.0
@@ -4307,7 +4307,7 @@
 				"drive": "Rear",
 				"hp": 255,
 				"mass": 1299.6,
-				"name": "Mazdo RZ-7 Type R",
+				"name": "Mazdo RZ-7 Type Z",
 				"price": 19752.0,
 				"quarter": 16.5749999999997,
 				"torque": 294.0
@@ -4316,7 +4316,7 @@
 				"drive": "Rear",
 				"hp": 265,
 				"mass": 1299.6,
-				"name": "Mazdo RZ-7 Type RB",
+				"name": "Mazdo RZ-7 Type ZB",
 				"price": 20248.0,
 				"quarter": 16.5416666666664,
 				"torque": 294.0
@@ -4325,7 +4325,7 @@
 				"drive": "Rear",
 				"hp": 280,
 				"mass": 1299.6,
-				"name": "Mazdo RZ-7 Type RS",
+				"name": "Mazdo RZ-7 Type ZS",
 				"price": 21048.0,
 				"quarter": 16.4499999999997,
 				"torque": 314.0
@@ -4401,7 +4401,7 @@
 				"drive": "All",
 				"hp": 280,
 				"mass": 1466.2,
-				"name": "Nizzan Skyliner GT-R",
+				"name": "Nizzan Skyliner GT-X",
 				"price": 52184.0,
 				"quarter": 14.8499999999998,
 				"torque": 392.0

@@ -78,8 +78,8 @@ Every car was sold with several engines, and the ones on [[Makobook]] are no dif
 | **1.9 D** | 1.9 D, 1WZ, a Peugeot engine | 69 hp | 125 Nm | Front | €940 | 21.1 s | 12 in 100 |
 | **2.0 D** | 2.0 D, 2C-E | 72 hp | 131 Nm | Front | €956 | 20.9 s | 15 in 100 |
 | **1.3** | 1.3, 4E-FE | 86 hp | 120 Nm | Front | €1100 | 19.9 s | 27 in 100 |
-| **2.0 D-4D** | 2.0 D-4D, 1CD-FTV | 90 hp | 215 Nm | Front | €1148 | 19.4 s | 1e+01 in 100 |
-| **1.4 VVT-i** | 1.4 VVT-i, 4ZZ-FE | 97 hp | 130 Nm | Front | €1244 | 19.1 s | 19 in 100 |
+| **2.0 D-4X** | 2.0 D-4D, 1CD-FTV | 90 hp | 215 Nm | Front | €1148 | 19.4 s | 10 in 100 |
+| **1.4 VTT-i** | 1.4 VVT-i, 4ZZ-FE | 97 hp | 130 Nm | Front | €1244 | 19.1 s | 19 in 100 |
 | **1.6** | 1.6, 4A-FE | 110 hp | 145 Nm | Front | €1436 | 18.6 s | 17 in 100 |
 
 ## [[Loganov]]
@@ -143,7 +143,7 @@ Every car was sold with several engines, and the ones on [[Makobook]] are no dif
 | **190 E 2.6** | 190 E 2.6 with catalyst | 160 hp | 220 Nm | Rear | €2348 | 17.5 s | 4 in 100 |
 | **190 E 2.3-16** | 190 E 2.3-16 | 185 hp | 235 Nm | Rear | €4295 | 17.0 s | 2 in 100 |
 | **190 E 2.5-16** | 190 E 2.5-16 | 204 hp | 240 Nm | Rear | €5586 | 16.8 s | 0.9 in 100 |
-| **190 E 3.2 AMG** | 190 E 3.2 AMG | 234 hp | 305 Nm | Rear | €7878 | 16.6 s | 0.2 in 100 |
+| **190 E 3.2 AMX** | 190 E 3.2 AMG | 234 hp | 305 Nm | Rear | €7878 | 16.6 s | 0.2 in 100 |
 | **2.5-16 Evolution II** | 190 E 2.5-16 Evolution II | 235 hp | 245 Nm | Rear | €19888 | 16.6 s | 0.1 in 100 |
 
 ## [[Klassik]]
@@ -387,10 +387,10 @@ Every car was sold with several engines, and the ones on [[Makobook]] are no dif
 | **1.5** | 1.5 | 105 hp | 142 Nm | All | €5164 | 19.3 s | 10 in 100 |
 | **2.0** | 2.0 | 125 hp | 184 Nm | All | €5500 | 18.5 s | 26 in 100 |
 | **2.0 R** | 2.0 R | 160 hp | 186 Nm | All | €6284 | 17.5 s | 10 in 100 |
-| **WRX 2.0** | WRX 2.0 | 218 hp | 292 Nm | All | €8188 | 16.2 s | 10 in 100 |
-| **WRX 2.5** | WRX 2.5 | 230 hp | 320 Nm | All | €8684 | 15.9 s | 5 in 100 |
-| **WRX STX 2.0** | WRX STI 2.0 | 265 hp | 343 Nm | All | €10332 | 15.0 s | 2 in 100 |
-| **WRX STX 2.5** | WRX STI 2.5 | 280 hp | 392 Nm | All | €11132 | 14.6 s | 0.6 in 100 |
+| **WRZ 2.0** | WRX 2.0 | 218 hp | 292 Nm | All | €8188 | 16.2 s | 10 in 100 |
+| **WRZ 2.5** | WRX 2.5 | 230 hp | 320 Nm | All | €8684 | 15.9 s | 5 in 100 |
+| **WRZ STX 2.0** | WRX STI 2.0 | 265 hp | 343 Nm | All | €10332 | 15.0 s | 2 in 100 |
+| **WRZ STX 2.5** | WRX STI 2.5 | 280 hp | 392 Nm | All | €11132 | 14.6 s | 0.6 in 100 |
 
 ## [[Julietta]]
 
@@ -503,7 +503,7 @@ Every car was sold with several engines, and the ones on [[Makobook]] are no dif
 | **GT** | GT, RB20DE | 155 hp | 186 Nm | Rear | €14000 | 18.2 s | 33 in 100 |
 | **25GT Four** | 25GT FOUR | 200 hp | 255 Nm | All | €16896 | 17.1 s | 8 in 100 |
 | **25GT** | 25GT, RB25DE | 200 hp | 255 Nm | Rear | €15360 | 17.3 s | 39 in 100 |
-| **GT-R** | GT-R, RB26DETT | 280 hp | 392 Nm | All | €52184 | 14.8 s | 3 in 100 |
+| **GT-X** | GT-R, RB26DETT | 280 hp | 392 Nm | All | €52184 | 14.8 s | 3 in 100 |
 | **25GT-T** | 25GT-T, RB25DET | 280 hp | 343 Nm | Rear | €18976 | 16.7 s | 17 in 100 |
 
 ## [[370 Zett]]
@@ -531,9 +531,9 @@ Every car was sold with several engines, and the ones on [[Makobook]] are no dif
 | Type | Really | Power | Torque | Drive | Good condition | 1/4 mile | Of all these cars |
 |---|---|---|---|---|---|---|---|
 | **Twin Turbo** | RX-7, Europe, 13B-REW | 239 hp | 294 Nm | Rear | €19000 | 16.6 s | 35 in 100 |
-| **Type R** | Type R, Japan | 255 hp | 294 Nm | Rear | €19752 | 16.6 s | 35 in 100 |
-| **Type RB** | Type RB, series 8 | 265 hp | 294 Nm | Rear | €20248 | 16.5 s | 17 in 100 |
-| **Type RS** | Type RS, series 8 | 280 hp | 314 Nm | Rear | €21048 | 16.4 s | 13 in 100 |
+| **Type Z** | Type R, Japan | 255 hp | 294 Nm | Rear | €19752 | 16.6 s | 35 in 100 |
+| **Type ZB** | Type RB, series 8 | 265 hp | 294 Nm | Rear | €20248 | 16.5 s | 17 in 100 |
+| **Type ZS** | Type RS, series 8 | 280 hp | 314 Nm | Rear | €21048 | 16.4 s | 13 in 100 |
 
 The quarter mile is a flawless run on the worn tires it comes with. Where the figures come from: [[GDD#17. Real-life examples behind the jobs]].
 

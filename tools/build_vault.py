@@ -132,7 +132,10 @@ REAL = {
     "junior": {"": "190 E", "merk20d": "190 D, OM601, from 1989", "merk25d": "190 D 2.5, OM602", "merk25dt": "190 D 2.5 Turbo", "merk20m": "190, carburettor, 1982", "merk18e": "190 E 1.8",
                "merk23e": "190 E 2.3 with catalyst", "merk26e": "190 E 2.6 with catalyst", "merk23e16": "190 E 2.3-16", "merk25e16": "190 E 2.5-16", "merk32amg": "190 E 3.2 AMG", "merk25evo": "190 E 2.5-16 Evolution II"},
     "civic89": {"": "1.4 GL, D14A1", "hondo13b": "1.3, D13B1", "hondo15b": "1.5 GL, D15B2, from 1989", "hondo16a": "1.6i, D16A6", "four": "1.6i 4WD, Japan, the Alps and Scandinavia", "brown": "Brown's, one of one: a D15 with a turbo, converted to four driven wheels"}}
-rare = lambda id, t: "never for sale" if not variants[id]["types"][t]["weight"] else "%.1g in 100" % (100 * variants[id]["types"][t]["weight"] / sum(v["weight"] for v in variants[id]["types"].values())) if variants[id]["types"][t]["weight"] < 5 else "%d in 100" % round(100 * variants[id]["types"][t]["weight"] / sum(v["weight"] for v in variants[id]["types"].values()))
+def rare(id, t):
+    weights = {k: v["weight"] for k, v in variants[id]["types"].items()}
+    share = 100 * weights[t] / sum(weights.values())
+    return "never for sale" if not share else "%.1g in 100" % share if share < 1 else "%d in 100" % round(share)
 
 
 PIECES = {"fbumper": "Front bumper", "rbumper": "Rear bumper", "lip": "Front lip", "skirts": "Side skirts", "diffuser": "Diffuser", "wing": "Wing"}
