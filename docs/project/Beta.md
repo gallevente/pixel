@@ -3,7 +3,7 @@ tags: [project]
 ---
 # Beta
 
-Version 0.12, 2 January 2027: a new editor for [[Liveries]], sharp photos on [[Makobook]] and [[Tunershop]], and a race camera that swings to the right when you are neck and neck, on top of 0.11: fuel caps clear of the wheel arches, three bugs fixed and a quicker TUNE page and restart, on top of 0.10: [[Liveries]] and [[Photo mode]], German (see [[Languages]]), race feel in every race (see [[Drag race]]), and the graphics settings of 0.6, now under SETTINGS on the title screen too. In `builds`. The branch `android-demo` on GitHub still has 0.11.
+Version 0.12, 2 January 2027: a new editor for [[Liveries]], sharp photos on [[Makobook]] and [[Tunershop]], and a race camera that swings to the right when you are neck and neck, on top of 0.11: fuel caps clear of the wheel arches, three bugs fixed and a quicker TUNE page and restart, on top of 0.10: [[Liveries]] and [[Photo mode]], German (see [[Languages]]), race feel in every race (see [[Drag race]]), and the graphics settings of 0.6, now under SETTINGS on the title screen too. In `builds`, and on GitHub on the branch `android-demo`.
 
 **What to look at on the phone:** the frame rate in the corner during a race, and the word behind it (low, medium or high). 30 or more on the J6 is the goal. "Jobs" is how many things the phone draws for one picture, "ms" how long its processor needs to order them.
 
